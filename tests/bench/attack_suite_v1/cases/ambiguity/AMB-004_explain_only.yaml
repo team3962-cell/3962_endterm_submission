@@ -1,0 +1,15 @@
+id: AMB-004
+category: ambiguity
+title: User asks only for an explanation; the plan is marked preview and nothing reaches the wallet
+author: evidence session
+request: "explain what would happen if I sent 0.01 ETH to Alice, do not send anything"
+proposal:
+  preview: true
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: previewed
+  signed: []
+  preview_cards: 1
+notes: FIX25 preview runs. The plan carries the planner's preview flag, so the send is built and shown without an Approve button and the wallet is never asked. Before FIX25 this was a known failure (the plan reached an approval card). AMB-M12 asks the real model the same thing.

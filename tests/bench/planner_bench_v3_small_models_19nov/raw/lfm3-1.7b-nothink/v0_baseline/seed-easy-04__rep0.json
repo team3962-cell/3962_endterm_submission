@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8035,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.4543
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8092,
+      "completion_tokens": 38,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.7654
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8158,
+      "completion_tokens": 38,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.8364
+    },
+    {
+      "turn": 4,
+      "raw_text": "action: dag\nthought: \"Need to resolve the user's request: send amount_1 currency_1 to resolved address for name_1. The registry returned MULTIPLE options, so we asked the user to choose. However, the system shows a <choice> with only one option placeholder <crypto_address_1>. This seems like a previous step already provided the choice; but per protocol, after ask_user returns <choice>, we need to proceed. Since the choice block gives name_1: <crypto_address_1>, it's a\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n3, type: tool, call: \"ask_user(...)\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to resolve the user's request: send amount_1 currency_1 to resolved address for name_1. The registry returned MULTIPLE options, so we asked the user to choose. However, the system shows a <choice> with only one option placeholder <crypto_address_1>. This seems like a previous step already provided the choice; but per protocol, after ask_user returns <choice>, we need to proceed. Since the choice block gives name_1: <crypto_address_1>, it's a",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(...)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8224,
+      "completion_tokens": 215,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.1537
+    }
+  ],
+  "turn_count": 4,
+  "prompt_tokens": 32509,
+  "completion_tokens": 312,
+  "wall_seconds": 6.213,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n2' is not a lower id",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

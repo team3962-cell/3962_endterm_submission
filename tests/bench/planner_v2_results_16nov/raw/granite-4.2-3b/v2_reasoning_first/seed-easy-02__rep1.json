@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent. Have: <currency_1>, <currency_2>, <amount_1>, <number_1>. Steps: get_exchange_Rate n1 -> cond slippage check n2 -> swap n3. Sign: n3.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> * 100 <= <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent. Have: <currency_1>, <currency_2>, <amount_1>, <number_1>. Steps: get_exchange_Rate n1 -> cond slippage check n2 -> swap n3. Sign: n3.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> * 100 <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8858,
+      "completion_tokens": 209,
+      "wall_seconds": 2.9507
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8858,
+  "completion_tokens": 209,
+  "wall_seconds": 2.9524,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: math expression must be `operand [op operand]`"
+  }
+}

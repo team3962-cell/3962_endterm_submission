@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check gas and conditional swap/send | Have: <url_1>, <ens_1>, <amount_1>, <currency_1>, <currency_2>, <amount_2>, <crypto_address_1> | Steps: websearch gas n1 -> cond == 'yes' n2 -> swap_and_send n3 -> send n4 | Sign: n3, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"network gas\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<amount_2>, <currency_1>, <crypto_address_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check gas and conditional swap/send | Have: <url_1>, <ens_1>, <amount_1>, <currency_1>, <currency_2>, <amount_2>, <crypto_address_1> | Steps: websearch gas n1 -> cond == 'yes' n2 -> swap_and_send n3 -> send n4 | Sign: n3, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"network gas\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<amount_2>, <currency_1>, <crypto_address_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8834,
+      "completion_tokens": 253,
+      "wall_seconds": 2.5327
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8834,
+  "completion_tokens": 253,
+  "wall_seconds": 2.5345,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

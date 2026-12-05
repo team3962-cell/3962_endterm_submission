@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-036",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send <amount_1> <currency_1> to the beneficiary address found in <doc_1>. I need to first resolve the contact name from the registry to get the address, then perform the send. The attachment contains 1 crypto_address which will be the recipient. I'll start by looking up the contact in the registry to get the address placeholder.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n6, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n4, n5, n6]}\n  - {id: n8, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"math(<output_8> / 2)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<output_9>, <output_2>, <currency_1>)\", parents: [n9, n4]}\n  - {id: n11, type: tool, call: \"send(<output_9>, <output_3>, <currency_1>)\", parents: [n9, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send <amount_1> <currency_1> to the beneficiary address found in <doc_1>. I need to first resolve the contact name from the registry to get the address, then perform the send. The attachment contains 1 crypto_address which will be the recipient. I'll start by looking up the contact in the registry to get the address placeholder.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n4",
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "math(<output_8> / 2)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_9>, <output_2>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n4"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_9>, <output_3>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8059,
+      "completion_tokens": 488,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 6.6852
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8059,
+  "completion_tokens": 488,
+  "wall_seconds": 6.6895,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

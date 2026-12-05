@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check if the Permit2 allowance for <currency_1> to Uniswap has expired, extract the target token from the document, resolve the ENS name, and then perform the swap_and_send operation.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <output_4>, <amount_1>, <output_5>, null)\", parents: [n2, n4, n5]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <output_4>, <amount_1>, <output_5>, null)\", parents: [n3, n4, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check if the Permit2 allowance for <currency_1> to Uniswap has expired, extract the target token from the document, resolve the ENS name, and then perform the swap_and_send operation.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_4>, <amount_1>, <output_5>, null)",
+            "parents": [
+              "n2",
+              "n4",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_4>, <amount_1>, <output_5>, null)",
+            "parents": [
+              "n3",
+              "n4",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8301,
+      "completion_tokens": 335,
+      "wall_seconds": 5.6539
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8301,
+  "completion_tokens": 335,
+  "wall_seconds": 5.6568,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-001",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7868,
+      "completion_tokens": 20,
+      "wall_seconds": 1.1346
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"what the attached document is and what to do with it\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "what the attached document is and what to do with it"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7913,
+      "completion_tokens": 26,
+      "wall_seconds": 0.2748
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15781,
+  "completion_tokens": 46,
+  "wall_seconds": 1.4105,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

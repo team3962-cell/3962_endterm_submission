@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Perform websearch and rate check; branch based on rate comparison to swap_and_send or send; ensure final send runs in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'gas commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <ens_1>)\", parents: [n3, n5]}\n  - {id: n8, type: tool, call: \"send(<output_6>, <amount_2>, <currency_1>)\", parents: [n4, n6]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Perform websearch and rate check; branch based on rate comparison to swap_and_send or send; ensure final send runs in every case.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <ens_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_6>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5231,
+      "completion_tokens": 423,
+      "wall_seconds": 14.746
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5231,
+  "completion_tokens": 423,
+  "wall_seconds": 14.7497,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for swap_and_send.slippage",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

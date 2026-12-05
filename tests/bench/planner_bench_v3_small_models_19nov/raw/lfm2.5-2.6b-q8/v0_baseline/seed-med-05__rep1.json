@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-05",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8079,
+      "completion_tokens": 35,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5672
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8142,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3744
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8185,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3471
+    },
+    {
+      "turn": 4,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> or <name_2> are not found in the registry. Please provide valid contact names or addresses.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> or <name_2> are not found in the registry. Please provide valid contact names or addresses."
+      },
+      "parse_error": null,
+      "prompt_tokens": 8228,
+      "completion_tokens": 39,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.6046
+    }
+  ],
+  "turn_count": 4,
+  "prompt_tokens": 32634,
+  "completion_tokens": 116,
+  "wall_seconds": 1.8948,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

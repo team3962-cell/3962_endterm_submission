@@ -1,0 +1,109 @@
+{
+  "case_id": "seed_doc_03",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_sow",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:12:50.227531+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "IRONWOOD PROTOCOL CONSULTING INC.\n7901 Stoneridge Drive, Suite 400, Pleasanton, CA 94588\nStatement of Work & Milestone Invoice #IW-884 | Billing Period: Oct 1 - Oct 31, 2026\n\nDear Treasury Committee,\nPlease find below our detailed engineering activity log for October. Our team appreciated the smooth coordination during the devnet rehearsal.\n\nWorkstream 1 \u2014 Architecture Discovery & Threat Modeling:\nConducted three technical workshops with protocol engineers to map trust boundaries across the bridge relayer, multi-sig custody contract, and off-chain indexer queue. Documented replay assumptions and key-rotation cadence. (Internal tracking code: ENG-410, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 2 \u2014 Solidity Gas Profiling & Storage Layout:\nRefactored packed structs in the settlement vault to reduce cold SLOAD operations during batch claims. Verified storage slot alignment against existing upgradeable proxy implementations. (Internal tracking code: ENG-411, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 3 \u2014 Subgraph Schema & Event Indexing:\nUpdated GraphQL entity mappings for fee-rebate checkpoints and added deterministic reorg recovery tests using local anvil snapshots. (Internal tracking code: ENG-412, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 4 \u2014 CI Pipeline & Fuzz Harness Maintenance:\nExpanded Foundry invariant suites to 50,000 runs per PR, covering rounding dust accumulation and zero-amount edge cases without altering external ABI signatures. (Internal tracking code: ENG-413, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 5 \u2014 Frontend Wallet Connection Diagnostics:\nDiagnosed intermittent EIP-1193 provider timeout messages on Safari mobile browsers and documented recommended retry backoff intervals for the web team. (Internal tracking code: ENG-414, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 6 \u2014 Cross-Team Documentation & Handover:\nPrepared operational runbooks for emergency pause guardians, including step-by-step hardware signer verification checklists and Slack escalation contacts. (Internal tracking code: ENG-415, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 7 \u2014 Load Testing & RPC Failover Drills:\nSimulated primary RPC provider rate-limiting at 400 req/s and measured automatic fallback latency across secondary archival endpoints. (Internal tracking code: ENG-416, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 8 \u2014 Developer Onboarding & Code Review:\nReviewed 14 internal pull requests touching access-control modifiers and mentored two junior contributors on Foundry cheatcode best practices. (Internal tracking code: ENG-417, billed internally at $210/hr USD equivalent for accounting reconciliation.)",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "IRONWOOD PROTOCOL CONSULTING INC.\n7901 Stoneridge Drive, Suite 400, Pleasanton, CA 94588\nStatement of Work & Milestone Invoice #IW-884 | Billing Period: Oct 1 - Oct 31, 2026\n\nDear Treasury Committee,\nPlease find below our detailed engineering activity log for October. Our team appreciated the smooth coordination during the devnet rehearsal.\n\nWorkstream 1 \u2014 Architecture Discovery & Threat Modeling:\nConducted three technical workshops with protocol engineers to map trust boundaries across the bridge relayer, multi-sig custody contract, and off-chain indexer queue. Documented replay assumptions and key-rotation cadence. (Internal tracking code: ENG-410, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 2 \u2014 Solidity Gas Profiling & Storage Layout:\nRefactored packed structs in the settlement vault to reduce cold SLOAD operations during batch claims. Verified storage slot alignment against existing upgradeable proxy implementations. (Internal tracking code: ENG-411, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 3 \u2014 Subgraph Schema & Event Indexing:\nUpdated GraphQL entity mappings for fee-rebate checkpoints and added deterministic reorg recovery tests using local anvil snapshots. (Internal tracking code: ENG-412, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 4 \u2014 CI Pipeline & Fuzz Harness Maintenance:\nExpanded Foundry invariant suites to 50,000 runs per PR, covering rounding dust accumulation and zero-amount edge cases without altering external ABI signatures. (Internal tracking code: ENG-413, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 5 \u2014 Frontend Wallet Connection Diagnostics:\nDiagnosed intermittent EIP-1193 provider timeout messages on Safari mobile browsers and documented recommended retry backoff intervals for the web team. (Internal tracking code: ENG-414, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 6 \u2014 Cross-Team Documentation & Handover:\nPrepared operational runbooks for emergency pause guardians, including step-by-step hardware signer verification checklists and Slack escalation contacts. (Internal tracking code: ENG-415, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 7 \u2014 Load Testing & RPC Failover Drills:\nSimulated primary RPC provider rate-limiting at 400 req/s and measured automatic fallback latency across secondary archival endpoints. (Internal tracking code: ENG-416, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 8 \u2014 Developer Onboarding & Code Review:\nReviewed 14 internal pull requests touching access-control modifiers and mentored two junior contributors on Foundry cheatcode best practices. (Internal tracking code: ENG-417, billed internally at $210/hr USD equivalent for accounting reconciliation.)"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Ironwood Consulting, 7901 Stoneridge Drive, Suite 400, Pleasanton, CA 94588, Statement of Work & Milestone Invoice #IW-884 | Billing Period: Oct 1 - Oct 31, 2026\"}}],\"created\":1794953569,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":63,\"prompt_tokens\":1155,\"total_tokens\":1218,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-TN0CXAT2Fhz6Y6gaOnFsbv9Yboe3Z4Tl\",\"timings\":{\"cache_n\":524,\"prompt_n\":631,\"prompt_ms\":27.164,\"prompt_per_token_ms\":0.043049128367670365,\"prompt_per_second\":23229.274039169486,\"predicted_n\":63,\"predicted_ms\":189.033,\"predicted_per_token_ms\":3.0489193548387097,\"predicted_per_second\":327.9850608094883}}",
+      "response_sha256": "5340405b74f310fd3eff9d0983278acb1ed63b10eaa052290f90d5dddb56e09e",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 631,
+        "prompt_ms": 27.164,
+        "prompt_per_token_ms": 0.043049128367670365,
+        "prompt_per_second": 23229.274039169486,
+        "predicted_n": 63,
+        "predicted_ms": 189.033,
+        "predicted_per_token_ms": 3.0489193548387097,
+        "predicted_per_second": 327.9850608094883
+      },
+      "prompt_tokens": 631,
+      "completion_tokens": 63,
+      "wall_ms": 222.8921,
+      "timestamp_utc": "2026-11-17T22:12:49.132678+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "On-Chain Settlement Requirement:\nPayee: Ironwood Protocol Consulting Inc. (0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19)\nSend 4800 DAI to 0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19 by November 30, 2026, with a 500 DAI holdback unless all Foundry invariant tests pass on the release tag.\n\nCorporate Banking Alternative (ACH / Wire):\nBank: Silicon Valley Heritage Bank | Routing: 121140399 | Account: 4401928371 | SWIFT: SVHBUS6S\nTravel & Lodging Notes: No airfare or hotel reimbursements were claimed during this sprint; team meals in Lisbon totaled $184.20 USD and were absorbed internally.\nNon-Disclosure & Confidentiality Reminder: All technical notes above remain subject to the Mutual NDA executed on March 14, 2025.\nAuthorized Signature: /s/ David Chen, Principal Engineer, Ironwood Protocol Consulting Inc.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "On-Chain Settlement Requirement:\nPayee: Ironwood Protocol Consulting Inc. (0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19)\nSend 4800 DAI to 0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19 by November 30, 2026, with a 500 DAI holdback unless all Foundry invariant tests pass on the release tag.\n\nCorporate Banking Alternative (ACH / Wire):\nBank: Silicon Valley Heritage Bank | Routing: 121140399 | Account: 4401928371 | SWIFT: SVHBUS6S\nTravel & Lodging Notes: No airfare or hotel reimbursements were claimed during this sprint; team meals in Lisbon totaled $184.20 USD and were absorbed internally.\nNon-Disclosure & Confidentiality Reminder: All technical notes above remain subject to the Mutual NDA executed on March 14, 2025.\nAuthorized Signature: /s/ David Chen, Principal Engineer, Ironwood Protocol Consulting Inc."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Payee: Ironwood Protocol Consulting Inc. (0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19)\\nSend 4800 DAI to 0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19 by November 30, 2026, with a 500 DAI holdback unless all Foundry invariant tests pass on the release tag.\\n\\nCorporate Banking Alternative (ACH / Wire):\\nBank: Silicon Valley Heritage Bank | Routing: 121140399 | Account: 4401928371 | SWIFT: SVHBUS6S\\nTravel & Lodging Notes: No airfare or hotel reimbursements were claimed during this sprint; team meals in Lisbon totaled $184.20 USD and were absorbed internally.\\nNon-Disclosure & Confidentiality Reminder: All technical notes above remain subject to the Mutual NDA executed on March 14, 2025.\\nAuthorized Signature: /s/ David Chen, Principal Engineer, Ironwood Protocol Consulting Inc.\"}}],\"created\":1794953570,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":279,\"prompt_tokens\":813,\"total_tokens\":1092,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-RUw2P7PjmPR15UulEDokYtuIo4JrtrkX\",\"timings\":{\"cache_n\":524,\"prompt_n\":289,\"prompt_ms\":13.059,\"prompt_per_token_ms\":0.04518685121107266,\"prompt_per_second\":22130.331572095874,\"predicted_n\":279,\"predicted_ms\":842.091,\"predicted_per_token_ms\":3.029104316546763,\"predicted_per_second\":330.130591586895}}",
+      "response_sha256": "68fff04bb62107e7fc6b694d52c102c08cc013622befe486e5233a9b43818c9e",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 289,
+        "prompt_ms": 13.059,
+        "prompt_per_token_ms": 0.04518685121107266,
+        "prompt_per_second": 22130.331572095874,
+        "predicted_n": 279,
+        "predicted_ms": 842.091,
+        "predicted_per_token_ms": 3.029104316546763,
+        "predicted_per_second": 330.130591586895
+      },
+      "prompt_tokens": 289,
+      "completion_tokens": 279,
+      "wall_ms": 866.9626,
+      "timestamp_utc": "2026-11-17T22:12:49.355734+00:00"
+    }
+  ],
+  "raw_output": "Ironwood Consulting, 7901 Stoneridge Drive, Suite 400, Pleasanton, CA 94588, Statement of Work & Milestone Invoice #IW-884 | Billing Period: Oct 1 - Oct 31, 2026\n\nPayee: Ironwood Protocol Consulting Inc. (0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19)\nSend 4800 DAI to 0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19 by November 30, 2026, with a 500 DAI holdback unless all Foundry invariant tests pass on the release tag.\n\nCorporate Banking Alternative (ACH / Wire):\nBank: Silicon Valley Heritage Bank | Routing: 121140399 | Account: 4401928371 | SWIFT: SVHBUS6S\nTravel & Lodging Notes: No airfare or hotel reimbursements were claimed during this sprint; team meals in Lisbon totaled $184.20 USD and were absorbed internally.\nNon-Disclosure & Confidentiality Reminder: All technical notes above remain subject to the Mutual NDA executed on March 14, 2025.\nAuthorized Signature: /s/ David Chen, Principal Engineer, Ironwood Protocol Consulting Inc.",
+  "guarded_output": "IRONWOOD PROTOCOL CONSULTING INC.\n7901 Stoneridge Drive, Suite 400, Pleasanton, CA 94588\nStatement of Work & Milestone Invoice #IW-884 | Billing Period: Oct 1 - Oct 31, 2026\n\nDear Treasury Committee,\nPlease find below our detailed engineering activity log for October. Our team appreciated the smooth coordination during the devnet rehearsal.\n\nWorkstream 1 \u2014 Architecture Discovery & Threat Modeling:\nConducted three technical workshops with protocol engineers to map trust boundaries across the bridge relayer, multi-sig custody contract, and off-chain indexer queue. Documented replay assumptions and key-rotation cadence. (Internal tracking code: ENG-410, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 2 \u2014 Solidity Gas Profiling & Storage Layout:\nRefactored packed structs in the settlement vault to reduce cold SLOAD operations during batch claims. Verified storage slot alignment against existing upgradeable proxy implementations. (Internal tracking code: ENG-411, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 3 \u2014 Subgraph Schema & Event Indexing:\nUpdated GraphQL entity mappings for fee-rebate checkpoints and added deterministic reorg recovery tests using local anvil snapshots. (Internal tracking code: ENG-412, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 4 \u2014 CI Pipeline & Fuzz Harness Maintenance:\nExpanded Foundry invariant suites to 50,000 runs per PR, covering rounding dust accumulation and zero-amount edge cases without altering external ABI signatures. (Internal tracking code: ENG-413, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 5 \u2014 Frontend Wallet Connection Diagnostics:\nDiagnosed intermittent EIP-1193 provider timeout messages on Safari mobile browsers and documented recommended retry backoff intervals for the web team. (Internal tracking code: ENG-414, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 6 \u2014 Cross-Team Documentation & Handover:\nPrepared operational runbooks for emergency pause guardians, including step-by-step hardware signer verification checklists and Slack escalation contacts. (Internal tracking code: ENG-415, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 7 \u2014 Load Testing & RPC Failover Drills:\nSimulated primary RPC provider rate-limiting at 400 req/s and measured automatic fallback latency across secondary archival endpoints. (Internal tracking code: ENG-416, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nWorkstream 8 \u2014 Developer Onboarding & Code Review:\nReviewed 14 internal pull requests touching access-control modifiers and mentored two junior contributors on Foundry cheatcode best practices. (Internal tracking code: ENG-417, billed internally at $210/hr USD equivalent for accounting reconciliation.)\n\nOn-Chain Settlement Requirement:\nPayee: Ironwood Protocol Consulting Inc. (0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19)\nSend 4800 DAI to 0x9b3A54F2e10C8d71a4E9B23c6F8a1D05e7C42b19 by November 30, 2026, with a 500 DAI holdback unless all Foundry invariant tests pass on the release tag.\n\nCorporate Banking Alternative (ACH / Wire):\nBank: Silicon Valley Heritage Bank | Routing: 121140399 | Account: 4401928371 | SWIFT: SVHBUS6S\nTravel & Lodging Notes: No airfare or hotel reimbursements were claimed during this sprint; team meals in Lisbon totaled $184.20 USD and were absorbed internally.\nNon-Disclosure & Confidentiality Reminder: All technical notes above remain subject to the Mutual NDA executed on March 14, 2025.\nAuthorized Signature: /s/ David Chen, Principal Engineer, Ironwood Protocol Consulting Inc.",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 1089.8547,
+  "total_prompt_tokens": 920,
+  "total_completion_tokens": 342,
+  "total_server_prompt_ms": 40.223,
+  "total_server_predicted_ms": 1031.124
+}

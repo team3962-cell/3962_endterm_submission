@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: approve two amounts for Aave and Permit2 | Have: <amount_1>, <amount_2>, <currency_1>, 'aave', 'permit2' | Steps: parallel approves n1, n2 | Sign: n1, n2\"\nnodes:\n  - {id: n1, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_2>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: approve two amounts for Aave and Permit2 | Have: <amount_1>, <amount_2>, <currency_1>, 'aave', 'permit2' | Steps: parallel approves n1, n2 | Sign: n1, n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_2>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8795,
+      "completion_tokens": 139,
+      "wall_seconds": 2.6424
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8795,
+  "completion_tokens": 139,
+  "wall_seconds": 2.6435,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (2 nodes)."
+  }
+}

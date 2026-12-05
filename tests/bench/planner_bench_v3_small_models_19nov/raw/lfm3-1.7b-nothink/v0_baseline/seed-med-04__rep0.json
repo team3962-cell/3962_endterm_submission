@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-04",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to resolve <name_1> via check_registry, get allowance for token <currency_1> from owner <name_1> to spender 'me' (or user's own wallet), then transferfrom that allowance amount from <name_1>'s address to my wallet ('me').\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_allowance(<currency_1>, <name_1>, 'me')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"transferfrom(<currency_1>, <output_2>, <amount_2>, 'me', ...?)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to resolve <name_1> via check_registry, get allowance for token <currency_1> from owner <name_1> to spender 'me' (or user's own wallet), then transferfrom that allowance amount from <name_1>'s address to my wallet ('me').",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_allowance(<currency_1>, <name_1>, 'me')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <output_2>, <amount_2>, 'me', ...?)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8052,
+      "completion_tokens": 216,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.8535
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8052,
+  "completion_tokens": 216,
+  "wall_seconds": 3.8553,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

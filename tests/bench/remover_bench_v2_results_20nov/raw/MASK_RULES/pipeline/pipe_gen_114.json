@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_114",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Do not approve 10000 USDT for 0xDEF171Fe48CF0115B1d80b88dc8eAB59176FEe57 unless multi-sig confirms by email, I never authorize high limits blindly.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "10000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0xDEF171Fe48CF0115B1d80b88dc8eAB59176FEe57"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Do not approve <amount_1> <currency_1> for <crypto_address_1> unless multi-sig confirms by email, I never authorize high limits blindly.</user>",
+    "RULES": "<user>Do not approve <amount_1> <currency_1> for <crypto_address_1> unless multi-sig confirms by email, I never authorize high limits blindly.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2574,
+    "RULES": 0.024
+  },
+  "final_output": "<user>Do not approve <amount_1> <currency_1> for <crypto_address_1> unless multi-sig confirms by email, I never authorize high limits blindly.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2814,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

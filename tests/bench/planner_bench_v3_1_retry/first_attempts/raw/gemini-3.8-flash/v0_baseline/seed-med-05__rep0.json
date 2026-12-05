@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-05",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check Permit2 allowance for Uniswap, and if below threshold, approve Permit2 and then sign Permit2 permit for the recipient.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> < <number_1>)\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> >= <number_1>)\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"approve_permit2(<currency_1>, <amount_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\",\n      \"parents\": [\"n4\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 allowance for Uniswap, and if below threshold, approve Permit2 and then sign Permit2 permit for the recipient.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8273,
+      "completion_tokens": 4319,
+      "finish_reason": "STOP",
+      "candidates_tokens": 323,
+      "thoughts_tokens": 3996,
+      "wall_seconds": 36.2592
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8273,
+  "completion_tokens": 4319,
+  "wall_seconds": 36.2604,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

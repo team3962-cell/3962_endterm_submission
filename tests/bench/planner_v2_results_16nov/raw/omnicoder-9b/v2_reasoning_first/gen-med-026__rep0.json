@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-026",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap amount and target token from doc | Have: <doc_1> with amount/currency | Steps: doc_search amount n1 & currency n2 -> swap n3 | Sign: n3\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"swap amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <output_2>, <output_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap amount and target token from doc | Have: <doc_1> with amount/currency | Steps: doc_search amount n1 & currency n2 -> swap n3 | Sign: n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8496,
+      "completion_tokens": 166,
+      "wall_seconds": 4.302
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8496,
+  "completion_tokens": 166,
+  "wall_seconds": 4.3034,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

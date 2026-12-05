@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-012",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to split their <currency_1> balance evenly between two addresses: <crypto_address_1> and <crypto_address_2>. I need to first get the balance of <currency_1> from the user's wallet, then split it equally. Since the addresses are already resolved placeholders, I can proceed directly to the calculation and transfer steps. I'll need to use math to divide the balance by 2, then send half to each address.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_2>, <output_2>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to split their <currency_1> balance evenly between two addresses: <crypto_address_1> and <crypto_address_2>. I need to first get the balance of <currency_1> from the user's wallet, then split it equally. Since the addresses are already resolved placeholders, I can proceed directly to the calculation and transfer steps. I'll need to use math to divide the balance by 2, then send half to each address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8041,
+      "completion_tokens": 250,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.4031
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8041,
+  "completion_tokens": 250,
+  "wall_seconds": 3.405,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

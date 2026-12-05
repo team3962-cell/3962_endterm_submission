@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-033",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: transfer half of allowance from <crypto_address_1> to me | Have: <currency_1>, <crypto_address_1>, 'me' | Steps: allowance n1 -> math / 2 n2 -> transferfrom n3 | Sign: n3\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transfer half of allowance from <crypto_address_1> to me | Have: <currency_1>, <crypto_address_1>, 'me' | Steps: allowance n1 -> math / 2 n2 -> transferfrom n3 | Sign: n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8799,
+      "completion_tokens": 184,
+      "wall_seconds": 1.8636
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8799,
+  "completion_tokens": 184,
+  "wall_seconds": 1.8651,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (3 nodes)."
+  }
+}

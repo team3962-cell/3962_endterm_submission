@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-033",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4774,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4881
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Sign Permit2 permit for the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', <crypto_address_1>, 'no')\", parents: []}\n  - {id: n4, type: math, call: \"math(<output_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_1> >= <amount_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n10, type: math, call: \"math(<output_1>)\", parents: [n9]}\n  - {id: n11, type: cond, call: \"math(<output_1> >= <amount_1>)\", parents: [n10]}\n  - {id: n12, type: tool, call: \"swap(<currency_1>, <currency_1>, <amount_1>)\", parents: [n11]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', <crypto_address_1>, 'yes')\", parents: []}\n  - {id: n15, type: cond, call: \"math(<output_1> <= 0)\", parents: [n14]}\n  - {id: n16, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n18, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n19, type: math, call: \"math(<output_1>)\", parents: [n18]}\n  - {id: n20, type: cond, call: \"math(<output_1> >= <amount_1>)\", parents: [n19]}\n  - {id: n21, type: tool, call: \"approve(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n24, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n25, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', <crypto_address_1>, 'no')\", parents: []}\n  - {id: n26, type: math, call: \"math(<output_1>)\", parents: [n24]}\n  - {id:",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 30, column 9:\n      - {id:\n            ^",
+      "prompt_tokens": 4851,
+      "completion_tokens": 1024,
+      "wall_seconds": 13.5462
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9625,
+  "completion_tokens": 1057,
+  "wall_seconds": 14.0431,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 30, column 9:\n      - {id:\n            ^"
+  }
+}

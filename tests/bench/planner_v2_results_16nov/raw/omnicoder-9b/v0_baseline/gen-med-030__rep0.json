@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-030",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract the invoice total from the attachment, then send that amount to the specified address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract the invoice total from the attachment, then send that amount to the specified address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7547,
+      "completion_tokens": 103,
+      "wall_seconds": 2.7069
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7547,
+  "completion_tokens": 103,
+  "wall_seconds": 2.7079,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (3 nodes)."
+  }
+}

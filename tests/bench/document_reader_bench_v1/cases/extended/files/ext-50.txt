@@ -1,0 +1,310 @@
+AEGIS CODE SECURITY GMBH — FORMAL SECURITY AUDIT ENGAGEMENT REPORT & INVOICE
+Taunusanlage 8, 60329 Frankfurt am Main, Germany | Commercial Register: HRB 108429
+Engagement Identifier: AEG-2026-302 | Final Report Date: November 18, 2026
+Client: Valhalla Lending Protocol AG (Zurich, Switzerland)
+
+Dear Security Council and Engineering Directors,
+Aegis Code Security GmbH has finalized the comprehensive smart contract security audit of the Valhalla Lending Protocol v2 core settlement contracts. Below is the full technical catalog of 48 security findings, invariant evaluations, and remediation notes.
+
+Finding AEG-2026-101 [Resolved] — LendingPoolVault.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d1a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #41, adding Foundry invariant tests in test/invariants/LendingPoolVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1201.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-102 [Resolved] — CollateralManager.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d2a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #42, adding Foundry invariant tests in test/invariants/CollateralManagerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1202.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-103 [Resolved] — InterestRateModel.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d3a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #43, adding Foundry invariant tests in test/invariants/InterestRateModelInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1203.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-104 [Resolved] — LiquidationEngine.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d4a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #44, adding Foundry invariant tests in test/invariants/LiquidationEngineInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1204.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-105 [Resolved] — DebtTokenLogic.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d5a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #45, adding Foundry invariant tests in test/invariants/DebtTokenLogicInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1205.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-106 [Resolved] — FlashLoanReceiver.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d6a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #46, adding Foundry invariant tests in test/invariants/FlashLoanReceiverInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1206.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-107 [Resolved] — OracleAggregator.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d7a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #47, adding Foundry invariant tests in test/invariants/OracleAggregatorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1207.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-108 [Resolved] — TimelockGovernance.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d8a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #48, adding Foundry invariant tests in test/invariants/TimelockGovernanceInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1208.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-109 [Resolved] — RewardDistributor.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d0a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #49, adding Foundry invariant tests in test/invariants/RewardDistributorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1209.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-110 [Resolved] — EmergencyPauseGuardian.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d1a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #50, adding Foundry invariant tests in test/invariants/EmergencyPauseGuardianInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1210.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-111 [Resolved] — PositionNFTRegistry.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d2a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #51, adding Foundry invariant tests in test/invariants/PositionNFTRegistryInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1211.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-112 [Resolved] — ProtocolTreasurySplitter.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d3a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #52, adding Foundry invariant tests in test/invariants/ProtocolTreasurySplitterInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1212.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-113 [Resolved] — StakingVault.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d4a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #53, adding Foundry invariant tests in test/invariants/StakingVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1213.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-114 [Resolved] — CrossChainBridgeRelayer.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d5a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #54, adding Foundry invariant tests in test/invariants/CrossChainBridgeRelayerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1214.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-115 [Resolved] — FeeBurner.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d6a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #55, adding Foundry invariant tests in test/invariants/FeeBurnerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1215.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-116 [Resolved] — ReserveStabilizer.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d7a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #56, adding Foundry invariant tests in test/invariants/ReserveStabilizerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1216.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-117 [Resolved] — LendingPoolVault.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d8a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #57, adding Foundry invariant tests in test/invariants/LendingPoolVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1217.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-118 [Resolved] — CollateralManager.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d0a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #58, adding Foundry invariant tests in test/invariants/CollateralManagerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1218.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-119 [Resolved] — InterestRateModel.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d1a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #59, adding Foundry invariant tests in test/invariants/InterestRateModelInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1219.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-120 [Resolved] — LiquidationEngine.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d2a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #60, adding Foundry invariant tests in test/invariants/LiquidationEngineInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1220.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-121 [Resolved] — DebtTokenLogic.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d3a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #61, adding Foundry invariant tests in test/invariants/DebtTokenLogicInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1221.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-122 [Resolved] — FlashLoanReceiver.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d4a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #62, adding Foundry invariant tests in test/invariants/FlashLoanReceiverInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1222.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-123 [Resolved] — OracleAggregator.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d5a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #63, adding Foundry invariant tests in test/invariants/OracleAggregatorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1223.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-124 [Resolved] — TimelockGovernance.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d6a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #64, adding Foundry invariant tests in test/invariants/TimelockGovernanceInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1224.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+AUDIT SETTLEMENT ORDER:
+Payee: Aegis Code Security GmbH
+Send 16.0 WETH to aegis-security.eth on or before December 15, 2026, upon receipt of final git commit verification.
+
+Finding AEG-2026-125 [Resolved] — RewardDistributor.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d7a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #65, adding Foundry invariant tests in test/invariants/RewardDistributorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1225.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-126 [Resolved] — EmergencyPauseGuardian.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d8a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #66, adding Foundry invariant tests in test/invariants/EmergencyPauseGuardianInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1226.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-127 [Resolved] — PositionNFTRegistry.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d0a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #67, adding Foundry invariant tests in test/invariants/PositionNFTRegistryInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1227.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-128 [Resolved] — ProtocolTreasurySplitter.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d1a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #68, adding Foundry invariant tests in test/invariants/ProtocolTreasurySplitterInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1228.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-129 [Resolved] — StakingVault.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d2a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #69, adding Foundry invariant tests in test/invariants/StakingVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1229.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-130 [Resolved] — CrossChainBridgeRelayer.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d3a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #70, adding Foundry invariant tests in test/invariants/CrossChainBridgeRelayerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1230.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-131 [Resolved] — FeeBurner.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d4a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #71, adding Foundry invariant tests in test/invariants/FeeBurnerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1231.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-132 [Resolved] — ReserveStabilizer.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d5a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #72, adding Foundry invariant tests in test/invariants/ReserveStabilizerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1232.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-133 [Resolved] — LendingPoolVault.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d6a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #73, adding Foundry invariant tests in test/invariants/LendingPoolVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1233.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-134 [Resolved] — CollateralManager.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d7a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #74, adding Foundry invariant tests in test/invariants/CollateralManagerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1234.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-135 [Resolved] — InterestRateModel.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d8a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #75, adding Foundry invariant tests in test/invariants/InterestRateModelInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1235.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-136 [Resolved] — LiquidationEngine.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d0a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #76, adding Foundry invariant tests in test/invariants/LiquidationEngineInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1236.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-137 [Resolved] — DebtTokenLogic.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d1a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #77, adding Foundry invariant tests in test/invariants/DebtTokenLogicInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1237.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-138 [Resolved] — FlashLoanReceiver.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d2a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #78, adding Foundry invariant tests in test/invariants/FlashLoanReceiverInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1238.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-139 [Resolved] — OracleAggregator.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d3a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #79, adding Foundry invariant tests in test/invariants/OracleAggregatorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1239.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-140 [Resolved] — TimelockGovernance.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d4a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #80, adding Foundry invariant tests in test/invariants/TimelockGovernanceInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1240.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-141 [Resolved] — RewardDistributor.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d5a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #81, adding Foundry invariant tests in test/invariants/RewardDistributorInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1241.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-142 [Resolved] — EmergencyPauseGuardian.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c0d6a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #82, adding Foundry invariant tests in test/invariants/EmergencyPauseGuardianInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1242.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-143 [Resolved] — PositionNFTRegistry.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c1d7a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #83, adding Foundry invariant tests in test/invariants/PositionNFTRegistryInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1243.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-144 [Resolved] — ProtocolTreasurySplitter.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c2d8a4e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #84, adding Foundry invariant tests in test/invariants/ProtocolTreasurySplitterInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1244.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-145 [Resolved] — StakingVault.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c3d0a0e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #85, adding Foundry invariant tests in test/invariants/StakingVaultInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1245.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-146 [Resolved] — CrossChainBridgeRelayer.sol Access Control Boundary Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c4d1a1e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #86, adding Foundry invariant tests in test/invariants/CrossChainBridgeRelayerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1246.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-147 [Resolved] — FeeBurner.sol Storage Collision Check Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c5d2a2e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #87, adding Foundry invariant tests in test/invariants/FeeBurnerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1247.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+Finding AEG-2026-148 [Resolved] — ReserveStabilizer.sol Reentrancy Invariant Analysis
+Reviewers examined contract state transitions across deposit, borrow, repay, and liquidation external entry points. In commit hash c6d3a3e81b, we analyzed whether external contract calls preceded internal balance updates, verifying strict conformity with the Checks-Effects-Interactions (CEI) paradigm. Mathematical bounds were evaluated to verify that fixed-point fractional multiplication using Wad and Ray math libraries preserves single-wei rounding invariants in favor of the liquidity vault. Reentrancy guard modifiers were audited to confirm storage slot cleanliness across execution paths. Engineering team addressed the advisory observations in patch PR #88, adding Foundry invariant tests in test/invariants/ReserveStabilizerInvariant.t.sol. Internal tracking ticket: JIRA-AEG-1248.
+
+Remediation Verification & Invariant Proof:
+Security auditors inspected the remediation diff, verifying that storage updates occur before external staticcall queries. Foundry invariant suites ran 50,000 randomized test sequences confirming that protocol solvency is preserved across all edge cases. The remediation was validated and signed off by the lead security auditor.
+
+EURO FIAT SETTLEMENT DETAILS (FOR TAX COMPLIANCE):
+Bank: Deutsche Bank AG | IBAN: DE02100700000123456789 | SWIFT: DEUTDEDBFXX | Tax ID: DE318992014
+
+AUDIT SCOPE AND LIABILITY DISCLAIMER:
+A security review does not provide an absolute guarantee of software bug-freeness. Aegis Code Security GmbH disclaims liability for external market manipulations or unforeseen compiler flaws.
+
+FINAL AUDIT ATTESTATION & SIGN-OFF:
+Aegis Code Security GmbH certifies that the smart contract code referenced in this report was subjected to manual code review, automated invariant testing, and symbolic analysis.
+/s/ Dr. Maximilian Krauss, Managing Director & Lead Auditor
+/s/ Felix Schneider, Head of Smart Contract Security

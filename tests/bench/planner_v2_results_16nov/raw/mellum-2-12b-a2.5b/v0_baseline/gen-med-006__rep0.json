@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-006",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the exchange rate, calculate half of the amount, and perform a swap with specified slippage.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<amount_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <number_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the exchange rate, calculate half of the amount, and perform a swap with specified slippage.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<amount_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <number_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7916,
+      "completion_tokens": 146,
+      "wall_seconds": 1.0785
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7916,
+  "completion_tokens": 146,
+  "wall_seconds": 1.0799,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (3 nodes)."
+  }
+}

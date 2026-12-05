@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7940,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5382
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve the ENS name, check the allowance, compute the transfer amount, and execute the transferfrom.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"allowance(<currency_1>, <output_1>, <crypto_address_1>)\", parents: [n1]}\n  - {id: n4, type: math, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"transferfrom(<currency_1>, <output_1>, 'me', <output_4>)\", parents: [n1, n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name, check the allowance, compute the transfer amount, and execute the transferfrom.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <output_1>, <crypto_address_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <output_1>, 'me', <output_4>)",
+            "parents": [
+              "n1",
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7987,
+      "completion_tokens": 206,
+      "wall_seconds": 5.2341
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15927,
+  "completion_tokens": 225,
+  "wall_seconds": 5.7746,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: name not accepted for ens_resolve.ens",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

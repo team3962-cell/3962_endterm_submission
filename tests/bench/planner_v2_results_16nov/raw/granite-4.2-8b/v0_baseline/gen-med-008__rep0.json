@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-008",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7907,
+      "completion_tokens": 33,
+      "wall_seconds": 0.3522
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check exchange rate and conditionally swap with appropriate slippage.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1) <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n11, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n12, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n13, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n14, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n15, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n16, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n17, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n18, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n19, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n20, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n21, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n22, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_2>)\", parents: [n2]}\n  - {id: n23, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n3]}\n  - {id: n24, type: tool, call:",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 27, column 32:\n      - {id: n24, type: tool, call:\n                                   ^",
+      "prompt_tokens": 7972,
+      "completion_tokens": 1024,
+      "wall_seconds": 9.3917
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15879,
+  "completion_tokens": 1057,
+  "wall_seconds": 9.7523,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 27, column 32:\n      - {id: n24, type: tool, call:\n                                   ^"
+  }
+}

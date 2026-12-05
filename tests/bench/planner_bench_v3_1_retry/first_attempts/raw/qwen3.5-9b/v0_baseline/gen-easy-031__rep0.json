@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7940,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6086
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve the ENS name to an address, then transfer the specified amount from that address to the user.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <output_1>, 'me', <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name to an address, then transfer the specified amount from that address to the user.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <output_1>, 'me', <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7987,
+      "completion_tokens": 102,
+      "wall_seconds": 2.6758
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15927,
+  "completion_tokens": 121,
+  "wall_seconds": 3.2857,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: name not accepted for ens_resolve.ens",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

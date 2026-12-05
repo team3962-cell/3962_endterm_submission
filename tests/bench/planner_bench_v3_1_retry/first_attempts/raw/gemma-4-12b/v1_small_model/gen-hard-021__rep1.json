@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-021",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract payment details from documents, send funds, calculate remaining balance, and conditionally swap half if balance exceeds threshold.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"market commentary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_2>, 'amount', \\\"payment amount\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <output_3>)\", parents: [n2, n3, n4]}\n  - {id: n6, type: tool, call: \"get_bal(<output_3>)\", parents: [n5]}\n  - {id: n7, type: math, call: \"math(<output_6>)\", parents: [n6]}\n  - {id: n8, type: math, call: \"math(<output_7> - <output_4>)\", parents: [n7]}\n  - {id: n9, type: cond, call: \"math(<output_8> > <number_1>)\", parents: [n8]}\n  - {id: n10, type: cond, call: \"math(<output_8> <= <number_1>)\", parents: [n8]}\n  - {id: n11, type: math, call: \"math(<output_8> / 2)\", parents: [n9]}\n  - {id: n12, type: tool, call: \"swap(<output_3>, <currency_2>, <output_11>)\", parents: [n11]}\n  - {id: n13, type: math, call: \"math(<output_8> / 2)\", parents: [n10]}\n  - {id: n14, type: tool, call: \"swap(<output_3>, <currency_2>, <output_13>)\", parents: [n13]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract payment details from documents, send funds, calculate remaining balance, and conditionally swap half if balance exceeds threshold.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market commentary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_2>, 'amount', \"payment amount\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_4>, <output_3>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<output_3>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_6>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_7> - <output_4>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_8> > <number_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "cond",
+            "call": "math(<output_8> <= <number_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "math",
+            "call": "math(<output_8> / 2)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "swap(<output_3>, <currency_2>, <output_11>)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "math",
+            "call": "math(<output_8> / 2)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "swap(<output_3>, <currency_2>, <output_13>)",
+            "parents": [
+              "n13"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5218,
+      "completion_tokens": 537,
+      "wall_seconds": 18.5891
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5218,
+  "completion_tokens": 537,
+  "wall_seconds": 18.594,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_3> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

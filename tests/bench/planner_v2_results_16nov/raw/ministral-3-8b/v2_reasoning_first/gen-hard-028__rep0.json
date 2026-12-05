@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-028",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8513,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5388
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: check Permit2 allowance, permit/approve/revoke based on thresholds | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, 'aave', 'uniswap' | Steps: get_permit2_allowance n1 -> cond > n2/n3 -> sign_permit2_permit n5 / > n6/n7 -> approve n8 / <= n9 -> revoke_allowance n10 | Sign: n5, n8, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3]}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_2>)\", parents: [n4]}\n  - {id: n9, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3]}\n  - {id: n10, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Permit2 allowance, permit/approve/revoke based on thresholds | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, 'aave', 'uniswap' | Steps: get_permit2_allowance n1 -> cond > n2/n3 -> sign_permit2_permit n5 / > n6/n7 -> approve n8 / <= n9 -> revoke_allowance n10 | Sign: n5, n8, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8589,
+      "completion_tokens": 491,
+      "wall_seconds": 4.6589
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17102,
+  "completion_tokens": 535,
+  "wall_seconds": 5.202,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

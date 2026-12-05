@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check payout approval, get amount and currency, and send or split based on response | Have: <url_1>, <doc_1> with amount and currency | Steps: 1. websearch n1 to check <url_1> for payout approval. 2. doc_search n2 to get amount and currency from <doc_1>. 3. if websearch n1 returns yes, get destination address from websearch n1 and send n3. 4. if websearch n1 returns no, split <currency_1> balance evenly between <name_1> and <ens_1> using n4\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', 'payout approved')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"swap_and_send(<currency_1>, <name_1>, <output_2>, <ens_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check payout approval, get amount and currency, and send or split based on response | Have: <url_1>, <doc_1> with amount and currency | Steps: 1. websearch n1 to check <url_1> for payout approval. 2. doc_search n2 to get amount and currency from <doc_1>. 3. if websearch n1 returns yes, get destination address from websearch n1 and send n3. 4. if websearch n1 returns no, split <currency_1> balance evenly between <name_1> and <ens_1> using n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'payout approved')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <name_1>, <output_2>, <ens_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4755,
+      "completion_tokens": 303,
+      "wall_seconds": 7.5775
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4755,
+  "completion_tokens": 303,
+  "wall_seconds": 7.5796,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

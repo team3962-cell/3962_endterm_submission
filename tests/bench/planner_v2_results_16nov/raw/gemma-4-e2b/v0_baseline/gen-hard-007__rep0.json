@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-007",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to search a URL for token risk ratings, extract a target token from the document, check the exchange rate, and conditionally perform a swap or a send operation.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"token risk ratings\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <output_2>, <amount_1>, <number_2>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<amount_2> <currency_1> to <currency_2> and send to <ens_1>\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to search a URL for token risk ratings, extract a target token from the document, check the exchange rate, and conditionally perform a swap or a send operation.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"token risk ratings\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <amount_1>, <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<amount_2> <currency_1> to <currency_2> and send to <ens_1>",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7888,
+      "completion_tokens": 282,
+      "wall_seconds": 2.7549
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7888,
+  "completion_tokens": 282,
+  "wall_seconds": 2.7573,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)"
+  }
+}

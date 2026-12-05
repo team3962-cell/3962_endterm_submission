@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract donation cap from doc, check if active, then branch to send to charity address or ENS based on status.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"donation cap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is charity drive active\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'address', \\\"donation address\\\")\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<output_5>, <output_1>, <currency_1>)\", parents: [n3, n1, n5]}\n  - {id: n7, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n8, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n4, n1, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract donation cap from doc, check if active, then branch to send to charity address or ENS based on status.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"donation cap\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is charity drive active\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"donation address\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <output_1>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n1",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n1",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5195,
+      "completion_tokens": 329,
+      "wall_seconds": 11.5341
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5195,
+  "completion_tokens": 329,
+  "wall_seconds": 11.5372,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

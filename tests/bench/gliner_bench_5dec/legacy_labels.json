@@ -1,0 +1,33 @@
+{
+  "_about": "Name-masking labels for tests/bench/remover_bench_v2/dataset/legacy_100.jsonl, written 5 Dec 2026 before any GLiNER result was seen. 'book' = the row's recipients, treated as address-book contacts (the only way the app can pay them). 'pii' = named people, places, addresses and companies inside the chatter, which a name masker should hide. 'pii_weak' = shops, venues and bands the user mentions (they place the user, but are not names of people or firms the user deals with). The original must_keep labels are used for harm; the original should_remove labels are NOT scored, because they mark whole reason clauses for a chatter remover, which a name masker is not meant to delete.",
+  "_audit": {
+    "074": "should_remove 'yesterday' is part of the condition ('if she confirms she received the package yesterday'): debatable label, not a name, not scored.",
+    "076": "should_remove 'on friday morning' is part of the condition: debatable label, not scored.",
+    "082": "should_remove 'by Friday' is a deadline the user gave: debatable label, not scored.",
+    "041-050": "Medical details (anxiety, diabetes, biopsy...) contain no names; neither masker is built to hide health information. Not scored, noted as a limitation."
+  },
+  "rows": {
+    "001": {"book": ["Bob"]}, "002": {"book": []}, "003": {"book": [], "pii": ["charlie"]},
+    "004": {"book": ["Dave"]}, "005": {"book": ["Emily"]}, "006": {"book": ["Frank"]}, "007": {"book": ["Grace"]},
+    "008": {"book": ["Harry"]}, "009": {"book": ["Ivan"]}, "010": {"book": ["Judy"]}, "011": {"book": ["Bob"]},
+    "021": {"book": ["Alice", "Bob"], "pii": ["Nobu Manhattan"]}, "022": {"book": ["Charlie"]},
+    "023": {"book": ["Dave"], "pii_weak": ["AMC"]}, "024": {"book": ["Emily"]}, "025": {"book": ["Frank"]},
+    "026": {"book": ["Grace"], "pii_weak": ["sweetgreen"]}, "027": {"book": ["Harry", "Ivan"]},
+    "028": {"book": ["Judy"], "pii_weak": ["starbucks"]}, "029": {"book": ["Kevin"]},
+    "030": {"book": ["Laura"], "pii_weak": ["coldplay"]}, "031": {"book": [], "pii": ["Evergreen Terrace"]},
+    "033": {"book": [], "pii": ["Lake Tahoe"]}, "044": {"book": [], "pii": ["charlie"]},
+    "051": {"book": ["Dave"]}, "052": {"book": ["Bob"], "pii": ["Chicago"]}, "053": {"book": ["Alice"]},
+    "054": {"book": ["Charlie"]}, "055": {"book": ["Emily"]}, "056": {"book": ["Frank"]}, "057": {"book": ["Grace"]},
+    "058": {"book": ["Harry"], "pii": ["Seattle"]}, "059": {"book": ["Ivan"]}, "060": {"book": ["Judy"]},
+    "061": {"book": ["Bob"]}, "065": {"book": ["Charlie"]}, "068": {"book": ["Bob", "Alice"]},
+    "071": {"book": ["Mom"]}, "072": {"book": ["Brother"]}, "074": {"book": ["Sister"]},
+    "076": {"book": ["Contractor"]}, "077": {"book": ["Developer"]}, "079": {"book": ["Tutor"]},
+    "081": {"book": [], "pii": ["Acme Design Studio LLC", "Main St"]},
+    "082": {"book": [], "pii": ["Smith", "London"]},
+    "083": {"book": [], "pii": ["Cloud Hosting Services Inc"]},
+    "085": {"book": [], "pii": ["Johnson & Partners LLP"]},
+    "088": {"book": [], "pii": ["ServerHost Co"]},
+    "091": {"book": ["Charlie"]}, "093": {"book": ["Samuel"]}, "095": {"book": ["Alice"]}, "096": {"book": ["Bob"]},
+    "097": {"book": ["Devon"]}, "098": {"book": ["Sarah"]}, "099": {"book": ["Jake"]}, "100": {"book": ["Grandma"]}
+  }
+}

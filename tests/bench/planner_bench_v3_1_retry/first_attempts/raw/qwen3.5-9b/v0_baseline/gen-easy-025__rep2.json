@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS, ask user, and conditionally send.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Send <amount_1> <currency_1> to <output_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve ENS, ask user, and conditionally send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Send <amount_1> <currency_1> to <output_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7948,
+      "completion_tokens": 200,
+      "wall_seconds": 4.9805
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7948,
+  "completion_tokens": 200,
+  "wall_seconds": 4.9837,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

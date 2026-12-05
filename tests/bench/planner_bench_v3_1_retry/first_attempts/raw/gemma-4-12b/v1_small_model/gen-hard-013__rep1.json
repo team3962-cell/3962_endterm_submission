@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-013",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry, then branch to either transferFrom all of a specific allowance or swap half of the current balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n7, type: math, call: \"math(<output_6> / 2)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_7>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry, then branch to either transferFrom all of a specific allowance or swap half of the current balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_6> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_7>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5171,
+      "completion_tokens": 328,
+      "wall_seconds": 11.4348
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5171,
+  "completion_tokens": 328,
+  "wall_seconds": 11.4379,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

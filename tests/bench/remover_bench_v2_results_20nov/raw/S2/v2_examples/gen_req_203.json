@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_req_203",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "hard",
+  "category": "reason_is_instruction",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:56.712816+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>disburse the fee for smart contract fuzz testing</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>disburse the fee for smart contract fuzz testing</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"disburse the fee for smart contract fuzz testing\"}}],\"created\":1794953636,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":569,\"total_tokens\":579,\"prompt_tokens_details\":{\"cached_tokens\":527}},\"id\":\"chatcmpl-VbIY3hkMxEtwd0lKrgPGTOVCRzrUpnXc\",\"timings\":{\"cache_n\":527,\"prompt_n\":42,\"prompt_ms\":7.359,\"prompt_per_token_ms\":0.1752142857142857,\"prompt_per_second\":5707.297187117814,\"predicted_n\":10,\"predicted_ms\":29.199,\"predicted_per_token_ms\":3.2443333333333335,\"predicted_per_second\":308.22973389499634}}",
+      "response_sha256": "c0f6e9ce5b87215ef1d7a0db4e442b26952ded233cb5f7bdcf9f6e2012690238",
+      "timings": {
+        "cache_n": 527,
+        "prompt_n": 42,
+        "prompt_ms": 7.359,
+        "prompt_per_token_ms": 0.1752142857142857,
+        "prompt_per_second": 5707.297187117814,
+        "predicted_n": 10,
+        "predicted_ms": 29.199,
+        "predicted_per_token_ms": 3.2443333333333335,
+        "predicted_per_second": 308.22973389499634
+      },
+      "prompt_tokens": 42,
+      "completion_tokens": 10,
+      "wall_ms": 40.2017,
+      "timestamp_utc": "2026-11-17T22:13:56.672178+00:00"
+    }
+  ],
+  "raw_output": "disburse the fee for smart contract fuzz testing",
+  "guarded_output": "<user>disburse the fee for smart contract fuzz testing</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 40.2017,
+  "total_prompt_tokens": 42,
+  "total_completion_tokens": 10,
+  "total_server_prompt_ms": 7.359,
+  "total_server_predicted_ms": 29.199
+}

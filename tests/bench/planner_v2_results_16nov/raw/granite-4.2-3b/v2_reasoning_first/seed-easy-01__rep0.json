@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send <amount_1> <currency_1> to <ens_1>. Have: <ens_1> (ENS name), <amount_1>, <currency_1>. Steps: resolve ENS to crypto_address, then send. Sign: send node.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send <amount_1> <currency_1> to <ens_1>. Have: <ens_1> (ENS name), <amount_1>, <currency_1>. Steps: resolve ENS to crypto_address, then send. Sign: send node.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8846,
+      "completion_tokens": 137,
+      "wall_seconds": 4.2587
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8846,
+  "completion_tokens": 137,
+  "wall_seconds": 4.2601,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

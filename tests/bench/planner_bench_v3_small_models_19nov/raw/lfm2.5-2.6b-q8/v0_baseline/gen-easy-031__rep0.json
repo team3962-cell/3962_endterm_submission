@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8036,
+      "completion_tokens": 37,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.6231
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_2> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_2> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8103,
+      "completion_tokens": 38,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5757
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8156,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3446
+    },
+    {
+      "turn": 4,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"which <name_2> to send from (no contact found for <name_2>)\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "which <name_2> to send from (no contact found for <name_2>)"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8199,
+      "completion_tokens": 34,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5379
+    }
+  ],
+  "turn_count": 4,
+  "prompt_tokens": 32494,
+  "completion_tokens": 130,
+  "wall_seconds": 2.083,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4829,
+      "completion_tokens": 31,
+      "wall_seconds": 0.9074
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"No valid address found for <ens_1> in registry.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "No valid address found for <ens_1> in registry."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4890,
+      "completion_tokens": 26,
+      "wall_seconds": 0.8105
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9719,
+  "completion_tokens": 57,
+  "wall_seconds": 1.7187,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

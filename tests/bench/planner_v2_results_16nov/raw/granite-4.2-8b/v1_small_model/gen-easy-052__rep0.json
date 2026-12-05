@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-052",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap amount_1 of currency_1 to currency_2 then send to name_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<name_1>, <amount_1>, <currency_2>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap amount_1 of currency_1 to currency_2 then send to name_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<name_1>, <amount_1>, <currency_2>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4778,
+      "completion_tokens": 106,
+      "wall_seconds": 0.9527
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4778,
+  "completion_tokens": 106,
+  "wall_seconds": 0.9537,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

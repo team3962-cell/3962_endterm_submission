@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-03",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8313,
+      "completion_tokens": 20,
+      "wall_seconds": 1.1855
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The user wants to check the Permit2 expiry for <currency_1> to Uniswap Universal Router. If expired (<= 0), they want to check <crypto_address_1>'s allowance to 'me', then perform a transferFrom. Otherwise, they want to approve <amount_1> <currency_1> for Aave and permit <amount_1> <currency_1> for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check the Permit2 expiry for <currency_1> to Uniswap Universal Router. If expired (<= 0), they want to check <crypto_address_1>'s allowance to 'me', then perform a transferFrom. Otherwise, they want to approve <amount_1> <currency_1> for Aave and permit <amount_1> <currency_1> for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8362,
+      "completion_tokens": 368,
+      "wall_seconds": 13.3714
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16675,
+  "completion_tokens": 388,
+  "wall_seconds": 14.5602,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (7 nodes) does not behave like the reference (7 nodes): actions differ (missing ['transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_2>, allowance(<currency_1>, <crypto_address_1>, me))'], extra ['transferfrom(<currency_1>, <crypto_address_1>, me, allowance(<currency_1>, <crypto_address_1>, me))'])",
+    "acceptable": false
+  }
+}

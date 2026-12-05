@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-015",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional allowance check and actions then ENS send | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <crypto_address_1>, <ens_1>, 'aave', 'me' | Steps: get_bal n1 -> allowance n2 -> cond >= n3 / < n4; nested n6/n7 on [n4,n2]; approve n8 on [n6]; revoke n9 on [n7]; ENS resolve n10; send n11 on all 3 leaves | Sign: n8, n9, n11\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> >= <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> < <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n6, type: cond, call: \"math(<output_5> >= <number_2>)\", parents: [n5, n1]}\n  - {id: n7, type: cond, call: \"math(<output_5> < <number_2>)\", parents: [n5, n1]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'aave', <amount_2>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n7]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n11, type: tool, call: \"send(<output_10>, <amount_3>, <currency_1>)\", parents: [n3, n8, n9, n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional allowance check and actions then ENS send | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <crypto_address_1>, <ens_1>, 'aave', 'me' | Steps: get_bal n1 -> allowance n2 -> cond >= n3 / < n4; nested n6/n7 on [n4,n2]; approve n8 on [n6]; revoke n9 on [n7]; ENS resolve n10; send n11 on all 3 leaves | Sign: n8, n9, n11",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> >= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> < <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> >= <number_2>)",
+            "parents": [
+              "n5",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> < <number_2>)",
+            "parents": [
+              "n5",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_10>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n8",
+              "n9",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8544,
+      "completion_tokens": 537,
+      "wall_seconds": 13.652
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8544,
+  "completion_tokens": 537,
+  "wall_seconds": 13.6561,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n6 and n7"
+  }
+}

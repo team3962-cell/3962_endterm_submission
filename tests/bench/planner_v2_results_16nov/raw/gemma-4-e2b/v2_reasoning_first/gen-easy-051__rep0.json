@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-051",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8780,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2407
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"address for <name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "address for <name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8823,
+      "completion_tokens": 21,
+      "wall_seconds": 0.3081
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17603,
+  "completion_tokens": 41,
+  "wall_seconds": 0.5495,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

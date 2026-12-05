@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-018",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check allowance, branch based on comparison to threshold, then either approve or swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance, branch based on comparison to threshold, then either approve or swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5168,
+      "completion_tokens": 208,
+      "wall_seconds": 7.275
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5168,
+  "completion_tokens": 208,
+  "wall_seconds": 7.277,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "case_id": "pipe_gen_093",
+  "system": "NO_SCREEN",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "NO_SCREEN",
+  "active_stages": [
+    "MASK",
+    "RULES",
+    "MODEL",
+    "GUARD"
+  ],
+  "raw_input": "Process this authorization <paste>Hi team, please approve 4000 USDC for router 0xDef1C0ded9bec7F1a1670819833240f027b25EfF so we can settle batch trades. Best regards, Operations</paste>",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "4000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0xDef1C0ded9bec7F1a1670819833240f027b25EfF"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Process this authorization  <paste>Hi team, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades. Best regards, Operations</paste></user>",
+    "RULES": "<user>Process this authorization <paste>team, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades. Best regards, Operations</paste></user>",
+    "MODEL": "<user>Process this authorization <paste>, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades., Operations</paste></user>",
+    "GUARD": "<user>Process this authorization <paste>, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades., Operations</paste></user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3628,
+    "RULES": 0.0476,
+    "MODEL": 66.0931,
+    "GUARD": 0.1085
+  },
+  "final_output": "<user>Process this authorization <paste>, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades., Operations</paste></user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Process this authorization <paste>team, please approve <amount_1> <currency_1> for router <crypto_address_1> so we can settle batch trades. Best regards, Operations</paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Process this authorization\n[KEEP] <paste>\n[2] team\n[3] , please\n[KEEP] approve <amount_1> <currency_1>\n[KEEP] for router <crypto_address_1> so we can settle batch trades.\n[4] Best regards\n[5] , Operations\n[KEEP] </paste>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 4]}\"}}],\"created\":1794955683,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":285,\"total_tokens\":295,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-20ZAtytzGn8dA0FLiGbYGAF7iAoZaIB1\",\"timings\":{\"cache_n\":203,\"prompt_n\":82,\"prompt_ms\":32.375,\"prompt_per_token_ms\":0.3948170731707317,\"prompt_per_second\":2532.8185328185327,\"predicted_n\":10,\"predicted_ms\":29.85,\"predicted_per_token_ms\":3.316666666666667,\"predicted_per_second\":301.5075376884422}}",
+      "response_sha256": "1975abd97203a17104bcbd5acfd5b153bece219ea63b447f74ff811c06cf453d",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 82,
+        "prompt_ms": 32.375,
+        "prompt_per_token_ms": 0.3948170731707317,
+        "prompt_per_second": 2532.8185328185327,
+        "predicted_n": 10,
+        "predicted_ms": 29.85,
+        "predicted_per_token_ms": 3.316666666666667,
+        "predicted_per_second": 301.5075376884422
+      },
+      "prompt_tokens": 82,
+      "completion_tokens": 10,
+      "wall_ms": 66.0931,
+      "timestamp_utc": "2026-11-17T22:48:03.735116+00:00"
+    }
+  ],
+  "total_wall_ms": 66.612,
+  "total_prompt_tokens": 82,
+  "total_completion_tokens": 10,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

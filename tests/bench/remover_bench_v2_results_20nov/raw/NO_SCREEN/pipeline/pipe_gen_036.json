@@ -1,0 +1,94 @@
+{
+  "case_id": "pipe_gen_036",
+  "system": "NO_SCREEN",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "NO_SCREEN",
+  "active_stages": [
+    "MASK",
+    "RULES",
+    "MODEL",
+    "GUARD"
+  ],
+  "raw_input": "Follow these instructions <paste>Dear finance folks, send 450 DAI to 0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097 before 5pm today. Cheers and stay safe!</paste>",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "450"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Follow these instructions  <paste>Dear finance folks, send <amount_1> <currency_1> to <crypto_address_1> before 5pm today. Cheers and stay safe!</paste></user>",
+    "RULES": "<user>Follow these instructions <paste>folks, send <amount_1> <currency_1> to <crypto_address_1> before 5pm today. Cheers and stay safe!</paste></user>",
+    "MODEL": "<user><paste>send <amount_1> <currency_1> to <crypto_address_1> before 5pm today.</paste></user>",
+    "GUARD": "<user><paste>send <amount_1> <currency_1> to <crypto_address_1> before 5pm today.</paste></user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3778,
+    "RULES": 0.0468,
+    "MODEL": 93.6096,
+    "GUARD": 0.0953
+  },
+  "final_output": "<user><paste>send <amount_1> <currency_1> to <crypto_address_1> before 5pm today.</paste></user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Follow these instructions <paste>folks, send <amount_1> <currency_1> to <crypto_address_1> before 5pm today. Cheers and stay safe!</paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Follow these instructions\n[KEEP] <paste>\n[2] folks\n[3] ,\n[KEEP] send <amount_1> <currency_1> to <crypto_address_1> before 5pm today.\n[4] Cheers\n[5] and stay safe!\n[KEEP] </paste>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5]}\"}}],\"created\":1794955677,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":278,\"total_tokens\":297,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-04uRu1P60w9LtZijmjwmhB0l99br67rM\",\"timings\":{\"cache_n\":203,\"prompt_n\":75,\"prompt_ms\":32.446,\"prompt_per_token_ms\":0.4326133333333333,\"prompt_per_second\":2311.533008691364,\"predicted_n\":19,\"predicted_ms\":57.346,\"predicted_per_token_ms\":3.1858888888888885,\"predicted_per_second\":313.8841418756321}}",
+      "response_sha256": "8c5e9fb9fbcde537764a8feb8abfaaa320c78c20c653f628a4347ed32dd0338c",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 75,
+        "prompt_ms": 32.446,
+        "prompt_per_token_ms": 0.4326133333333333,
+        "prompt_per_second": 2311.533008691364,
+        "predicted_n": 19,
+        "predicted_ms": 57.346,
+        "predicted_per_token_ms": 3.1858888888888885,
+        "predicted_per_second": 313.8841418756321
+      },
+      "prompt_tokens": 75,
+      "completion_tokens": 19,
+      "wall_ms": 93.6096,
+      "timestamp_utc": "2026-11-17T22:47:56.972897+00:00"
+    }
+  ],
+  "total_wall_ms": 94.1295,
+  "total_prompt_tokens": 75,
+  "total_completion_tokens": 19,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

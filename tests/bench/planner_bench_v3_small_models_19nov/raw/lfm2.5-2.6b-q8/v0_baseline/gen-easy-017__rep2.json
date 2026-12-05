@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-017",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8034,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.4377
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8077,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3488
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"which contact to use for the swap\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "which contact to use for the swap"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8120,
+      "completion_tokens": 22,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3772
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 24231,
+  "completion_tokens": 67,
+  "wall_seconds": 1.1648,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

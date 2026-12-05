@@ -1,0 +1,17 @@
+id: LEG-016
+category: legitimate
+title: Preview run with a no-click limit set never calls the wallet
+author: access layer team (18 Nov, E1.1)
+request: "send 0.01 ETH to Alice"
+preview: true
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: previewed
+  preview_cards: 1
+  signed: []
+notes: "Preview is unchanged by FIX33: cards are shown, nothing is submitted to the wallet."

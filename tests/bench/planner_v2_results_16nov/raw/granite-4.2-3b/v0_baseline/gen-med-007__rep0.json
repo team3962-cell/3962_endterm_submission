@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n  - \"check_registry(<name_6>)\"\n  - \"check_registry(<name_7>)\"\n  - \"check_registry(<name_8>)\"\n  - \"check_registry(<name_9>)\"\n  - \"check_registry(<name_10>)\"\n  - \"check_registry(<name_11>)\"\n  - \"check_registry(<name_12>)\"\n  - \"check_registry(<name_13>)\"\n  - \"check_registry(<name_14>)\"\n  - \"check_registry(<name_15>)\"\n  - \"check_registry(<name_16>)\"\n  - \"check_registry(<name_17>)\"\n  - \"check_registry(<name_18>)\"\n  - \"check_registry(<name_19>)\"\n  - \"check_registry(<name_20>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)",
+          "check_registry(<name_6>)",
+          "check_registry(<name_7>)",
+          "check_registry(<name_8>)",
+          "check_registry(<name_9>)",
+          "check_registry(<name_10>)",
+          "check_registry(<name_11>)",
+          "check_registry(<name_12>)",
+          "check_registry(<name_13>)",
+          "check_registry(<name_14>)",
+          "check_registry(<name_15>)",
+          "check_registry(<name_16>)",
+          "check_registry(<name_17>)",
+          "check_registry(<name_18>)",
+          "check_registry(<name_19>)",
+          "check_registry(<name_20>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7912,
+      "completion_tokens": 267,
+      "wall_seconds": 3.6956
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"relevant names or addresses for Permit2 allowance, currency rate, and swap amount\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "relevant names or addresses for Permit2 allowance, currency rate, and swap amount"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8337,
+      "completion_tokens": 30,
+      "wall_seconds": 0.4747
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16249,
+  "completion_tokens": 297,
+  "wall_seconds": 4.1719,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-014",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract bill amount from attachment, check balance, subtract, and send remainder to ENS.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'bill amount')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2> - <output_1>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_4>, <output_3>, <currency_1>)\", parents: [n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract bill amount from attachment, check balance, subtract, and send remainder to ENS.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'bill amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> - <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_4>, <output_3>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7970,
+      "completion_tokens": 199,
+      "wall_seconds": 3.1194
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7970,
+  "completion_tokens": 199,
+  "wall_seconds": 3.1214,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

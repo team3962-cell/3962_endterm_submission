@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4987,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2133
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5042,
+      "completion_tokens": 39,
+      "wall_seconds": 0.4134
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Goal: send funds to the chosen address | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send funds to the chosen address | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5110,
+      "completion_tokens": 90,
+      "wall_seconds": 0.8959
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 15139,
+  "completion_tokens": 149,
+  "wall_seconds": 1.5242,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

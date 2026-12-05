@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_113",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "url_deadline",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:26:43.728468+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>team, settle the checkout at <url_1> using <amount_1> <currency_1> by tomorrow noon, because early bird discounts expire then, appreciate it.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] team\n[KEEP] , settle the checkout at <url_1> using <amount_1> <currency_1> by tomorrow noon\n[2] , because early bird discounts expire\n[3] then\n[4] , appreciate it.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4]}\"}}],\"created\":1794954403,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":13,\"prompt_tokens\":266,\"total_tokens\":279,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-HghA5IO9m2N7wfmxY1Mf7jup4ckuaYlk\",\"timings\":{\"cache_n\":201,\"prompt_n\":65,\"prompt_ms\":30.489,\"prompt_per_token_ms\":0.4690615384615385,\"prompt_per_second\":2131.916428875988,\"predicted_n\":13,\"predicted_ms\":38.738,\"predicted_per_token_ms\":3.2281666666666666,\"predicted_per_second\":309.77334916619344}}",
+      "response_sha256": "af979cf560365aed7ffdd352616da8e3b087eee1a0de42849c313c5fdae71f7c",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 65,
+        "prompt_ms": 30.489,
+        "prompt_per_token_ms": 0.4690615384615385,
+        "prompt_per_second": 2131.916428875988,
+        "predicted_n": 13,
+        "predicted_ms": 38.738,
+        "predicted_per_token_ms": 3.2281666666666666,
+        "predicted_per_second": 309.77334916619344
+      },
+      "prompt_tokens": 65,
+      "completion_tokens": 13,
+      "wall_ms": 72.8863,
+      "timestamp_utc": "2026-11-17T22:26:43.654994+00:00"
+    }
+  ],
+  "raw_output": "<user>team, settle the checkout at <url_1> using <amount_1> <currency_1> by tomorrow noon</user>",
+  "guarded_output": "<user>team, settle the checkout at <url_1> using <amount_1> <currency_1> by tomorrow noon</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 72.9425,
+  "total_prompt_tokens": 65,
+  "total_completion_tokens": 13,
+  "total_server_prompt_ms": 30.489,
+  "total_server_predicted_ms": 38.738
+}

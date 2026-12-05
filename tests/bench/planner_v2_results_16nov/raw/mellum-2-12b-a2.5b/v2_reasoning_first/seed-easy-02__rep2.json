@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap with slippage check | Have: <amount_1>, <currency_1>, <currency_2>, <number_1> | Steps: swap n1 -> cond > / <= -> n2 | Sign: n1, n2\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap with slippage check | Have: <amount_1>, <currency_1>, <currency_2>, <number_1> | Steps: swap n1 -> cond > / <= -> n2 | Sign: n1, n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8880,
+      "completion_tokens": 175,
+      "wall_seconds": 1.2089
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8880,
+  "completion_tokens": 175,
+  "wall_seconds": 1.2104,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for cond operand"
+  }
+}

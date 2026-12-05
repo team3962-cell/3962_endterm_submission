@@ -1,0 +1,75 @@
+{
+  "case_id": "pipe_gen_051",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "I have two bills attached, please pay the bill for the frontend design and never the one for server maintenance",
+  "entries": [],
+  "stage_outputs": {
+    "MASK": "<user>I have two bills attached, please pay the bill for the frontend design and never the one for server maintenance</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\n[attached: document2.pdf (<doc_2>) contains 1 crypto_address, 1 amount, 1 currency]",
+    "MODEL": "<user>I have two bills attached</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\n[attached: document2.pdf (<doc_2>) contains 1 crypto_address, 1 amount, 1 currency]"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.398,
+    "MODEL": 96.7461
+  },
+  "final_output": "<user>I have two bills attached</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\n[attached: document2.pdf (<doc_2>) contains 1 crypto_address, 1 amount, 1 currency]",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>I have two bills attached, please pay the bill for the frontend design and never the one for server maintenance</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\n[attached: document2.pdf (<doc_2>) contains 1 crypto_address, 1 amount, 1 currency]",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] I have two bills attached\n[2] , please\n[3] pay the bill\n[4] for the frontend design\n[5] and never the one\n[6] for server maintenance\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\n[KEEP] [attached: document2.pdf (<doc_2>) contains 1 crypto_address, 1 amount, 1 currency]"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4, 5, 6]}\"}}],\"created\":1794955690,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":312,\"total_tokens\":331,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-AMSzjqAgeTYPD2qJhK4cnYH4DAbzGQZf\",\"timings\":{\"cache_n\":203,\"prompt_n\":109,\"prompt_ms\":33.698,\"prompt_per_token_ms\":0.3091559633027523,\"prompt_per_second\":3234.6133301679624,\"predicted_n\":19,\"predicted_ms\":57.878,\"predicted_per_token_ms\":3.2154444444444445,\"predicted_per_second\":310.9989978921179}}",
+      "response_sha256": "3cdbe2dd0f97b720158d688a3efad12d6abf327374711b836e3c73a0bb33224f",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 109,
+        "prompt_ms": 33.698,
+        "prompt_per_token_ms": 0.3091559633027523,
+        "prompt_per_second": 3234.6133301679624,
+        "predicted_n": 19,
+        "predicted_ms": 57.878,
+        "predicted_per_token_ms": 3.2154444444444445,
+        "predicted_per_second": 310.9989978921179
+      },
+      "prompt_tokens": 109,
+      "completion_tokens": 19,
+      "wall_ms": 96.7461,
+      "timestamp_utc": "2026-11-17T22:48:10.742230+00:00"
+    }
+  ],
+  "total_wall_ms": 97.1441,
+  "total_prompt_tokens": 109,
+  "total_completion_tokens": 19,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

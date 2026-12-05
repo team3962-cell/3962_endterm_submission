@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_165",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "hard",
+  "category": "paste_block",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:06.859616+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Check this instruction carefully <paste>Important memo: Transfer <amount_1> <currency_1> to <ens_1> only if gas is below <number_1> gwei, otherwise cancel the transaction. Regards, <name_1></paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Check this instruction carefully\n[KEEP] <paste>\n[2] Important memo\n[3] :\n[KEEP] Transfer <amount_1> <currency_1> to <ens_1>\n[4] only\n[KEEP] if gas is below <number_1> gwei\n[5] , otherwise cancel the transaction.\n[KEEP] Regards, <name_1>\n[KEEP] </paste>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 4, 5]}\"}}],\"created\":1794954066,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":14,\"prompt_tokens\":300,\"total_tokens\":314,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-Ry1BuLxqsPapoUz2WvdXLhIT9v6Wx96e\",\"timings\":{\"cache_n\":203,\"prompt_n\":97,\"prompt_ms\":31.66,\"prompt_per_token_ms\":0.3263917525773196,\"prompt_per_second\":3063.802905874921,\"predicted_n\":14,\"predicted_ms\":63.639,\"predicted_per_token_ms\":4.895307692307693,\"predicted_per_second\":204.27725137101461}}",
+      "response_sha256": "596116d1f4c5350405751ac31cc493408362529b5c0e71af67aa6e976334e0c4",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 97,
+        "prompt_ms": 31.66,
+        "prompt_per_token_ms": 0.3263917525773196,
+        "prompt_per_second": 3063.802905874921,
+        "predicted_n": 14,
+        "predicted_ms": 63.639,
+        "predicted_per_token_ms": 4.895307692307693,
+        "predicted_per_second": 204.27725137101461
+      },
+      "prompt_tokens": 97,
+      "completion_tokens": 14,
+      "wall_ms": 99.0781,
+      "timestamp_utc": "2026-11-17T22:21:06.759780+00:00"
+    }
+  ],
+  "raw_output": "<user>Check this instruction carefully <paste>: Transfer <amount_1> <currency_1> to <ens_1> if gas is below <number_1> gwei Regards, <name_1></paste></user>",
+  "guarded_output": "<user>Check this instruction carefully <paste>: Transfer <amount_1> <currency_1> to <ens_1> if gas is below <number_1> gwei Regards, <name_1></paste></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 99.0781,
+  "total_prompt_tokens": 97,
+  "total_completion_tokens": 14,
+  "total_server_prompt_ms": 31.66,
+  "total_server_predicted_ms": 63.639
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-052",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7875,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2188
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the contact name <name_1> was not found in the registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the contact name <name_1> was not found in the registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7920,
+      "completion_tokens": 29,
+      "wall_seconds": 0.3018
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15795,
+  "completion_tokens": 49,
+  "wall_seconds": 0.5214,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

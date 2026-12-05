@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Do you want to send <amount_1> <currency_1> to <ens_1>?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Do you want to send <amount_1> <currency_1> to <ens_1>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7320,
+      "completion_tokens": 49,
+      "wall_seconds": 1.3606
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The user has confirmed to send <amount_1> <currency_1> to <ens_1>. The task is to execute the send.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user has confirmed to send <amount_1> <currency_1> to <ens_1>. The task is to execute the send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7383,
+      "completion_tokens": 77,
+      "wall_seconds": 2.0613
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 14703,
+  "completion_tokens": 126,
+  "wall_seconds": 3.4232,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <crypto_address_1> not in Dict"
+  }
+}

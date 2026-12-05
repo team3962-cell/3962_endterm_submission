@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check payout approval and send or split balance | Have: <url_1>, <doc_1> with amount and currency | Steps: websearch n1 to check payout approval, doc_search n2 to get amount and currency, then conditional send or split based on websearch result | Sign: none\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'payout approved')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_3>, <output_4>)\", parents: [n4, n2, n3]}\n  - {id: n6, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <name_1>, <output_2>, <output_3>, <number_1>)\", parents: [n6, n2, n3]}\n  - {id: n8, type: tool, call: \"swap_and_send(<currency_1>, <ens_1>, <output_2>, <output_3>, <number_1>)\", parents: [n6, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check payout approval and send or split balance | Have: <url_1>, <doc_1> with amount and currency | Steps: websearch n1 to check payout approval, doc_search n2 to get amount and currency, then conditional send or split based on websearch result | Sign: none",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'payout approved')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_3>, <output_4>)",
+            "parents": [
+              "n4",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <name_1>, <output_2>, <output_3>, <number_1>)",
+            "parents": [
+              "n6",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <ens_1>, <output_2>, <output_3>, <number_1>)",
+            "parents": [
+              "n6",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8329,
+      "completion_tokens": 396,
+      "wall_seconds": 10.639
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8329,
+  "completion_tokens": 396,
+  "wall_seconds": 10.6424,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

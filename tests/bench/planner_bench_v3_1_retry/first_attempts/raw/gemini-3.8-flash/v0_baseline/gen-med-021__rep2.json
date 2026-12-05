@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-021",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"lookup\",\n  \"calls\": [\n    \"check_registry(<name_1>)\",\n    \"check_registry(<name_2>)\"\n  ]\n}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8245,
+      "completion_tokens": 262,
+      "finish_reason": "STOP",
+      "candidates_tokens": 44,
+      "thoughts_tokens": 218,
+      "wall_seconds": 4.7519
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Two independent sends to the two resolved contact addresses.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_1>, <currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <amount_2>, <currency_1>)\",\n      \"parents\": []\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Two independent sends to the two resolved contact addresses.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8324,
+      "completion_tokens": 290,
+      "finish_reason": "STOP",
+      "candidates_tokens": 144,
+      "thoughts_tokens": 146,
+      "wall_seconds": 4.8017
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16569,
+  "completion_tokens": 552,
+  "wall_seconds": 9.5557,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

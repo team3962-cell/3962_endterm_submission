@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap action requires amount, from currency, and to currency. The user provided amount_1 and currency_1, but not the target currency_2. I must ask the user for the missing information.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(user, 'amount', \\\"swap amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(user, 'currency', \\\"from currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(user, 'currency', \\\"to currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(user, 'number', \\\"slippage percentage\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"swap(<output_1>, <output_3>, <output_2>, <output_4>)\", parents: [n1, n2, n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap action requires amount, from currency, and to currency. The user provided amount_1 and currency_1, but not the target currency_2. I must ask the user for the missing information.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(user, 'amount', \"swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(user, 'currency', \"from currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(user, 'currency', \"to currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(user, 'number', \"slippage percentage\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<output_1>, <output_3>, <output_2>, <output_4>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3126,
+      "completion_tokens": 238,
+      "wall_seconds": 3.9874
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3126,
+  "completion_tokens": 238,
+  "wall_seconds": 3.9896,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at \"user, 'amo\""
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The DAG includes a check for the trading window, a condition to determine if it's active, and a decision to swap or approve based on the user's response. If the trading window is not active, a resolution for the ENS and a send to the resolved address are included.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'trading window is active')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Swap the trade amount of <currency_1> to <currency_2>?\\\")\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <number_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'aave', <output_2>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"doc_search(<doc_1>, 'max trade amount', \\\"trade amount\\\")\", parents: []}\n  - {id: n8, type: tool, call: \"doc_search(<doc_1>, 'ens', \\\"ens_1\\\")\", parents: []}\n  - {id: n9, type: tool, call: \"send(<output_3>, <output_4>, <currency_1>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The DAG includes a check for the trading window, a condition to determine if it's active, and a decision to swap or approve based on the user's response. If the trading window is not active, a resolution for the ENS and a send to the resolved address are included.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'trading window is active')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Swap the trade amount of <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'max trade amount', \"trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'ens', \"ens_1\")",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7378,
+      "completion_tokens": 396,
+      "wall_seconds": 10.4491
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7378,
+  "completion_tokens": 396,
+  "wall_seconds": 10.4526,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

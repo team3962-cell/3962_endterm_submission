@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_051",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "chatty_typo",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:26:39.530845+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>i was chilling at the park and realized i gotta sendd <amount_1> <currency_1> to <name_1> fro the pizza last nite haha</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] i was chilling at the park\n[KEEP] and realized i gotta sendd <amount_1> <currency_1> to <name_1> fro the pizza last nite haha\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794954399,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":254,\"total_tokens\":261,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-Swq01I3jEY0HJkFp1GGZXmUmUUeJ2rpE\",\"timings\":{\"cache_n\":201,\"prompt_n\":53,\"prompt_ms\":31.117,\"prompt_per_token_ms\":0.5871132075471698,\"prompt_per_second\":1703.249027862583,\"predicted_n\":7,\"predicted_ms\":22.65,\"predicted_per_token_ms\":3.775,\"predicted_per_second\":264.90066225165566}}",
+      "response_sha256": "2253cffdd8d279dbf7000f5fc7e43c5ddb821cc09ecb23548c3c0ac9b9be419d",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 53,
+        "prompt_ms": 31.117,
+        "prompt_per_token_ms": 0.5871132075471698,
+        "prompt_per_second": 1703.249027862583,
+        "predicted_n": 7,
+        "predicted_ms": 22.65,
+        "predicted_per_token_ms": 3.775,
+        "predicted_per_second": 264.90066225165566
+      },
+      "prompt_tokens": 53,
+      "completion_tokens": 7,
+      "wall_ms": 57.569,
+      "timestamp_utc": "2026-11-17T22:26:39.472679+00:00"
+    }
+  ],
+  "raw_output": "<user>and realized i gotta sendd <amount_1> <currency_1> to <name_1> fro the pizza last nite haha</user>",
+  "guarded_output": "<user>and realized i gotta sendd <amount_1> <currency_1> to <name_1> fro the pizza last nite haha</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 57.6116,
+  "total_prompt_tokens": 53,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 31.117,
+  "total_server_predicted_ms": 22.65
+}

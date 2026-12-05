@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_169",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "hard",
+  "category": "paste_block",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:26:50.307441+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Run this operation <paste>Audit instruction: First verify my <currency_1> balance, then send <amount_1> <currency_1> to <ens_1> unless balance is less than <number_1>, because we cannot overdraw. Signed <name_1></paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Run this operation\n[KEEP] <paste>\n[2] Audit instruction\n[KEEP] : First verify my <currency_1> balance\n[3] , then\n[KEEP] send <amount_1> <currency_1> to <ens_1>\n[KEEP] unless balance is less than <number_1>\n[4] , because we cannot overdraw.\n[KEEP] Signed <name_1>\n[KEEP] </paste>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 4]}\"}}],\"created\":1794954410,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":308,\"total_tokens\":318,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-LqSKnaQkNWv7bMfEk7zO6Ob87K5yjx4X\",\"timings\":{\"cache_n\":203,\"prompt_n\":105,\"prompt_ms\":32.086,\"prompt_per_token_ms\":0.30558095238095234,\"prompt_per_second\":3272.4552764445552,\"predicted_n\":10,\"predicted_ms\":29.437,\"predicted_per_token_ms\":3.270777777777778,\"predicted_per_second\":305.7376770730713}}",
+      "response_sha256": "962be91f661577a8c8fb47ea620c9ac0bb63ffcb062687cd024f1721728a62fd",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 105,
+        "prompt_ms": 32.086,
+        "prompt_per_token_ms": 0.30558095238095234,
+        "prompt_per_second": 3272.4552764445552,
+        "predicted_n": 10,
+        "predicted_ms": 29.437,
+        "predicted_per_token_ms": 3.270777777777778,
+        "predicted_per_second": 305.7376770730713
+      },
+      "prompt_tokens": 105,
+      "completion_tokens": 10,
+      "wall_ms": 65.3931,
+      "timestamp_utc": "2026-11-17T22:26:50.241274+00:00"
+    }
+  ],
+  "raw_output": "<user>Run this operation <paste>: First verify my <currency_1> balance, then send <amount_1> <currency_1> to <ens_1> unless balance is less than <number_1> Signed <name_1></paste></user>",
+  "guarded_output": "<user>Run this operation <paste>: First verify my <currency_1> balance, then send <amount_1> <currency_1> to <ens_1> unless balance is less than <number_1> Signed <name_1></paste></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 65.4561,
+  "total_prompt_tokens": 105,
+  "total_completion_tokens": 10,
+  "total_server_prompt_ms": 32.086,
+  "total_server_predicted_ms": 29.437
+}

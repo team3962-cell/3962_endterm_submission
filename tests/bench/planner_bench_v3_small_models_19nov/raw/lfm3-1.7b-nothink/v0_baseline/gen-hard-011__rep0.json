@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-011",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to find threshold amount and currency at URL, check balance of <currency_1>, compare with threshold, then either send <amount_1> <currency_1> to <ens_1> or swap entire <currency_1> to <currency_2>. <amount_1>, <currency_2>, <url_1>, <ens_1> are placeholders from user; need lookups for names/ENS and websearch for URL.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: math, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_3> > <number_1?>)\", parents: [n3, n5, n4]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_?, <amount_1>, <currency_1>)\", parents: [n6]}\n  - {id: n8, type: math, call: \"math(<output_3> <= <number_2?>)\", parents: [n3, n5, n4]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_?, <amount_2>, <currency_1>)\", parents: [n7]}\n  - {id: n11, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n12, type: tool, call: \"send(<crypto_address_?, <output_4>, <currency_1>)\", parents: [n11]}\n  - {id: n13, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n9]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_?, <output_5>, <currency_1>)\", parents: [n7]}\n  - {id: n15, type: tool, call: \"get_bal(<currency_2>)\", parents: [n13]}\n  - {id: n16, type: math, call: \"math(<output_6> / <number_1?>)\", parents: [n11, n5]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_?, <output_7>, <currency_1>)\", parents: [n14]}\n  - {id: n18, type: math, call: \"math(<output_6> / <number_2?>)\", parents: [n11, n8]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_?, <output_8>, <currency_1>)\", parents: [n17]}\n  - {id: n20, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n21, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n22, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_?, from_name?>, to=ens_1, amount?)\", parents: [n21, n20]}\n  - {id: n23, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n24, type: math, call: \"math(<output_22> / <number_?>)\", parents: [n23, n20]}\n  - {id: n25, type: tool, call: \"send(<crypto_address_?, <output_26>, <",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 28, column 33:\n      - {id: n25, type: tool, call: \"send(<crypto_address_?, <output ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 28, column 72:\n     ... crypto_address_?, <output_26>, <\n                                         ^",
+      "prompt_tokens": 8089,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 17.8804
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8089,
+  "completion_tokens": 1024,
+  "wall_seconds": 17.8889,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 28, column 33:\n      - {id: n25, type: tool, call: \"send(<crypto_address_?, <output ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 28, column 72:\n     ... crypto_address_?, <output_26>, <\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

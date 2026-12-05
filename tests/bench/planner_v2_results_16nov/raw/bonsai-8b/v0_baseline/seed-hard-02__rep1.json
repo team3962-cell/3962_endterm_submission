@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Condition on the time left of the Permit2 allowance and a conditional approval/revoke step.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Time left on the Permit2 allowance for <currency_1> to Uniswap: <output_1>. Sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?\\\")\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_2> == 'no')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, <name_1>, <amount_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Condition on the time left of the Permit2 allowance and a conditional approval/revoke step.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Time left on the Permit2 allowance for <currency_1> to Uniswap: <output_1>. Sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <name_1>, <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7356,
+      "completion_tokens": 346,
+      "wall_seconds": 9.1153
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7356,
+  "completion_tokens": 346,
+  "wall_seconds": 9.1185,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_req_087",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "easy",
+  "category": "negation",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:38.627862+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Please don't swap <amount_1> <currency_1> to <currency_2> right now, I want to wait for market volatility to calm down.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Please don't swap <amount_1> <currency_1> to <currency_2> right now, I want to wait for market volatility to calm down.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Please don't swap <amount_1> <currency_1> to <currency_2> right now, I want to wait for market volatility to calm down.\"}}],\"created\":1794953618,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":35,\"prompt_tokens\":567,\"total_tokens\":602,\"prompt_tokens_details\":{\"cached_tokens\":526}},\"id\":\"chatcmpl-XkZVIc08TWf9T52asmDCgUmWo5I77oqW\",\"timings\":{\"cache_n\":526,\"prompt_n\":41,\"prompt_ms\":7.349,\"prompt_per_token_ms\":0.17924390243902438,\"prompt_per_second\":5578.990338821609,\"predicted_n\":35,\"predicted_ms\":103.726,\"predicted_per_token_ms\":3.050764705882353,\"predicted_per_second\":327.7866687233673}}",
+      "response_sha256": "fd8329b5c2535dd363fd9454eb0ca84178f80f7194645348f01a15766ae460cd",
+      "timings": {
+        "cache_n": 526,
+        "prompt_n": 41,
+        "prompt_ms": 7.349,
+        "prompt_per_token_ms": 0.17924390243902438,
+        "prompt_per_second": 5578.990338821609,
+        "predicted_n": 35,
+        "predicted_ms": 103.726,
+        "predicted_per_token_ms": 3.050764705882353,
+        "predicted_per_second": 327.7866687233673
+      },
+      "prompt_tokens": 41,
+      "completion_tokens": 35,
+      "wall_ms": 114.8958,
+      "timestamp_utc": "2026-11-17T22:13:38.512470+00:00"
+    }
+  ],
+  "raw_output": "Please don't swap <amount_1> <currency_1> to <currency_2> right now, I want to wait for market volatility to calm down.",
+  "guarded_output": "<user>Please don't swap <amount_1> <currency_1> to <currency_2> right now, I want to wait for market volatility to calm down.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 114.8958,
+  "total_prompt_tokens": 41,
+  "total_completion_tokens": 35,
+  "total_server_prompt_ms": 7.349,
+  "total_server_predicted_ms": 103.726
+}

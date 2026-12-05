@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-026",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check allowance of <name_1> for currency <currency_1>, compare to number, then either transfer amount to user or transfer remaining allowance; also approve amount for Uniswap if condition met.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_allowance(<currency_1>, '<name_1>', 'me')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"math(<output_2> >= <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_allowance(<currency_1>, '<name_1>', 'uniswap')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_?>, <output_3>, <currency_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"transferfrom(<currency_1>, '<name_1>', 'me', <amount_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'uniswap', <output_3>)\", parents: []}\n  - {id: n8, type: tool, call: \"send(<crypto_address_?>, <output_4>, <currency_1>)\", parents: [n2, n6]}\n  - {id: n9, type: tool, call: \"approve_permit2(<currency_1>, <amount_?)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<crypto_address_?>, <output_5>, <currency_1>)\", parents: [n3]}\n  - {id: n11, type: tool, call: \"sign_permit2_permit(<currency_1>, '<crypto_address_?>', <amount_6>)\", parents: []}\n  - {id: n12, type: tool, call: \"send(<crypto_address_?>, <output_7>, <currency_1>)\", parents: [n3, n8]}\n  - {id: n13, type: tool, call: \"sign_permit2_permit(<currency_1>, '<crypto_address_?>', <amount_5>)\", parents: [n9]}\n  - {id: n14, type: tool, call: \"get_bal('me')\", parents: []}\n  - {id: n15, type: tool, call: \"math(<output_2> - <number_1>)\", parents: [n2]}\n  - {id: n16, type: tool, call: \"send(<crypto_address_?>, <output_8>, <currency_1>)\", parents: [n4, n15]}\n  - {id: n17, type: tool, call: \"get_exchange_Rate('<currency_1>', 'uniswap')\", parents: []}\n  - {id: n18, type: tool, call: \"ask_user(question)\", parents: [n2]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_?>, <output_9>, <currency_1>)\", parents: [n3, n10]}\n  - {id: n20, type: tool, call: \"get_permit2_expiry_time('<currency_1>', 'me', 'uniswap_universal_router', 'no')\", parents: []}\n  - {id: n21, type: cond, call: \"math(<output_15> >= <number_1>)\", parents: [n2, n15]}\n  - {id: n22, type: cond, call: \"math(<output_15> <= <number_1>)\", parents: [n2, n15]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_?>, <output_10>, <currency_1>)\", parents: [n21]}\n  - {id: n24, type: cond, call: \"math(<output_15> >= <number_2>)\", parents: [n3, n8]}\n  - {id: n25, type: cond, call: \"math(<output_15> <= <number_2>)\", parents: [n3,",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 28, column 81:\n     ... > <= <number_2>)\", parents: [n3,\n                                         ^",
+      "prompt_tokens": 8094,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 17.7976
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8094,
+  "completion_tokens": 1024,
+  "wall_seconds": 17.8117,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 28, column 81:\n     ... > <= <number_2>)\", parents: [n3,\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

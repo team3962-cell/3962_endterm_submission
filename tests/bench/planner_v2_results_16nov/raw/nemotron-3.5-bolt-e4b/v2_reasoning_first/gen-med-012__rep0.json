@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-012",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: split balance evenly in 2 | Have: <currency_1>, <crypto_address_1>, <crypto_address_2> | Steps: get_bal n1 -> math /2 n2 -> two sends n3, n4 | Sign: n3, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_2>, <output_2>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: split balance evenly in 2 | Have: <currency_1>, <crypto_address_1>, <crypto_address_2> | Steps: get_bal n1 -> math /2 n2 -> two sends n3, n4 | Sign: n3, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8788,
+      "completion_tokens": 215,
+      "wall_seconds": 3.8718
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8788,
+  "completion_tokens": 215,
+  "wall_seconds": 3.8735,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

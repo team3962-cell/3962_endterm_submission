@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-019",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5169,
+      "completion_tokens": 20,
+      "wall_seconds": 1.0929
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry, ask user for permission to sign, then branch to sign or revoke based on response.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Should I sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>? (The allowance expires at <output_1>)\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry, ask user for permission to sign, then branch to sign or revoke based on response.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Should I sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>? (The allowance expires at <output_1>)\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5218,
+      "completion_tokens": 286,
+      "wall_seconds": 10.3858
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10387,
+  "completion_tokens": 306,
+  "wall_seconds": 11.4816,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

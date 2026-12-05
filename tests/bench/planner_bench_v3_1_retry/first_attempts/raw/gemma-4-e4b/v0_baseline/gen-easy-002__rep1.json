@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-002",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Transfer the specified amount of the currency to the resolved ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, 'me', <output_1>, <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Transfer the specified amount of the currency to the resolved ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, 'me', <output_1>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8241,
+      "completion_tokens": 96,
+      "wall_seconds": 1.6475
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8241,
+  "completion_tokens": 96,
+  "wall_seconds": 1.6485,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: string not accepted for transferfrom.from",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

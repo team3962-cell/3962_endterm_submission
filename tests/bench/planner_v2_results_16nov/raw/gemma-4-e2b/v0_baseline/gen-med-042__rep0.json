@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-042",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to check the Uniswap allowance for the user's wallet, and then search the provided URL if the allowance is zero.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'uniswap_v2_router)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 0)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'text', \\\"Uniswap allowance is zero\\\")\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to check the Uniswap allowance for the user's wallet, and then search the provided URL if the allowance is zero.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'uniswap_v2_router)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"Uniswap allowance is zero\")",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7809,
+      "completion_tokens": 151,
+      "wall_seconds": 1.4828
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7809,
+  "completion_tokens": 151,
+  "wall_seconds": 1.4844,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at \"'uniswap_v\""
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check Permit2 allowance for Aave | Have: <currency_1>, 'me', 'uniswap' | Steps: get_permit2_allowance n1 | Sign: none\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Permit2 allowance for Aave | Have: <currency_1>, 'me', 'uniswap' | Steps: get_permit2_allowance n1 | Sign: none",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8468,
+      "completion_tokens": 90,
+      "wall_seconds": 2.3948
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8468,
+  "completion_tokens": 90,
+  "wall_seconds": 2.3956,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (1 nodes)."
+  }
+}

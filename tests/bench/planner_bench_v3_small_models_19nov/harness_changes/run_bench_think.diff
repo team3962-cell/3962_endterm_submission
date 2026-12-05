@@ -1,0 +1,18 @@
+143a144,145
+>         if model_cfg.get("chat_template_kwargs") is not None:  # added 19 Nov for the LFM3 thinking probe
+>             payload["chat_template_kwargs"] = model_cfg["chat_template_kwargs"]
+367a370,376
+>             # Added 19 Nov (LFM3 thinking probe): the scorer never sees the <think> block.
+>             # The thinking is kept in think_text; raw_text holds only what follows the last </think>.
+>             think_text = (choice.get("message") or {}).get("reasoning_content") or ""
+>             if "</think>" in raw_text:
+>                 head, _, raw_text = raw_text.rpartition("</think>")
+>                 think_text = (think_text + head).replace("<think>", "", 1)
+>                 raw_text = raw_text.lstrip()
+379a389,390
+>                     "think_text": think_text,
+>                     "think_chars": len(think_text),
+477c488
+<     gbnf_text = (PACKAGE_ROOT / "grammar" / "dag.gbnf").read_text(encoding="utf-8")
+---
+>     gbnf_text = (PACKAGE_ROOT / "grammar" / model_cfg.get("grammar_file", "dag.gbnf")).read_text(encoding="utf-8")

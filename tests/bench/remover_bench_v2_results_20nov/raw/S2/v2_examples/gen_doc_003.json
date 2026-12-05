@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_003",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_sow",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:02.546982+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "VELOX DATA NETWORKS INC.\n88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "VELOX DATA NETWORKS INC.\n88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Velox Data Networks INC. 88 Spear Street, 4th Floor, San Francisco, CA 94105\\nStatement of Work & Completion Notice #SOW-VDN-2026-77\\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\\n\\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\\n\\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\\n\\nDeliverables Accepted:\\n- WebSocket ingestion cluster for live event streams\\n- PostgreSQL partition schema for historical trade query caching\\n- Automated failover health probes and Grafana dashboard alerts\\n\\nStandard Corporate Wire Information (Non-Crypto):\\nDepository: Commonwealth Pacific Bank\\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\\n\\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\\n\\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer\"}}],\"created\":1794953642,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":318,\"prompt_tokens\":846,\"total_tokens\":1164,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-uxHAuJMORfCkO406z4QadA3LsrJjzHmT\",\"timings\":{\"cache_n\":524,\"prompt_n\":322,\"prompt_ms\":13.799,\"prompt_per_token_ms\":0.042854037267080744,\"prompt_per_second\":23335.02427712153,\"predicted_n\":318,\"predicted_ms\":958.629,\"predicted_per_token_ms\":3.0240662460567824,\"predicted_per_second\":330.68058654599434}}",
+      "response_sha256": "59df7a7d5193de94c43cbf81e507f6f677ddc5df8815e89d5673e079420fa947",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 322,
+        "prompt_ms": 13.799,
+        "prompt_per_token_ms": 0.042854037267080744,
+        "prompt_per_second": 23335.02427712153,
+        "predicted_n": 318,
+        "predicted_ms": 958.629,
+        "predicted_per_token_ms": 3.0240662460567824,
+        "predicted_per_second": 330.68058654599434
+      },
+      "prompt_tokens": 322,
+      "completion_tokens": 318,
+      "wall_ms": 981.549,
+      "timestamp_utc": "2026-11-17T22:14:01.563215+00:00"
+    }
+  ],
+  "raw_output": "Velox Data Networks INC. 88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer",
+  "guarded_output": "VELOX DATA NETWORKS INC.\n88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 981.549,
+  "total_prompt_tokens": 322,
+  "total_completion_tokens": 318,
+  "total_server_prompt_ms": 13.799,
+  "total_server_predicted_ms": 958.629
+}

@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-028",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4777,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2182
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Swap <amount_1> <currency_1> to <currency_2> and send to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <slippage>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap <amount_1> <currency_1> to <currency_2> and send to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <slippage>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4828,
+      "completion_tokens": 122,
+      "wall_seconds": 1.0727
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9605,
+  "completion_tokens": 142,
+  "wall_seconds": 1.2923,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'slippage>'"
+  }
+}

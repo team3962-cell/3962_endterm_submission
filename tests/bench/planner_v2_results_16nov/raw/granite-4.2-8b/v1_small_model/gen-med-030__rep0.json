@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-030",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract invoice summary text and total amount from document, then send the amount to the crypto address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"invoice summary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"total due\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract invoice summary text and total amount from document, then send the amount to the crypto address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"invoice summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"total due\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4807,
+      "completion_tokens": 146,
+      "wall_seconds": 1.3045
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4807,
+  "completion_tokens": 146,
+  "wall_seconds": 1.3058,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

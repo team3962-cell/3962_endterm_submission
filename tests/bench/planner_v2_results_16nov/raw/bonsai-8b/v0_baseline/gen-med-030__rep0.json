@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-030",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display the invoice summary from the attached document, find the total due, and send that amount of <currency_1> to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"total due\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display the invoice summary from the attached document, find the total due, and send that amount of <currency_1> to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"total due\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7343,
+      "completion_tokens": 114,
+      "wall_seconds": 3.024
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7343,
+  "completion_tokens": 114,
+  "wall_seconds": 3.0252,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

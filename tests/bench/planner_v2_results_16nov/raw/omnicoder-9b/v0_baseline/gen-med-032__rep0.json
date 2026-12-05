@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-032",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 allowance for <currency_1> to Uniswap; if less than <number_1>, approve <amount_1> <currency_1> for Permit2. Include complementary condition and copy the approval to the else branch.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 allowance for <currency_1> to Uniswap; if less than <number_1>, approve <amount_1> <currency_1> for Permit2. Include complementary condition and copy the approval to the else branch.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7535,
+      "completion_tokens": 244,
+      "wall_seconds": 6.2397
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7535,
+  "completion_tokens": 244,
+  "wall_seconds": 6.2418,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (4 nodes)."
+  }
+}

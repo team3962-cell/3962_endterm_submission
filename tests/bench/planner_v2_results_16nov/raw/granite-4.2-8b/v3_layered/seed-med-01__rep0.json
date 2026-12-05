@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3198,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2352
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send whole amount, compute remaining balance, branch on half swap with complementary cond, send in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_1> - <amount_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_2> > 0)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_2> <= 0)\", parents: [n3]}\n  - {id: n6, type: math, call: \"math(<output_2> / 2)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_6>)\", parents: [n6, n4]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <output_6>, <currency_1>)\", parents: [n7, n4]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <output_6>, <currency_1>)\", parents: [n5, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send whole amount, compute remaining balance, branch on half swap with complementary cond, send in every case.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1> - <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_6>)",
+            "parents": [
+              "n6",
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_6>, <currency_1>)",
+            "parents": [
+              "n7",
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_6>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3249,
+      "completion_tokens": 361,
+      "wall_seconds": 3.0244
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6447,
+  "completion_tokens": 381,
+  "wall_seconds": 3.2633,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:duplicate_parent",
+    "failure_detail": "[dag.static_checks] duplicate_parent: parent listed twice"
+  }
+}

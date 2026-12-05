@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check expiry, rate, then conditional swap | Have: <currency_1>, <currency_2>, <amount_1>, 'uniswap' | Steps: expiry n1 -> rate n2 -> ask_user n3 -> cond yes n4 / no n5 -> swap n6 | Sign: n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Time left on Permit2 allowance: <output_1>. Swap <amount_1> <currency_1> to <currency_2>?\\\")\", parents: [n1, n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, null)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check expiry, rate, then conditional swap | Have: <currency_1>, <currency_2>, <amount_1>, 'uniswap' | Steps: expiry n1 -> rate n2 -> ask_user n3 -> cond yes n4 / no n5 -> swap n6 | Sign: n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Time left on Permit2 allowance: <output_1>. Swap <amount_1> <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, null)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8825,
+      "completion_tokens": 322,
+      "wall_seconds": 5.7899
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8825,
+  "completion_tokens": 322,
+  "wall_seconds": 5.7925,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

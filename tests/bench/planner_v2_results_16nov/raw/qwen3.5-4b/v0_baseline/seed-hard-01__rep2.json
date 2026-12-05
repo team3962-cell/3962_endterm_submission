@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7586,
+      "completion_tokens": 31,
+      "wall_seconds": 0.5844
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contact <name_2> was not found in the registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contact <name_2> was not found in the registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7652,
+      "completion_tokens": 26,
+      "wall_seconds": 0.5542
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15238,
+  "completion_tokens": 57,
+  "wall_seconds": 1.1393,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

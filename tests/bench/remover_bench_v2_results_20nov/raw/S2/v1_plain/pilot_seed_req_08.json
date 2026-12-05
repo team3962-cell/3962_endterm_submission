@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_08",
+  "system": "S2",
+  "variant": "v1_plain",
+  "kind": "request",
+  "tier": "medium",
+  "category": "paste_block",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:42.290833+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Pay this <paste>Hi team, hope your week is going great! Invoice #4029: send <amount_1> <currency_1> to <crypto_address_1>. Thanks so much, <name_1></paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>) and EVERY tag (<user>, </user>, <paste>, </paste>) and EVERY [attached: ...] line completely unchanged.\n3. Keep all transaction actions, recipients, amounts, tokens, conditions (\"if\", \"only if\", \"unless\", \"else\"), negations (\"not\", \"don't\", \"never\"), fractions (\"half\", \"split\"), deadlines (\"by Friday\"), and order words (\"then\", \"first\", \"after\").\n4. Output ONLY the cleaned text with no explanation or markdown fences.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Pay this <paste>Hi team, hope your week is going great! Invoice #4029: send <amount_1> <currency_1> to <crypto_address_1>. Thanks so much, <name_1></paste></user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Pay this Hi team, hope your week is going great! Invoice #4029: send <amount_1> <currency_1> to <crypto_address_1>. Thanks so much, <name_1></paste></user>\"}}],\"created\":1794953562,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":51,\"prompt_tokens\":306,\"total_tokens\":357,\"prompt_tokens_details\":{\"cached_tokens\":248}},\"id\":\"chatcmpl-B5NAZdiwXUYKLAe8D0JnueqKsQPHPVmv\",\"timings\":{\"cache_n\":248,\"prompt_n\":58,\"prompt_ms\":8.593,\"prompt_per_token_ms\":0.1481551724137931,\"prompt_per_second\":6749.679972070289,\"predicted_n\":51,\"predicted_ms\":152.257,\"predicted_per_token_ms\":3.04514,\"predicted_per_second\":328.39212647037573}}",
+      "response_sha256": "400d405120fdeb75d02998084a73ad63edf199bf307086504cb1802de541dd90",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 58,
+        "prompt_ms": 8.593,
+        "prompt_per_token_ms": 0.1481551724137931,
+        "prompt_per_second": 6749.679972070289,
+        "predicted_n": 51,
+        "predicted_ms": 152.257,
+        "predicted_per_token_ms": 3.04514,
+        "predicted_per_second": 328.39212647037573
+      },
+      "prompt_tokens": 58,
+      "completion_tokens": 51,
+      "wall_ms": 164.615,
+      "timestamp_utc": "2026-11-17T22:12:42.125547+00:00"
+    }
+  ],
+  "raw_output": "Pay this Hi team, hope your week is going great! Invoice #4029: send <amount_1> <currency_1> to <crypto_address_1>. Thanks so much, <name_1></paste></user>",
+  "guarded_output": "<user>Pay this <paste>Hi team, hope your week is going great! Invoice #4029: send <amount_1> <currency_1> to <crypto_address_1>. Thanks so much, <name_1></paste></user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 164.615,
+  "total_prompt_tokens": 58,
+  "total_completion_tokens": 51,
+  "total_server_prompt_ms": 8.593,
+  "total_server_predicted_ms": 152.257
+}

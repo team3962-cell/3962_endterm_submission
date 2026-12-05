@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-004",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send to ENS and send invoice amount from doc | Have: <amount_1>, <currency_1>, <ens_1>, <crypto_address_1>, <doc_1> | Steps: ens_resolve n1 -> doc_search n2 -> send n3, n4 | Sign: n3, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send to ENS and send invoice amount from doc | Have: <amount_1>, <currency_1>, <ens_1>, <crypto_address_1>, <doc_1> | Steps: ens_resolve n1 -> doc_search n2 -> send n3, n4 | Sign: n3, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8817,
+      "completion_tokens": 227,
+      "wall_seconds": 4.1007
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8817,
+  "completion_tokens": 227,
+  "wall_seconds": 4.1068,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

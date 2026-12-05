@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-002",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Transfer the specified amount of the currency to the ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(output:n1, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Transfer the specified amount of the currency to the ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(output:n1, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8241,
+      "completion_tokens": 92,
+      "wall_seconds": 1.594
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8241,
+  "completion_tokens": 92,
+  "wall_seconds": 1.595,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output:n1,'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

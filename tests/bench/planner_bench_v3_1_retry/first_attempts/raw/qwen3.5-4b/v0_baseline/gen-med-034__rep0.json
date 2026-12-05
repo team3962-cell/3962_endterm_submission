@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-034",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Revoke the Uniswap allowance and then approve the Uniswap Universal Router allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'uniswap_universal_router', <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Revoke the Uniswap allowance and then approve the Uniswap Universal Router allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap_universal_router', <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7952,
+      "completion_tokens": 102,
+      "wall_seconds": 1.6851
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7952,
+  "completion_tokens": 102,
+  "wall_seconds": 1.6861,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) does not behave like the reference (2 nodes): ordering lost: revoke_allowance(<currency_1>, uniswap) must run before approve(<currency_1>, uniswap_universal_router, <amount_1>)",
+    "acceptable": true
+  }
+}

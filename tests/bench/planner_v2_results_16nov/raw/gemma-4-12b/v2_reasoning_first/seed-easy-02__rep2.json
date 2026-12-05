@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap currency with slippage | Have: <currency_1>, <currency_2>, <amount_1>, <number_1> | Steps: swap n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap currency with slippage | Have: <currency_1>, <currency_2>, <amount_1>, <number_1> | Steps: swap n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8795,
+      "completion_tokens": 95,
+      "wall_seconds": 1.3581
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8795,
+  "completion_tokens": 95,
+  "wall_seconds": 1.3588,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

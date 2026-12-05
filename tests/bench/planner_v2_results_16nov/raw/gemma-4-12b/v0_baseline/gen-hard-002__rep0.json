@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check a document for a yes/no value, then conditionally perform web searches and a send based on those results. I will first fetch the yes/no from the document, then branch based on that value. If yes, I'll check the URL for a 'ready' status, then branch again to either send to a web-searched address or an ENS-resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is payout ready\\\")\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'no')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout address\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(<output_8>, <amount_1>, <currency_1>)\", parents: [n6, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check a document for a yes/no value, then conditionally perform web searches and a send based on those results. I will first fetch the yes/no from the document, then branch based on that value. If yes, I'll check the URL for a 'ready' status, then branch again to either send to a web-searched address or an ENS-resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"transfer approval\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is payout ready\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_8>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7890,
+      "completion_tokens": 448,
+      "wall_seconds": 6.0226
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7890,
+  "completion_tokens": 448,
+  "wall_seconds": 6.0269,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (10 nodes) did not match reference (10 nodes)."
+  }
+}

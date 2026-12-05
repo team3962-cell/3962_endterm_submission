@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-032",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the Permit2 allowance for Uniswap, compare it to the threshold, and if it is less, approve the specified amount for Permit2.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'permit2')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the Permit2 allowance for Uniswap, compare it to the threshold, and if it is less, approve the specified amount for Permit2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'permit2')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7960,
+      "completion_tokens": 188,
+      "wall_seconds": 4.7444
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7960,
+  "completion_tokens": 188,
+  "wall_seconds": 4.7461,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) does not behave like the reference (4 nodes): actions differ (missing ['approve_permit2(<currency_1>, <amount_1>)'], extra ['approve_permit2(<currency_1>, <amount_1>)'])",
+    "acceptable": false
+  }
+}

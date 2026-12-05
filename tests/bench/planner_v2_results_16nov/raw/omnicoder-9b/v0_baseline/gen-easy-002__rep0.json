@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-002",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve the ENS name to an address, then transfer the specified amount of the specified currency to that address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name to an address, then transfer the specified amount of the specified currency to that address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7511,
+      "completion_tokens": 99,
+      "wall_seconds": 2.6066
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7511,
+  "completion_tokens": 99,
+  "wall_seconds": 2.6079,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: display policy, check staking authorization, then permit or revoke | Have: <doc_1>, <url_1>, <currency_1>, 'uniswap' | Steps: doc_search text n1, doc_search yes_no n2, websearch amount n3, cond yes n4 / no n5, permit n6 or revoke n7 | Sign: n6, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"policy summary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"staking authorized\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'amount', \\\"required staking amount\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, 'uniswap', <output_3>)\", parents: [n4, n3]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: display policy, check staking authorization, then permit or revoke | Have: <doc_1>, <url_1>, <currency_1>, 'uniswap' | Steps: doc_search text n1, doc_search yes_no n2, websearch amount n3, cond yes n4 / no n5, permit n6 or revoke n7 | Sign: n6, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"policy summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"staking authorized\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"required staking amount\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <output_3>)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8527,
+      "completion_tokens": 345,
+      "wall_seconds": 8.8129
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8527,
+  "completion_tokens": 345,
+  "wall_seconds": 8.8157,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (7 nodes) did not match reference (7 nodes)."
+  }
+}

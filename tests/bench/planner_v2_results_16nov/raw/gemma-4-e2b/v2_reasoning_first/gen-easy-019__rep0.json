@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-019",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send combined amounts of currency | Have: <amount_1>, <amount_2>, <currency_1>, <crypto_address_1> | Steps: math combine amounts n1 -> send n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: math, call: \"math(<amount_1> + <amount_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send combined amounts of currency | Have: <amount_1>, <amount_2>, <currency_1>, <crypto_address_1> | Steps: math combine amounts n1 -> send n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "math",
+            "call": "math(<amount_1> + <amount_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8789,
+      "completion_tokens": 135,
+      "wall_seconds": 1.341
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8789,
+  "completion_tokens": 135,
+  "wall_seconds": 1.3421,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

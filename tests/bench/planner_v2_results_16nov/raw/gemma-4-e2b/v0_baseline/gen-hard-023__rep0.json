@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to search the attached document for the policy summary and whether staking is authorized. Then, based on the result, I will either find the staking amount via a web search and permit it, or revoke the allowance for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"policy summary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"staking is authorized\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"websearch(\\\"\\\"url_1\\\"\\\", 'address', \\\"required staking amount\\\")\", parents: [n3]}\n  - {id: n5, type: tool, call: \"permit(<currency_1>, 'uniswap', <output_4>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to search the attached document for the policy summary and whether staking is authorized. Then, based on the result, I will either find the staking amount via a web search and permit it, or revoke the allowance for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"policy summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"staking is authorized\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(\"\"url_1\"\", 'address', \"required staking amount\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7863,
+      "completion_tokens": 281,
+      "wall_seconds": 2.7493
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7863,
+  "completion_tokens": 281,
+  "wall_seconds": 2.7519,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'url_1\"\", \\''"
+  }
+}

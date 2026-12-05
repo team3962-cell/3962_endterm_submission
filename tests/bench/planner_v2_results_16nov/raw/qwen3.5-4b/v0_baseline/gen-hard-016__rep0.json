@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7581,
+      "completion_tokens": 19,
+      "wall_seconds": 0.4594
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"the trading window status and the maximum trade amount from the URL\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "the trading window status and the maximum trade amount from the URL"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7623,
+      "completion_tokens": 26,
+      "wall_seconds": 0.5488
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15204,
+  "completion_tokens": 45,
+  "wall_seconds": 1.009,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

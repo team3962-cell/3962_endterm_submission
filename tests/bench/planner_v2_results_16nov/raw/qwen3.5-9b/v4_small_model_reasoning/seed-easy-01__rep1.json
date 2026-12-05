@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4829,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5693
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"Recipient <ens_1> not found in registry.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "Recipient <ens_1> not found in registry."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4871,
+      "completion_tokens": 24,
+      "wall_seconds": 0.7464
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9700,
+  "completion_tokens": 43,
+  "wall_seconds": 1.3166,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

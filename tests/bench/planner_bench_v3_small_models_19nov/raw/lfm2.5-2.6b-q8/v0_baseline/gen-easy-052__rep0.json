@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-052",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap <amount_1> of <currency_1> to <currency_2> and then send the result to <name_1>. I need to first resolve <name_1> to a wallet address using check_registry, then perform the swap and send. Since <name_1> is a contact name (not an address), I must look it up first. I'll start by checking the registry for <name_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry('<name_1>')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate('<currency_1>', '<currency_2>')\", parents: []}\n  - {id: n3, type: tool, call: \"send('<crypto_address_1>', '<amount_1>', '<currency_1>')\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap <amount_1> of <currency_1> to <currency_2> and then send the result to <name_1>. I need to first resolve <name_1> to a wallet address using check_registry, then perform the swap and send. Since <name_1> is a contact name (not an address), I must look it up first. I'll start by checking the registry for <name_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry('<name_1>')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate('<currency_1>', '<currency_2>')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send('<crypto_address_1>', '<amount_1>', '<currency_1>')",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8043,
+      "completion_tokens": 210,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.9629
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8043,
+  "completion_tokens": 210,
+  "wall_seconds": 2.9644,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

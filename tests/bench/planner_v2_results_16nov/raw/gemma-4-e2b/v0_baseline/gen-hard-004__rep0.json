@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-004",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check an exchange rate and conditionally perform a swap or permit action based on the rate comparison.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check an exchange rate and conditionally perform a swap or permit action based on the rate comparison.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7869,
+      "completion_tokens": 303,
+      "wall_seconds": 2.9363
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7869,
+  "completion_tokens": 303,
+  "wall_seconds": 2.9389,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

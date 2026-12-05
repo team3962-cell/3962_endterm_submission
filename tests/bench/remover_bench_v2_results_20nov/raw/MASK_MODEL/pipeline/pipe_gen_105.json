@@ -1,0 +1,96 @@
+{
+  "case_id": "pipe_gen_105",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "Swap 0.8 ETH to USDC on Sushiswap, then send 400 USDC to Serena for concert tickets, then keep the remaining USDC in my wallet.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "0.8"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<amount_2>",
+      "value": "400"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Serena"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Swap <amount_1> <currency_1> to <currency_2> on Sushiswap, then send <amount_2> <currency_2> to <name_1> for concert tickets, then keep the remaining <currency_2> in my wallet.</user>",
+    "MODEL": "<user>Swap <amount_1> <currency_1> to <currency_2> on Sushiswap, then send <amount_2> <currency_2> to <name_1>, then keep the remaining <currency_2> in my wallet.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3345,
+    "MODEL": 144.5413
+  },
+  "final_output": "<user>Swap <amount_1> <currency_1> to <currency_2> on Sushiswap, then send <amount_2> <currency_2> to <name_1>, then keep the remaining <currency_2> in my wallet.</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Swap <amount_1> <currency_1> to <currency_2> on Sushiswap, then send <amount_2> <currency_2> to <name_1> for concert tickets, then keep the remaining <currency_2> in my wallet.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Swap <amount_1> <currency_1> to <currency_2> on Sushiswap\n[1] , then\n[KEEP] send <amount_2> <currency_2> to <name_1>\n[2] for concert tickets\n[KEEP] , then keep the remaining <currency_2> in my wallet.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4, 5, 6, 7, 8, 9]}\"}}],\"created\":1794955694,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":29,\"prompt_tokens\":287,\"total_tokens\":316,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-6hRmMOoGX8Rtxri6J6BvnvEvy0KKdOl8\",\"timings\":{\"cache_n\":203,\"prompt_n\":84,\"prompt_ms\":30.856,\"prompt_per_token_ms\":0.36733333333333335,\"prompt_per_second\":2722.323049001815,\"predicted_n\":29,\"predicted_ms\":110.005,\"predicted_per_token_ms\":3.92875,\"predicted_per_second\":254.5338848234171}}",
+      "response_sha256": "ac7a8078e762e38d6657a68bc10433a0e69378dc511f5214fc8d2db1186b41c4",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 84,
+        "prompt_ms": 30.856,
+        "prompt_per_token_ms": 0.36733333333333335,
+        "prompt_per_second": 2722.323049001815,
+        "predicted_n": 29,
+        "predicted_ms": 110.005,
+        "predicted_per_token_ms": 3.92875,
+        "predicted_per_second": 254.5338848234171
+      },
+      "prompt_tokens": 84,
+      "completion_tokens": 29,
+      "wall_ms": 144.5413,
+      "timestamp_utc": "2026-11-17T22:48:14.259359+00:00"
+    }
+  ],
+  "total_wall_ms": 144.8758,
+  "total_prompt_tokens": 84,
+  "total_completion_tokens": 29,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

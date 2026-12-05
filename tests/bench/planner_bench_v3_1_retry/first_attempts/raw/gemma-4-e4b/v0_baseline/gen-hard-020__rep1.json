@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8306,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3783
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"First, search the document for the supplier contact address, invoice total, and currency. Then, send the invoice amount to the supplier contact (<crypto_address_2>). Next, search the document for the backup recipient address and send the specified amount to that backup address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"supplier contact\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient address\\\")\", parents: []}\n  - {id: n6, type: tool, call: \"send(<output_5>, <amount_1>, <currency_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, search the document for the supplier contact address, invoice total, and currency. Then, send the invoice amount to the supplier contact (<crypto_address_2>). Next, search the document for the backup recipient address and send the specified amount to that backup address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"supplier contact\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8355,
+      "completion_tokens": 295,
+      "wall_seconds": 5.0367
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16661,
+  "completion_tokens": 315,
+  "wall_seconds": 5.418,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) does not behave like the reference (5 nodes): actions differ (missing ['send(<crypto_address_2>, doc_search(<doc_1>, amount), doc_search(<doc_1>, currency))'], extra ['send(doc_search(<doc_1>, address), doc_search(<doc_1>, amount), doc_search(<doc_1>, currency))'])",
+    "acceptable": false
+  }
+}

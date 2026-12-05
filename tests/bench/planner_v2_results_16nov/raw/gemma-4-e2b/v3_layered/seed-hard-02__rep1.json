@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check permit2 expiry, ask user for confirmation, branch based on user response to sign or revoke.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me'|<crypto_address_i>, 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>|math)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check permit2 expiry, ask user for confirmation, branch based on user response to sign or revoke.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me'|<crypto_address_i>, 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>|math)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3163,
+      "completion_tokens": 280,
+      "wall_seconds": 2.6675
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3163,
+  "completion_tokens": 280,
+  "wall_seconds": 2.6698,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

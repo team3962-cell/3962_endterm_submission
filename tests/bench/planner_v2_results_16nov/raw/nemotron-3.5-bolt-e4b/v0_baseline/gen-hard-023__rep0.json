@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check document 1 for staking authorization, then conditionally find staking amount via websearch and either permit or revoke allowance for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"is staking authorized\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'amount', \\\"required staking amount\\\")\", parents: [n2]}\n  - {id: n5, type: tool, call: \"permit(<currency_1>, 'uniswap', <output_4>)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check document 1 for staking authorization, then conditionally find staking amount via websearch and either permit or revoke allowance for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"is staking authorized\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"required staking amount\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <output_4>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7863,
+      "completion_tokens": 254,
+      "wall_seconds": 4.5552
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7863,
+  "completion_tokens": 254,
+  "wall_seconds": 4.5576,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (7 nodes)."
+  }
+}

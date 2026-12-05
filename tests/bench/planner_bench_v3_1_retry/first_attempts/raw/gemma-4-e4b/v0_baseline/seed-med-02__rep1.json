@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-02",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search for fees related to <name_1>, get the exchange rate between <currency_1> and <currency_2>, and then ask the user if they want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>. If the user says yes, execute the swap_and_send action.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<name_1>, 'text', \\\"fees\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"The exchange rate is <output_2>. Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\\\")\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_6>, null)\", parents: [n4, n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search for fees related to <name_1>, get the exchange rate between <currency_1> and <currency_2>, and then ask the user if they want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>. If the user says yes, execute the swap_and_send action.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<name_1>, 'text', \"fees\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"The exchange rate is <output_2>. Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_6>, null)",
+            "parents": [
+              "n4",
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8297,
+      "completion_tokens": 370,
+      "wall_seconds": 6.1816
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8297,
+  "completion_tokens": 370,
+  "wall_seconds": 6.1844,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

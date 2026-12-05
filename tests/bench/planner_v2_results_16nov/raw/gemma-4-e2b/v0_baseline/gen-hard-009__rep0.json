@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to search the attached document for notes, then check the user's balance, and based on the balance comparison, I will execute conditional sends and a final approval step.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, math(<output_2> / 2), <currency_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_2>, math(<output_2> / 4), <currency_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n3, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to search the attached document for notes, then check the user's balance, and based on the balance comparison, I will execute conditional sends and a final approval step.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, math(<output_2> / 2), <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, math(<output_2> / 4), <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7882,
+      "completion_tokens": 316,
+      "wall_seconds": 3.0546
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7882,
+  "completion_tokens": 316,
+  "wall_seconds": 3.0573,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'math(<outp'"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4838,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2221
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4886,
+      "completion_tokens": 37,
+      "wall_seconds": 0.3649
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Goal: send <amount_1> <currency_1> to <crypto_address_1> | Have: <amount_1>, <currency_1>, <crypto_address_1> | Steps: send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send <amount_1> <currency_1> to <crypto_address_1> | Have: <amount_1>, <currency_1>, <crypto_address_1> | Steps: send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4942,
+      "completion_tokens": 99,
+      "wall_seconds": 0.9141
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14666,
+  "completion_tokens": 156,
+  "wall_seconds": 1.5029,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

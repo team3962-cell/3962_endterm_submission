@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-010",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap a specified amount of currency 1 for currency 2 with a slippage limit.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap a specified amount of currency 1 for currency 2 with a slippage limit.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7321,
+      "completion_tokens": 106,
+      "wall_seconds": 2.8016
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7321,
+  "completion_tokens": 106,
+  "wall_seconds": 2.8027,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (1 nodes)."
+  }
+}

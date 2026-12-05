@@ -1,0 +1,242 @@
+/* Settings -> Tools: sharp-edged list matching HelpCenter & PlannerModeSwitch. */
+
+.tools-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text, #f8fafc);
+}
+
+.tools-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tools-intro {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted, #9ca3af);
+}
+
+.tools-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tools-count {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, #9ca3af);
+  font-variant-numeric: tabular-nums;
+}
+
+.tools-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #3a3a3a);
+}
+
+.tools-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tools-section-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.tools-section-note {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #9ca3af;
+}
+
+.tools-list {
+  border: 1px solid var(--border, #3a3a3a);
+  background: #000000;
+}
+
+.tools-row {
+  border-left: 2px solid transparent;
+  transition: background-color 0.12s ease, border-left-color 0.12s ease;
+}
+
+.tools-row + .tools-row {
+  border-top: 1px solid #242424;
+}
+
+.tools-row:hover {
+  background: #0a0a0a;
+}
+
+.tools-row.is-open {
+  background: #0b0b0b;
+  border-left-color: var(--primary, #00bf63);
+}
+
+.tools-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 14px;
+}
+
+.tools-row-trigger,
+.tools-row-trigger:hover,
+.tools-row-trigger:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.tools-row-trigger {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text, #f8fafc);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tools-row-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring, #00bf63);
+  outline-offset: -2px;
+}
+
+.tools-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #6b7280;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.tools-row-trigger:hover .tools-chevron {
+  color: #e5e7eb;
+}
+
+.tools-row.is-open .tools-chevron {
+  transform: rotate(90deg);
+  color: var(--primary, #00bf63);
+}
+
+.tools-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+.tools-row.is-off .tools-label {
+  color: #6b7280;
+}
+
+/* Segmented On | Off control matching .planner-mode-switch / .kibo-network-toggle-row */
+.tools-seg {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  border: 1px solid var(--border, #3a3a3a);
+  background: #000000;
+}
+
+.tools-seg-btn,
+.tools-seg-btn:hover,
+.tools-seg-btn:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.tools-seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  min-width: 42px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tools-seg-btn + .tools-seg-btn {
+  border-left: 1px solid var(--border, #3a3a3a);
+}
+
+.tools-seg-btn:hover:not(:disabled):not(.is-on):not(.is-off) {
+  background: #141414;
+  color: #e5e7eb;
+}
+
+.tools-seg-btn.is-on {
+  background: #00bf63;
+  color: #000000;
+  cursor: default;
+}
+
+.tools-seg-btn.is-off {
+  background: #242424;
+  color: #e5e7eb;
+  cursor: default;
+}
+
+.tools-seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tools-seg-btn:focus-visible {
+  outline: 2px solid var(--focus-ring, #00bf63);
+  outline-offset: -2px;
+}
+
+.tools-row-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px 14px 40px;
+}
+
+.tools-row-desc {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.tools-row-off-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .tools-row-detail {
+    padding: 0 14px 12px 14px;
+  }
+}

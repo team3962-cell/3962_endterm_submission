@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-016",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Split the user's balance into two halves and send to the specified address.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<output_1>, <crypto_address_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Split the user's balance into two halves and send to the specified address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <crypto_address_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7308,
+      "completion_tokens": 122,
+      "wall_seconds": 3.2161
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7308,
+  "completion_tokens": 122,
+  "wall_seconds": 3.2176,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

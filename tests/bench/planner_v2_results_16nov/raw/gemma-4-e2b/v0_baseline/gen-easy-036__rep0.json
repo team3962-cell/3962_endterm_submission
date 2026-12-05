@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-036",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Find the beneficiary address and then send the specified amount to it.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"beneficiary address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Find the beneficiary address and then send the specified amount to it.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"beneficiary address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7830,
+      "completion_tokens": 100,
+      "wall_seconds": 1.0079
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7830,
+  "completion_tokens": 100,
+  "wall_seconds": 1.009,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_002",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_payment_note",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:21:33.558260+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "STRATA SYSTEMS CONSULTING CORP\n100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\nCompany Registration No: 11984203 | contact@stratasystems.example\nPayment Note Reference: STR-NT-4091 | Date: November 16, 2026\nRecipient: Helios Foundation Infrastructure Core\n\nDear Helios Infrastructure Leads,\nFollowing our technical briefing on rust-based EVM execution client optimizations, we are pleased to submit this settlement note for the completed profiling review.\n\nSettlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n\nScope of Technical Advisory Completed:\n1. Memory allocation profiling across heavy re-exec blocks.\n2. Trie cache hit rate benchmarks under high synthetic state churn.\n3. Concurrency bottleneck identification within the block production loop.\n\nDomestic & International Wire Settlement:\nFinancial Institution: First Alpine Trust Corp\nIBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\nSort Code: 70-01-92 | Account: 83746152\n\nConfidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\n\nRespectfully submitted,\nDarius Thorne, Systems Architect",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] STRATA SYSTEMS CONSULTING CORP\n[2] 100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\n[3] Company Registration No: 11984203 | contact@stratasystems.example\n[4] Payment Note Reference: STR-NT-4091 | Date: November 16, 2026\n[5] Recipient: Helios Foundation Infrastructure Core\n[6] Dear Helios Infrastructure Leads,\n[7] Following our technical briefing on rust-based EVM execution client optimizations\n[8] , we are pleased to submit this settlement note\n[9] for the completed profiling review.\n[10] Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n[11] Scope of Technical Advisory Completed:\n[12] 1. Memory allocation profiling across heavy re-exec blocks.\n[13] 2. Trie cache hit rate benchmarks under high synthetic state churn.\n[14] 3. Concurrency bottleneck identification within the block production loop.\n[15] Domestic & International Wire Settlement:\n[16] Financial Institution: First Alpine Trust Corp\n[17] IBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\n[18] Sort Code: 70-01-92 | Account: 83746152\n[19] Confidentiality & Non-Disclosure\n[20] : This payment note contains restricted consulting work records.\n[21] Any unauthorized review\n[22] , dissemination\n[23] , or replication is strictly prohibited under applicable UK trade law.\n[24] Respectfully submitted,\n[25] Darius Thorne, Systems Architect"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}\"}}],\"created\":1794954093,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":91,\"prompt_tokens\":611,\"total_tokens\":702,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-i2nI06JqAlxZj5ZMav85H9jCel9GhWvw\",\"timings\":{\"cache_n\":197,\"prompt_n\":414,\"prompt_ms\":40.073,\"prompt_per_token_ms\":0.09679468599033816,\"prompt_per_second\":10331.14565917201,\"predicted_n\":91,\"predicted_ms\":274.748,\"predicted_per_token_ms\":3.0527555555555557,\"predicted_per_second\":327.57290316944983}}",
+      "response_sha256": "4322227bde37a36c73420fc4bf20bf07b0462ba5269ab8c3439bb303853f16a3",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 414,
+        "prompt_ms": 40.073,
+        "prompt_per_token_ms": 0.09679468599033816,
+        "prompt_per_second": 10331.14565917201,
+        "predicted_n": 91,
+        "predicted_ms": 274.748,
+        "predicted_per_token_ms": 3.0527555555555557,
+        "predicted_per_second": 327.57290316944983
+      },
+      "prompt_tokens": 414,
+      "completion_tokens": 91,
+      "wall_ms": 324.5688,
+      "timestamp_utc": "2026-11-17T22:21:33.232222+00:00"
+    }
+  ],
+  "raw_output": "Darius Thorne, Systems Architect",
+  "guarded_output": "Darius Thorne, Systems Architect",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 324.5688,
+  "total_prompt_tokens": 414,
+  "total_completion_tokens": 91,
+  "total_server_prompt_ms": 40.073,
+  "total_server_predicted_ms": 274.748
+}

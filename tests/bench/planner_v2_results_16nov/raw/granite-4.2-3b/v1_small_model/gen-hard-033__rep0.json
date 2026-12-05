@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-033",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4795,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4586
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contact information for <name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contact information for <name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4860,
+      "completion_tokens": 22,
+      "wall_seconds": 0.3071
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9655,
+  "completion_tokens": 55,
+  "wall_seconds": 0.7666,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

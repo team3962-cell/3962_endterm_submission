@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-007",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7892,
+      "completion_tokens": 22,
+      "wall_seconds": 0.3705
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The registry returned NONE for the name, meaning the name is not a contact. We need to look up the address from the attached document directly using doc_search.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'recipient address')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The registry returned NONE for the name, meaning the name is not a contact. We need to look up the address from the attached document directly using doc_search.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'recipient address')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7937,
+      "completion_tokens": 80,
+      "wall_seconds": 1.1209
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15829,
+  "completion_tokens": 102,
+  "wall_seconds": 1.4927,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (2 nodes)."
+  }
+}

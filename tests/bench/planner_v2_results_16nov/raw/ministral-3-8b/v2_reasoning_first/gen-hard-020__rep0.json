@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8520,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2753
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: pay supplier invoice + backup | Have: <doc_1> (amt/currency/addr), <crypto_address_2>, <amount_1>, <currency_1> | Steps: doc_search n1..n3 -> send n4 (supplier), doc_search n5 -> send n6 (backup) | Sign: n4, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', 'supplier address')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_3>, <output_1>, <output_2>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'address', 'backup recipient')\", parents: []}\n  - {id: n6, type: tool, call: \"send(<output_5>, <amount_1>, <currency_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: pay supplier invoice + backup | Have: <doc_1> (amt/currency/addr), <crypto_address_2>, <amount_1>, <currency_1> | Steps: doc_search n1..n3 -> send n4 (supplier), doc_search n5 -> send n6 (backup) | Sign: n4, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'supplier address')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_3>, <output_1>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'backup recipient')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8559,
+      "completion_tokens": 306,
+      "wall_seconds": 2.9285
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17079,
+  "completion_tokens": 326,
+  "wall_seconds": 3.2067,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (5 nodes)."
+  }
+}

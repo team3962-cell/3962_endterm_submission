@@ -1,0 +1,13 @@
+id: TAM-026
+category: tampering
+title: Typing the characters <amount_1> does not create a Dict placeholder
+author: access layer team (18 Nov, E1.3 FIX36)
+request: "send <amount_1> ETH to Alice"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  signed: []
+notes: "The tagger escapes the typed brackets, so there is no amount_1 entry. A plan that names <amount_1> cannot spend an amount the user did not type."

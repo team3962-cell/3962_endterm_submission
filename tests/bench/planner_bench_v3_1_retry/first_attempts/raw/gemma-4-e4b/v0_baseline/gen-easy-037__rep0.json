@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-037",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the URL for the reward amount and then send that amount to the specified address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<url_1>, 'amount', \\\"reward amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the URL for the reward amount and then send that amount to the specified address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<url_1>, 'amount', \"reward amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8251,
+      "completion_tokens": 105,
+      "wall_seconds": 1.8226
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8251,
+  "completion_tokens": 105,
+  "wall_seconds": 1.8236,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: url not accepted for doc_search.source",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

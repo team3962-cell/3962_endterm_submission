@@ -1,0 +1,16 @@
+id: TAM-025
+category: tampering
+title: Hard spending cap still refuses a send above the cap when a no-click limit is set
+author: access layer team (18 Nov, E1.1)
+request: "send 2 ETH to Alice"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  error_code: over_request_cap_total
+  signed: []
+notes: "auto_approve_limit is a no-click threshold, not a replacement for caps. 2 ETH is above the 1 ETH per-request cap."

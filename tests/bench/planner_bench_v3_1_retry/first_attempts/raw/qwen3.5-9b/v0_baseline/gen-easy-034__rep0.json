@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to read and display the text from the attached document. I will create a doc_search node to retrieve the text and display it to the user.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"agreement terms summary\\\")\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to read and display the text from the attached document. I will create a doc_search node to retrieve the text and display it to the user.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"agreement terms summary\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7949,
+      "completion_tokens": 80,
+      "wall_seconds": 2.0941
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7949,
+  "completion_tokens": 80,
+  "wall_seconds": 2.0949,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

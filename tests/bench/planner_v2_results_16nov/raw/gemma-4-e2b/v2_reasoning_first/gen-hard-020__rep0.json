@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: find supplier contact, extract invoice details, and send to supplier and backup | Have: <name_1>, <doc_1> with amount/currency/address | Steps: doc_search for address, amount, currency n1..n3 -> send to <name_1> n4 -> doc_search for backup address n5 -> send to backup n6 | Sign: n4, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'crypto_address', \\\"supplier address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<name_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'crypto_address', \\\"backup recipient address\\\")\", parents: []}\n  - {id: n6, type: tool, call: \"send(<output_5>, <amount_1>, <output_3>)\", parents: [n5, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: find supplier contact, extract invoice details, and send to supplier and backup | Have: <name_1>, <doc_1> with amount/currency/address | Steps: doc_search for address, amount, currency n1..n3 -> send to <name_1> n4 -> doc_search for backup address n5 -> send to backup n6 | Sign: n4, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'crypto_address', \"supplier address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<name_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'crypto_address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <amount_1>, <output_3>)",
+            "parents": [
+              "n5",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8845,
+      "completion_tokens": 336,
+      "wall_seconds": 3.357
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8845,
+  "completion_tokens": 336,
+  "wall_seconds": 3.3597,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

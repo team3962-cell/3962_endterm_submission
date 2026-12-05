@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display notes, check balance, branch on two thresholds to send partial amounts, then approve Aave in all cases.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes from document\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_6>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_2>, <output_7>, <currency_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n3, n4]}\n  - {id: n8, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n9, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n10, type: math, call: \"math(<output_8> / 2)\", parents: [n8]}\n  - {id: n11, type: math, call: \"math(<output_8> / 4)\", parents: [n9]}\n  - {id: n12, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n13, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n14, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n15, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n16, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n17, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n18, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n19, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n20, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n21, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n22, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n23, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n24, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n25, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n26, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n27, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n28, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n29, type: math, call: \"math(<output_2> / 4)\", parents: [n2]}\n  - {id: n30, type:",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 33, column 20:\n      - {id: n30, type:\n                       ^",
+      "prompt_tokens": 8012,
+      "completion_tokens": 1024,
+      "wall_seconds": 15.9105
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8012,
+  "completion_tokens": 1024,
+  "wall_seconds": 15.9196,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 33, column 20:\n      - {id: n30, type:\n                       ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

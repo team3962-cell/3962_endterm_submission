@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, check the gas price using websearch. Based on the result, if gas is low ('yes'), resolve the ENS name and perform a swap_and_send. Otherwise ('no'), send the specified amount to the known address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is network gas low\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>, null)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, check the gas price using websearch. Based on the result, if gas is low ('yes'), resolve the ENS name and perform a swap_and_send. Otherwise ('no'), send the specified amount to the known address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is network gas low\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>, null)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8295,
+      "completion_tokens": 283,
+      "wall_seconds": 4.7976
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8295,
+  "completion_tokens": 283,
+  "wall_seconds": 4.8001,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

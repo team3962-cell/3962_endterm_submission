@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"1) Extract amount/currency from doc; 2) Check URL for approval; 3) Branch: if yes, resolve address + send; else get balance, split evenly between name/ENS.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payout amount')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'payout currency')\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'yes_no', 'payout approved')\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', 'destination address')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n7, type: tool, call: \"send(<output_4>, <output_1>, <output_2>)\", parents: [n5, n4]}\n  - {id: n8, type: tool, call: \"get_bal(<currency_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"math(<output_8>/2)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n6]}\n  - {id: n11, type: tool, call: \"lookup\", parents: [n6]}\n  - {id: n12, type: tool, call: \"send(<output_11>, <output_9>, <currency_1>)\", parents: [n10, n11, n9]}\n  - {id: n13, type: tool, call: \"send(<output_10>, <output_9>, <currency_1>)\", parents: [n10, n11, n9]}\n  - {id: n14, type: tool, call: \"lookup\", parents: []}\n  - {id: n15, type: tool, call: \"send(<output_14>, <output_9>, <currency_1>)\", parents: [n10, n14, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "1) Extract amount/currency from doc; 2) Check URL for approval; 3) Branch: if yes, resolve address + send; else get balance, split evenly between name/ENS.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payout amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'payout currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'payout approved')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', 'destination address')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_4>, <output_1>, <output_2>)",
+            "parents": [
+              "n5",
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "math(<output_8>/2)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "lookup",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_11>, <output_9>, <currency_1>)",
+            "parents": [
+              "n10",
+              "n11",
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_10>, <output_9>, <currency_1>)",
+            "parents": [
+              "n10",
+              "n11",
+              "n9"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "lookup",
+            "parents": []
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "send(<output_14>, <output_9>, <currency_1>)",
+            "parents": [
+              "n10",
+              "n14",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3053,
+      "completion_tokens": 579,
+      "wall_seconds": 5.2654
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3053,
+  "completion_tokens": 579,
+  "wall_seconds": 5.271,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

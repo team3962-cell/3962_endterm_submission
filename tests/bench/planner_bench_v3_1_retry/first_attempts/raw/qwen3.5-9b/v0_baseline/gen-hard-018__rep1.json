@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-018",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7986,
+      "completion_tokens": 43,
+      "wall_seconds": 1.1272
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve <name_1>, <name_2>, <name_3> to addresses. Then: 1) send <amount_1> to <name_1>. 2) get balance. 3) compare balance to <number_1>. 4) if >, send <amount_2> to <name_2>; else send <amount_2> to <name_3>. 5) after the conditional send, get remaining balance again.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(<name_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"check_registry(<name_3>)\", parents: []}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_5> > <number_1>)\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> <= <number_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_3>, <amount_2>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"get_bal(<currency_1>)\", parents: [n8, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve <name_1>, <name_2>, <name_3> to addresses. Then: 1) send <amount_1> to <name_1>. 2) get balance. 3) compare balance to <number_1>. 4) if >, send <amount_2> to <name_2>; else send <amount_2> to <name_3>. 5) after the conditional send, get remaining balance again.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(<name_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "check_registry(<name_3>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> > <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> <= <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n8",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8081,
+      "completion_tokens": 444,
+      "wall_seconds": 11.1172
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16067,
+  "completion_tokens": 487,
+  "wall_seconds": 12.2485,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n6 and n7",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

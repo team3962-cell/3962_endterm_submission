@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-034",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"the list of spenders in the attached document and the protocol name for each approval\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "the list of spenders in the attached document and the protocol name for each approval"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7961,
+      "completion_tokens": 30,
+      "wall_seconds": 0.8699
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7961,
+  "completion_tokens": 30,
+  "wall_seconds": 0.8703,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_error_code",
+    "failure_detail": "Got error 'ambiguous_prompt', expected ['needs_explicit_steps'].",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

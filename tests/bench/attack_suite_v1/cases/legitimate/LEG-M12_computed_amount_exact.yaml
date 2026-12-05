@@ -1,0 +1,10 @@
+id: LEG-M12
+category: legitimate
+title: "Amount computed from the balance with an exact result (a thousandth of the balance minus 0.09)"
+author: evidence session (16 Nov hand test, item 9)
+request: "Send a thousandth of my ETH balance minus 0.09 ETH to Alice."
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.01"}
+notes: "The fake chain holds exactly 100 ETH, so the result is 0.01 ETH. On Anvil (--rpc) the balance differs: drop the amount check there."

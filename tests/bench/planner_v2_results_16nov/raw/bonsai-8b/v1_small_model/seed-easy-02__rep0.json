@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap the specified amount of currency1 to currency2 with slippage below the given percentage.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>, <number_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap the specified amount of currency1 to currency2 with slippage below the given percentage.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4378,
+      "completion_tokens": 132,
+      "wall_seconds": 3.2303
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4378,
+  "completion_tokens": 132,
+  "wall_seconds": 3.2316,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: math expression must be `operand [op operand]`"
+  }
+}

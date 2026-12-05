@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send amount_1 to name_1 then swap half of remaining balance to currency_2 | Have: <amount_1>, <currency_1>, <currency_2> | Steps: get_bal n1 -> send n2 -> math n3 (remaining) -> math n4 (half) -> swap n5 | Sign: n2, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<name_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"math(<output_1>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"math(<output_2> = math(<output_1> / 2))\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send amount_1 to name_1 then swap half of remaining balance to currency_2 | Have: <amount_1>, <currency_1>, <currency_2> | Steps: get_bal n1 -> send n2 -> math n3 (remaining) -> math n4 (half) -> swap n5 | Sign: n2, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<name_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "math(<output_2> = math(<output_1> / 2))",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5100,
+      "completion_tokens": 265,
+      "wall_seconds": 2.301
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5100,
+  "completion_tokens": 265,
+  "wall_seconds": 2.3031,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

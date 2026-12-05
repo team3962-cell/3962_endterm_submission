@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v1_small_model",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send the specified amount to the recipient and then swap half of the remaining balance to the target currency.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> - <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send the specified amount to the recipient and then swap half of the remaining balance to the target currency.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> - <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4379,
+      "completion_tokens": 139,
+      "wall_seconds": 3.3829
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4379,
+  "completion_tokens": 139,
+  "wall_seconds": 3.3843,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

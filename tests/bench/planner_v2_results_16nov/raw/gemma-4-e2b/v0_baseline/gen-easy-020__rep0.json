@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-020",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Create three separate send operations to the specified address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Create three separate send operations to the specified address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7807,
+      "completion_tokens": 138,
+      "wall_seconds": 1.5108
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7807,
+  "completion_tokens": 138,
+  "wall_seconds": 1.5124,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (2 nodes)."
+  }
+}

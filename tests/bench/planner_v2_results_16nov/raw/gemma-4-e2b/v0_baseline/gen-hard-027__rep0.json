@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-027",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to check the expiry time of the Permit2 allowance, then ask the user for a decision, and based on the answer, either perform a transferFrom or revoke the allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Time left on the Permit2 allowance: <output_1>. Should I transferFrom <amount_1> <currency_1> from <crypto_address_1> to <crypto_address_2>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"transferfrom(<amount_1>, <crypto_address_1>, <crypto_address_2>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to check the expiry time of the Permit2 allowance, then ask the user for a decision, and based on the answer, either perform a transferFrom or revoke the allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Time left on the Permit2 allowance: <output_1>. Should I transferFrom <amount_1> <currency_1> from <crypto_address_1> to <crypto_address_2>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "transferfrom(<amount_1>, <crypto_address_1>, <crypto_address_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7855,
+      "completion_tokens": 348,
+      "wall_seconds": 3.3795
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7855,
+  "completion_tokens": 348,
+  "wall_seconds": 3.3825,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: amount not accepted for transferfrom.token"
+  }
+}

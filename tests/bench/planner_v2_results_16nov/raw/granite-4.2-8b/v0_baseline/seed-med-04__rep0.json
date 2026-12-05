@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-04",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7884,
+      "completion_tokens": 20,
+      "wall_seconds": 0.597
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check allowance and then transfer from the allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance and then transfer from the allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7935,
+      "completion_tokens": 103,
+      "wall_seconds": 2.9287
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15819,
+  "completion_tokens": 123,
+  "wall_seconds": 3.5271,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

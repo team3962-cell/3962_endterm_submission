@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8527,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5161
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditional rebalancing based on doc authorization | Have: <doc_1>, <currency_1>, <currency_2>, <currency_3>, <number_1> | Steps: doc_search yes/no n1 -> cond yes/no -> get_bal n2 -> swap half n3 -> get_bal n4 -> cond remaining > n5 / <= n6 -> swap half remaining n7 | Sign: n3, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'authorization status')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, 0)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> <= <number_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_5>, 0)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_6>, 0)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional rebalancing based on doc authorization | Have: <doc_1>, <currency_1>, <currency_2>, <currency_3>, <number_1> | Steps: doc_search yes/no n1 -> cond yes/no -> get_bal n2 -> swap half n3 -> get_bal n4 -> cond remaining > n5 / <= n6 -> swap half remaining n7 | Sign: n3, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'authorization status')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> <= <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_5>, 0)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_6>, 0)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8603,
+      "completion_tokens": 389,
+      "wall_seconds": 3.6957
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17130,
+  "completion_tokens": 433,
+  "wall_seconds": 4.2153,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_position",
+    "failure_detail": "[dag.static_checks] literal_position: literal outside math"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-052",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7520,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6002
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7562,
+      "completion_tokens": 17,
+      "wall_seconds": 0.5868
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15082,
+  "completion_tokens": 36,
+  "wall_seconds": 1.1877,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

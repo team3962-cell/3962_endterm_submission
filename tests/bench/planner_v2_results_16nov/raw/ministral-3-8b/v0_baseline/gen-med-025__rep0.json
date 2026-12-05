@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7506,
+      "completion_tokens": 20,
+      "wall_seconds": 0.25
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check allowance from <name_1> to 'me' for <currency_1>, then transfer the full allowed amount via transferFrom if there is an allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_2>, 'me')\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_2>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance from <name_1> to 'me' for <currency_1>, then transfer the full allowed amount via transferFrom if there is an allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_2>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_2>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7545,
+      "completion_tokens": 123,
+      "wall_seconds": 1.1779
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15051,
+  "completion_tokens": 143,
+  "wall_seconds": 1.4293,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (2 nodes)."
+  }
+}

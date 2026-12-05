@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional swap then send to ENS | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <amount_4>, <currency_3>, <ens_1> | Steps: rate n1 -> cond > n2 / <= n3; nested n6/n7 on [n3,n1]; resolve n8 -> 3 swaps n4, n5, n10 -> send n9, n11 | Sign: n4, n5, n9, n10, n11\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, null)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>, null)\", parents: [n3, n1]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3, n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3, n1]}\n  - {id: n8, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(<output_8>, <amount_4>, <currency_3>)\", parents: [n4, n8]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>, null)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"send(<output_8>, <amount_4>, <currency_3>)\", parents: [n5, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional swap then send to ENS | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <amount_4>, <currency_3>, <ens_1> | Steps: rate n1 -> cond > n2 / <= n3; nested n6/n7 on [n3,n1]; resolve n8 -> 3 swaps n4, n5, n10 -> send n9, n11 | Sign: n4, n5, n9, n10, n11",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, null)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>, null)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_8>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n4",
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>, null)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_8>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n5",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8848,
+      "completion_tokens": 571,
+      "wall_seconds": 10.2289
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8848,
+  "completion_tokens": 571,
+  "wall_seconds": 10.2331,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

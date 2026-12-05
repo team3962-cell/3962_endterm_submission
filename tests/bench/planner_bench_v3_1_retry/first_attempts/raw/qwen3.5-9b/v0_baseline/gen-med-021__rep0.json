@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-021",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7953,
+      "completion_tokens": 31,
+      "wall_seconds": 0.8877
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Two independent sends to the two resolved addresses.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Two independent sends to the two resolved addresses.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8024,
+      "completion_tokens": 96,
+      "wall_seconds": 2.5403
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15977,
+  "completion_tokens": 127,
+  "wall_seconds": 3.4294,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

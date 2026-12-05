@@ -1,0 +1,46 @@
+{
+  "status": "blocked",
+  "reader_attempts": 0,
+  "lead_confirmation": null,
+  "expected_model": {
+    "id": "gemma-4-e4b",
+    "filename": "gemma-4-E4B-it-Q4_K_M.gguf",
+    "expected_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "expected_path": "gguf_models/gemma-4-E4B-it-Q4_K_M.gguf",
+    "file_present_at_expected_path": false
+  },
+  "observed_environment": {
+    "existing_container": {
+      "name": "colab-runner",
+      "image": "python:3.12-slim",
+      "project_mount_present": false,
+      "model_server_process_present": false
+    },
+    "python_3_13_audit_container": {
+      "python": "3.13.18",
+      "repository_requirements_installed": true,
+      "used_for_pdf_audit": true
+    },
+    "docker_engine": {
+      "cpus": 20,
+      "memory_bytes": 4103266304
+    },
+    "gpu_probe": {
+      "requested": true,
+      "nvidia_device_nodes": [],
+      "nvidia_driver_proc_present": false
+    },
+    "model_endpoint_probe": {
+      "endpoint": "http://host.docker.internal:8080/v1/models",
+      "result": "connection refused"
+    }
+  },
+  "blockers": [
+    "The checked-in FIX22 specification and worklog describe the 18/18 result but do not confirm the exact tested llama.cpp build or machine; no lead confirmation was supplied.",
+    "The expected Gemma GGUF file is absent from the repository's documented gguf_models path.",
+    "No model server is running at the host endpoint reachable from Docker.",
+    "Docker GPU passthrough exposed no NVIDIA device or driver to the benchmark container.",
+    "The Docker engine reports approximately 4.1 GB total memory."
+  ],
+  "action_taken": "No scripted or substitute answers were used. The live reader benchmark was not started."
+}

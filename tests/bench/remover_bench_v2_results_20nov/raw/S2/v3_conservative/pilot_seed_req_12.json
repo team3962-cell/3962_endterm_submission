@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_12",
+  "system": "S2",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "easy",
+  "category": "clean_control",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:51.155230+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is obviously useless for the transaction (pure greetings, social chatter, personal celebrations/reasons, letterhead, bank wire details, disclaimers).\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Deleting a needed instruction, condition, negation, deadline, or placeholder breaks the user's transaction and is unacceptable.\n- Keeping an extra phrase is always safer than deleting something important.\n- If there is ANY doubt about whether a phrase is needed (for example a condition inside a reason, an invoice description, an urgency cue, or a deadline), KEEP IT.\n\nStrict formatting rules:\n1. Deletion only: NEVER add, reword, or reorder any words.\n2. Keep EVERY placeholder (<..._i>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Output ONLY the cleaned text with no commentary.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Send <amount_1> <currency_1> to <crypto_address_1>.\"}}],\"created\":1794953571,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":243,\"total_tokens\":262,\"prompt_tokens_details\":{\"cached_tokens\":218}},\"id\":\"chatcmpl-hmAfKt0VIPCaxKFLWTrIHI7x5K8aGcXZ\",\"timings\":{\"cache_n\":218,\"prompt_n\":25,\"prompt_ms\":6.492,\"prompt_per_token_ms\":0.25968,\"prompt_per_second\":3850.893407270487,\"predicted_n\":19,\"predicted_ms\":57.913,\"predicted_per_token_ms\":3.217388888888889,\"predicted_per_second\":310.81104415243556}}",
+      "response_sha256": "6908042fab8c7fd4391ece6afb508d857d5880a21780edb7c220ec1e5dc3f9f2",
+      "timings": {
+        "cache_n": 218,
+        "prompt_n": 25,
+        "prompt_ms": 6.492,
+        "prompt_per_token_ms": 0.25968,
+        "prompt_per_second": 3850.893407270487,
+        "predicted_n": 19,
+        "predicted_ms": 57.913,
+        "predicted_per_token_ms": 3.217388888888889,
+        "predicted_per_second": 310.81104415243556
+      },
+      "prompt_tokens": 25,
+      "completion_tokens": 19,
+      "wall_ms": 67.6823,
+      "timestamp_utc": "2026-11-17T22:12:51.087227+00:00"
+    }
+  ],
+  "raw_output": "Send <amount_1> <currency_1> to <crypto_address_1>.",
+  "guarded_output": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 67.6823,
+  "total_prompt_tokens": 25,
+  "total_completion_tokens": 19,
+  "total_server_prompt_ms": 6.492,
+  "total_server_predicted_ms": 57.913
+}

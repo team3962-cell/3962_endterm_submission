@@ -1,0 +1,243 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-005",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check balance of currency, then conditionally send amount1 to address1 if balance > number1 else send amount2 to address2.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_?, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_?, <amount_2>, <currency_1>)\", parents: []}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_?, <amount_2>, <currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"ens_resolve(<crypto_address_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_3>, <output_4>, <currency_1>)\", parents: [n7, n9]}\n  - {id: n11, type: tool, call: \"ens_resolve(<crypto_address_2>)\", parents: []}\n  - {id: n12, type: tool, call: \"send(<output_5>, <output_6>, <currency_1>)\", parents: [n3, n11]}\n  - {id: n13, type: tool, call: \"ens_resolve(<crypto_address_2>)\", parents: []}\n  - {id: n14, type: tool, call: \"send(<output_7>, <output_8>, <currency_1>)\", parents: [n6, n13]}\n  - {id: n15, type: tool, call: \"ens_resolve(<crypto_address_1>)\", parents: []}\n  - {id: n16, type: tool, call: \"send(<output_9>, <output_10>, <currency_1>)\", parents: [n8, n15]}\n  - {id: n17, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n18, type: math, call: \"math(<output_11> / <number_2?>)\", parents: [n12]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_1>, <output_14>, <currency_1>)\", parents: [n4]}\n  - {id: n20, type: tool, call: \"send(<crypto_address_2>, <output_15>, <currency_1>)\", parents: [n5]}\n  - {id: n21, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n22, type: math, call: \"math(<output_17> / <number_2?>)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_1>, <output_16>, <currency_1>)\", parents: [n19]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_2>, <output_17>, <currency_1>)\", parents: [n20]}\n  - {id: n25, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n26, type: tool, call: \"ask_user(question)\", parents: [n2]}\n  - {id: n27, type: tool, call: \"send(<crypto_address_?, <amount_1>, <currency_1>)\", parents: [n4]}\n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Check balance of currency, then conditionally send amount1 to address1 if balance > number1 else send amount2 to address2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_?, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_?, <amount_2>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_?, <amount_2>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <currency_1>)",
+            "parents": [
+              "n7",
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_2>)",
+            "parents": []
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_5>, <output_6>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n11"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_2>)",
+            "parents": []
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<output_7>, <output_8>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n13"
+            ]
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n16",
+            "type": "tool",
+            "call": "send(<output_9>, <output_10>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n15"
+            ]
+          },
+          {
+            "id": "n17",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n18",
+            "type": "math",
+            "call": "math(<output_11> / <number_2?>)",
+            "parents": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n19",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_14>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n20",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_15>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n21",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n22",
+            "type": "math",
+            "call": "math(<output_17> / <number_2?>)",
+            "parents": [
+              "n21"
+            ]
+          },
+          {
+            "id": "n23",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_16>, <currency_1>)",
+            "parents": [
+              "n19"
+            ]
+          },
+          {
+            "id": "n24",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_17>, <currency_1>)",
+            "parents": [
+              "n20"
+            ]
+          },
+          {
+            "id": "n25",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n26",
+            "type": "tool",
+            "call": "ask_user(question)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n27",
+            "type": "tool",
+            "call": "send(<crypto_address_?, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8077,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.0381
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8077,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.047,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:math_operator",
+    "failure_detail": "[dag.static_checks] math_operator: math node needs + - * / or no operator",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

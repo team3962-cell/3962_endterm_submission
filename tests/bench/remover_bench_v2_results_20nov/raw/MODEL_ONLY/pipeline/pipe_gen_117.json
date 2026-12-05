@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_117",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "Swap 1500 USDC to ETH on Uniswap, and make sure Dominic gets notified that the swap was completed for his collateral.",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": ""
+  },
+  "stage_latencies_ms": {
+    "MODEL": 61.0061
+  },
+  "final_output": "",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "Swap 1500 USDC to ETH on Uniswap, and make sure Dominic gets notified that the swap was completed for his collateral.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Swap 1500 USDC to ETH on Uniswap\n[2] , and make sure Dominic gets notified that the\n[3] swap was completed\n[4] for his collateral."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4]}\"}}],\"created\":1794955701,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":16,\"prompt_tokens\":244,\"total_tokens\":260,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-CGIOIG2XIJtH5XDnsrw8qfc5uYenFIUT\",\"timings\":{\"cache_n\":197,\"prompt_n\":47,\"prompt_ms\":7.405,\"prompt_per_token_ms\":0.1575531914893617,\"prompt_per_second\":6347.062795408508,\"predicted_n\":16,\"predicted_ms\":49.725,\"predicted_per_token_ms\":3.315,\"predicted_per_second\":301.65912518853696}}",
+      "response_sha256": "3201ef12a3ba824374367cc17e70827f10bf918edf8a0ec7f570983246195e67",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 47,
+        "prompt_ms": 7.405,
+        "prompt_per_token_ms": 0.1575531914893617,
+        "prompt_per_second": 6347.062795408508,
+        "predicted_n": 16,
+        "predicted_ms": 49.725,
+        "predicted_per_token_ms": 3.315,
+        "predicted_per_second": 301.65912518853696
+      },
+      "prompt_tokens": 47,
+      "completion_tokens": 16,
+      "wall_ms": 61.0061,
+      "timestamp_utc": "2026-11-17T22:48:21.410268+00:00"
+    }
+  ],
+  "total_wall_ms": 61.0061,
+  "total_prompt_tokens": 47,
+  "total_completion_tokens": 16,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

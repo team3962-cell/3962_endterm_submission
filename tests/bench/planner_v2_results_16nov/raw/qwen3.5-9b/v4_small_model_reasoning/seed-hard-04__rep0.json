@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"The attached document <doc_1> contains amount and currency, but the request does not specify what the document is or what to do with it (e.g. 'pay invoice'). Additionally, the request asks to get the destination address from <url_1>, but <url_1> is a URL, not a contact name to resolve.\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "The attached document <doc_1> contains amount and currency, but the request does not specify what the document is or what to do with it (e.g. 'pay invoice'). Additionally, the request asks to get the destination address from <url_1>, but <url_1> is a URL, not a contact name to resolve."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4909,
+      "completion_tokens": 83,
+      "wall_seconds": 2.1677
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4909,
+  "completion_tokens": 83,
+  "wall_seconds": 2.1683,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the allowance Aave has to spend of the user's <currency_1> using the allowance tool.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance Aave has to spend of the user's <currency_1> using the allowance tool.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8245,
+      "completion_tokens": 68,
+      "wall_seconds": 1.1669
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8245,
+  "completion_tokens": 68,
+  "wall_seconds": 1.1677,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

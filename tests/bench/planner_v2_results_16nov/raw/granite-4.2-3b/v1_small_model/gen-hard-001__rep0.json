@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-001",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract document details via doc_search, then evaluate balance conditions and perform the conditional transfers as specified.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'recipient address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'amount to send')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'currency code')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'ens', 'ens name')\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'balance_threshold', 'balance threshold value')\", parents: []}\n  - {id: n6, type: tool, call: \"doc_search(<doc_1>, 'other_balance_threshold', 'other balance threshold value')\", parents: []}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n8, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n9, n2, n3]}\n  - {id: n11, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n7]}\n  - {id: n12, type: tool, call: \"doc_search(<doc_1>, 'ens_2', 'ens name for second case')\", parents: []}\n  - {id: n13, type: tool, call: \"doc_search(<doc_1>, 'amount_2', 'amount for second case')\", parents: []}\n  - {id: n14, type: tool, call: \"doc_search(<doc_1>, 'currency_2', 'currency code for second case')\", parents: []}\n  - {id: n15, type: tool, call: \"doc_search(<doc_1>, 'balance_threshold_2', 'balance threshold value for second case')\", parents: []}\n  - {id: n16, type: tool, call: \"ens_resolve(<ens_2>)\", parents: [n11, n12]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n15, n16, n13, n3]}\n  - {id: n18, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n7]}\n  - {id: n19, type: tool, call: \"doc_search(<doc_1>, 'amount_3', 'amount for third case')\", parents: []}\n  - {id: n20, type: tool, call: \"doc_search(<doc_1>, 'currency_3', 'currency code for third case')\", parents: []}\n  - {id: n21, type: tool, call: \"doc_search(<doc_1>, 'ens_3', 'ens name for third case')\", parents: []}\n  - {id: n22, type: tool, call: \"doc_search(<doc_1>, 'balance_threshold_3', 'balance threshold value for third case')\", parents: []}\n  - {id: n23, type: tool, call: \"ens_resolve(<ens_3>)\", parents: [n18]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n22, n19, n3]}\n  - {id: n25, type: tool, call: \"doc_search(<doc_1>, 'address_2', 'recipient address for second currency')\", parents: []}\n  - {id: n26, type: tool, call: \"doc_search(<doc",
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"doc_search(<doc\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 49:\n     ... pe: tool, call: \"doc_search(<doc\n                                         ^",
+      "prompt_tokens": 4888,
+      "completion_tokens": 1024,
+      "wall_seconds": 13.1495
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4888,
+  "completion_tokens": 1024,
+  "wall_seconds": 13.1579,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"doc_search(<doc\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 49:\n     ... pe: tool, call: \"doc_search(<doc\n                                         ^"
+  }
+}

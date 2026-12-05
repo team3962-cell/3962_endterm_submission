@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-018",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7916,
+      "completion_tokens": 46,
+      "wall_seconds": 0.4674
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send amount1, get balance, decide and send amount2 to either address2 or address3.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_3>, <amount_2>, <currency_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send amount1, get balance, decide and send amount2 to either address2 or address3.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8019,
+      "completion_tokens": 253,
+      "wall_seconds": 2.3203
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15935,
+  "completion_tokens": 299,
+  "wall_seconds": 2.7905,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

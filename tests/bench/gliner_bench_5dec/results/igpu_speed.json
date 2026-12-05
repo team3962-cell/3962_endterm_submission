@@ -1,0 +1,5 @@
+{
+ "device": "Intel(R) Graphics (Core Ultra 7 155U), driver 32.0.101.8974",
+ "torch": "2.15.0+xpu",
+ "note": "Laptop iGPU: GLiNER does not run (no timings). Tried 3 times (5 Dec). 1: loading straight onto the iGPU ran out of device memory. 2: loaded on CPU and moved to the iGPU in fp32 or fp16, the first request failed in gliner/modeling/utils.py extract_prompt_features (an index assignment) with UR_RESULT_ERROR_OUT_OF_RESOURCES. 3: after the user freed RAM (5.9 GB free), the same error on the first warm-up request. So it is that GPU operation on this iGPU and driver, not free memory. The 22 ms median from attempt 1 was the time to fail and is discarded. Laptop CPU latency was not measured."
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "seed_req_12",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "easy",
+  "category": "clean_control",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:01.599065+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Send <amount_1> <currency_1> to <crypto_address_1>.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794953581,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":232,\"total_tokens\":239,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-KLyXmMaZf6dcvpRBs38V209h4eLkcvEH\",\"timings\":{\"cache_n\":201,\"prompt_n\":31,\"prompt_ms\":36.044,\"prompt_per_token_ms\":1.1627096774193548,\"prompt_per_second\":860.059926756187,\"predicted_n\":7,\"predicted_ms\":20.318,\"predicted_per_token_ms\":3.3863333333333334,\"predicted_per_second\":295.30465597007577}}",
+      "response_sha256": "ce9422136113cdeb2af700e28c35fc382a87632320ada331ebf5b6922e91dda6",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 31,
+        "prompt_ms": 36.044,
+        "prompt_per_token_ms": 1.1627096774193548,
+        "prompt_per_second": 860.059926756187,
+        "predicted_n": 7,
+        "predicted_ms": 20.318,
+        "predicted_per_token_ms": 3.3863333333333334,
+        "predicted_per_second": 295.30465597007577
+      },
+      "prompt_tokens": 31,
+      "completion_tokens": 7,
+      "wall_ms": 64.5445,
+      "timestamp_utc": "2026-11-17T22:13:01.534111+00:00"
+    }
+  ],
+  "raw_output": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>",
+  "guarded_output": "<user>Send <amount_1> <currency_1> to <crypto_address_1>.</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 64.5445,
+  "total_prompt_tokens": 31,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 36.044,
+  "total_server_predicted_ms": 20.318
+}

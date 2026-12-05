@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-024",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract doc fields, check exchange rate, branch on rate, optionally search bonus address, send accordingly.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"payee address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"websearch(<url_1>, 'address', \\\"bonus address for <currency_1> to <currency_2>\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_2>, <output_3>, <output_4>)\", parents: [n7, n1, n2]}\n  - {id: n9, type: tool, call: \"send(<output_5>, <output_3>, <output_4>)\", parents: [n3, n1, n2]}\n  - {id: n10, type: tool, call: \"send(<output_5>, <output_3>, <output_4>)\", parents: [n6, n3, n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract doc fields, check exchange rate, branch on rate, optionally search bonus address, send accordingly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"payee address\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"bonus address for <currency_1> to <currency_2>\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_2>, <output_3>, <output_4>)",
+            "parents": [
+              "n7",
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_5>, <output_3>, <output_4>)",
+            "parents": [
+              "n3",
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_5>, <output_3>, <output_4>)",
+            "parents": [
+              "n6",
+              "n3",
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4849,
+      "completion_tokens": 433,
+      "wall_seconds": 3.761
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4849,
+  "completion_tokens": 433,
+  "wall_seconds": 3.7648,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

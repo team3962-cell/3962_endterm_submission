@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-008",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send a specific amount of a currency to an address found on a website. I need to fetch the address from the URL first.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send a specific amount of a currency to an address found on a website. I need to fetch the address from the URL first.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7811,
+      "completion_tokens": 110,
+      "wall_seconds": 1.778
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7811,
+  "completion_tokens": 110,
+  "wall_seconds": 1.7792,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

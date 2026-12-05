@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Plan to first send the initial amount to the ENS name, then check the remaining balance and send it to the specified crypto address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Plan to first send the initial amount to the ENS name, then check the remaining balance and send it to the specified crypto address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_2>, <output_3>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7819,
+      "completion_tokens": 144,
+      "wall_seconds": 1.5696
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7819,
+  "completion_tokens": 144,
+  "wall_seconds": 1.5714,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

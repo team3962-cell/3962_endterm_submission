@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4595,
+      "completion_tokens": 55,
+      "wall_seconds": 1.4792
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_2> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which <name_3> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which <name_4> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_2> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which <name_3> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which <name_4> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4699,
+      "completion_tokens": 99,
+      "wall_seconds": 2.662
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"No registry data provided for <name_2>, <name_3>, or <name_4>.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "No registry data provided for <name_2>, <name_3>, or <name_4>."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4813,
+      "completion_tokens": 35,
+      "wall_seconds": 1.0325
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14107,
+  "completion_tokens": 189,
+  "wall_seconds": 5.1756,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

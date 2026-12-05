@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the attachment for the amount and currency values, then execute the swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"token amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"source currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"swap(<output_2>, <output_3>, <output_1>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the attachment for the amount and currency values, then execute the swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"token amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"source currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<output_2>, <output_3>, <output_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7534,
+      "completion_tokens": 176,
+      "wall_seconds": 4.5438
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7534,
+  "completion_tokens": 176,
+  "wall_seconds": 4.5459,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) did not match reference (2 nodes)."
+  }
+}

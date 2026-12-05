@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract policy summary and staking authorization from doc_1, then branch to either permit staking amount from websearch or revoke allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"policy summary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"is staking authorized\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'amount', \\\"required staking amount\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, 'uniswap', <output_3>)\", parents: [n4, n3]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract policy summary and staking authorization from doc_1, then branch to either permit staking amount from websearch or revoke allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"policy summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"is staking authorized\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"required staking amount\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <output_3>)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5191,
+      "completion_tokens": 287,
+      "wall_seconds": 10.0734
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5191,
+  "completion_tokens": 287,
+  "wall_seconds": 10.0762,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

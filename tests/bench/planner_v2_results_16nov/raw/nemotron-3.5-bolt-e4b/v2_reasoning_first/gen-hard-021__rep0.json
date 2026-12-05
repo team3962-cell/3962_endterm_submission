@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-021",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send payment then conditional swap | Have: <url_1>, <doc_1>, <doc_2>, <currency_1>, <currency_2>, <number_1> | Steps: doc_search n1, n2, n3 -> send n4 -> get_bal n5 -> cond > n6 / <= n7 -> math n8 -> swap n9 | Sign: n4, n9\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_2>, 'amount', \\\"payment amount\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_3>, <output_2>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_5> > <number_1>)\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> <= <number_1>)\", parents: [n5]}\n  - {id: n8, type: math, call: \"math(<output_5> / 2)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_8>)\", parents: [n7, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send payment then conditional swap | Have: <url_1>, <doc_1>, <doc_2>, <currency_1>, <currency_2>, <number_1> | Steps: doc_search n1, n2, n3 -> send n4 -> get_bal n5 -> cond > n6 / <= n7 -> math n8 -> swap n9 | Sign: n4, n9",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_2>, 'amount', \"payment amount\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_3>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> > <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> <= <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_5> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_8>)",
+            "parents": [
+              "n7",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8868,
+      "completion_tokens": 428,
+      "wall_seconds": 7.6833
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8868,
+  "completion_tokens": 428,
+  "wall_seconds": 7.6868,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_5> is not from a parent"
+  }
+}

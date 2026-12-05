@@ -1,0 +1,175 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-011",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send <amount_1> <currency_1> to <crypto_address_1>, then send the remaining balance to <ens_1>. I need to first resolve the contacts for <crypto_address_1> and <ens_1> to get their wallet addresses. Then I can calculate the remaining balance and perform the two sends. The plan requires looking up these two names first.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(crypto_address_1)\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(ens_1)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n5]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n8]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n9]}\n  - {id: n12, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n10]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n11]}\n  - {id: n14, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n12]}\n  - {id: n15, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n13]}\n  - {id: n16, type: tool, call: \"send(<ens_1>, <math_output>, <currency_1>)\", parents: [n14]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <math_output>, <currency_1>)\", parents: [n15]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send <amount_1> <currency_1> to <crypto_address_1>, then send the remaining balance to <ens_1>. I need to first resolve the contacts for <crypto_address_1> and <ens_1> to get their wallet addresses. Then I can calculate the remaining balance and perform the two sends. The plan requires looking up these two names first.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(crypto_address_1)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(ens_1)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n13"
+            ]
+          },
+          {
+            "id": "n16",
+            "type": "tool",
+            "call": "send(<ens_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n14"
+            ]
+          },
+          {
+            "id": "n17",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <math_output>, <currency_1>)",
+            "parents": [
+              "n15"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8051,
+      "completion_tokens": 722,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 9.7927
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8051,
+  "completion_tokens": 722,
+  "wall_seconds": 9.7989,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'crypto_add'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

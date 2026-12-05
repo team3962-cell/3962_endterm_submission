@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional send/swap then permit | Have: <currency_1>, <number_1..2>, <amount_1..3>, <amount_2>, <currency_2>, <crypto_address_1>, <name_1> | Steps: get_bal n1 -> cond > n2 / <= n3 -> send n4; nested cond > n6 / <= n7 -> swap_and_send n8; permit n9, n10 | Sign: n9, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<name_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3, n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3, n1]}\n  - {id: n8, type: tool, call: \"swap_and_send(<amount_2>, <currency_1>, <currency_2>, <crypto_address_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n4, n8]}\n  - {id: n10, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional send/swap then permit | Have: <currency_1>, <number_1..2>, <amount_1..3>, <amount_2>, <currency_2>, <crypto_address_1>, <name_1> | Steps: get_bal n1 -> cond > n2 / <= n3 -> send n4; nested cond > n6 / <= n7 -> swap_and_send n8; permit n9, n10 | Sign: n9, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<name_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<amount_2>, <currency_1>, <currency_2>, <crypto_address_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'aave', <amount_3>)",
+            "parents": [
+              "n4",
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'aave', <amount_3>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8857,
+      "completion_tokens": 464,
+      "wall_seconds": 4.5275
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8857,
+  "completion_tokens": 464,
+  "wall_seconds": 4.5309,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: ask user to confirm send | Have: <amount_1>, <currency_1>, <ens_1> | Steps: ask_user n1 -> cond yes n2 / no n3 -> send n4 | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"ask_user(\\\"Send <amount_1> <currency_1> to <ens_1>?\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<output_0>, <amount_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: ask user to confirm send | Have: <amount_1>, <currency_1>, <ens_1> | Steps: ask_user n1 -> cond yes n2 / no n3 -> send n4 | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ask_user(\"Send <amount_1> <currency_1> to <ens_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_0>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8469,
+      "completion_tokens": 208,
+      "wall_seconds": 2.0111
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8469,
+  "completion_tokens": 208,
+  "wall_seconds": 2.0129,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_0> is not from a parent"
+  }
+}

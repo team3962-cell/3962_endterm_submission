@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request is to read and display the agreement terms summary from the attached document. I will use doc_search to retrieve the summary from the document.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'summary', 'agreement terms')\", parents: []}\n  - {id: n2, type: tool, call: \"display(<output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request is to read and display the agreement terms summary from the attached document. I will use doc_search to retrieve the summary from the document.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'summary', 'agreement terms')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "display(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7880,
+      "completion_tokens": 107,
+      "wall_seconds": 1.568
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7880,
+  "completion_tokens": 107,
+  "wall_seconds": 1.5691,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_tool",
+    "failure_detail": "[dag.static_checks] unknown_tool: no tool 'display'"
+  }
+}

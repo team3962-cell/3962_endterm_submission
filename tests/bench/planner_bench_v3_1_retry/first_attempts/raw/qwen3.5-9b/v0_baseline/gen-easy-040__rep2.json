@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-040",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request contains all required values (amount, currency, address) and no contact lookup is needed. Create a single sign_permit2_permit node.\"\nnodes:\n  - {id: n1, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request contains all required values (amount, currency, address) and no contact lookup is needed. Create a single sign_permit2_permit node.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7942,
+      "completion_tokens": 85,
+      "wall_seconds": 2.1602
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7942,
+  "completion_tokens": 85,
+  "wall_seconds": 2.161,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

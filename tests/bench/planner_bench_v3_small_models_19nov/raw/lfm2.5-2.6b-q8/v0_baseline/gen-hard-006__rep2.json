@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check document1.pdf for authorization, then perform a series of swaps based on the balance. First I need to read the document to see what it contains. The document is attached as doc_1 and contains a yes_no value. I'll search for it to get the actual content.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'rebalancing authorized')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_2>, <number_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'aave', <amount_2>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check document1.pdf for authorization, then perform a series of swaps based on the balance. First I need to read the document to see what it contains. The document is attached as doc_1 and contains a yes_no value. I'll search for it to get the actual content.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'rebalancing authorized')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_2>, <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8102,
+      "completion_tokens": 331,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.5551
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8102,
+  "completion_tokens": 331,
+  "wall_seconds": 4.5579,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <amount_1> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

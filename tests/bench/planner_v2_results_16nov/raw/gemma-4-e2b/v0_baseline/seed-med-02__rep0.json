@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-02",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to look up the address for <name_1>, then check the exchange rate, and finally ask the user for confirmation before performing the swap and send.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\\\")\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>, null)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to look up the address for <name_1>, then check the exchange rate, and finally ask the user for confirmation before performing the swap and send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>, null)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7858,
+      "completion_tokens": 254,
+      "wall_seconds": 2.4381
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7858,
+  "completion_tokens": 254,
+  "wall_seconds": 2.4402,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

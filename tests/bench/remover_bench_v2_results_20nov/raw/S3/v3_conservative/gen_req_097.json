@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_097",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "negation",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:01.988449+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Do not disburse <amount_1> <currency_1> to <ens_1> if my reserve falls below <number_1>, because I need that cushion for unexpected bills.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Do not disburse <amount_1> <currency_1> to <ens_1>\n[KEEP] if my reserve falls below <number_1>\n[1] , because I need that cushion\n[2] for unexpected bills.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794954061,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":264,\"total_tokens\":271,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-jhvYIdMh9fG8ely5Fp0NFT4s1OF3KIxb\",\"timings\":{\"cache_n\":203,\"prompt_n\":61,\"prompt_ms\":29.854,\"prompt_per_token_ms\":0.48940983606557376,\"prompt_per_second\":2043.2772827761776,\"predicted_n\":7,\"predicted_ms\":20.463,\"predicted_per_token_ms\":3.4105000000000003,\"predicted_per_second\":293.2121389825539}}",
+      "response_sha256": "db579915cc58b04e688a6c25b707391086172a77d83c51d66376b8b416abc4c3",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 61,
+        "prompt_ms": 29.854,
+        "prompt_per_token_ms": 0.48940983606557376,
+        "prompt_per_second": 2043.2772827761776,
+        "predicted_n": 7,
+        "predicted_ms": 20.463,
+        "predicted_per_token_ms": 3.4105000000000003,
+        "predicted_per_second": 293.2121389825539
+      },
+      "prompt_tokens": 61,
+      "completion_tokens": 7,
+      "wall_ms": 53.9478,
+      "timestamp_utc": "2026-11-17T22:21:01.933866+00:00"
+    }
+  ],
+  "raw_output": "<user>Do not disburse <amount_1> <currency_1> to <ens_1> if my reserve falls below <number_1>, because I need that cushion</user>",
+  "guarded_output": "<user>Do not disburse <amount_1> <currency_1> to <ens_1> if my reserve falls below <number_1>, because I need that cushion</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 53.9478,
+  "total_prompt_tokens": 61,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 29.854,
+  "total_server_predicted_ms": 20.463
+}

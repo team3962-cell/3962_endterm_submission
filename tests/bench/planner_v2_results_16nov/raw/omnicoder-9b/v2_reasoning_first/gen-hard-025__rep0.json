@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-025",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check expiry, conditionally approve+permit or check+approve, then resolve ENS and send in all cases | Have: <currency_1>, <amount_1>, <amount_2>, <crypto_address_1>, <number_1>, <ens_1> | Steps: expiry n1 -> cond <=0 n2 / >0 n3; branch1: approve n4 + sign n5; branch2: get_permit2_allowance n6 -> cond < n7 / >= n8; branch2b: approve n9; send n10 on all leaves | Sign: n5, n9\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: [n3]}\n  - {id: n7, type: cond, call: \"math(<output_6> < <number_1>)\", parents: [n6, n3]}\n  - {id: n8, type: cond, call: \"math(<output_6> >= <number_1>)\", parents: [n6, n3]}\n  - {id: n9, type: tool, call: \"approve_permit2(<currency_1>, <amount_2>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<ens_1>, <amount_3>, <currency_1>)\", parents: [n5, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check expiry, conditionally approve+permit or check+approve, then resolve ENS and send in all cases | Have: <currency_1>, <amount_1>, <amount_2>, <crypto_address_1>, <number_1>, <ens_1> | Steps: expiry n1 -> cond <=0 n2 / >0 n3; branch1: approve n4 + sign n5; branch2: get_permit2_allowance n6 -> cond < n7 / >= n8; branch2b: approve n9; send n10 on all leaves | Sign: n5, n9",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_6> < <number_1>)",
+            "parents": [
+              "n6",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_6> >= <number_1>)",
+            "parents": [
+              "n6",
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_2>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8559,
+      "completion_tokens": 530,
+      "wall_seconds": 13.4769
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8559,
+  "completion_tokens": 530,
+  "wall_seconds": 13.4812,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for send.to"
+  }
+}

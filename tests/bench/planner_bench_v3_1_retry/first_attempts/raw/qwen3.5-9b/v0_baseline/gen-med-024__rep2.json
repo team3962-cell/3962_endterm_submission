@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-024",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7961,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5419
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Get the exchange rate, then swap the amount and send it to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the exchange rate, then swap the amount and send it to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8008,
+      "completion_tokens": 140,
+      "wall_seconds": 3.6321
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15969,
+  "completion_tokens": 159,
+  "wall_seconds": 4.1756,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) does not behave like the reference (2 nodes): actions differ (missing ['swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>)'], extra ['swap(<currency_1>, <currency_2>, <amount_1>)', 'send(<crypto_address_1>, <amount_1>, <currency_2>)'])",
+    "acceptable": false
+  }
+}

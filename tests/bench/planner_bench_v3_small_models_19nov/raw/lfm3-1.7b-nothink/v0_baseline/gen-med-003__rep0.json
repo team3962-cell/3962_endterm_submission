@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS name <ens_1> to address, get balance of <currency_1>, compute remaining after sending amount_1, then send amount_1 to resolved address and remaining to crypto_address_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2> - <amount_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_3>, <currency_1>)\", parents: [n1, n4]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n2, n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n7, type: math, call: \"math(<output_4> > 0)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n6, n7]}\n  - {id: n9, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n5]}\n  - {id: n10, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n8]}\n  - {id: n11, type: math, call: \"math(<output_2> - <amount_1>)\", parents: []}\n  - {id: n12, type: tool, call: \"send(<output_1>, <output_3>, <currency_1>)\", parents: [n6, n11]}\n  - {id: n13, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n8]}\n  - {id: n14, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n10]}\n  - {id: n15, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n11]}\n  - {id: n16, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n12]}\n  - {id: n17, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n13]}\n  - {id: n18, type: tool, call: \"send(<output_2>, <output_5>, ...)}  # placeholder? need to restructure properly. Let's simplify using earlier nodes correctly described in example patterns and avoid duplication. I'll rebuild DAG cleanly following rules D6/D7 etc., but this is getting tangled; better to construct minimal correct DAG for user request: \", parents: [n1, n2, n3]}\n  - {id: n19, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n5]}\n  - {id: n20, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n6, n11]}\n  - {id: n21, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n8]}\n  - {id: n22, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n10]}\n  - {id: n23, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n12]}\n  - {id: n24, type: tool, call: \"send(<output_2>, <c",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 27, column 33:\n      - {id: n24, type: tool, call: \"send(<output_2>, <c\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 27, column 53:\n     ... tool, call: \"send(<output_2>, <c\n                                         ^",
+      "prompt_tokens": 8052,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.5543
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8052,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.5623,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 27, column 33:\n      - {id: n24, type: tool, call: \"send(<output_2>, <c\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 27, column 53:\n     ... tool, call: \"send(<output_2>, <c\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

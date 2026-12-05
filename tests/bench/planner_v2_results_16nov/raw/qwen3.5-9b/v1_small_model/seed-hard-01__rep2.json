@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4595,
+      "completion_tokens": 67,
+      "wall_seconds": 1.7766
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_2> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which <name_3> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which <name_4> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which <name_5> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_2> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which <name_3> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which <name_4> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which <name_5> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4718,
+      "completion_tokens": 129,
+      "wall_seconds": 3.4046
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"No contact information provided for <name_2>, <name_3>, <name_4>, or <name_5>.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "No contact information provided for <name_2>, <name_3>, <name_4>, or <name_5>."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4862,
+      "completion_tokens": 40,
+      "wall_seconds": 1.1783
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14175,
+  "completion_tokens": 236,
+  "wall_seconds": 6.3618,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

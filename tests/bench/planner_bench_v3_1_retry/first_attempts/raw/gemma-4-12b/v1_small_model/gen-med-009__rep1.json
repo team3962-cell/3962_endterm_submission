@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Execute two sequential swaps; calculate the remaining balance after the first swap to determine the amount for the second.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_4>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Execute two sequential swaps; calculate the remaining balance after the first swap to determine the amount for the second.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3> / 2)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5149,
+      "completion_tokens": 200,
+      "wall_seconds": 6.9814
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5149,
+  "completion_tokens": 200,
+  "wall_seconds": 6.9837,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

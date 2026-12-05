@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-03",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform three actions: pay an invoice from an attached document, check a Permit2 allowance, and revoke a standard allowance. I need to extract the invoice details using doc_search and then perform the requested tool calls.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"payee address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total due\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: []}\n  - {id: n6, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform three actions: pay an invoice from an attached document, check a Permit2 allowance, and revoke a standard allowance. I need to extract the invoice details using doc_search and then perform the requested tool calls.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"payee address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total due\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8292,
+      "completion_tokens": 285,
+      "wall_seconds": 10.4634
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8292,
+  "completion_tokens": 285,
+  "wall_seconds": 10.4659,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-011",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request involves checking a threshold from a web search and comparing it with the user's balance. The DAG includes a web search for the threshold, a balance check, and conditional actions based on the comparison.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'threshold')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> > <output_2>)\", parents: [n1, n2]}\n  - {id: n4, type: cond, call: \"math(<output_1> <= <output_2>)\", parents: [n1, n2]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request involves checking a threshold from a web search and comparing it with the user's balance. The DAG includes a web search for the threshold, a balance check, and conditional actions based on the comparison.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'threshold')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> <= <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7361,
+      "completion_tokens": 258,
+      "wall_seconds": 6.8045
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7361,
+  "completion_tokens": 258,
+  "wall_seconds": 6.807,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

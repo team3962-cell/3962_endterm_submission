@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8257,
+      "completion_tokens": 20,
+      "wall_seconds": 0.374
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check the allowance of <currency_1> that <crypto_address_2> has allowed 'me' to spend, and if it exists, transfer all of it to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, '<crypto_address_2>', 'me')\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, '<crypto_address_2>', 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance of <currency_1> that <crypto_address_2> has allowed 'me' to spend, and if it exists, transfer all of it to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, '<crypto_address_2>', 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, '<crypto_address_2>', 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8306,
+      "completion_tokens": 136,
+      "wall_seconds": 2.3633
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16563,
+  "completion_tokens": 156,
+  "wall_seconds": 2.7387,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:string_placeholder",
+    "failure_detail": "[dag.static_checks] string_placeholder: placeholders inside strings only in websearch source or ask_user question",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-028",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to resolve <name_1> to address, get currency addresses for <currency_1>,<currency_2>, then swap and send amount <amount_1> from <name_1>'s balance to <currency_2>? Actually 'swap_and_send(from=currency, to_address=crypto_address, ...)' but parameters: swap(from,to,amount,slippage?) vs swap_and_send. The user says \"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_2>)\", parents: []}\n  - {id: n4, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"check_registry(<name_1>)\", parents: [n1]}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address>?) ... } Hmm need to map correctly. The user's request: \", parents: []}\n  - {id: n7, type: tool, call: \"send(...)\", parents: [n6]}\n  - {id: n8, type: math, call: \"math(<output_?> / ... )\", parents: [n3]}\n  - {id: n9, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(...)\", parents: [n8]}\n  - {id: n11, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address>)\", parents: [n9]}\n  - {id: n12, type: tool, call: \"send(...)\", parents: [n10]}\n  - {id: n13, type: tool, call: \"get_bal(<currency_2>)\", parents: []}\n  - {id: n14, type: math, call: \"math(<output_?> / ... )\", parents: [n13]}\n  - {id: n15, type: tool, call: \"send(...)\", parents: [n14]}\n  - {id: n16, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address>)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"send(...)\", parents: [n16]}\n  - {id: n18, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n19, type: tool, call: \"ask_user(...)\", parents: [n17]}\n  - {id: n20, type: tool, call: \"send(...)\", parents: [n18, n19]}\n  - {id: n21, type: math, call: \"math(<output_?> / ... )\", parents: [n20]}\n  - {id: n22, type: tool, call: \"swap_and_send(...)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"send(...)\", parents: [n22]}\n  - {id: n24, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n25, type: math, call: \"math(<output_?> / ... )\", parents: [n24]}\n  - {id: n26, type: tool, call: \"send(...)\", parents: [n25]}\n  - {id: n27, type: tool, call: \"swap_and_send(...)\", parents: [n26]}\n  - {id: n28, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n24]}\n  - {id: n29, type: math, call: \"math(<output_?>",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 32, column 33:\n      - {id: n29, type: math, call: \"math(<output_?>\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 32, column 49:\n     ... pe: math, call: \"math(<output_?>\n                                         ^",
+      "prompt_tokens": 8044,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 19.1503
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8044,
+  "completion_tokens": 1024,
+  "wall_seconds": 19.1595,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 32, column 33:\n      - {id: n29, type: math, call: \"math(<output_?>\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 32, column 49:\n     ... pe: math, call: \"math(<output_?>\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

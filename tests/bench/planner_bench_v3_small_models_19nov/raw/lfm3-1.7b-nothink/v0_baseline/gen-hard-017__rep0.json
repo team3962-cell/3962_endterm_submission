@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-017",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display notes from attached doc_1; then branch based on balance of <currency_1>: if > <number_1> send <amount_1> to <name_1>, else send <amount_2> to <name_2>. After sending, approve <amount_3> <currency_1> for Uniswap (protocol name 'uniswap'). Need lookups for <name_1>, <name_2> and possibly currency? The user mentions <currency_1>, <number_1>, <amount_1>, <name_1>, <amount_2>, <currency_1>, <name_2>, <amount_3>. Also need to know the token for\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"check_registry(<name_2>)\", parents: []}\n  - {id: n5, type: tool, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"send(?, ?, ?)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(?, ?, ?)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: []}\n  - {id: n10, type: cond, call: \"math(<output_5> > ?)\", parents: [n2, n5]}\n  - {id: n11, type: cond, call: \"math(<output_5> <= ?)\", parents: [n2, n6]}\n  - {id: n12, type: tool, call: \"send(?, ?, ?)\", parents: [n10]}\n  - {id: n13, type: tool, call: \"send(?, ?, ?)\", parents: [n11]}\n  - {id: n14, type: cond, call: \"math(<output_5> > <amount_3?)\", parents: [n2, n10]}\n  - {id: n15, type: cond, call: \"math(<output_5> <= <amount_3?)\", parents: [n2, n11]}\n  - {id: n16, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n14]}\n  - {id: n17, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n15]}\n  - {id: n18, type: tool, call: \"send(?, ?, ?)\", parents: [n12]}\n  - {id: n19, type: tool, call: \"send(?, ?, ?)\", parents: [n13]}\n  - {id: n20, type: cond, call: \"math(<output_5> > <number_1?>)\", parents: [n2, n3]}\n  - {id: n21, type: cond, call: \"math(<output_5> <= <number_1?)\", parents: [n2, n4]}\n  - {id: n22, type: tool, call: \"send(?, ?, ?)\", parents: [n20]}\n  - {id: n23, type: tool, call: \"send(?, ?, ?)\", parents: [n21]}\n  - {id: n24, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n22]}\n  - {id: n25, type: tool, call: \"send(?, ?, ?)\", parents: [n23]}\n  - {id: n26, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow sequence\n  in \"<unicode string>\", line 29, column 90:\n     ... niswap', <amount_3>)\", parents: [n\n                                         ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 29, column 92:\n     ... swap', <amount_3>)\", parents: [n\n                                         ^",
+      "prompt_tokens": 8114,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.314
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8114,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.3226,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow sequence\n  in \"<unicode string>\", line 29, column 90:\n     ... niswap', <amount_3>)\", parents: [n\n                                         ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 29, column 92:\n     ... swap', <amount_3>)\", parents: [n\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

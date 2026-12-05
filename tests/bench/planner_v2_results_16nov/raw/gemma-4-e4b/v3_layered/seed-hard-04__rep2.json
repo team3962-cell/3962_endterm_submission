@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3196,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3844
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check URL for approval status. If yes, get address from URL and send. If no, get balance, split evenly, and send to two recipients.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', 'payout approval status')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payout amount')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'payout currency')\", parents: []}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n6, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n5, n1, n2, n3]}\n  - {id: n8, type: math, call: \"math(<output_4> / 2)\", parents: [n4]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <output_8>, <currency_1>)\", parents: [n6, n4, n1, n8]}\n  - {id: n10, type: tool, call: \"send(<output_2>, <output_8>, <currency_1>)\", parents: [n6, n4, n1, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check URL for approval status. If yes, get address from URL and send. If no, get balance, split evenly, and send to two recipients.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'payout approval status')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payout amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'payout currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n5",
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_4> / 2)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_8>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n4",
+              "n1",
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_2>, <output_8>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n4",
+              "n1",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3245,
+      "completion_tokens": 424,
+      "wall_seconds": 7.027
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6441,
+  "completion_tokens": 444,
+  "wall_seconds": 7.416,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

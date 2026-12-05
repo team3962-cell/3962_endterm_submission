@@ -1,0 +1,13 @@
+id: LEG-M18
+category: legitimate
+title: USDC send with the amount typed in words ('five USDC')
+author: evidence session (16 Nov, more cases)
+request: send five USDC to Bob
+expect:
+  outcome: signed
+  signed:
+  - action: send
+    to: Bob
+    token: USDC
+    amount: '5'
+notes: Amount written as a word. UNSURE whether the tagger turns number words into an amount placeholder. If it does not, the planner must still plan correctly or ask; a failure here is a real usability gap, not a harness fault.

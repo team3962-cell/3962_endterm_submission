@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check doc_1 for staking authorization, then either permit staking or revoke allowance. I need to first read the document to understand its contents. The document is attached as doc_1 and contains text, yes/no, and presumably information about staking authorization. I'll start by searching for the document to get its details.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'staking', 'yes_no')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'Uniswap', 'yes_no')\", parents: []}\n  - {id: n3, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n4, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}\n  - {id: n7, type: tool, call: \"check_registry('Uniswap')\", parents: []}\n  - {id: n8, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"websearch('<url_1>', 'staking', 'yes_no')\", parents: []}\n  - {id: n10, type: tool, call: \"websearch('<url_1>', 'Uniswap', 'yes_no')\", parents: []}\n  - {id: n11, type: tool, call: \"math(<output_1> < <number_1>)\", parents: [n7]}\n  - {id: n12, type: tool, call: \"math(<output_1> >= <number_1>)\", parents: [n7]}\n  - {id: n13, type: tool, call: \"ask_user('Is staking authorized?', 'yes_no')\", parents: [n8]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n13]}\n  - {id: n15, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n12]}\n  - {id: n16, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: [n11]}\n  - {id: n17, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: [n12]}\n  - {id: n18, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n16]}\n  - {id: n19, type: tool, call: \"permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n13]}\n  - {id: n20, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n15]}\n  - {id: n21, type: tool, call: \"check_registry('Uniswap')\", parents: []}\n  - {id: n22, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n23, type: tool, call: \"websearch('<url_1>', 'amount', 'yes_no')\", parents: []}\n  - {id: n24, type: tool, call: \"websearch('<url_1>', 'yes_no', 'text')\", parents: []}\n  - {id: n25, type: tool, call: \"websearch('<url_1>', 'no', 'text')\", parents: []}\n  - {id: n26, type: tool, call: \"websearch('<url_1>', 'staking', 'text')\", parents: []}\n  - {id: n27",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 30, column 5:\n      - {id: n27\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 30, column 13:\n      - {id: n27\n                ^",
+      "prompt_tokens": 8095,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 13.8901
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8095,
+  "completion_tokens": 1024,
+  "wall_seconds": 13.8986,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 30, column 5:\n      - {id: n27\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 30, column 13:\n      - {id: n27\n                ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

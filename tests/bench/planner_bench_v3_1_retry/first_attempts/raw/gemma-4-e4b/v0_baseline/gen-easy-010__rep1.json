@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-010",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap the specified amount of currency 1 for currency 2 with the given slippage.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap the specified amount of currency 1 for currency 2 with the given slippage.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8253,
+      "completion_tokens": 71,
+      "wall_seconds": 1.2182
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8253,
+  "completion_tokens": 71,
+  "wall_seconds": 1.2189,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

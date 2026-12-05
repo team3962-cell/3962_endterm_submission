@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3022,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2027
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry time for Uniswap, ask user for permit approval, branch on response, and revoke if declined.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 0)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"ask_user('Should I sign a Permit2 permit of <amount_1> <currency_1> for Uniswap?')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n5]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry time for Uniswap, ask user for permit approval, branch on response, and revoke if declined.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user('Should I sign a Permit2 permit of <amount_1> <currency_1> for Uniswap?')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3061,
+      "completion_tokens": 351,
+      "wall_seconds": 3.0874
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6083,
+  "completion_tokens": 371,
+  "wall_seconds": 3.2934,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

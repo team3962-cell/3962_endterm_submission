@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Ask user if they want to send the amount to the ENS, then send if yes.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(question='Do you want to send <amount_1> <currency_1> to <ens_1>?')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Ask user if they want to send the amount to the ENS, then send if yes.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(question='Do you want to send <amount_1> <currency_1> to <ens_1>?')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4781,
+      "completion_tokens": 150,
+      "wall_seconds": 1.3121
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4781,
+  "completion_tokens": 150,
+  "wall_seconds": 1.3134,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at \"question='\""
+  }
+}

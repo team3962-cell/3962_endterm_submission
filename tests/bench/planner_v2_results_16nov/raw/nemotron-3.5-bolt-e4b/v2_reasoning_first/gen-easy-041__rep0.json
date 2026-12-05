@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check Aave Permit2 allowance | Have: <currency_1>, 'me', 'aave' | Steps: allowance n1 | Sign: none\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Aave Permit2 allowance | Have: <currency_1>, 'me', 'aave' | Steps: allowance n1 | Sign: none",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8784,
+      "completion_tokens": 84,
+      "wall_seconds": 1.5459
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8784,
+  "completion_tokens": 84,
+  "wall_seconds": 1.5466,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

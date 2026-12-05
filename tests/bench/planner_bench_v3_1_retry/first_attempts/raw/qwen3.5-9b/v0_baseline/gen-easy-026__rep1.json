@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-026",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry for Uniswap with display 'no', compare to 0, and conditionally approve Permit2.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry for Uniswap with display 'no', compare to 0, and conditionally approve Permit2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7951,
+      "completion_tokens": 179,
+      "wall_seconds": 4.4657
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7951,
+  "completion_tokens": 179,
+  "wall_seconds": 4.4674,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) does not behave like the reference (4 nodes): actions differ (missing ['approve_permit2(<currency_1>, <amount_1>)'], extra ['approve_permit2(<currency_1>, <amount_1>)'])",
+    "acceptable": true
+  }
+}

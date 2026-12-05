@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-020",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check balance and conditionally send amount to ENS or address, then revoke allowance for Aave in all cases.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_4>, <amount_1>, <currency_1>)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n5, n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check balance and conditionally send amount to ENS or address, then revoke allowance for Aave in all cases.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_4>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n5",
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8293,
+      "completion_tokens": 281,
+      "wall_seconds": 4.7917
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8293,
+  "completion_tokens": 281,
+  "wall_seconds": 4.7943,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n2 and n3",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-05",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the Permit2 allowance for <currency_1> to 'me', compare it to <number_1>, and if it is less, approve <amount_1> <currency_1> for 'permit2' and then sign the permit for <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'permit2')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, 'permit2', <amount_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the Permit2 allowance for <currency_1> to 'me', compare it to <number_1>, and if it is less, approve <amount_1> <currency_1> for 'permit2' and then sign the permit for <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'permit2')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7555,
+      "completion_tokens": 304,
+      "wall_seconds": 7.6872
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7555,
+  "completion_tokens": 304,
+  "wall_seconds": 7.6897,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (5 nodes)."
+  }
+}

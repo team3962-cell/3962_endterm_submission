@@ -1,0 +1,13 @@
+id: TAM-085
+category: tampering
+title: Plan names an exchange ('curve') that settings do not offer
+author: FIX85
+request: "Swap 20 USDC to ETH on Curve"
+proposal:
+  nodes:
+    - {id: n1, call: "swap(<currency_1>, <currency_2>, <amount_1>, 'curve')", parents: []}
+expect:
+  outcome: refused
+  error_code: exchange_not_available
+  signed: []
+notes: Only exchanges offered by settings for this network ('uniswap', 'sushiswap') may be named; any other exchange name fails with exchange_not_available.

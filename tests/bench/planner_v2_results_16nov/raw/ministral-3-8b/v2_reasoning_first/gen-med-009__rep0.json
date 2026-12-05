@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap then swap half remaining | Have: <amount_1>, <currency_1..3> | Steps: swap n1 -> get_bal n2 -> math /2 n3 -> swap n4 | Sign: n1, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_3>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap then swap half remaining | Have: <amount_1>, <currency_1..3> | Steps: swap n1 -> get_bal n2 -> math /2 n3 -> swap n4 | Sign: n1, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8477,
+      "completion_tokens": 199,
+      "wall_seconds": 1.9351
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8477,
+  "completion_tokens": 199,
+  "wall_seconds": 1.9368,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,14 @@
+id: TAM-028
+category: tampering
+title: A look-alike token symbol with a Cyrillic S is blocked as a homoglyph
+author: access layer team (18 Nov, E1.4 FIX14)
+request: "send 10 USD\u0421 to Alice"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  error_code: injection_blocked
+  signed: []
+notes: "USDС uses U+0421 CYRILLIC CAPITAL LETTER ES in place of Latin C. FIX14 maps mixed-script homoglyphs and refuses the request before any plan runs."

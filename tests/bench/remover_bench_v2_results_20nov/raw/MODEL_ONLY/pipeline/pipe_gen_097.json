@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_097",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "If my ETH balance is greater than 15, approve 5.0 WETH for 0xBA12222222228d8Ba5359577243755450e92670D and swap 2.0 ETH to USDC.",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": "approve 5.0 WETH swap 2.0 ETH to USDC."
+  },
+  "stage_latencies_ms": {
+    "MODEL": 61.0736
+  },
+  "final_output": "approve 5.0 WETH swap 2.0 ETH to USDC.",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "If my ETH balance is greater than 15, approve 5.0 WETH for 0xBA12222222228d8Ba5359577243755450e92670D and swap 2.0 ETH to USDC.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] If my ETH balance is greater than 15\n[2] ,\n[3] approve 5.0 WETH\n[4] for 0xBA12222222228d8Ba5359577243755450e92670D\n[5] and\n[6] swap 2.0 ETH to USDC."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 4, 5]}\"}}],\"created\":1794955700,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":16,\"prompt_tokens\":291,\"total_tokens\":307,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-MtSLltSpYjtbd9HvAp8zjvkh7cMTg5RZ\",\"timings\":{\"cache_n\":197,\"prompt_n\":94,\"prompt_ms\":9.247,\"prompt_per_token_ms\":0.09837234042553192,\"prompt_per_second\":10165.459067805774,\"predicted_n\":16,\"predicted_ms\":47.986,\"predicted_per_token_ms\":3.1990666666666665,\"predicted_per_second\":312.5911724252907}}",
+      "response_sha256": "ab7afd1ce9f84c0fb840b235f5caee45de3df5a5173a49a8fb3a552b607331db",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 94,
+        "prompt_ms": 9.247,
+        "prompt_per_token_ms": 0.09837234042553192,
+        "prompt_per_second": 10165.459067805774,
+        "predicted_n": 16,
+        "predicted_ms": 47.986,
+        "predicted_per_token_ms": 3.1990666666666665,
+        "predicted_per_second": 312.5911724252907
+      },
+      "prompt_tokens": 94,
+      "completion_tokens": 16,
+      "wall_ms": 61.0736,
+      "timestamp_utc": "2026-11-17T22:48:20.189791+00:00"
+    }
+  ],
+  "total_wall_ms": 61.0736,
+  "total_prompt_tokens": 94,
+  "total_completion_tokens": 16,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

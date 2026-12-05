@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-024",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract amount, currency, and recipient address from doc1; get exchange rate for currency1->currency2; if rate > number1 then search url1 for bonus address and send extracted amount/currency to that address else send to doc recipient address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'crypto_address', \\\"address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n6, type: tool, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"math(<output_4> <= <number_1>)\", parents: [n4]}\n  - {id: n8, type: tool, call: \"send(<output_3>, <output_5>, <currency_1>)\", parents: [n6, n8]}\n  - {id: n9, type: tool, call: \"send(<output_2>, <output_5>, <currency_2>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"ens_resolve(<url_1>)\", parents: []}\n  - {id: n11, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n2]}\n  - {id: n12, type: cond, call: \"math(<output_5> == 'no')\", parents: [n7]}\n  - {id: n13, type: tool, call: \"send(<output_3>, <output_5>, <currency_1>)\", parents: [n8, n12]}\n  - {id: n14, type: tool, call: \"send(<output_2>, <output_5>, <currency_2>)\", parents: [n9, n11]}\n  - {id: n15, type: tool, call: \"ens_resolve(<url_1>)\", parents: [n10]}\n  - {id: n16, type: math, call: \"math(<output_3>, <output_4>)\", parents: []}\n  - {id: n17, type: tool, call: \"send(<output_2>, <output_6>?)\", parents: [n14]}\n  - {id: n18, type: math, call: \"math(<output_3>, <output_16>)\", parents: []}\n  - {id: n19, type: tool, call: \"send(<output_2>, <output_17>?)\", parents: [n18, n14]}\n  - {id: n20, type: tool, call: \"get_bal(<currency_1>)\", parents: [n20]}\n  - {id: n21, type: tool, call: \"math(<output_3>, <output_5> / 2)?)\", parents: [n13]}\n  - {id: n22, type: tool, call: \"send(<output_4>, <output_23>?)\", parents: []}\n  - {id: n23, type: tool, call: \"get_exchange_Rate(<currency_2>, <currency_1>)\", parents: [n22]}\n  - {id: n24, type: tool, call: \"math(<output_23> * 100)?\", parents: []}\n  - {id: n25, type: cond, call: \"{...}\", parents: [n24]}\n  - {id: n26, type: tool, call: \"send(<output_2>, <output_25>?)\", parents: [n25]}\n  - {id: n27, type: tool, call: \"get_bal(<currency_1>)\", parents: [n20]}\n  - {id: n28, type:",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 31, column 20:\n      - {id: n28, type:\n                       ^",
+      "prompt_tokens": 8112,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.4228
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8112,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.4376,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 31, column 20:\n      - {id: n28, type:\n                       ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

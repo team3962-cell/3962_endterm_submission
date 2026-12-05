@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8516,
+      "completion_tokens": 56,
+      "wall_seconds": 0.7287
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"recipient address for the swap_and_send action (no names resolved to addresses)\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "recipient address for the swap_and_send action (no names resolved to addresses)"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8612,
+      "completion_tokens": 30,
+      "wall_seconds": 0.3378
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17128,
+  "completion_tokens": 86,
+  "wall_seconds": 1.0674,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

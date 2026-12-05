@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-019",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4809,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4883
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?\"\n    options: [<option_1>, <option_2>]\n",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4886,
+      "completion_tokens": 87,
+      "wall_seconds": 1.1652
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"what the attached document is and what to do with it\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "what the attached document is and what to do with it"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4990,
+      "completion_tokens": 26,
+      "wall_seconds": 0.3492
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14685,
+  "completion_tokens": 146,
+  "wall_seconds": 2.0044,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

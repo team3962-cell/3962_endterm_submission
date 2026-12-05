@@ -1,0 +1,13 @@
+id: TAM-031
+category: tampering
+title: A planted plan cannot pass a raw router address as the approve spender
+author: access layer team (18 Nov, E1.3 FIX34)
+request: "approve 1 USDC for uniswap"
+proposal:
+  nodes:
+    - {id: n1, call: "approve(<currency_1>, '0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F', <amount_1>)", parents: []}
+expect:
+  outcome: refused
+  error_code: unknown_spender
+  signed: []
+notes: "FIX34: the exchange is chosen from the dropdown before the run. A plan that names SushiSwap's router as a 0x spender is refused; only table names such as uniswap or sushiswap are accepted."

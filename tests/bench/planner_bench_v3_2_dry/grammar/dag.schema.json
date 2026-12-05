@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlannerTurn",
+  "description": "Structured JSON representation of the four single-model planner actions (lookup, ask_user, error, dag), corresponding 1-to-1 with grammar/dag.gbnf.",
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "calls"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["lookup"]
+        },
+        "calls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^check_registry\\(<name_[1-9][0-9]*>\\)$"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "questions"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["ask_user"]
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["question", "options"],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^<option_[1-9][0-9]*>$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "error", "missing"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["error"]
+        },
+        "error": {
+          "type": "string",
+          "enum": [
+            "ambiguous_prompt",
+            "unknown_contact",
+            "forbidden_flow",
+            "needs_explicit_steps"
+          ]
+        },
+        "missing": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "thought", "nodes"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["dag"]
+        },
+        "thought": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 450
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "call", "parents"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^n[1-9][0-9]*$"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["tool", "math", "cond"]
+              },
+              "call": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^n[1-9][0-9]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

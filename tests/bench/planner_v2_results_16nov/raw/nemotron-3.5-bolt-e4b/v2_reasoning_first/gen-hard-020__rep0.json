@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send to supplier and backup recipient | Have: <doc_1> with amount/currency/address, <name_1> | Steps: lookup n1 -> doc_search n2, n3, n4 -> send supplier n5, send backup n6 | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient address\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n6, type: tool, call: \"send(<output_4>, <amount_1>, <output_3>)\", parents: [n4, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send to supplier and backup recipient | Have: <doc_1> with amount/currency/address, <name_1> | Steps: lookup n1 -> doc_search n2, n3, n4 -> send supplier n5, send backup n6 | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_4>, <amount_1>, <output_3>)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8845,
+      "completion_tokens": 301,
+      "wall_seconds": 5.4081
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8845,
+  "completion_tokens": 301,
+  "wall_seconds": 5.4107,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

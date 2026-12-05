@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request involves extracting donation cap from an attached document and sending it to a charity address if a charity drive is active. If not, send a fixed amount to an ENS.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"donation cap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'charity drive status')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'active')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'donation address')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n3, n4]}\n  - {id: n6, type: tool, call: \"send(<amount_1>, <currency_1>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request involves extracting donation cap from an attached document and sending it to a charity address if a charity drive is active. If not, send a fixed amount to an ENS.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"donation cap\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'charity drive status')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'active')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'donation address')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7371,
+      "completion_tokens": 260,
+      "wall_seconds": 6.8862
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7371,
+  "completion_tokens": 260,
+  "wall_seconds": 6.8887,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

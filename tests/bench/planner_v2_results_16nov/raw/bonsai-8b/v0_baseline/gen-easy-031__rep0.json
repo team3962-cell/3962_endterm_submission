@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Transfer from a contact to the user's wallet.\"\nnodes:\n  - {id: n1, type: tool, call: \"transferfrom(<currency_1>, <name_1>, 'me', <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Transfer from a contact to the user's wallet.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <name_1>, 'me', <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7312,
+      "completion_tokens": 60,
+      "wall_seconds": 1.5998
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7312,
+  "completion_tokens": 60,
+  "wall_seconds": 1.6005,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

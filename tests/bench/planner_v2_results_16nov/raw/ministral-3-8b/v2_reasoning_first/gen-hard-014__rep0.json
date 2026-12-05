@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8524,
+      "completion_tokens": 32,
+      "wall_seconds": 0.4065
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: check doc signoff \u2192 check Permit2 expiry \u2192 approve/permit if expired/else permit | Have: <doc_1>, <currency_1>, <amount_1>, 'aave', 'uniswap' | Steps: doc_search n1 \u2192 cond yes/no \u2192 expiry('no') n2 \u2192 cond <=0 n3 / >0 n4 \u2192 approve_permit2 n5 / permit n6 | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'compliance signoff')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> <= 0)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check doc signoff \u2192 check Permit2 expiry \u2192 approve/permit if expired/else permit | Have: <doc_1>, <currency_1>, <amount_1>, 'aave', 'uniswap' | Steps: doc_search n1 \u2192 cond yes/no \u2192 expiry('no') n2 \u2192 cond <=0 n3 / >0 n4 \u2192 approve_permit2 n5 / permit n6 | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'compliance signoff')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> <= 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8580,
+      "completion_tokens": 332,
+      "wall_seconds": 3.1644
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17104,
+  "completion_tokens": 364,
+  "wall_seconds": 3.5739,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Document attached contains an amount; need to extract the token (currency) and target currency. Use doc_search on doc_1 for 'amount' and 'currency', then perform swap from <currency_1> to <currency_2> with that amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'to', \\\"target currency\\\")\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Document attached contains an amount; need to extract the token (currency) and target currency. Use doc_search on doc_1 for 'amount' and 'currency', then perform swap from <currency_1> to <currency_2> with that amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'to', \"target currency\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8059,
+      "completion_tokens": 168,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.9598
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8059,
+  "completion_tokens": 168,
+  "wall_seconds": 2.9612,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_doc_search_type",
+    "failure_detail": "[dag.static_checks] bad_doc_search_type: doc_search type must be one of ['address', 'amount', 'currency', 'text', 'yes_no'], got 'to'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

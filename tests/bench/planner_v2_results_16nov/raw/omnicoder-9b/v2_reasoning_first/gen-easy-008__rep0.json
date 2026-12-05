@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-008",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send to donation address from web | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch addr n1 & amt n2 -> send n3 | Sign: n3\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send to donation address from web | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch addr n1 & amt n2 -> send n3 | Sign: n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8469,
+      "completion_tokens": 163,
+      "wall_seconds": 4.2263
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8469,
+  "completion_tokens": 163,
+  "wall_seconds": 4.2278,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (2 nodes)."
+  }
+}

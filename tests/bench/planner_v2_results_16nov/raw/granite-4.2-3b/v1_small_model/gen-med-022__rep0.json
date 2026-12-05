@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-022",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4786,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4291
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Use <name_2> as <crypto_address_2>?\"\n    options: [<option_1>, <option_2>]\n",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Use <name_2> as <crypto_address_2>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4869,
+      "completion_tokens": 75,
+      "wall_seconds": 1.0079
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Send both amounts to resolved addresses in parallel.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send both amounts to resolved addresses in parallel.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4987,
+      "completion_tokens": 98,
+      "wall_seconds": 1.264
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14642,
+  "completion_tokens": 206,
+  "wall_seconds": 2.7033,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Ask user for confirmation before sending funds to an ENS address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Send <amount_1> <currency_1> to <ens_1>?\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Ask user for confirmation before sending funds to an ENS address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Send <amount_1> <currency_1> to <ens_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7502,
+      "completion_tokens": 166,
+      "wall_seconds": 1.5955
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7502,
+  "completion_tokens": 166,
+  "wall_seconds": 1.5972,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

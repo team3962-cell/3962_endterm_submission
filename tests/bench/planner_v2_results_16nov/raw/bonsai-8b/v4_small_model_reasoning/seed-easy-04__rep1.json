@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send <amount_1> <currency_1> to <name_1> | Have: <amount_1>, <currency_1>, <name_1> | Steps: send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send <amount_1> <currency_1> to <name_1> | Have: <amount_1>, <currency_1>, <name_1> | Steps: send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4676,
+      "completion_tokens": 96,
+      "wall_seconds": 2.3559
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4676,
+  "completion_tokens": 96,
+  "wall_seconds": 2.3567,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

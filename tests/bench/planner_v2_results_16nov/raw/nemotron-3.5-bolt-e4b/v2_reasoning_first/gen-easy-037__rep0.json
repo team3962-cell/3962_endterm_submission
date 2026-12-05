@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-037",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send reward amount from URL | Have: <url_1>, <currency_1>, <crypto_address_1> | Steps: websearch amount n1 -> send n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send reward amount from URL | Have: <url_1>, <currency_1>, <crypto_address_1> | Steps: websearch amount n1 -> send n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8790,
+      "completion_tokens": 127,
+      "wall_seconds": 2.3158
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8790,
+  "completion_tokens": 127,
+  "wall_seconds": 2.3168,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

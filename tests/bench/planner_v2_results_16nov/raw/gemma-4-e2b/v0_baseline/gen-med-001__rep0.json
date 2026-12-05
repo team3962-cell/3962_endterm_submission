@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-001",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check the exchange rate, perform a swap, and then send the resulting tokens to an ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, null)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>, null)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check the exchange rate, perform a swap, and then send the resulting tokens to an ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, null)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>, null)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7827,
+      "completion_tokens": 160,
+      "wall_seconds": 1.5668
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7827,
+  "completion_tokens": 160,
+  "wall_seconds": 1.5683,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

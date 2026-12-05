@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-012",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap the full balance of <currency_1> to <currency_2> using math to handle the whole balance and applying the specified slippage.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <number_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap the full balance of <currency_1> to <currency_2> using math to handle the whole balance and applying the specified slippage.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4678,
+      "completion_tokens": 143,
+      "wall_seconds": 2.1084
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4678,
+  "completion_tokens": 143,
+  "wall_seconds": 2.1098,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

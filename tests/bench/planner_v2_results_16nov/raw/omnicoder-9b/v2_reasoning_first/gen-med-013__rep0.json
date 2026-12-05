@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-013",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send then swap 1/3 of remaining and approve 2/3 for Uniswap | Have: <crypto_address_1>, <amount_1>, <currency_1>, <currency_2>, 'uniswap' | Steps: send n1 -> get_bal n2 -> math /3 n3 -> math *2/3 n4 -> swap n5 -> approve n6 | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2> / 3)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(<output_2> * 2 / 3)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'uniswap', <output_4>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send then swap 1/3 of remaining and approve 2/3 for Uniswap | Have: <crypto_address_1>, <amount_1>, <currency_1>, <currency_2>, 'uniswap' | Steps: send n1 -> get_bal n2 -> math /3 n3 -> math *2/3 n4 -> swap n5 -> approve n6 | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 3)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_2> * 2 / 3)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8492,
+      "completion_tokens": 314,
+      "wall_seconds": 8.0344
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8492,
+  "completion_tokens": 314,
+  "wall_seconds": 8.0369,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: math expression must be `operand [op operand]`"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "seed_doc_01__q2",
+  "doc_id": "seed_doc_01",
+  "query_index": 2,
+  "query": "the invoice number",
+  "system": "Q5",
+  "variant": "v1_plain",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:37:02.950581+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NORTHSTAR CREATIVE STUDIO LLC\n418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\n\nDear Meridian Labs Team,\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\n\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,\nElena Rostova, Managing Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\n\nReturn JSON of the form {\"keep\": [1, 3]} listing ONLY the segment numbers that could help answer the Query, plus any directly adjacent context segments needed to interpret them (such as payees, conditions, negations, or headers).\nReturn {\"keep\": []} if no segment in this chunk is relevant to the Query.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the invoice number\n\n[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] 418 Pine Street, Suite 600, Seattle, WA 98101\n[3] Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\n[4] Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n[5] Dear Meridian Labs Team,\n[6] Thank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n[7] Payee: Northstar Creative Studio LLC\n[8] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n[9] Itemized Summary (Reference Only):\n[10] - Brand typography exploration & color palette deck: $1,500.00 USD\n[11] - Marketing hero illustrations (4 variants): $1,750.00 USD\n[12] Traditional Bank Wire Instructions (Do not use if paying on-chain):\n[13] Bank Name: Pacific Crest Commercial Bank\n[14] IBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\n[15] Confidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\n[16] Warm regards,\n[17] Elena Rostova, Managing Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [4, 10, 11, 12, 13, 14, 15, 16]}\"}}],\"created\":1794958622,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":35,\"prompt_tokens\":532,\"total_tokens\":567,\"prompt_tokens_details\":{\"cached_tokens\":125}},\"id\":\"chatcmpl-uVqXzvUrebNA4HBY0S1oSuceNW4JvoQB\",\"timings\":{\"cache_n\":125,\"prompt_n\":407,\"prompt_ms\":30.712,\"prompt_per_token_ms\":0.07545945945945946,\"prompt_per_second\":13252.148997134671,\"predicted_n\":35,\"predicted_ms\":191.541,\"predicted_per_token_ms\":5.633558823529412,\"predicted_per_second\":177.50768764911953}}",
+      "response_sha256": "e598bd8270e827a6f379ce96ec4705d0683bfa3c1e3dc168ee00e7b2ff18e816",
+      "timings": {
+        "cache_n": 125,
+        "prompt_n": 407,
+        "prompt_ms": 30.712,
+        "prompt_per_token_ms": 0.07545945945945946,
+        "prompt_per_second": 13252.148997134671,
+        "predicted_n": 35,
+        "predicted_ms": 191.541,
+        "predicted_per_token_ms": 5.633558823529412,
+        "predicted_per_second": 177.50768764911953
+      },
+      "prompt_tokens": 407,
+      "completion_tokens": 35,
+      "wall_ms": 234.1576,
+      "timestamp_utc": "2026-11-17T23:37:02.714660+00:00"
+    }
+  ],
+  "raw_output": "Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,",
+  "guarded_output": "Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 234.1576,
+  "total_prompt_tokens": 407,
+  "total_completion_tokens": 35,
+  "total_server_prompt_ms": 30.712,
+  "total_server_predicted_ms": 191.541
+}

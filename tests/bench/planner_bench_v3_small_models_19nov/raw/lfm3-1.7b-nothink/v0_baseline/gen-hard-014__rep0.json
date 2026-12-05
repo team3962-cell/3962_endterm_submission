@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Plan: check doc1 for compliance signoff (yes/no). If 'yes', then check Permit2 expiry for <currency_1> to Aave; if expired, approve amount? else permit Uniswap. If doc says no or ambiguous, do nothing. Need to extract yes_no from doc1 via doc_search and also need permit info: get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no'/'yes')? Actually steps: after compliance yes, we need to check Permit2 allowance for <currency_1> to Aave expiry. We\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'compliance signoff', \\\"compliance\\\")}? Wait description: doc_search(source, type, description). Need to find fields in document: likely 'compliance signoff' is a field. The attached contains 1 yes_no. So we need to search for 'yes_no'? The user says \", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Plan: check doc1 for compliance signoff (yes/no). If 'yes', then check Permit2 expiry for <currency_1> to Aave; if expired, approve amount? else permit Uniswap. If doc says no or ambiguous, do nothing. Need to extract yes_no from doc1 via doc_search and also need permit info: get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no'/'yes')? Actually steps: after compliance yes, we need to check Permit2 allowance for <currency_1> to Aave expiry. We",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'compliance signoff', \"compliance\")}? Wait description: doc_search(source, type, description). Need to find fields in document: likely 'compliance signoff' is a field. The attached contains 1 yes_no. So we need to search for 'yes_no'? The user says ",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8099,
+      "completion_tokens": 242,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.5417
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8099,
+  "completion_tokens": 242,
+  "wall_seconds": 4.5429,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

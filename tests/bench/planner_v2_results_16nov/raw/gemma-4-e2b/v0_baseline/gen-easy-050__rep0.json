@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-050",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send some amount of currency to a specific address, but the amount and the currency are not specified.\"\nnodes:\n  - {id: n1, type: tool, call: \"ask_user(\\\"What amount of <currency_1> should I send to <crypto_address_1>?\\\")\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send some amount of currency to a specific address, but the amount and the currency are not specified.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ask_user(\"What amount of <currency_1> should I send to <crypto_address_1>?\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7800,
+      "completion_tokens": 81,
+      "wall_seconds": 0.8069
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7800,
+  "completion_tokens": 81,
+  "wall_seconds": 0.8077,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "missed_refusal",
+    "failure_detail": "Returned a valid DAG when refusal 'ambiguous_prompt' was expected."
+  }
+}

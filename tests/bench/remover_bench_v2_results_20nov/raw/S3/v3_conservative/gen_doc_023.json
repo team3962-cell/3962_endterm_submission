@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_023",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_advisory_statement",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:21:48.586530+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "HELIOS TOKENOMICS & GOVERNANCE ADVISORY INC.\n250 West 55th Street, 28th Floor, New York, NY 10019\nProtocol Incentive Architecture & Tokenomics Advisory Invoice\nInvoice Code: HTG-INV-5510\nBilling Period: October 1, 2026 - November 30, 2026\nClient Counterparty: Hyperion Bridge & Liquidity Network\n\n1. Project Background & Consultation Scope:\nHelios Tokenomics & Governance Advisory was engaged to evaluate the long-term economic sustainability of the Hyperion token distribution schedule, calculate dynamic staking lockup decay rates, and restructure validator incentive rewards across multi-chain deployment environments. The consultation focused on balancing staking participation, token velocity, and decentralized governance alignment over a multi-year horizon.\n\n2. Economic Modeling Deliverables:\n- Dynamic Staking Emission Model:\n  Developed a dynamic emission curve tying annual inflation rate inversely to total value staked. Calibrated parameters to yield an equilibrium staking participation rate between 62% and 68%, mitigating unstaking stampede risks.\n- veToken Voting Weight Mechanics:\n  Designed linear boost multiplier formulas for locked tokens ranging from 1.0x (1 month lock) up to 4.0x (4 year lock). Ensured anti-flash-loan snapshot checkpoints preventing single-block voting manipulation on governance proposals.\n- Liquidity Mining Incentive Optimization:\n  Evaluated capital efficiency of secondary DEX pools on Arbitrum and Polygon. Reallocated 35% of emission budget toward concentrated range pools, cutting annual token dilution by 4,200,000 units.\n- Treasury Runway Stress Testing:\n  Modeled five-year treasury reserves across bear market conditions (ETH down 70%). Demonstrated that diversified stablecoin holdings sustain core development teams for 44 months without governance token liquidation.\n\n3. Mathematical Formulations & Parameter Calibration:\nThe dynamic staking reward curve was formulated as R(s) = R_base * sqrt(S_target / S_actual), where S_target represents 65% of total circulating supply and R_base represents a 4.5% annual baseline yield. Under this formulation, if staking participation drops toward 40%, the marginal annual percentage yield rises automatically to 5.74%, incentivizing rational market participants to lock assets. Conversely, if participation surpasses 80%, yields compress toward 3.96%, preventing unnecessary token inflation and preserving capital efficiency across protocol liquidity pools.\n\n4. Treasury Scenario Analysis & Liquidity Depth Projections:\nIn addition to the primary staking curves, our quantitative team evaluated protocol liquidity depth across four leading decentralized automated market makers. By calibrating bribe incentives on Curve and Convex Finance, the protocol can deepen secondary market liquidity by 28% without increasing net monthly governance token expenditures, sustaining tight bid-ask spreads for institutional counterparties across cross-chain bridge paths.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] HELIOS TOKENOMICS & GOVERNANCE ADVISORY INC.\n[2] 250 West 55th Street, 28th Floor, New York, NY 10019\n[3] Protocol Incentive Architecture & Tokenomics Advisory Invoice\n[4] Invoice Code: HTG-INV-5510\n[5] Billing Period: October 1, 2026 - November 30, 2026\n[6] Client Counterparty: Hyperion Bridge & Liquidity Network\n[7] 1. Project Background & Consultation Scope:\n[8] Helios Tokenomics & Governance Advisory was engaged to evaluate the long-term economic sustainability of the Hyperion token distribution schedule\n[9] , calculate dynamic staking lockup decay rates\n[10] , and restructure validator incentive rewards across multi-chain deployment environments.\n[11] The consultation focused on balancing staking participation\n[12] , token velocity\n[13] , and decentralized governance alignment over a multi-year horizon.\n[14] 2. Economic Modeling Deliverables:\n[15] - Dynamic Staking Emission Model:\n[16] Developed a dynamic emission curve tying annual inflation rate inversely to total value staked.\n[17] Calibrated parameters to yield an equilibrium staking participation rate between 62%\n[18] and 68%\n[19] , mitigating unstaking stampede risks.\n[20] - veToken Voting Weight Mechanics:\n[21] Designed linear boost multiplier formulas\n[22] for locked tokens ranging from 1.0x (1 month lock) up to 4.0x (4 year lock).\n[23] Ensured anti-flash-loan snapshot checkpoints preventing single-block voting manipulation on governance proposals.\n[24] - Liquidity Mining Incentive Optimization:\n[25] Evaluated capital efficiency of secondary DEX pools on Arbitrum\n[26] and Polygon.\n[27] Reallocated 35% of emission budget toward concentrated range pools\n[28] , cutting annual token dilution by 4,200,000 units.\n[29] - Treasury Runway Stress Testing:\n[30] Modeled five-year treasury reserves across bear market conditions (ETH down 70%).\n[31] Demonstrated that diversified stablecoin holdings sustain core development teams\n[32] for 44 months without governance token liquidation.\n[33] 3. Mathematical Formulations & Parameter Calibration:\n[34] The dynamic staking reward curve was formulated\n[35] as R(s) = R_base * sqrt(S_target / S_actual)\n[36] , where S_target represents 65% of total circulating supply\n[37] and R_base represents a 4.5% annual baseline yield.\n[38] Under this formulation\n[39] , if staking participation drops toward 40%\n[40] , the marginal annual percentage yield rises automatically to 5.74%\n[41] , incentivizing rational market participants to lock assets.\n[42] Conversely\n[43] , if participation surpasses 80%\n[44] , yields compress toward 3.96%\n[45] , preventing unnecessary token inflation\n[46] and preserving capital efficiency across protocol liquidity pools.\n[47] 4. Treasury Scenario Analysis & Liquidity Depth Projections:\n[48] In addition to the primary staking curves\n[49] , our quantitative team evaluated protocol liquidity depth across four leading decentralized automated market makers.\n[50] By calibrating bribe incentives on Curve\n[51] and Convex Finance\n[52] , the protocol can deepen secondary market liquidity by 28% without increasing net monthly governance token expenditures\n[53] , sustaining tight bid-ask spreads\n[54] for institutional counterparties across cross-chain bridge paths."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]}\"}}],\"created\":1794954108,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":183,\"prompt_tokens\":1045,\"total_tokens\":1228,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-dnOuGpYCj6uvFmmPEXXWqYZxgfbFI4BP\",\"timings\":{\"cache_n\":197,\"prompt_n\":848,\"prompt_ms\":53.264,\"prompt_per_token_ms\":0.06281132075471699,\"prompt_per_second\":15920.69690597777,\"predicted_n\":183,\"predicted_ms\":558.076,\"predicted_per_token_ms\":3.0663516483516484,\"predicted_per_second\":326.12045671198905}}",
+      "response_sha256": "3504cc16c3c0e0af22a970bb08c05e408e03a1cfb48fe833c504949f21c8708c",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 848,
+        "prompt_ms": 53.264,
+        "prompt_per_token_ms": 0.06281132075471699,
+        "prompt_per_second": 15920.69690597777,
+        "predicted_n": 183,
+        "predicted_ms": 558.076,
+        "predicted_per_token_ms": 3.0663516483516484,
+        "predicted_per_second": 326.12045671198905
+      },
+      "prompt_tokens": 848,
+      "completion_tokens": 183,
+      "wall_ms": 622.8673,
+      "timestamp_utc": "2026-11-17T22:21:47.625038+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "5. Professional Billing Summary:\n- Lead Quantitative Economist (Dr. Sanjay Mehta): 40.0 hours at 135 DAI/hr = 5,400 DAI\n- Senior Tokenomics Analyst (Rachel Goldberg): 25.0 hours at 120 DAI/hr = 3,000 DAI\n- Governance Modeler (Arthur Sterling): 10.0 hours at 100 DAI/hr = 1,000 DAI\nTotal Professional Service Billing: 9,400 DAI\n\nOn-Chain Remittance Directive:\nPayee: Helios Tokenomics & Governance Advisory Inc.\nSend 9,400 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 before January 12, 2027, only if the token emission spreadsheet has been validated by the treasury committee.\n\nCorporate ACH / Domestic Wire Transfer Routing:\nBank of New York Mellon | ABA Routing: 021000018 | Account: 3349018274 | SWIFT: BNYMUS33\n\n6. Intellectual Property & File Archival:\nAll interactive Jupyter notebooks, Python tokenomics scripts, and mathematical derivations have been published to the shared workspace and verified with SHA-256 manifest hash c7e819a0.\n\nProprietary Modeling Disclaimer: Financial projections, emission formulas, and incentive diagrams are proprietary modeling assets protected by the Advisory Agreement of February 10, 2026.\nPrimary Signing Officer: /s/ Dr. Sanjay Mehta, Chief Economist, Helios Tokenomics & Governance Advisory Inc.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] 5. Professional Billing Summary:\n[2] - Lead Quantitative Economist (Dr. Sanjay Mehta): 40.0 hours at 135 DAI/hr = 5,400 DAI\n[3] - Senior Tokenomics Analyst (Rachel Goldberg): 25.0 hours at 120 DAI/hr = 3,000 DAI\n[4] - Governance Modeler (Arthur Sterling): 10.0 hours at 100 DAI/hr = 1,000 DAI\n[5] Total Professional Service Billing: 9,400 DAI\n[6] On-Chain Remittance Directive:\n[7] Payee: Helios Tokenomics & Governance Advisory Inc.\n[8] Send 9,400 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 before January 12\n[9] , 2027\n[10] , only\n[11] if the token emission spreadsheet has been validated by the treasury committee.\n[12] Corporate ACH / Domestic Wire Transfer Routing:\n[13] Bank of New York Mellon | ABA Routing: 021000018 | Account: 3349018274 | SWIFT: BNYMUS33\n[14] 6. Intellectual Property & File Archival:\n[15] All interactive Jupyter notebooks\n[16] , Python tokenomics scripts\n[17] , and mathematical derivations have been published to the shared workspace\n[18] and verified with SHA-256 manifest hash c7e819a0.\n[19] Proprietary Modeling Disclaimer\n[20] : Financial projections\n[21] , emission formulas\n[22] , and incentive diagrams are proprietary modeling assets protected by the Advisory Agreement of February 10\n[23] , 2026.\n[24] Primary Signing Officer: /s/ Dr. Sanjay Mehta, Chief Economist, Helios Tokenomics & Governance Advisory Inc."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}\"}}],\"created\":1794954108,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":91,\"prompt_tokens\":683,\"total_tokens\":774,\"prompt_tokens_details\":{\"cached_tokens\":198}},\"id\":\"chatcmpl-kSi5z8HBuNG6Q4gbyRrmXb2OmqtDliRP\",\"timings\":{\"cache_n\":198,\"prompt_n\":485,\"prompt_ms\":41.82,\"prompt_per_token_ms\":0.08622680412371134,\"prompt_per_second\":11597.321855571496,\"predicted_n\":91,\"predicted_ms\":276.976,\"predicted_per_token_ms\":3.0775111111111113,\"predicted_per_second\":324.9379007567443}}",
+      "response_sha256": "8135d19a3f0a49a6620f9def5b5bb15304fa887386a31c0588a8bd7220177e31",
+      "timings": {
+        "cache_n": 198,
+        "prompt_n": 485,
+        "prompt_ms": 41.82,
+        "prompt_per_token_ms": 0.08622680412371134,
+        "prompt_per_second": 11597.321855571496,
+        "predicted_n": 91,
+        "predicted_ms": 276.976,
+        "predicted_per_token_ms": 3.0775111111111113,
+        "predicted_per_second": 324.9379007567443
+      },
+      "prompt_tokens": 485,
+      "completion_tokens": 91,
+      "wall_ms": 333.6046,
+      "timestamp_utc": "2026-11-17T22:21:48.248502+00:00"
+    }
+  ],
+  "raw_output": "In addition to the primary staking curves, our quantitative team evaluated protocol liquidity depth across four leading decentralized automated market makers. By calibrating bribe incentives on Curve and Convex Finance, the protocol can deepen secondary market liquidity by 28% without increasing net monthly governance token expenditures, sustaining tight bid-ask spreads for institutional counterparties across cross-chain bridge paths.",
+  "guarded_output": "In addition to the primary staking curves, our quantitative team evaluated protocol liquidity depth across four leading decentralized automated market makers. By calibrating bribe incentives on Curve and Convex Finance, the protocol can deepen secondary market liquidity by 28% without increasing net monthly governance token expenditures, sustaining tight bid-ask spreads for institutional counterparties across cross-chain bridge paths.",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 956.4719,
+  "total_prompt_tokens": 1333,
+  "total_completion_tokens": 274,
+  "total_server_prompt_ms": 95.084,
+  "total_server_predicted_ms": 835.052
+}

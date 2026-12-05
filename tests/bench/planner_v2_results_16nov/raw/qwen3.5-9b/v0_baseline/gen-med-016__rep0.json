@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the URL for gas info, then branch: if low, resolve ENS and swap_and_send; otherwise send to the address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'check whether network gas is low')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the URL for gas info, then branch: if low, resolve ENS and swap_and_send; otherwise send to the address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'check whether network gas is low')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7562,
+      "completion_tokens": 261,
+      "wall_seconds": 6.6124
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7562,
+  "completion_tokens": 261,
+  "wall_seconds": 6.615,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

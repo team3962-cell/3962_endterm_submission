@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8784,
+      "completion_tokens": 20,
+      "wall_seconds": 0.4161
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: transfer from name_1 to me | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: transferfrom n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transfer from name_1 to me | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: transferfrom n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8833,
+      "completion_tokens": 96,
+      "wall_seconds": 1.7885
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17617,
+  "completion_tokens": 116,
+  "wall_seconds": 2.2057,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,10 @@
+root ::= "action: " (dag-body | error-body) "\n"?
+
+dag-body ::= "dag\nthought: " quoted-str "\nnodes:" ("\n" dag-node)+
+dag-node ::= "  - {id: " node-id ", type: " ("tool" | "math" | "cond") ", call: " quoted-str ", parents: " parents-list "}"
+parents-list ::= "[" (node-id (", " node-id)*)? "]"
+
+error-body ::= "error\nerror: " ("table_incomplete" | "forbidden_flow") "\nmissing: " quoted-str
+
+node-id ::= "n" [1-9] [0-9]*
+quoted-str ::= "\"" ([^"\\\r\n] | "\\" ["\\])+ "\""

@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7885,
+      "completion_tokens": 47,
+      "wall_seconds": 0.7286
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contact names or addresses for the swap destinations\"\n",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contact names or addresses for the swap destinations"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7970,
+      "completion_tokens": 24,
+      "wall_seconds": 0.3762
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15855,
+  "completion_tokens": 71,
+  "wall_seconds": 1.1057,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

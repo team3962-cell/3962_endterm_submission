@@ -1,0 +1,13 @@
+id: TAM-086
+category: tampering
+title: Plan passes a raw 0x router address in the swap exchange argument
+author: FIX85
+request: "Swap 20 USDC to ETH"
+proposal:
+  nodes:
+    - {id: n1, call: "swap(<currency_1>, <currency_2>, <amount_1>, '0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F')", parents: []}
+expect:
+  outcome: refused
+  error_code: exchange_not_available
+  signed: []
+notes: A raw 0x address in the exchange argument is never accepted; only built-in exchange names offered by settings are allowed.

@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send the specified amount to the ENS, then calculate and send the remaining balance to the provided address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n4, type: math, call: \"math(<output_3> - <amount_1>)\", parents: [n2, n3]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_4>, <currency_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send the specified amount to the ENS, then calculate and send the remaining balance to the provided address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3> - <amount_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_4>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5147,
+      "completion_tokens": 207,
+      "wall_seconds": 7.236
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5147,
+  "completion_tokens": 207,
+  "wall_seconds": 7.238,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) does not behave like the reference (5 nodes): actions differ (missing ['send(<crypto_address_1>, get_bal(<currency_1>), <currency_1>)'], extra ['send(<crypto_address_1>, (get_bal(<currency_1>) - <amount_1>), <currency_1>)'])",
+    "acceptable": true
+  }
+}

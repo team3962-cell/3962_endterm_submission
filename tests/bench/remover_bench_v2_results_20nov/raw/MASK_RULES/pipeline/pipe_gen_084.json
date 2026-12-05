@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_084",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Send 250 USDT to Victor only if network fee is below 15 gwei, because I hate high base fees.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "250"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Victor"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "15"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Send <amount_1> <currency_1> to <name_1> only if network fee is below <number_1> gwei, because I hate high base fees.</user>",
+    "RULES": "<user>Send <amount_1> <currency_1> to <name_1> only if network fee is below <number_1> gwei,</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2421,
+    "RULES": 0.0374
+  },
+  "final_output": "<user>Send <amount_1> <currency_1> to <name_1> only if network fee is below <number_1> gwei,</user>",
+  "calls": [],
+  "total_wall_ms": 0.2795,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-009",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap <amount_1> <currency_1> to <currency_2> | Have: <amount_1>, <currency_1>, <currency_2> | Steps: swap n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap <amount_1> <currency_1> to <currency_2> | Have: <amount_1>, <currency_1>, <currency_2> | Steps: swap n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8458,
+      "completion_tokens": 96,
+      "wall_seconds": 0.9602
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8458,
+  "completion_tokens": 96,
+  "wall_seconds": 0.9609,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

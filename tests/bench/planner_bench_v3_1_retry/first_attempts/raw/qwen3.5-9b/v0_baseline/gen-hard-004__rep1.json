@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-004",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the exchange rate, then branch on two thresholds to decide which swap (if any) to run, and in every case permit the token to Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)\", parents: [n3, n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3, n1]}\n  - {id: n8, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3, n1]}\n  - {id: n9, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the exchange rate, then branch on two thresholds to decide which swap (if any) to run, and in every case permit the token to Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8006,
+      "completion_tokens": 431,
+      "wall_seconds": 10.6911
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8006,
+  "completion_tokens": 431,
+  "wall_seconds": 10.6948,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (10 nodes) does not behave like the reference (10 nodes): actions differ (missing ['swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)'], extra ['swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)'])",
+    "acceptable": true
+  }
+}

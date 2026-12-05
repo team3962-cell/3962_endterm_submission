@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-041",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4775,
+      "completion_tokens": 33,
+      "wall_seconds": 0.8843
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contact for <name_1> could not be resolved\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contact for <name_1> could not be resolved"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4840,
+      "completion_tokens": 26,
+      "wall_seconds": 0.3531
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9615,
+  "completion_tokens": 59,
+  "wall_seconds": 1.2383,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

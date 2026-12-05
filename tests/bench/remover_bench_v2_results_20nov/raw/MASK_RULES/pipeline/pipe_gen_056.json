@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_056",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "send 800 USDC to Charlie for the branding package only if my balance is above 2500",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "800"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Charlie"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "2500"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>send <amount_1> <currency_1> to <name_1> for the branding package only if my balance is above <number_1></user>",
+    "RULES": "<user>send <amount_1> <currency_1> to <name_1> for the branding package only if my balance is above <number_1></user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2458,
+    "RULES": 0.0301
+  },
+  "final_output": "<user>send <amount_1> <currency_1> to <name_1> for the branding package only if my balance is above <number_1></user>",
+  "calls": [],
+  "total_wall_ms": 0.2759,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

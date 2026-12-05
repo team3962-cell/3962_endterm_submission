@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-018",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5180,
+      "completion_tokens": 46,
+      "wall_seconds": 1.7776
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send first amount, calculate remaining balance, then branch to send second amount based on threshold.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= <number_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_3>, <amount_2>, <currency_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send first amount, calculate remaining balance, then branch to send second amount based on threshold.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5281,
+      "completion_tokens": 280,
+      "wall_seconds": 10.2182
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10461,
+  "completion_tokens": 326,
+  "wall_seconds": 11.999,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

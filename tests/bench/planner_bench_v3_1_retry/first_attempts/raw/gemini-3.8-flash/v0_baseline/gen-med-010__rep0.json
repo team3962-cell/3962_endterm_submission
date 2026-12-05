@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check Permit2 expiry time for Uniswap, extract the target currency from the attachment, resolve the ENS name, and swap and send to the resolved address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"swap_and_send(<currency_1>, <output_2>, <amount_1>, <output_3>)\",\n      \"parents\": [\"n2\", \"n3\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry time for Uniswap, extract the target currency from the attachment, resolve the ENS name, and swap and send to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_2>, <amount_1>, <output_3>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8288,
+      "completion_tokens": 4216,
+      "finish_reason": "STOP",
+      "candidates_tokens": 278,
+      "thoughts_tokens": 3938,
+      "wall_seconds": 35.1464
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8288,
+  "completion_tokens": 4216,
+  "wall_seconds": 35.1504,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

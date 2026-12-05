@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry, get exchange rate, ask user for swap confirmation, and execute swap if confirmed.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Do you want to swap <amount_1> <currency_1> to <currency_2>?\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"display_info(\\\"Expiry: <output_1>, Rate: <output_2>\\\", \\\"\\\", \\\"\\\")\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry, get exchange rate, ask user for swap confirmation, and execute swap if confirmed.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to swap <amount_1> <currency_1> to <currency_2>?\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "display_info(\"Expiry: <output_1>, Rate: <output_2>\", \"\", \"\")",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4716,
+      "completion_tokens": 313,
+      "wall_seconds": 4.221
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4716,
+  "completion_tokens": 313,
+  "wall_seconds": 4.2237,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_tool",
+    "failure_detail": "[dag.static_checks] unknown_tool: no tool 'display_info'"
+  }
+}

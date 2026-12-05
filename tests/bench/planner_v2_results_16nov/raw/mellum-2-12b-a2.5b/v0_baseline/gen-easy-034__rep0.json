@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Read the agreement terms summary from the attached document.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', 'agreement terms summary')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Display the agreement terms summary: <output_1>\\\")\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Read the agreement terms summary from the attached document.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', 'agreement terms summary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Display the agreement terms summary: <output_1>\")",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7905,
+      "completion_tokens": 95,
+      "wall_seconds": 0.7594
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7905,
+  "completion_tokens": 95,
+  "wall_seconds": 0.7604,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

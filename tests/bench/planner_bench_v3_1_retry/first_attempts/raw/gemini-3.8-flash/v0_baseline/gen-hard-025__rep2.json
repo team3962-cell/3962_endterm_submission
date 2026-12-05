@@ -1,0 +1,148 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-025",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check Uniswap Permit2 expiry and branch; approve and permit if expired, else check allowance and conditionally approve, then in every case send to the resolved ENS address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= 0)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > 0)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"approve_permit2(<currency_1>, <amount_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n5\", \"n6\", \"n1\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_8> < <number_1>)\",\n      \"parents\": [\"n4\", \"n8\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_8> >= <number_1>)\",\n      \"parents\": [\"n4\", \"n8\"]\n    },\n    {\n      \"id\": \"n11\",\n      \"type\": \"tool\",\n      \"call\": \"approve_permit2(<currency_1>, <amount_2>)\",\n      \"parents\": [\"n9\"]\n    },\n    {\n      \"id\": \"n12\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n11\", \"n1\"]\n    },\n    {\n      \"id\": \"n13\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n10\", \"n1\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Uniswap Permit2 expiry and branch; approve and permit if expired, else check allowance and conditionally approve, then in every case send to the resolved ENS address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> <= 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n6",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_8> < <number_1>)",
+            "parents": [
+              "n4",
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "cond",
+            "call": "math(<output_8> >= <number_1>)",
+            "parents": [
+              "n4",
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_2>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n11",
+              "n1"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n10",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8323,
+      "completion_tokens": 10621,
+      "finish_reason": "STOP",
+      "candidates_tokens": 779,
+      "thoughts_tokens": 9842,
+      "wall_seconds": 74.965
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8323,
+  "completion_tokens": 10621,
+  "wall_seconds": 74.9677,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (13 nodes) does not behave like the reference (15 nodes): ordering lost: approve_permit2(<currency_1>, <amount_1>) must run before sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+    "acceptable": false
+  }
+}

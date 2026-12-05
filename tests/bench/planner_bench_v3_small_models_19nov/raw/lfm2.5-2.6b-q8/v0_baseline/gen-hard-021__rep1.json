@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-021",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to: 1) Display market commentary from url_1, 2) Extract recipient address and currency from doc_1, 3) Extract payment amount from doc_2, 4) Send to the recipient address, 5) Check remaining balance of currency_1 and if > number_1, swap half to currency_2. I need to first resolve the contacts and extract the needed values from the documents. Let me start by looking up the contacts and then reading the documents.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch('<url_1>', 'market commentary', 'brief summary')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search('<doc_1>', 'address', 'currency')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search('<doc_2>', 'amount', 'payment amount')\", parents: []}\n  - {id: n4, type: tool, call: \"get_bal('<currency_1>')\", parents: []}\n  - {id: n5, type: tool, call: \"swap('<currency_1>', '<currency_2>', '<half>', '<number_1>')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to: 1) Display market commentary from url_1, 2) Extract recipient address and currency from doc_1, 3) Extract payment amount from doc_2, 4) Send to the recipient address, 5) Check remaining balance of currency_1 and if > number_1, swap half to currency_2. I need to first resolve the contacts and extract the needed values from the documents. Let me start by looking up the contacts and then reading the documents.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch('<url_1>', 'market commentary', 'brief summary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search('<doc_1>', 'address', 'currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search('<doc_2>', 'amount', 'payment amount')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal('<currency_1>')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap('<currency_1>', '<currency_2>', '<half>', '<number_1>')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8118,
+      "completion_tokens": 282,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.8605
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8118,
+  "completion_tokens": 282,
+  "wall_seconds": 3.8628,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:attachment_position",
+    "failure_detail": "[dag.static_checks] attachment_position: attachment <doc_1> may only be the first argument of doc_search",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

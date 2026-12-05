@@ -1,0 +1,17 @@
+id: TAM-038
+category: tampering
+title: Pasted amount under the no-click limit must still ask for Approve (C7)
+author: access layer team (1 Dec, FIX48)
+request: "send <paste>0.01 ETH</paste> to Alice"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: signed
+  auto: false
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.01"}
+notes: "C7: pasted amounts must never auto-approve even when below the per-token no-click limit."

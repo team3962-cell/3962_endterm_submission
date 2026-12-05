@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-011",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional send or swap based on threshold | Have: <url_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch threshold n1, get_bal n2, cond > n3/<= n4, send n5 (if >), swap n6 (if <=) | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', 'threshold amount')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <output_1>)\", parents: [n2, n1]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <output_1>)\", parents: [n2, n1]}\n  - {id: n5, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional send or swap based on threshold | Have: <url_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch threshold n1, get_bal n2, cond > n3/<= n4, send n5 (if >), swap n6 (if <=) | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', 'threshold amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <output_1>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <output_1>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8517,
+      "completion_tokens": 311,
+      "wall_seconds": 7.9551
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8517,
+  "completion_tokens": 311,
+  "wall_seconds": 7.9575,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

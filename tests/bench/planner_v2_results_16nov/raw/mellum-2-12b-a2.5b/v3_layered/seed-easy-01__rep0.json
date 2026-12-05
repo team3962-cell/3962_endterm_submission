@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS, check balance, conditionally swap whole balance, then send amount to ENS address in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: math, call: \"math(<output_2>)\", parents: [n3, n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_5>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n6, n1]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n4, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve ENS, check balance, conditionally swap whole balance, then send amount to ENS address in every case.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3084,
+      "completion_tokens": 313,
+      "wall_seconds": 2.8126
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3084,
+  "completion_tokens": 313,
+  "wall_seconds": 2.8159,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <number_1> not in Dict"
+  }
+}

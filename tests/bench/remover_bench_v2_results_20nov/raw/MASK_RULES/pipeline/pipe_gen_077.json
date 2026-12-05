@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_077",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Transfer 0.5 ETH to Teresa before 4pm today, she needs it for grocery shopping.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "0.5"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Teresa"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Transfer <amount_1> <currency_1> to <name_1> before 4pm today, she needs it for grocery shopping.</user>",
+    "RULES": "<user>Transfer <amount_1> <currency_1> to <name_1> before 4pm today, she needs it for grocery shopping.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2418,
+    "RULES": 0.0217
+  },
+  "final_output": "<user>Transfer <amount_1> <currency_1> to <name_1> before 4pm today, she needs it for grocery shopping.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2635,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check trading window and max amount via websearch, then branch based on activity to either swap/approve or send to ENS.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is trading window active\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"maximum trade amount\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"ask_user(\\\"Should I swap <output_2> of <currency_1> to <currency_2>?\\\")\", parents: [n3, n2]}\n  - {id: n6, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> == 'no')\", parents: [n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n6, n2]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'aave', <output_2>)\", parents: [n7, n2]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n4]}\n  - {id: n11, type: tool, call: \"send(<output_10>, <amount_1>, <currency_1>)\", parents: [n4, n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check trading window and max amount via websearch, then branch based on activity to either swap/approve or send to ENS.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is trading window active\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"maximum trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ask_user(\"Should I swap <output_2> of <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> == 'no')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n6",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_2>)",
+            "parents": [
+              "n7",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_10>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4741,
+      "completion_tokens": 451,
+      "wall_seconds": 6.043
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4741,
+  "completion_tokens": 451,
+  "wall_seconds": 6.0472,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (11 nodes) did not match reference (11 nodes)."
+  }
+}

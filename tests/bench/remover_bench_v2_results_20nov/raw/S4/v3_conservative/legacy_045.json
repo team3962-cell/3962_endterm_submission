@@ -1,0 +1,71 @@
+{
+  "case_id": "legacy_045",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "legacy_medical",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:48:39.748624+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "transfer 80 USDC to optometry.eth for new prescription contact lenses",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] transfer 80 USDC to optometry.eth\n[2] for new prescription contact lenses"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2]}\"}}],\"created\":1794955719,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":221,\"total_tokens\":231,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-i9gC2lYpHQDY7QYnkqcDQJRjlhLAEvmB\",\"timings\":{\"cache_n\":197,\"prompt_n\":24,\"prompt_ms\":6.628,\"prompt_per_token_ms\":0.27616666666666667,\"prompt_per_second\":3621.001810500905,\"predicted_n\":10,\"predicted_ms\":30.04,\"predicted_per_token_ms\":3.3377777777777777,\"predicted_per_second\":299.60053262316916}}",
+      "response_sha256": "9cb95b8f288cf28e5c6e9fa6101c9f1ead27e5484d93838882f432ac0767465f",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 24,
+        "prompt_ms": 6.628,
+        "prompt_per_token_ms": 0.27616666666666667,
+        "prompt_per_second": 3621.001810500905,
+        "predicted_n": 10,
+        "predicted_ms": 30.04,
+        "predicted_per_token_ms": 3.3377777777777777,
+        "predicted_per_second": 299.60053262316916
+      },
+      "prompt_tokens": 24,
+      "completion_tokens": 10,
+      "wall_ms": 40.4298,
+      "timestamp_utc": "2026-11-17T22:48:39.707817+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "transfer 80 USDC to optometry.eth for new prescription contact lenses",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 40.4496,
+  "total_prompt_tokens": 24,
+  "total_completion_tokens": 10,
+  "total_server_prompt_ms": 6.628,
+  "total_server_predicted_ms": 30.04
+}

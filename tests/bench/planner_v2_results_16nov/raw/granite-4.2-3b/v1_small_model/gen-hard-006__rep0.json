@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract authorization from doc, then proceed with balance checks and swaps as described.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"rebalancing authorization\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 1)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n2, n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_3>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract authorization from doc, then proceed with balance checks and swaps as described.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"rebalancing authorization\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 1)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_3>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4839,
+      "completion_tokens": 272,
+      "wall_seconds": 3.4759
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4839,
+  "completion_tokens": 272,
+  "wall_seconds": 3.4786,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

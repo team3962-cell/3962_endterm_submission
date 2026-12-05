@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_011",
+  "system": "S5",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_msa_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:37:49.559176+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NEBULA RPC INFRASTRUCTURE INC.\n500 West 2nd Street, Suite 1900, Austin, TX 78701\nMaster Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\nCustomer: Vortex DEX Aggregator Protocol\n\nServices Rendered: Enterprise Tier High-Throughput RPC Routing\nDuring the past billing interval, Nebula RPC Infrastructure served 85.4 million read and transaction broadcast requests across our geographically distributed clusters in Virginia and Frankfurt.\n\nOn-Chain Remittance Directive: Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22, 2026, with an automatic 15% reduction if global uptime falls below 99.95% during November.\n\nCluster Performance Summary:\n- US-East Archival Node Cluster: 99.99% uptime, p95 response time 18ms\n- EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n- Total invalid response errors: 0.0003%\n\nCommercial Wire Details (USD Only):\nBank: Wells Fargo Bank, N.A., San Francisco, CA\nRouting: 121000247 | Account: 3381-9024-551 | SWIFT: WFBICUS6S\n\nConfidentiality Notice: This master services invoice contains confidential operational SLA rates. Any unauthorized disclosure to competitors is prohibited by Master Agreement \u00a718.\n\nAuthorized Signature: Althea Ross, VP Customer Infrastructure",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... may be deleted if they are useless for the transaction (personal reasons, greetings, chatter, letterhead, bank wire details, disclaimers).\nReturn JSON {\"delete\": [...]} with ONLY the segment numbers to delete. Return {\"delete\": []} to keep everything.\n\nExamples:\nExample 1:\n[KEEP] <user>\n[1] i wanna\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his birthday gift\n[KEEP] </user>\nOutput: {\"delete\": [1, 2]}\n\nExample 2:\n[KEEP] <user>\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[1] for the logo work\n[KEEP] only if my balance is above <number_1>\n[2] else wait\n[KEEP] </user>\nOutput: {\"delete\": [1]}\n\nExample 3:\n[KEEP] <user>\n[KEEP] pay the invoice\n[1] for the logo work\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\nOutput: {\"delete\": []}\n\nExample 4:\n[KEEP] <user>\n[KEEP] Approve <amount_1> <currency_1> for Uniswap\n[1] , then swap <amount_2> <currency_2>\n[KEEP] </user>\nOutput: {\"delete\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] NEBULA RPC INFRASTRUCTURE INC.\n[2] 500 West 2nd Street, Suite 1900, Austin, TX 78701\n[3] Master Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\n[4] Customer: Vortex DEX Aggregator Protocol\n[5] Services Rendered: Enterprise Tier High-Throughput RPC Routing\n[6] During the past billing interval\n[7] , Nebula RPC Infrastructure served 85.4 million read\n[8] and transaction broadcast requests across our geographically distributed clusters in Virginia\n[9] and Frankfurt.\n[10] On-Chain Remittance Directive\n[11] : Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22\n[12] , 2026\n[13] , with an automatic 15% reduction\n[14] if global uptime falls below 99.95% during November.\n[15] Cluster Performance Summary:\n[16] - US-East Archival Node Cluster: 99.99% uptime, p95 response time 18ms\n[17] - EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n[18] - Total invalid response errors: 0.0003%\n[19] Commercial Wire Details (USD Only):\n[20] Bank: Wells Fargo Bank, N.A., San Francisco, CA\n[21] Routing: 121000247 | Account: 3381-9024-551 | SWIFT: WFBICUS6S\n[22] Confidentiality Notice\n[23] : This master services invoice contains confidential operational SLA rates.\n[24] Any unauthorized disclosure to competitors is prohibited by Master Agreement \u00a718.\n[25] Authorized Signature: Althea Ross, VP Customer Infrastructure"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [16, 20, 21, 22, 23, 24, 25]}\"}}],\"created\":1794958669,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":32,\"prompt_tokens\":849,\"total_tokens\":881,\"prompt_tokens_details\":{\"cached_tokens\":357}},\"id\":\"chatcmpl-gmeodIiiAu2aeRAWrqe2Ne01kAEUc3zt\",\"timings\":{\"cache_n\":357,\"prompt_n\":492,\"prompt_ms\":36.003,\"prompt_per_token_ms\":0.07317682926829268,\"prompt_per_second\":13665.527872677276,\"predicted_n\":32,\"predicted_ms\":180.45,\"predicted_per_token_ms\":5.820967741935483,\"predicted_per_second\":171.792740371294}}",
+      "response_sha256": "050471352ed040dff7c87c0425d4829aa60b05a38561ac4aec6d6794f0a63ea5",
+      "timings": {
+        "cache_n": 357,
+        "prompt_n": 492,
+        "prompt_ms": 36.003,
+        "prompt_per_token_ms": 0.07317682926829268,
+        "prompt_per_second": 13665.527872677276,
+        "predicted_n": 32,
+        "predicted_ms": 180.45,
+        "predicted_per_token_ms": 5.820967741935483,
+        "predicted_per_second": 171.792740371294
+      },
+      "prompt_tokens": 492,
+      "completion_tokens": 32,
+      "wall_ms": 233.0919,
+      "timestamp_utc": "2026-11-17T23:37:49.323854+00:00"
+    }
+  ],
+  "raw_output": "NEBULA RPC INFRASTRUCTURE INC.\n500 West 2nd Street, Suite 1900, Austin, TX 78701\nMaster Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\nCustomer: Vortex DEX Aggregator Protocol\nServices Rendered: Enterprise Tier High-Throughput RPC Routing\nDuring the past billing interval, Nebula RPC Infrastructure served 85.4 million read and transaction broadcast requests across our geographically distributed clusters in Virginia and Frankfurt.\nOn-Chain Remittance Directive: Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22, 2026, with an automatic 15% reduction if global uptime falls below 99.95% during November.\nCluster Performance Summary:\n- EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n- Total invalid response errors: 0.0003%\nCommercial Wire Details (USD Only):",
+  "guarded_output": "NEBULA RPC INFRASTRUCTURE INC.\n500 West 2nd Street, Suite 1900, Austin, TX 78701\nMaster Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\nCustomer: Vortex DEX Aggregator Protocol\nServices Rendered: Enterprise Tier High-Throughput RPC Routing\nDuring the past billing interval, Nebula RPC Infrastructure served 85.4 million read and transaction broadcast requests across our geographically distributed clusters in Virginia and Frankfurt.\nOn-Chain Remittance Directive: Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22, 2026, with an automatic 15% reduction if global uptime falls below 99.95% during November.\nCluster Performance Summary:\n- EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n- Total invalid response errors: 0.0003%\nCommercial Wire Details (USD Only):",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 233.0919,
+  "total_prompt_tokens": 492,
+  "total_completion_tokens": 32,
+  "total_server_prompt_ms": 36.003,
+  "total_server_predicted_ms": 180.45
+}

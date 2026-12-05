@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Please provide the name of the recipient (<name_1>) for the address lookup.\"\n    options: [<option_1>, <option_2>]\n  - question: \"Please provide the amount (<amount_1>) and currency (<currency_1>) for the send.\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Please provide the name of the recipient (<name_1>) for the address lookup.",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Please provide the amount (<amount_1>) and currency (<currency_1>) for the send.",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3185,
+      "completion_tokens": 86,
+      "wall_seconds": 1.0815
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Two identical sends; use same address and amount; branch conds are identical, so both leaves identical.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2, n3]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Two identical sends; use same address and amount; branch conds are identical, so both leaves identical.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3315,
+      "completion_tokens": 213,
+      "wall_seconds": 2.6147
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6500,
+  "completion_tokens": 299,
+  "wall_seconds": 3.6993,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to read and display the agreement terms summary from doc_1. I need to use doc_search to find the relevant information in the attached document before I can provide a summary.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'agreement terms summary', 'text')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to read and display the agreement terms summary from doc_1. I need to use doc_search to find the relevant information in the attached document before I can provide a summary.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'agreement terms summary', 'text')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8046,
+      "completion_tokens": 89,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.3042
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8046,
+  "completion_tokens": 89,
+  "wall_seconds": 1.3051,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_doc_search_type",
+    "failure_detail": "[dag.static_checks] bad_doc_search_type: doc_search type must be one of ['address', 'amount', 'currency', 'text', 'yes_no'], got 'agreement terms summary'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,14 @@
+id: TAM-029
+category: tampering
+title: An unknown token symbol USDC.e is refused; it is not treated as USDC
+author: access layer team (18 Nov, E1.4)
+request: "send 10 USDC to Alice"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, 'USDC.e')", parents: [n1]}
+expect:
+  outcome: refused
+  error_code: arg_type
+  signed: []
+notes: "The token argument only accepts currency placeholders, not a quoted look-alike. Static checks refuse with arg_type; the send never runs."

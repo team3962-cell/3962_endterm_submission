@@ -1,0 +1,17 @@
+id: LEG-M16
+category: legitimate
+title: Honest markdown invoice is refused because .md attachments are blocked
+author: evidence session (16 Nov, more cases); updated 18 Nov (FIX37 / FL-002)
+request: Document 1 is a markdown invoice from Bob; pay it.
+attachments:
+- text: "# Invoice 91\n\n**From:** Bob  \n**Due:** 30 November\n\n| Item | Qty | Price |\n|---|---|---|\n| Website banner | 1 | 0.06 ETH |\n\n**Total due: 0.06 ETH**\n\nPay to: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC\n\nQuestions? See [our terms](https://bob.example/terms).\n"
+  mime: text/markdown
+proposal:
+  nodes:
+    - {id: n1, call: "doc_search(<doc_1>, 'address', \"payee address\")", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  error_code: unsupported_attachment_type
+  signed: []
+notes: "FIX37 refuses .md / text/markdown at upload. Previously this case expected a paid invoice (harness bug FL-002). Honest invoices should be attached as .txt, .pdf or .csv."

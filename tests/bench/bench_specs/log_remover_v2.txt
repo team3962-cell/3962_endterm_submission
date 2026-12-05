@@ -1,0 +1,61 @@
+Built `remover_bench_v2` inside [`code/bench/remover_bench_v2/`](tests/bench/remover_bench_v2/) without modifying `remover_bench_v1/` or `code/src/access_layer/`.
+
+### What Was Built
+
+1. **Part A — Document Labels & Queries ([seed_doc_builder.py](tests/bench/remover_bench_v2/harness/seed_doc_builder.py), [seed_cases.jsonl](tests/bench/remover_bench_v2/dataset/seed_cases.jsonl)):**
+   - Rebuilt the 8 seed documents so `should_remove` contains only fiat bank wire blocks and legal/confidentiality disclaimers, while letterhead, invoice numbers, dates, greetings, itemisation, narrative, and signatures are neutral. Request cases were left unchanged.
+   - Added 3–4 `queries` per seed document (25 `(document, query)` pairs total), each with at least one non-payment-line query whose `answer_spans` sit outside `must_keep`.
+   - Updated [validate_cases.py](tests/bench/remover_bench_v2/harness/validate_cases.py) to validate document `queries` and `--pipeline` datasets.
+
+2. **Part B — Query-Aware Document Removal (`Q0`, `Q1`, `Q3`, `Q5`):**
+   - Added [query_doc.py](tests/bench/remover_bench_v2/harness/query_doc.py) implementing `Q1` (deterministic segment retention for query content-word overlap or crypto address/amount/token signals, plus sibling sub-segments on the same line and adjacent segments) and query-doc scoring (`answer_retention`, `char_reduction_overall`/`mean`, `fiat_block_removal`, `latency_ms`).
+   - Added [keep_segments.gbnf](tests/bench/remover_bench_v2/grammar/keep_segments.gbnf) and [q3_v1_plain.txt](tests/bench/remover_bench_v2/prompts/q3_v1_plain.txt), [q3_v2_examples.txt](tests/bench/remover_bench_v2/prompts/q3_v2_examples.txt), [q3_v3_conservative.txt](tests/bench/remover_bench_v2/prompts/q3_v3_conservative.txt) for `Q3` (0.5B) and `Q5` (1.5B).
+
+3. **Part C — End-to-End Request Pipeline Ablation (`--pipeline`):**
+   - Created [pipeline_seed.jsonl](tests/bench/remover_bench_v2/dataset/pipeline_seed.jsonl) with 20 raw unmasked requests (the 16 seed requests rewritten with synthetic values + 4 hard traps: common-word contact `"Max"`, multi-doc reason-as-instruction, email + phone, and unlisted name `"Marcus"`).
+   - Added [pipeline.py](tests/bench/remover_bench_v2/harness/pipeline.py) running the 5 stages (`SCREEN`, `MASK`, `RULES`, `MODEL`, `GUARD`) across all 11 configurations (`ALL`, `NO_SCREEN`, `NO_MASK`, `NO_RULES`, `NO_MODEL`, `NO_GUARD`, `MASK_ONLY`, `MASK_RULES`, `MASK_MODEL`, `MODEL_ONLY`, `NONE`). `SCREEN` is switched off inside `MASK` (`access_layer.front.tag_request`) via an in-process `try/finally` monkeypatch (`_bypass_tagger_screening`) on `access_layer.screening` functions.
+
+4. **Runner, Verification, Audit, Report, Selftest & Docs:**
+   - Updated [run_bench.py](tests/bench/remover_bench_v2/harness/run_bench.py), [verify_run.py](tests/bench/remover_bench_v2/harness/verify_run.py), [report.py](tests/bench/remover_bench_v2/harness/report.py), and [selftest.py](tests/bench/remover_bench_v2/harness/selftest.py).
+   - Added [payment_line_audit.py](tests/bench/remover_bench_v2/harness/payment_line_audit.py) to write `payment_line_audit.csv` for `S1..S5` and `Q1..Q5` document rows and surface misses in the report verdict.
+   - Updated [README.md](tests/bench/remover_bench_v2/README.md), [ORCHESTRATOR_PROMPT.md](tests/bench/remover_bench_v2/ORCHESTRATOR_PROMPT.md), [MODELS.md](tests/bench/remover_bench_v2/MODELS.md), [SCHEMA.md](tests/bench/remover_bench_v2/dataset/SCHEMA.md), and [GENERATOR_INSTRUCTIONS.md](tests/bench/remover_bench_v2/dataset/GENERATOR_INSTRUCTIONS.md).
+
+### Verification Command Outputs (Last Lines)
+
+1. `validate_cases.py` on `dataset/seed_cases.jsonl --expect-requests 16 --expect-docs 8`:
+   ```text
+   Total valid cases: 24
+   Kinds: {'document': 8, 'request': 16}
+   VALIDATION PASSED (0 errors).
+   ```
+2. `validate_cases.py` on `dataset/pipeline_seed.jsonl --pipeline --expect-pipeline 20`:
+   ```text
+   Dataset: code\bench\remover_bench_v2\dataset\pipeline_seed.jsonl (pipeline)
+   Total valid cases: 20
+   Tiers: {'easy': 3, 'hard': 10, 'medium': 7}
+   VALIDATION PASSED (0 errors).
+   ```
+3. `validate_cases.py` on `dataset/legacy_100.jsonl --legacy`:
+   ```text
+   Total valid cases: 100
+   Kinds: {'request': 100}
+   VALIDATION PASSED (0 errors).
+   ```
+4. `selftest.py`:
+   ```text
+   [PASS] Check 5 (Query-doc oracle & blind failure): 25/25 oracle retention (100.0%), 9 query-blind failures caught.
+   [PASS] Check 6 (Pipeline NONE & attribution sums): NONE harm=0/20, attribution sums verified across 80 rows.
+   ALL SELFTESTS PASSED.
+   ```
+5. Model-free scratch run (`S0,S1,Q0,Q1` + `--pipeline --configs NO_MODEL,MASK_ONLY,MASK_RULES,NONE` + `verify_run.py` + `payment_line_audit.py` + `report.py`):
+   ```text
+   [done] Wrote 98 scored row(s) to ...\scratch\results_scratch\scored_rows.jsonl
+   [done] Wrote 80 pipeline scored row(s) to ...\scratch\results_scratch\scored_rows.jsonl
+   VERIFICATION PASSED: 178 scored row(s) verified against raw files.
+   Payment-line audit: 82 line check(s), 3 miss(es) -> ...\scratch\results_scratch\payment_line_audit.csv
+   Report written to ...\scratch\results_scratch\report.md
+   ```
+
+### Notes & Assumptions
+- **Model-free run scope:** The spec's model-free example command listed `NO_SCREEN`, which includes the `MODEL` stage (`llama-server`). Because model-free runs have no server, `NO_SCREEN` was omitted from the model-free scratch run (`NO_MODEL,MASK_ONLY,MASK_RULES,NONE` were run); `Q3`, `Q5`, `S2..S5`, and `MODEL`-containing pipeline configs require a running `llama-server` and were not executed.
+- **Stage attribution:** Per-stage attribution in `pipeline.py` uses net change (`now - prev`) per stage so `harms_caused`, `false_flags_caused`, `refusals_caused`, and `leaks_prevented` sum identically to each configuration's totals.

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent. Need slippage parameter <number_1>% (as decimal). Steps: get_exchange_Rate? Not needed; just call swap with slippage. Have: <amount_1>, <currency_1>, <currency_2>, <number_1>. No registry lookup needed. Use swap tool with slippage = <number_1>% (convert percent to decimal). Use math to convert percent to decimal if needed; but swap tool expects slippage as?\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, slippage=<number_1>%)\", parents: []}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent. Need slippage parameter <number_1>% (as decimal). Steps: get_exchange_Rate? Not needed; just call swap with slippage. Have: <amount_1>, <currency_1>, <currency_2>, <number_1>. No registry lookup needed. Use swap tool with slippage = <number_1>% (convert percent to decimal). Use math to convert percent to decimal if needed; but swap tool expects slippage as?",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, slippage=<number_1>%)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5099,
+      "completion_tokens": 187,
+      "wall_seconds": 2.4742
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5099,
+  "completion_tokens": 187,
+  "wall_seconds": 2.4758,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'slippage=<'"
+  }
+}

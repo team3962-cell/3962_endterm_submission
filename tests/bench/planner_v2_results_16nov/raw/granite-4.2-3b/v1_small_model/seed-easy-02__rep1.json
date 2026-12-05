@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap with slippage constraint; need balance first.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2> < number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n10]}\n  - {id: n12, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n11]}\n  - {id: n13, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n13]}\n  - {id: n15, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n14]}\n  - {id: n16, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n16]}\n  - {id: n18, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n17]}\n  - {id: n19, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n18]}\n  - {id: n20, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n19]}\n  - {id: n21, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n22]}\n  - {id: n24, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n23]}\n  - {id: n25, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n24]}\n  - {id: n26, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n25]}\n  - {id: n27, type: tool, call",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 30, column 5:\n      - {id: n27, type: tool, call\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 30, column 31:\n      - {id: n27, type: tool, call\n                                  ^",
+      "prompt_tokens": 4781,
+      "completion_tokens": 1024,
+      "wall_seconds": 13.5432
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4781,
+  "completion_tokens": 1024,
+  "wall_seconds": 13.5522,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 30, column 5:\n      - {id: n27, type: tool, call\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 30, column 31:\n      - {id: n27, type: tool, call\n                                  ^"
+  }
+}

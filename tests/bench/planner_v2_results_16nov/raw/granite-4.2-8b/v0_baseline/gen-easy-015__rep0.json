@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7877,
+      "completion_tokens": 33,
+      "wall_seconds": 0.352
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Fetch the recommended swap amount from the URL and then swap that amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>, 0.01)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch the recommended swap amount from the URL and then swap that amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>, 0.01)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7942,
+      "completion_tokens": 99,
+      "wall_seconds": 0.9435
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15819,
+  "completion_tokens": 132,
+  "wall_seconds": 1.2969,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_position",
+    "failure_detail": "[dag.static_checks] literal_position: literal outside math"
+  }
+}

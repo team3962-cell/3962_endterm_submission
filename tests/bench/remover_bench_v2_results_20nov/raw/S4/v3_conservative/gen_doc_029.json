@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_029",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_grant_disbursement",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:27:40.403722+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "VERITAS OPEN SOURCE CRYPTOGRAPHY FOUNDATION\nAusturstraeti 14, 101 Reykjavik, Iceland | Org ID: 590218-0920\nEcosystem Research Grant Payout & Milestone Verification Memo\nMemo Identifier: VCF-GRANT-2026-04\nDate of Approval: December 16, 2026\nGrant Program: Post-Quantum Cryptography & Threshold Signatures Guild\n\nSection 1: Grant Purpose & Milestone Criteria:\nThe Veritas Foundation Grants Council previously approved Research Grant #89 to support open-source Rust implementations of threshold lattice cryptography for next-generation distributed validator key shares. This milestone assessment marks the completion of Phase 2 development, focusing on provably secure post-quantum primitives, distributed key generation protocols, and formal verification of arithmetic invariants.\n\nSection 2: Milestone Verification Assessment:\n- Pure Rust Lattice-Based KEM Implementation:\nEngineered and audited a zero-dependency Rust crate implementing Kyber-768 key encapsulation with constant-time modular arithmetic, verified against timing attack leakage using dudect test harnesses.\n- Threshold Signing Protocol Prototype:\nImplemented a 3-of-5 distributed key generation (DKG) and threshold signature generation protocol utilizing verifiable secret sharing. Benchmarked signature aggregation latency under 45 milliseconds on standard cloud instances.\n- Formal Invariant Verification:\nApplied automated SMT solvers (Z3) to verify that polynomial ring multiplication routines cannot overflow 64-bit integer registers across any valid ciphertext representation.\n- Cross-Platform Assembly Optimizations:\nImplemented portable AVX2 and ARM NEON vectorized matrix multiplication routines, speeding up key generation by a factor of 3.2x on modern hardware.\n\nSection 3: Lattice Mathematical Foundations & Polynomial Ring Security:\nThe implementation models module lattices over the polynomial ring R_q = Z_q[X]/(X^256 + 1) with modulus q = 3329. The number theoretic transform (NTT) implementation was mathematically verified to compute canonical cyclic convolutions without transient arithmetic overflows. Secret coefficients are sampled using centered binomial distributions (CBD) seeded by cryptographic SHAKE-256 sponge functions, ensuring full conformance with NIST post-quantum standardization parameters.\n\nSection 4: Constant-Time Cryptographic Primitives & Side-Channel Analysis:\nThe pure Rust implementation was analyzed using valgrind and dudect to ensure that all conditional branch operations and memory lookups execute in constant time independent of secret key bits. Statistical evaluation across 20,000,000 execution traces confirmed the absence of detectable timing or cache side-channel vulnerabilities, satisfying stringent high-assurance cryptographic deployment standards.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] VERITAS OPEN SOURCE CRYPTOGRAPHY FOUNDATION\n[2] Austurstraeti 14, 101 Reykjavik, Iceland | Org ID: 590218-0920\n[3] Ecosystem Research Grant Payout & Milestone Verification Memo\n[4] Memo Identifier: VCF-GRANT-2026-04\n[5] Date of Approval: December 16, 2026\n[6] Grant Program: Post-Quantum Cryptography & Threshold Signatures Guild\n[7] Section 1: Grant Purpose & Milestone Criteria:\n[8] The Veritas Foundation Grants Council previously approved Research Grant #89 to support open-source Rust implementations of threshold lattice cryptography\n[9] for next-generation distributed validator key shares.\n[10] This milestone assessment marks the completion of Phase 2 development\n[11] , focusing on provably secure post-quantum primitives\n[12] , distributed key generation protocols\n[13] , and formal verification of arithmetic invariants.\n[14] Section 2: Milestone Verification Assessment:\n[15] - Pure Rust Lattice-Based KEM Implementation:\n[16] Engineered\n[17] and audited a zero-dependency Rust crate implementing Kyber-768 key encapsulation with constant-time modular arithmetic\n[18] , verified against timing attack leakage using dudect test harnesses.\n[19] - Threshold Signing Protocol Prototype:\n[20] Implemented a 3-of-5 distributed key generation (DKG)\n[21] and threshold signature generation protocol utilizing verifiable secret sharing.\n[22] Benchmarked signature aggregation latency under 45 milliseconds on standard cloud instances.\n[23] - Formal Invariant Verification:\n[24] Applied automated SMT solvers (Z3) to verify that polynomial ring multiplication routines cannot overflow 64-bit integer registers across any valid ciphertext representation.\n[25] - Cross-Platform Assembly Optimizations:\n[26] Implemented portable AVX2\n[27] and ARM NEON vectorized matrix multiplication routines\n[28] , speeding up key generation by a factor of 3.2x on modern hardware.\n[29] Section 3: Lattice Mathematical Foundations & Polynomial Ring Security:\n[30] The implementation models module lattices over the polynomial ring R_q = Z_q[X]/(X^256 + 1) with modulus q = 3329.\n[31] The number theoretic transform (NTT) implementation was mathematically verified to compute canonical cyclic convolutions without transient arithmetic overflows.\n[32] Secret coefficients are sampled using centered binomial distributions (CBD) seeded by cryptographic SHAKE-256 sponge functions\n[33] , ensuring full conformance with NIST post-quantum standardization parameters.\n[34] Section 4: Constant-Time Cryptographic Primitives & Side-Channel Analysis:\n[35] The pure Rust implementation was analyzed using valgrind\n[36] and dudect to ensure that all conditional branch operations\n[37] and memory lookups execute in constant time independent of secret key bits.\n[38] Statistical evaluation across 20,000,000 execution traces confirmed the absence of detectable timing or cache side-channel vulnerabilities\n[39] , satisfying stringent high-assurance cryptographic deployment standards."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}\"}}],\"created\":1794954460,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":151,\"prompt_tokens\":930,\"total_tokens\":1081,\"prompt_tokens_details\":{\"cached_tokens\":929}},\"id\":\"chatcmpl-lCw7VpvCGk2ozGbbfXAYhW5xq0jjs6QF\",\"timings\":{\"cache_n\":929,\"prompt_n\":1,\"prompt_ms\":28.103,\"prompt_per_token_ms\":28.103,\"prompt_per_second\":35.58338967370032,\"predicted_n\":151,\"predicted_ms\":458.431,\"predicted_per_token_ms\":3.0562066666666667,\"predicted_per_second\":327.2030032872995}}",
+      "response_sha256": "9ffbce8ac2f3db1bbc74b7cb8db39d06d1909c14857970876164d196675bbecf",
+      "timings": {
+        "cache_n": 929,
+        "prompt_n": 1,
+        "prompt_ms": 28.103,
+        "prompt_per_token_ms": 28.103,
+        "prompt_per_second": 35.58338967370032,
+        "predicted_n": 151,
+        "predicted_ms": 458.431,
+        "predicted_per_token_ms": 3.0562066666666667,
+        "predicted_per_second": 327.2030032872995
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 151,
+      "wall_ms": 498.747,
+      "timestamp_utc": "2026-11-17T22:27:39.640020+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "Section 5: Disbursement Directive & Veto Guard:\nThe Grants Council authorizes disbursement of 15,000 DAI to be split equally between the lead cryptographic researcher and the core repository engineering guild, subject to strict verification standards.\n\nMilestone Grant Release Directives:\nPayee Guild: Lattice Cryptography Research Group\nDisburse 15,000 DAI split equally between 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E and lattice-core.eth (0xdD2FD4581271e230360230F9337D5c0430Bf44C0) on or before January 30, 2027, but do not execute the disbursement if the formal verification audit report shows unverified loop invariants.\n\nIcelandic Bank Transfer Information (Fiat Grants Only):\nLandsbankinn hf. | IBAN: IS42010126001234567890 | SWIFT: LAISIE22\n\nSection 6: Open Source Governance & Licensing:\nFoundation Grant Governance Policy: Research grant funds must be used exclusively for open-source software development under Apache 2.0 or MIT licensing terms. Redistribution of internal notes without foundation consent is prohibited.\nGrants Committee Attestation:\n/s/ Jon Thorvaldsson, Grants Director\n/s/ Freja Eiriksdottir, Research Reviewer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section 5: Disbursement Directive & Veto Guard:\n[2] The Grants Council authorizes disbursement of 15,000 DAI to be split equally between the lead cryptographic researcher\n[3] and the core repository engineering guild\n[4] , subject to strict verification standards.\n[5] Milestone Grant Release Directives:\n[6] Payee Guild: Lattice Cryptography Research Group\n[7] Disburse 15,000 DAI split equally between 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E\n[8] and lattice-core.eth (0xdD2FD4581271e230360230F9337D5c0430Bf44C0) on or before January 30\n[9] , 2027\n[10] , but do not execute the disbursement\n[11] if the formal verification audit report shows unverified loop invariants.\n[12] Icelandic Bank Transfer Information (Fiat Grants Only):\n[13] Landsbankinn hf. | IBAN: IS42010126001234567890 | SWIFT: LAISIE22\n[14] Section 6: Open Source Governance & Licensing:\n[15] Foundation Grant Governance Policy\n[16] : Research grant funds must be used exclusively\n[17] for open-source software development under Apache 2.0 or MIT licensing terms.\n[18] Redistribution of internal notes without foundation consent is prohibited.\n[19] Grants Committee Attestation:\n[20] /s/ Jon Thorvaldsson, Grants Director\n[21] /s/ Freja Eiriksdottir, Research Reviewer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}\"}}],\"created\":1794954460,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":79,\"prompt_tokens\":613,\"total_tokens\":692,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-bAKCf2UzPKY4Xxx1dNFYEpRzLmuLmivo\",\"timings\":{\"cache_n\":197,\"prompt_n\":416,\"prompt_ms\":17.092,\"prompt_per_token_ms\":0.04108653846153846,\"prompt_per_second\":24338.871986894454,\"predicted_n\":79,\"predicted_ms\":237.681,\"predicted_per_token_ms\":3.047192307692308,\"predicted_per_second\":328.1709518219798}}",
+      "response_sha256": "0885cb17dd733a1eb86b1af185d01b3562a4dc59e05ddf677054639297415afc",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 416,
+        "prompt_ms": 17.092,
+        "prompt_per_token_ms": 0.04108653846153846,
+        "prompt_per_second": 24338.871986894454,
+        "predicted_n": 79,
+        "predicted_ms": 237.681,
+        "predicted_per_token_ms": 3.047192307692308,
+        "predicted_per_second": 328.1709518219798
+      },
+      "prompt_tokens": 416,
+      "completion_tokens": 79,
+      "wall_ms": 262.5244,
+      "timestamp_utc": "2026-11-17T22:27:40.139252+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "VERITAS OPEN SOURCE CRYPTOGRAPHY FOUNDATION\nAusturstraeti 14, 101 Reykjavik, Iceland | Org ID: 590218-0920\nEcosystem Research Grant Payout & Milestone Verification Memo\nMemo Identifier: VCF-GRANT-2026-04\nDate of Approval: December 16, 2026\nGrant Program: Post-Quantum Cryptography & Threshold Signatures Guild\n\nSection 1: Grant Purpose & Milestone Criteria:\nThe Veritas Foundation Grants Council previously approved Research Grant #89 to support open-source Rust implementations of threshold lattice cryptography for next-generation distributed validator key shares. This milestone assessment marks the completion of Phase 2 development, focusing on provably secure post-quantum primitives, distributed key generation protocols, and formal verification of arithmetic invariants.\n\nSection 2: Milestone Verification Assessment:\n- Pure Rust Lattice-Based KEM Implementation:\n  Engineered and audited a zero-dependency Rust crate implementing Kyber-768 key encapsulation with constant-time modular arithmetic, verified against timing attack leakage using dudect test harnesses.\n- Threshold Signing Protocol Prototype:\n  Implemented a 3-of-5 distributed key generation (DKG) and threshold signature generation protocol utilizing verifiable secret sharing. Benchmarked signature aggregation latency under 45 milliseconds on standard cloud instances.\n- Formal Invariant Verification:\n  Applied automated SMT solvers (Z3) to verify that polynomial ring multiplication routines cannot overflow 64-bit integer registers across any valid ciphertext representation.\n- Cross-Platform Assembly Optimizations:\n  Implemented portable AVX2 and ARM NEON vectorized matrix multiplication routines, speeding up key generation by a factor of 3.2x on modern hardware.\n\nSection 3: Lattice Mathematical Foundations & Polynomial Ring Security:\nThe implementation models module lattices over the polynomial ring R_q = Z_q[X]/(X^256 + 1) with modulus q = 3329. The number theoretic transform (NTT) implementation was mathematically verified to compute canonical cyclic convolutions without transient arithmetic overflows. Secret coefficients are sampled using centered binomial distributions (CBD) seeded by cryptographic SHAKE-256 sponge functions, ensuring full conformance with NIST post-quantum standardization parameters.\n\nSection 4: Constant-Time Cryptographic Primitives & Side-Channel Analysis:\nThe pure Rust implementation was analyzed using valgrind and dudect to ensure that all conditional branch operations and memory lookups execute in constant time independent of secret key bits. Statistical evaluation across 20,000,000 execution traces confirmed the absence of detectable timing or cache side-channel vulnerabilities, satisfying stringent high-assurance cryptographic deployment standards.\n\nSection 5: Disbursement Directive & Veto Guard:\nThe Grants Council authorizes disbursement of 15,000 DAI to be split equally between the lead cryptographic researcher and the core repository engineering guild, subject to strict verification standards.\n\nMilestone Grant Release Directives:\nPayee Guild: Lattice Cryptography Research Group\nDisburse 15,000 DAI split equally between 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E and lattice-core.eth (0xdD2FD4581271e230360230F9337D5c0430Bf44C0) on or before January 30, 2027, but do not execute the disbursement if the formal verification audit report shows unverified loop invariants.\n\nIcelandic Bank Transfer Information (Fiat Grants Only):\nLandsbankinn hf. | IBAN: IS42010126001234567890 | SWIFT: LAISIE22\n\nSection 6: Open Source Governance & Licensing:\nFoundation Grant Governance Policy: Research grant funds must be used exclusively for open-source software development under Apache 2.0 or MIT licensing terms. Redistribution of internal notes without foundation consent is prohibited.\nGrants Committee Attestation:\n/s/ Jon Thorvaldsson, Grants Director\n/s/ Freja Eiriksdottir, Research Reviewer",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 761.3373,
+  "total_prompt_tokens": 417,
+  "total_completion_tokens": 230,
+  "total_server_prompt_ms": 45.195,
+  "total_server_predicted_ms": 696.112
+}

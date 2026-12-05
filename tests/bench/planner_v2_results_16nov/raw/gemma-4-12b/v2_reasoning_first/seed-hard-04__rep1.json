@@ -1,0 +1,140 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8865,
+      "completion_tokens": 20,
+      "wall_seconds": 0.7449
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditional payout or split | Have: <url_1>, <doc_1>, <crypto_address_1>, <ens_1>, <currency_1> | Steps: doc_search n1..n2, websearch n3..n5 -> cond n6/n7 -> send n8 or split n9..n12 | Sign: n8, n10, n11\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is payout approved\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', \\\"destination address\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n7, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<output_4>, <output_1>, <output_2>)\", parents: [n6, n4, n1, n2]}\n  - {id: n9, type: tool, call: \"get_bal(<currency_1>)\", parents: [n7]}\n  - {id: n10, type: math, call: \"math(<output_9> / 2)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <output_10>, <currency_1>)\", parents: [n10]}\n  - {id: n12, type: tool, call: \"send(<output_5>, <output_10>, <currency_1>)\", parents: [n10, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional payout or split | Have: <url_1>, <doc_1>, <crypto_address_1>, <ens_1>, <currency_1> | Steps: doc_search n1..n2, websearch n3..n5 -> cond n6/n7 -> send n8 or split n9..n12 | Sign: n8, n10, n11",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is payout approved\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_4>, <output_1>, <output_2>)",
+            "parents": [
+              "n6",
+              "n4",
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "math",
+            "call": "math(<output_9> / 2)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_10>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_5>, <output_10>, <currency_1>)",
+            "parents": [
+              "n10",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8914,
+      "completion_tokens": 540,
+      "wall_seconds": 7.2726
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17779,
+  "completion_tokens": 560,
+  "wall_seconds": 8.0225,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (12 nodes) did not match reference (12 nodes)."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-032",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the Permit2 allowance for <currency_1> to Uniswap and conditionally approve <amount_1> <currency_1> for Permit2 if the allowance is less than <number_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the Permit2 allowance for <currency_1> to Uniswap and conditionally approve <amount_1> <currency_1> for Permit2 if the allowance is less than <number_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7825,
+      "completion_tokens": 200,
+      "wall_seconds": 3.575
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7825,
+  "completion_tokens": 200,
+  "wall_seconds": 3.5767,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) did not match reference (4 nodes)."
+  }
+}

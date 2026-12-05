@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional rebalancing based on authorization | Have: <doc_1> with yes_no, <currency_1>, <currency_2>, <currency_3>, <number_1> | Steps: doc_search yes_no n1 -> cond == 'yes' n2 -> swap half n3 -> check remaining n4 -> cond > n5 -> swap half remaining n6 | Sign: n3, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"rebalancing authorization\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, \\\"half\\\", \\\"<currency_2>\\\")\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_3>, \\\"half\\\", \\\"<currency_3>\\\")\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional rebalancing based on authorization | Have: <doc_1> with yes_no, <currency_1>, <currency_2>, <currency_3>, <number_1> | Steps: doc_search yes_no n1 -> cond == 'yes' n2 -> swap half n3 -> check remaining n4 -> cond > n5 -> swap half remaining n6 | Sign: n3, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"rebalancing authorization\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, \"half\", \"<currency_2>\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, \"half\", \"<currency_3>\")",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8849,
+      "completion_tokens": 326,
+      "wall_seconds": 3.2455
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8849,
+  "completion_tokens": 326,
+  "wall_seconds": 3.248,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: string not accepted for swap.amount"
+  }
+}

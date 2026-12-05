@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-007",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search for risk ratings, extract the target token from the attachment, get the exchange rate, then branch based on the rate to perform either a swap or a swap-and-send.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"token risk ratings\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= <number_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <output_2>, <amount_1>, <number_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_2>, <ens_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search for risk ratings, extract the target token from the attachment, get the exchange rate, then branch based on the rate to perform either a swap or a swap-and-send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"token risk ratings\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <amount_1>, <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_2>, <ens_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7597,
+      "completion_tokens": 314,
+      "wall_seconds": 7.9503
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7597,
+  "completion_tokens": 314,
+  "wall_seconds": 7.9531,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

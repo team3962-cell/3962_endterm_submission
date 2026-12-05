@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-006",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the exchange rate, compute half of the amount, then swap with the specified slippage.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<amount_1> / 2)\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <number_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the exchange rate, compute half of the amount, then swap with the specified slippage.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<amount_1> / 2)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7962,
+      "completion_tokens": 140,
+      "wall_seconds": 3.5439
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7962,
+  "completion_tokens": 140,
+  "wall_seconds": 3.5453,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

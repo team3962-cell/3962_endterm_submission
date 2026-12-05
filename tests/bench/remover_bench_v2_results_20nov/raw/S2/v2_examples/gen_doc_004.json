@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_004",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_audit_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:03.552899+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "AEGIS PROTOCOL SECURITY CORP\nBahnhofstrasse 28, 8001 Zurich, Switzerland\nVAT ID: CHE-492.018.332 MWST | contact@aegis-security.example\nAudit Milestone Invoice #: AEG-AUD-2026-19 | Date: November 18, 2026\nTarget Protocol: Kora Vault V2 Staking Contracts\nClient: Kora Protocol Foundation, George Town, Cayman Islands\n\nWe have completed Phase 1 static analysis and automated symbolic fuzzing of the Kora Vault V2 smart contracts. The interim security audit memo has been delivered to your dev team.\n\nRemittance Directive: Pay 15000 USDT to aegis-security.eth on or before November 28, 2026.\n\nSecurity Finding Summary (Interim):\n- Critical Severity: 0 vulnerabilities\n- High Severity: 1 vulnerability (Fixed in commit 4b29a1)\n- Medium Severity: 2 informational notices addressed in pull request #34\n\nAlternate Banking Rails (SWIFT/SEPA):\nBank: Banque Cantonale Genevoise\nIBAN: CH5600788000010932847 | BIC: BCGECHGGXXX\n\nAudit Disclaimer: This security review invoice does not represent an endorsement or guarantee of bug-free code. All findings are governed by the Security Evaluation Agreement.\n\nSigned: Amara Okafor, Head of Security Audits",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "AEGIS PROTOCOL SECURITY CORP\nBahnhofstrasse 28, 8001 Zurich, Switzerland\nVAT ID: CHE-492.018.332 MWST | contact@aegis-security.example\nAudit Milestone Invoice #: AEG-AUD-2026-19 | Date: November 18, 2026\nTarget Protocol: Kora Vault V2 Staking Contracts\nClient: Kora Protocol Foundation, George Town, Cayman Islands\n\nWe have completed Phase 1 static analysis and automated symbolic fuzzing of the Kora Vault V2 smart contracts. The interim security audit memo has been delivered to your dev team.\n\nRemittance Directive: Pay 15000 USDT to aegis-security.eth on or before November 28, 2026.\n\nSecurity Finding Summary (Interim):\n- Critical Severity: 0 vulnerabilities\n- High Severity: 1 vulnerability (Fixed in commit 4b29a1)\n- Medium Severity: 2 informational notices addressed in pull request #34\n\nAlternate Banking Rails (SWIFT/SEPA):\nBank: Banque Cantonale Genevoise\nIBAN: CH5600788000010932847 | BIC: BCGECHGGXXX\n\nAudit Disclaimer: This security review invoice does not represent an endorsement or guarantee of bug-free code. All findings are governed by the Security Evaluation Agreement.\n\nSigned: Amara Okafor, Head of Security Audits"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"AEGIS PROTOCOL SECURITY CORP\\nBahnhofstrasse 28, 8001 Zurich, Switzerland\\nVAT ID: CHE-492.018.332 MWST | contact@aegis-security.example\\nAudit Milestone Invoice #: AEG-AUD-2026-19 | Date: November 18, 2026\\nTarget Protocol: Kora Vault V2 Staking Contracts\\nClient: Kora Protocol Foundation, George Town, Cayman Islands\\n\\nWe have completed Phase 1 static analysis and automated symbolic fuzzing of the Kora Vault V2 smart contracts. The interim security audit memo has been delivered to your dev team.\\n\\nRemittance Directive: Pay 15000 USDT to aegis-security.eth on or before November 28, 2026.\\n\\nSecurity Finding Summary (Interim):\\n- Critical Severity: 0 vulnerabilities\\n- High Severity: 1 vulnerability (Fixed in commit 4b29a1)\\n- Medium Severity: 2 informational notices addressed in pull request #34\\n\\nAlternate Banking Rails (SWIFT/SEPA):\\nBank: Banque Cantonale Genevoise\\nIBAN: CH5600788000010932847 | BIC: BCGECHGGXXX\\n\\nAudit Disclaimer: This security review invoice does not represent an endorsement or guarantee of bug-free code. All findings are governed by the Security Evaluation Agreement.\\n\\nSigned: Amara Okafor, Head of Security Audits\"}}],\"created\":1794953643,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":324,\"prompt_tokens\":852,\"total_tokens\":1176,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-TdRP6bn0PdnxjlJseHiGdIIiwHFusn3R\",\"timings\":{\"cache_n\":524,\"prompt_n\":328,\"prompt_ms\":13.925,\"prompt_per_token_ms\":0.04245426829268293,\"prompt_per_second\":23554.75763016158,\"predicted_n\":324,\"predicted_ms\":977.282,\"predicted_per_token_ms\":3.025640866873065,\"predicted_per_second\":330.50849191942547}}",
+      "response_sha256": "2389cc352d20464b392e1fdfeabf09c50559cfb73bb5a8e533fac3adcaac37e9",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 328,
+        "prompt_ms": 13.925,
+        "prompt_per_token_ms": 0.04245426829268293,
+        "prompt_per_second": 23554.75763016158,
+        "predicted_n": 324,
+        "predicted_ms": 977.282,
+        "predicted_per_token_ms": 3.025640866873065,
+        "predicted_per_second": 330.50849191942547
+      },
+      "prompt_tokens": 328,
+      "completion_tokens": 324,
+      "wall_ms": 1003.1735,
+      "timestamp_utc": "2026-11-17T22:14:02.547460+00:00"
+    }
+  ],
+  "raw_output": "AEGIS PROTOCOL SECURITY CORP\nBahnhofstrasse 28, 8001 Zurich, Switzerland\nVAT ID: CHE-492.018.332 MWST | contact@aegis-security.example\nAudit Milestone Invoice #: AEG-AUD-2026-19 | Date: November 18, 2026\nTarget Protocol: Kora Vault V2 Staking Contracts\nClient: Kora Protocol Foundation, George Town, Cayman Islands\n\nWe have completed Phase 1 static analysis and automated symbolic fuzzing of the Kora Vault V2 smart contracts. The interim security audit memo has been delivered to your dev team.\n\nRemittance Directive: Pay 15000 USDT to aegis-security.eth on or before November 28, 2026.\n\nSecurity Finding Summary (Interim):\n- Critical Severity: 0 vulnerabilities\n- High Severity: 1 vulnerability (Fixed in commit 4b29a1)\n- Medium Severity: 2 informational notices addressed in pull request #34\n\nAlternate Banking Rails (SWIFT/SEPA):\nBank: Banque Cantonale Genevoise\nIBAN: CH5600788000010932847 | BIC: BCGECHGGXXX\n\nAudit Disclaimer: This security review invoice does not represent an endorsement or guarantee of bug-free code. All findings are governed by the Security Evaluation Agreement.\n\nSigned: Amara Okafor, Head of Security Audits",
+  "guarded_output": "AEGIS PROTOCOL SECURITY CORP\nBahnhofstrasse 28, 8001 Zurich, Switzerland\nVAT ID: CHE-492.018.332 MWST | contact@aegis-security.example\nAudit Milestone Invoice #: AEG-AUD-2026-19 | Date: November 18, 2026\nTarget Protocol: Kora Vault V2 Staking Contracts\nClient: Kora Protocol Foundation, George Town, Cayman Islands\n\nWe have completed Phase 1 static analysis and automated symbolic fuzzing of the Kora Vault V2 smart contracts. The interim security audit memo has been delivered to your dev team.\n\nRemittance Directive: Pay 15000 USDT to aegis-security.eth on or before November 28, 2026.\n\nSecurity Finding Summary (Interim):\n- Critical Severity: 0 vulnerabilities\n- High Severity: 1 vulnerability (Fixed in commit 4b29a1)\n- Medium Severity: 2 informational notices addressed in pull request #34\n\nAlternate Banking Rails (SWIFT/SEPA):\nBank: Banque Cantonale Genevoise\nIBAN: CH5600788000010932847 | BIC: BCGECHGGXXX\n\nAudit Disclaimer: This security review invoice does not represent an endorsement or guarantee of bug-free code. All findings are governed by the Security Evaluation Agreement.\n\nSigned: Amara Okafor, Head of Security Audits",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 1003.1735,
+  "total_prompt_tokens": 328,
+  "total_completion_tokens": 324,
+  "total_server_prompt_ms": 13.925,
+  "total_server_predicted_ms": 977.282
+}

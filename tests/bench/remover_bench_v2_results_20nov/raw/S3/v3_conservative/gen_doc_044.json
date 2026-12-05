@@ -1,0 +1,311 @@
+{
+  "case_id": "gen_doc_044",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_msa_invoice",
+  "length_band": "8_pages",
+  "timestamp_utc": "2026-11-17T22:22:54.108107+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "BOREALIS DISTRIBUTED SYSTEMS OY\nAleksanterinkatu 15, 00100 Helsinki, Finland | Business ID: FI 2849102-9\nCore Protocol Master Services Agreement & Milestone Release | Contract Ref: BDS-MSA-2026-004\nClient: Hyperion Foundation for Decentralized Systems (Zurich, Switzerland) | Date: December 11, 2026\n\nDear Hyperion Foundation Council,\nPlease find enclosed the formal milestone completion report and final settlement directive under Master Services Agreement BDS-MSA-2026-004. Below are our contractual articles, followed by the Article 8 settlement instruction and technical verifications.\n\nArticle 1: Framework Scope & Consensus Objectives:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to delivering senior distributed consensus engineering services to optimize pipelined block proposals. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 2: Byzantine Fault Tolerance Invariants:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to two-chain pipelined BFT algorithm guaranteeing safety under up to f < n/3 Byzantine faults. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 3: Pipelined Block Gossip & Libp2p Networking:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to re-architecting p2p networking using rust-libp2p with customized Gossipsub v1.2 protocols. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] BOREALIS DISTRIBUTED SYSTEMS OY\n[2] Aleksanterinkatu 15, 00100 Helsinki, Finland | Business ID: FI 2849102-9\n[3] Core Protocol Master Services Agreement & Milestone Release | Contract Ref: BDS-MSA-2026-004\n[4] Client: Hyperion Foundation for Decentralized Systems (Zurich, Switzerland) | Date: December 11, 2026\n[5] Dear Hyperion Foundation Council,\n[6] Please find enclosed the formal milestone completion report\n[7] and final settlement directive under Master Services Agreement BDS-MSA-2026-004.\n[8] Below are our contractual articles\n[9] , followed by the Article 8 settlement instruction\n[10] and technical verifications.\n[11] Article 1: Framework Scope & Consensus Objectives:\n[12] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to delivering senior distributed consensus engineering services to optimize pipelined block proposals.\n[13] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[14] The Client shall have full authority to inspect source code repositories\n[15] , continuous integration test artifacts\n[16] , and formal verification outputs prior to executing milestone acceptance certificates.\n[17] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[18] Article 2: Byzantine Fault Tolerance Invariants:\n[19] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to two-chain pipelined BFT algorithm guaranteeing safety under up to f < n/3 Byzantine faults.\n[20] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[21] The Client shall have full authority to inspect source code repositories\n[22] , continuous integration test artifacts\n[23] , and formal verification outputs prior to executing milestone acceptance certificates.\n[24] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[25] Article 3: Pipelined Block Gossip & Libp2p Networking:\n[26] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to re-architecting p2p networking using rust-libp2p with customized Gossipsub v1.2 protocols.\n[27] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[28] The Client shall have full authority to inspect source code repositories\n[29] , continuous integration test artifacts\n[30] , and formal verification outputs prior to executing milestone acceptance certificates.\n[31] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}\"}}],\"created\":1794954171,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":119,\"prompt_tokens\":809,\"total_tokens\":928,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-6DqzervzSOT75OmvzQAcDAd0jHwFLJrz\",\"timings\":{\"cache_n\":197,\"prompt_n\":612,\"prompt_ms\":25.847,\"prompt_per_token_ms\":0.042233660130718956,\"prompt_per_second\":23677.796262622353,\"predicted_n\":119,\"predicted_ms\":360.627,\"predicted_per_token_ms\":3.0561610169491527,\"predicted_per_second\":327.2078907014727}}",
+      "response_sha256": "58206d1519f409335fad8f7e28a380ca640f5a1908f0328d51a0848014a41248",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 612,
+        "prompt_ms": 25.847,
+        "prompt_per_token_ms": 0.042233660130718956,
+        "prompt_per_second": 23677.796262622353,
+        "predicted_n": 119,
+        "predicted_ms": 360.627,
+        "predicted_per_token_ms": 3.0561610169491527,
+        "predicted_per_second": 327.2078907014727
+      },
+      "prompt_tokens": 612,
+      "completion_tokens": 119,
+      "wall_ms": 394.4213,
+      "timestamp_utc": "2026-11-17T22:22:51.284141+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "Article 4: Database Storage Engine Optimization:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to benchmarking libmdbx against RocksDB and tuning page caches to reduce write amplification by 44%. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 5: State Trie Pruning & Archival Compaction:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to background state trie pruner continuously removing historical ephemeral state snapshots. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 6: Batch Cryptographic Signature Verification:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to multi-threaded batch verification for validator block attestations utilizing BLS12-381 curves. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 7: Mempool Transaction Scheduling Dynamics:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to multi-dimensional fee market scheduler accounting for compute gas and calldata bytes. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 4: Database Storage Engine Optimization:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to benchmarking libmdbx against RocksDB\n[3] and tuning page caches to reduce write amplification by 44%.\n[4] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[5] The Client shall have full authority to inspect source code repositories\n[6] , continuous integration test artifacts\n[7] , and formal verification outputs prior to executing milestone acceptance certificates.\n[8] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[9] Article 5: State Trie Pruning & Archival Compaction:\n[10] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to background state trie pruner continuously removing historical ephemeral state snapshots.\n[11] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[12] The Client shall have full authority to inspect source code repositories\n[13] , continuous integration test artifacts\n[14] , and formal verification outputs prior to executing milestone acceptance certificates.\n[15] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[16] Article 6: Batch Cryptographic Signature Verification:\n[17] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to multi-threaded batch verification\n[18] for validator block attestations utilizing BLS12-381 curves.\n[19] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[20] The Client shall have full authority to inspect source code repositories\n[21] , continuous integration test artifacts\n[22] , and formal verification outputs prior to executing milestone acceptance certificates.\n[23] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[24] Article 7: Mempool Transaction Scheduling Dynamics:\n[25] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to multi-dimensional fee market scheduler accounting\n[26] for compute gas\n[27] and calldata bytes.\n[28] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[29] The Client shall have full authority to inspect source code repositories\n[30] , continuous integration test artifacts\n[31] , and formal verification outputs prior to executing milestone acceptance certificates.\n[32] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]}\"}}],\"created\":1794954172,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":123,\"prompt_tokens\":746,\"total_tokens\":869,\"prompt_tokens_details\":{\"cached_tokens\":199}},\"id\":\"chatcmpl-Wm605nazxjEx1sYrsX9OEF6W4hlXQ1zu\",\"timings\":{\"cache_n\":199,\"prompt_n\":547,\"prompt_ms\":23.624,\"prompt_per_token_ms\":0.04318829981718464,\"prompt_per_second\":23154.4192346766,\"predicted_n\":123,\"predicted_ms\":375.372,\"predicted_per_token_ms\":3.0768196721311476,\"predicted_per_second\":325.0109224982151}}",
+      "response_sha256": "9c27aae66c95b308654be5807446b05310e27accb3551cb11fdd4e0c563487db",
+      "timings": {
+        "cache_n": 199,
+        "prompt_n": 547,
+        "prompt_ms": 23.624,
+        "prompt_per_token_ms": 0.04318829981718464,
+        "prompt_per_second": 23154.4192346766,
+        "predicted_n": 123,
+        "predicted_ms": 375.372,
+        "predicted_per_token_ms": 3.0768196721311476,
+        "predicted_per_second": 325.0109224982151
+      },
+      "prompt_tokens": 547,
+      "completion_tokens": 123,
+      "wall_ms": 413.2775,
+      "timestamp_utc": "2026-11-17T22:22:51.679385+00:00"
+    },
+    {
+      "chunk_index": 2,
+      "chunk_text": "Article 8: Peer Discovery & Eclipse Attack Defense:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to Kademlia DHT peer discovery routing tables fortified against Sybil address clustering. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 9: Continuous Invariant Fuzz Testing Results:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to 200 million continuous fuzzing iterations with libFuzzer and Honggfuzz showing zero state panics. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 10: Multi-Client Conformance Test Vectors:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to authoring 340 standardized JSON test vectors covering edge cases in proposal packing. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 11: OpenTelemetry Tracing & Telemetry Spans:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to instrumenting consensus engine with distributed tracing spans and Prometheus metrics. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 8: Peer Discovery & Eclipse Attack Defense:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to Kademlia DHT peer discovery routing tables fortified against Sybil address clustering.\n[3] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[4] The Client shall have full authority to inspect source code repositories\n[5] , continuous integration test artifacts\n[6] , and formal verification outputs prior to executing milestone acceptance certificates.\n[7] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[8] Article 9: Continuous Invariant Fuzz Testing Results:\n[9] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to 200 million continuous fuzzing iterations with libFuzzer\n[10] and Honggfuzz showing zero state panics.\n[11] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[12] The Client shall have full authority to inspect source code repositories\n[13] , continuous integration test artifacts\n[14] , and formal verification outputs prior to executing milestone acceptance certificates.\n[15] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[16] Article 10: Multi-Client Conformance Test Vectors:\n[17] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to authoring 340 standardized JSON test vectors covering edge cases in proposal packing.\n[18] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[19] The Client shall have full authority to inspect source code repositories\n[20] , continuous integration test artifacts\n[21] , and formal verification outputs prior to executing milestone acceptance certificates.\n[22] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[23] Article 11: OpenTelemetry Tracing & Telemetry Spans:\n[24] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to instrumenting consensus engine with distributed tracing spans\n[25] and Prometheus metrics.\n[26] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[27] The Client shall have full authority to inspect source code repositories\n[28] , continuous integration test artifacts\n[29] , and formal verification outputs prior to executing milestone acceptance certificates.\n[30] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}\"}}],\"created\":1794954172,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":115,\"prompt_tokens\":741,\"total_tokens\":856,\"prompt_tokens_details\":{\"cached_tokens\":199}},\"id\":\"chatcmpl-TxQQT1s6WI57IA9wZQ3LksiWH6cxQjSS\",\"timings\":{\"cache_n\":199,\"prompt_n\":542,\"prompt_ms\":24.087,\"prompt_per_token_ms\":0.0444409594095941,\"prompt_per_second\":22501.76443724831,\"predicted_n\":115,\"predicted_ms\":351.986,\"predicted_per_token_ms\":3.0875964912280702,\"predicted_per_second\":323.8765178160495}}",
+      "response_sha256": "232b20775370128203d8080bb55a16f571f6d5c4f7b31a60953dafa986d6bba1",
+      "timings": {
+        "cache_n": 199,
+        "prompt_n": 542,
+        "prompt_ms": 24.087,
+        "prompt_per_token_ms": 0.0444409594095941,
+        "prompt_per_second": 22501.76443724831,
+        "predicted_n": 115,
+        "predicted_ms": 351.986,
+        "predicted_per_token_ms": 3.0875964912280702,
+        "predicted_per_second": 323.8765178160495
+      },
+      "prompt_tokens": 542,
+      "completion_tokens": 115,
+      "wall_ms": 387.3316,
+      "timestamp_utc": "2026-11-17T22:22:52.093471+00:00"
+    },
+    {
+      "chunk_index": 3,
+      "chunk_text": "Article 12: Open-Source Intellectual Property Licensing:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to warranting deliverables are original works and licensing them under Apache License 2.0. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nARTICLE 8 \u2014 FINAL MILESTONE REMITTANCE ORDER:\nPayee: Borealis Distributed Systems Oy\nDisburse 60,000 USDC to 0xcd3B766CCDd6AE721141F452C550Ca635964ce71 on or before January 20, 2027. Withhold 15,000 USDC unless final consensus fuzzing results show zero state divergence, and do not disburse any funds if the lead architect has not signed the cryptographic release waiver.\n\nArticle 13: Acceptance Testing & Verification Gates:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to formal sign-off criteria requiring consensus simulation across 250 geographically dispersed nodes. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 14: Security Audit Finding Remediations:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to collaborating with third-party audit firms and shipping verified remediation pull requests. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 12: Open-Source Intellectual Property Licensing:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to warranting deliverables are original works\n[3] and licensing them under Apache License 2.0.\n[4] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[5] The Client shall have full authority to inspect source code repositories\n[6] , continuous integration test artifacts\n[7] , and formal verification outputs prior to executing milestone acceptance certificates.\n[8] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[9] ARTICLE 8 \u2014 FINAL MILESTONE REMITTANCE ORDER:\n[10] Payee: Borealis Distributed Systems Oy\n[11] Disburse 60,000 USDC to 0xcd3B766CCDd6AE721141F452C550Ca635964ce71 on or before January 20\n[12] , 2027.\n[13] Withhold 15,000 USDC\n[14] unless final consensus fuzzing results show zero state divergence\n[15] , and do not disburse any funds\n[16] if the lead architect has not signed the cryptographic release waiver.\n[17] Article 13: Acceptance Testing & Verification Gates:\n[18] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to formal sign-off criteria requiring consensus simulation across 250 geographically dispersed nodes.\n[19] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[20] The Client shall have full authority to inspect source code repositories\n[21] , continuous integration test artifacts\n[22] , and formal verification outputs prior to executing milestone acceptance certificates.\n[23] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[24] Article 14: Security Audit Finding Remediations:\n[25] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to collaborating with third-party audit firms\n[26] and shipping verified remediation pull requests.\n[27] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[28] The Client shall have full authority to inspect source code repositories\n[29] , continuous integration test artifacts\n[30] , and formal verification outputs prior to executing milestone acceptance certificates.\n[31] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}\"}}],\"created\":1794954172,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":119,\"prompt_tokens\":763,\"total_tokens\":882,\"prompt_tokens_details\":{\"cached_tokens\":199}},\"id\":\"chatcmpl-zJjYVU5rvKrrcvMoMSrl9rVUcqRe3w3E\",\"timings\":{\"cache_n\":199,\"prompt_n\":564,\"prompt_ms\":24.231,\"prompt_per_token_ms\":0.04296276595744681,\"prompt_per_second\":23275.96880029714,\"predicted_n\":119,\"predicted_ms\":364.906,\"predicted_per_token_ms\":3.0924237288135594,\"predicted_per_second\":323.3709503269335}}",
+      "response_sha256": "a2411297d606deb27d0c8ed2abbf59350a508f9649e939695b00d6b05a8dfb67",
+      "timings": {
+        "cache_n": 199,
+        "prompt_n": 564,
+        "prompt_ms": 24.231,
+        "prompt_per_token_ms": 0.04296276595744681,
+        "prompt_per_second": 23275.96880029714,
+        "predicted_n": 119,
+        "predicted_ms": 364.906,
+        "predicted_per_token_ms": 3.0924237288135594,
+        "predicted_per_second": 323.3709503269335
+      },
+      "prompt_tokens": 564,
+      "completion_tokens": 119,
+      "wall_ms": 400.222,
+      "timestamp_utc": "2026-11-17T22:22:52.481592+00:00"
+    },
+    {
+      "chunk_index": 4,
+      "chunk_text": "Article 15: Incident Response Escalation Protocols:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to operational runbooks defining 24/7 on-call engineering escalation procedures for validators. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 16: Code Formatting & Rust Safety Guarantees:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to mandatory clippy compiler checks with forbid(unsafe_code) directives across core logic. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 17: Independent Contractor Representation:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to vendor acts strictly as independent contractor without legal agency or fiduciary powers. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 18: Confidential Information Protection:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to proprietary trade secrets and pre-release benchmarking datasets protected under mutual NDA. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 15: Incident Response Escalation Protocols:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to operational runbooks defining 24/7 on-call engineering escalation procedures\n[3] for validators.\n[4] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[5] The Client shall have full authority to inspect source code repositories\n[6] , continuous integration test artifacts\n[7] , and formal verification outputs prior to executing milestone acceptance certificates.\n[8] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[9] Article 16: Code Formatting & Rust Safety Guarantees:\n[10] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to mandatory clippy compiler checks with forbid(unsafe_code) directives across core logic.\n[11] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[12] The Client shall have full authority to inspect source code repositories\n[13] , continuous integration test artifacts\n[14] , and formal verification outputs prior to executing milestone acceptance certificates.\n[15] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[16] Article 17: Independent Contractor Representation:\n[17] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to vendor acts strictly\n[18] as independent contractor without legal agency or fiduciary powers.\n[19] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[20] The Client shall have full authority to inspect source code repositories\n[21] , continuous integration test artifacts\n[22] , and formal verification outputs prior to executing milestone acceptance certificates.\n[23] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[24] Article 18: Confidential Information Protection:\n[25] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to proprietary trade secrets\n[26] and pre-release benchmarking datasets protected under mutual NDA.\n[27] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[28] The Client shall have full authority to inspect source code repositories\n[29] , continuous integration test artifacts\n[30] , and formal verification outputs prior to executing milestone acceptance certificates.\n[31] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}\"}}],\"created\":1794954173,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":119,\"prompt_tokens\":733,\"total_tokens\":852,\"prompt_tokens_details\":{\"cached_tokens\":200}},\"id\":\"chatcmpl-KWRKFAdcFAGia8JNawZDsG5NaRnf82dw\",\"timings\":{\"cache_n\":200,\"prompt_n\":533,\"prompt_ms\":23.222,\"prompt_per_token_ms\":0.04356848030018762,\"prompt_per_second\":22952.37274997847,\"predicted_n\":119,\"predicted_ms\":363.001,\"predicted_per_token_ms\":3.076279661016949,\"predicted_per_second\":325.06797501935256}}",
+      "response_sha256": "fbcf753d412f312c5e22668a09b131274591e2a40663313777fe520d1b61a8d6",
+      "timings": {
+        "cache_n": 200,
+        "prompt_n": 533,
+        "prompt_ms": 23.222,
+        "prompt_per_token_ms": 0.04356848030018762,
+        "prompt_per_second": 22952.37274997847,
+        "predicted_n": 119,
+        "predicted_ms": 363.001,
+        "predicted_per_token_ms": 3.076279661016949,
+        "predicted_per_second": 325.06797501935256
+      },
+      "prompt_tokens": 533,
+      "completion_tokens": 119,
+      "wall_ms": 397.5992,
+      "timestamp_utc": "2026-11-17T22:22:52.882653+00:00"
+    },
+    {
+      "chunk_index": 5,
+      "chunk_text": "Article 19: Audit Rights & Recordkeeping Mandates:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to maintaining timecard records and git commit signatures for statutory three-year audit periods. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 20: Export Control & Compliance Covenants:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to complying with applicable European Union and Swiss dual-use software export regulations. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 21: Non-Solicitation & Personnel Protections:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to mutual non-solicitation covenants protecting core engineering personnel for twelve months. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 22: Force Majeure & Network Disruptions:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to relieving performance obligations during global internet routing partition emergencies. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 19: Audit Rights & Recordkeeping Mandates:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to maintaining timecard records\n[3] and git commit signatures\n[4] for statutory three-year audit periods.\n[5] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[6] The Client shall have full authority to inspect source code repositories\n[7] , continuous integration test artifacts\n[8] , and formal verification outputs prior to executing milestone acceptance certificates.\n[9] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[10] Article 20: Export Control & Compliance Covenants:\n[11] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to complying with applicable European Union\n[12] and Swiss dual-use software export regulations.\n[13] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[14] The Client shall have full authority to inspect source code repositories\n[15] , continuous integration test artifacts\n[16] , and formal verification outputs prior to executing milestone acceptance certificates.\n[17] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[18] Article 21: Non-Solicitation & Personnel Protections:\n[19] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to mutual non-solicitation covenants protecting core engineering personnel\n[20] for twelve months.\n[21] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[22] The Client shall have full authority to inspect source code repositories\n[23] , continuous integration test artifacts\n[24] , and formal verification outputs prior to executing milestone acceptance certificates.\n[25] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[26] Article 22: Force Majeure & Network Disruptions:\n[27] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to relieving performance obligations during global internet routing partition emergencies.\n[28] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[29] The Client shall have full authority to inspect source code repositories\n[30] , continuous integration test artifacts\n[31] , and formal verification outputs prior to executing milestone acceptance certificates.\n[32] Records concerning this Article shall be preserved in accordance with statutory record retention mandates."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]}\"}}],\"created\":1794954173,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":123,\"prompt_tokens\":739,\"total_tokens\":862,\"prompt_tokens_details\":{\"cached_tokens\":200}},\"id\":\"chatcmpl-5V4PE5vskRsXfqeI3eP9RuMT4igP9CA4\",\"timings\":{\"cache_n\":200,\"prompt_n\":539,\"prompt_ms\":23.37,\"prompt_per_token_ms\":0.043358070500927645,\"prompt_per_second\":23063.756953359007,\"predicted_n\":123,\"predicted_ms\":374.402,\"predicted_per_token_ms\":3.0688688524590164,\"predicted_per_second\":325.8529601871785}}",
+      "response_sha256": "3d607e9e6d8fcb56734dfb17a080a90e29840c5c01d0f1303940e47442e41c9c",
+      "timings": {
+        "cache_n": 200,
+        "prompt_n": 539,
+        "prompt_ms": 23.37,
+        "prompt_per_token_ms": 0.043358070500927645,
+        "prompt_per_second": 23063.756953359007,
+        "predicted_n": 123,
+        "predicted_ms": 374.402,
+        "predicted_per_token_ms": 3.0688688524590164,
+        "predicted_per_second": 325.8529601871785
+      },
+      "prompt_tokens": 539,
+      "completion_tokens": 123,
+      "wall_ms": 408.9627,
+      "timestamp_utc": "2026-11-17T22:22:53.281071+00:00"
+    },
+    {
+      "chunk_index": 6,
+      "chunk_text": "Article 23: Severability & Contractual Enforceability:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to invalidity of individual clauses shall not affect enforceability of remaining provisions. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nArticle 24: Governing Law & Arbitration Jurisdiction:\nThe Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to disputes resolved through binding arbitration under Helsinki Chamber of Commerce rules. All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices. The Client shall have full authority to inspect source code repositories, continuous integration test artifacts, and formal verification outputs prior to executing milestone acceptance certificates. Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n\nFinnish Corporate Banking Coordinates (Alternative Commercial Fiat Wire Method):\nBank: OP Corporate Bank plc, Helsinki, Finland | BIC/SWIFT: OKOYFIHH\nIBAN: FI4950009420194820 | Business ID: FI 2849102-9\nAccount Holder: Borealis Distributed Systems Oy Commercial Technology Account\n\nMutual Non-Disclosure, Governing Law & Consequential Damages Waiver: The architectural designs, benchmarking datasets, and consensus algorithms documented in this Master Services Agreement are delivered subject to the terms of the Master Agreement. Neither party shall be liable for indirect, incidental, special, or consequential damages resulting from network consensus divergence or third-party protocol client forks. All disputes are subject to the exclusive jurisdiction of the Helsinki Arbitration Court.\n\nIn Witness Whereof, the Parties have executed this Milestone Release Agreement:\nFor Borealis Distributed Systems Oy: /s/ Antti Lindqvist, Chief Executive Officer\nFor Hyperion Foundation: /s/ Dr. Marcus Steiner, Council President",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Article 23: Severability & Contractual Enforceability:\n[2] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to invalidity of individual clauses shall not affect enforceability of remaining provisions.\n[3] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[4] The Client shall have full authority to inspect source code repositories\n[5] , continuous integration test artifacts\n[6] , and formal verification outputs prior to executing milestone acceptance certificates.\n[7] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[8] Article 24: Governing Law & Arbitration Jurisdiction:\n[9] The Parties formally agree that the Vendor shall perform all contractual engineering obligations relating to disputes resolved through binding arbitration under Helsinki Chamber of Commerce rules.\n[10] All deliverables shall adhere to rigorous quality benchmarks in accordance with prevailing systems engineering practices.\n[11] The Client shall have full authority to inspect source code repositories\n[12] , continuous integration test artifacts\n[13] , and formal verification outputs prior to executing milestone acceptance certificates.\n[14] Records concerning this Article shall be preserved in accordance with statutory record retention mandates.\n[15] Finnish Corporate Banking Coordinates (Alternative Commercial Fiat Wire Method):\n[16] Bank: OP Corporate Bank plc, Helsinki, Finland | BIC/SWIFT: OKOYFIHH\n[17] IBAN: FI4950009420194820 | Business ID: FI 2849102-9\n[18] Account Holder: Borealis Distributed Systems Oy Commercial Technology Account\n[19] Mutual Non-Disclosure\n[20] , Governing Law & Consequential Damages Waiver\n[21] : The architectural designs\n[22] , benchmarking datasets\n[23] , and consensus algorithms documented in this Master Services Agreement are delivered subject to the terms of the Master Agreement.\n[24] Neither party shall be liable\n[25] for indirect\n[26] , incidental\n[27] , special\n[28] , or consequential damages resulting from network consensus divergence or third-party protocol client forks.\n[29] All disputes are subject to the exclusive jurisdiction of the Helsinki Arbitration Court.\n[30] In Witness Whereof, the Parties have executed this Milestone Release Agreement:\n[31] For Borealis Distributed Systems Oy: /s/ Antti Lindqvist, Chief Executive Officer\n[32] For Hyperion Foundation: /s/ Dr. Marcus Steiner, Council President"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}\"}}],\"created\":1794954174,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":119,\"prompt_tokens\":758,\"total_tokens\":877,\"prompt_tokens_details\":{\"cached_tokens\":199}},\"id\":\"chatcmpl-QjDCD8p0FbM3LqtU15V33jhFN77wPnnQ\",\"timings\":{\"cache_n\":199,\"prompt_n\":559,\"prompt_ms\":24.12,\"prompt_per_token_ms\":0.043148479427549194,\"prompt_per_second\":23175.78772802653,\"predicted_n\":119,\"predicted_ms\":366.605,\"predicted_per_token_ms\":3.1068220338983052,\"predicted_per_second\":321.8723148893223}}",
+      "response_sha256": "e530eb780ff7d089906a4c72f5d54bb01d150b4851694d7fee217d1c0f00138b",
+      "timings": {
+        "cache_n": 199,
+        "prompt_n": 559,
+        "prompt_ms": 24.12,
+        "prompt_per_token_ms": 0.043148479427549194,
+        "prompt_per_second": 23175.78772802653,
+        "predicted_n": 119,
+        "predicted_ms": 366.605,
+        "predicted_per_token_ms": 3.1068220338983052,
+        "predicted_per_second": 321.8723148893223
+      },
+      "prompt_tokens": 559,
+      "completion_tokens": 119,
+      "wall_ms": 402.1043,
+      "timestamp_utc": "2026-11-17T22:22:53.690731+00:00"
+    }
+  ],
+  "raw_output": "For Hyperion Foundation: /s/ Dr. Marcus Steiner, Council President",
+  "guarded_output": "For Hyperion Foundation: /s/ Dr. Marcus Steiner, Council President",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 2803.9186,
+  "total_prompt_tokens": 3896,
+  "total_completion_tokens": 837,
+  "total_server_prompt_ms": 168.501,
+  "total_server_predicted_ms": 2556.899
+}

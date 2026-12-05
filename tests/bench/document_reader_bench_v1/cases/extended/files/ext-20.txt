@@ -1,0 +1,47 @@
+VIGILANT BYTECODE SECURITY LABS INC.
+500 West 2nd Street, Suite 1900, Austin, TX 78701
+Security Audit Engagement & Completion Invoice
+Invoice Number: VBS-AUD-2026-104
+Date: November 30, 2026
+Engaging Party: Polaris Staking Protocol Treasury
+
+1. Executive Overview of Security Audit:
+Vigilant Bytecode Security Labs was engaged by Polaris Staking Protocol to perform a comprehensive security assessment of the Polaris Liquid Staking Token (pETH) smart contracts, withdrawal queue mechanisms, and consensus deposit contracts. The primary objective was identifying potential attack vectors, economic vulnerabilities, reentrancy vulnerabilities, and logical flaws in reward accounting across edge market conditions.
+
+2. Scope of Codebase Audited:
+- Commit Hash Audited: 7a8f3b2c90184d
+- Total Source Lines of Solidity: 3,420 lines across 14 contracts
+- Static Analysis & Symbolic Execution Tooling: Slither, Mythril, Certora Prover
+- Invariant Testing: Foundry Echidna fuzzing running over 2,000,000 call sequences
+- Manual Review: Two senior security researchers conducting line-by-line manual code analysis
+
+3. Summary of Findings & Verification Status:
+- High-Severity Finding (VBS-01 — Unbonding Queue Reentrancy):
+  Identified potential reentrancy race condition in the unbonding queue withdrawal routine when an external recipient contract implements custom ERC-721 receiver hooks. Remediation verified via commit 7a8f3b2.
+- Medium-Severity Finding (VBS-02 — Precision Truncation in Reward Calculations):
+  Discovered precision truncation in fractional reward distributor when pool shares exceed 1e24 units. Remediation verified via integer scale amplification.
+- Low-Severity Finding (VBS-03 — Missing Zero-Address Check):
+  Noted that parameter updates in the admin setter did not validate non-zero address inputs. Fixed in commit 7a8f3b2.
+- Informational Findings (VBS-04 through VBS-06):
+  Documented three gas optimization recommendations regarding cached array lengths and calldata parameter keywords.
+
+4. Formal Verification & Invariant Proof Harnesses:
+Using Certora Prover, our researchers established five core mathematical invariants for the protocol accounting registry. We proved that the total supply of pETH never exceeds the underlying staked ether plus pending consensus layer rewards, guaranteeing that solvency is preserved across arbitrary state sequences. The withdrawal escrow contract was verified to ensure that unlocked user balances cannot be double-claimed or transferred while unbonding requests remain active in the FIFO processing queue.
+
+5. Settlement Terms & Release Condition:
+Total Agreed Audit Fee: 5.2 ETH
+The client treasury shall remit payment upon successful confirmation that all high-severity recommendations have been incorporated into the production release candidate.
+
+On-Chain Audit Remittance Instruction:
+Payee: Vigilant Bytecode Security Labs Inc.
+Pay 5.2 ETH to 0x976EA74026E726554dB657fA54763abd0C3a0aa9 on or before December 28, 2026, only if all high-severity findings have verified fixes in release commit hash 7a8f3b2.
+
+Traditional Wire Transfer Coordinates (Non-Crypto Payment Option):
+Frost Commercial Bank | Routing: 114000093 | Account: 0092837419 | SWIFT: FROSTX2A
+
+6. Attestation & Sign-off:
+The final audit attestation report has been published to the client portal with SHA-256 fingerprint 4f8a12e9b01c34d8. For verification of cryptographic signatures and final PDF attestation hash, visit security-portal.vigilantbyte.example.
+
+Security Audit Disclaimer & Limitation of Liability: This security audit report is delivered on an as-is basis and does not constitute financial or investment advice. The audit scope is strictly limited to the smart contract source files identified in Appendix A.
+Principal Security Researcher:
+Dr. Travis Holloway, VP Research, Vigilant Bytecode Security Labs Inc.

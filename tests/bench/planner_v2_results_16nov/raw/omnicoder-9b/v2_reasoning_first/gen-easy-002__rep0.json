@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-002",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: transfer to ENS | Have: <ens_1>, <amount_1>, <currency_1> | Steps: resolve ENS n1 -> send n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transfer to ENS | Have: <ens_1>, <amount_1>, <currency_1> | Steps: resolve ENS n1 -> send n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8464,
+      "completion_tokens": 118,
+      "wall_seconds": 3.0923
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8464,
+  "completion_tokens": 118,
+  "wall_seconds": 3.0933,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

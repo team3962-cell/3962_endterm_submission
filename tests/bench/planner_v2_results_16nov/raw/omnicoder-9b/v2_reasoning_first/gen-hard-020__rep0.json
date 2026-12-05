@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: pay invoice and backup send | Have: <doc_1> with addr/amt/currency, <name_1>, <amount_1>, <currency_1> | Steps: lookup <name_1> n1; doc_search addr n2, amt n3, curr n4; send invoice n5; send backup n6 | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_3>, <output_4>)\", parents: [n2, n3, n4]}\n  - {id: n6, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: pay invoice and backup send | Have: <doc_1> with addr/amt/currency, <name_1>, <amount_1>, <currency_1> | Steps: lookup <name_1> n1; doc_search addr n2, amt n3, curr n4; send invoice n5; send backup n6 | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_3>, <output_4>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8527,
+      "completion_tokens": 310,
+      "wall_seconds": 7.9344
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8527,
+  "completion_tokens": 310,
+  "wall_seconds": 7.9369,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

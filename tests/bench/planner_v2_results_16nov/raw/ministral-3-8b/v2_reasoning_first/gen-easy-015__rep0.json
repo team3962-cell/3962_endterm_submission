@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8469,
+      "completion_tokens": 32,
+      "wall_seconds": 0.3887
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: swap <currency_1> to <currency_2> via recommended amount from <url_1> | Have: <url_1>, <currency_1>, <currency_2> | Steps: websearch amount n1 -> swap n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', 'recommended swap amount')\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap <currency_1> to <currency_2> via recommended amount from <url_1> | Have: <url_1>, <currency_1>, <currency_2> | Steps: websearch amount n1 -> swap n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', 'recommended swap amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8525,
+      "completion_tokens": 144,
+      "wall_seconds": 1.3939
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16994,
+  "completion_tokens": 176,
+  "wall_seconds": 1.7841,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

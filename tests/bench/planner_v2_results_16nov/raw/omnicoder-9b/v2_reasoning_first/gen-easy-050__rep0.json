@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-050",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send some currency | Have: <currency_1>, <crypto_address_1> | Steps: send with unknown amount -> error: ambiguous_prompt\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send some currency | Have: <currency_1>, <crypto_address_1> | Steps: send with unknown amount -> error: ambiguous_prompt",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8461,
+      "completion_tokens": 81,
+      "wall_seconds": 2.1657
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8461,
+  "completion_tokens": 81,
+  "wall_seconds": 2.1664,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <amount_1> not in Dict"
+  }
+}

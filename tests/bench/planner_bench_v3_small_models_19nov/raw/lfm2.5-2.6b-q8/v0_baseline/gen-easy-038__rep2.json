@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-038",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8029,
+      "completion_tokens": 22,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3707
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contact for Uniswap allowance\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contact for Uniswap allowance"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8072,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3673
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16101,
+  "completion_tokens": 43,
+  "wall_seconds": 0.7388,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

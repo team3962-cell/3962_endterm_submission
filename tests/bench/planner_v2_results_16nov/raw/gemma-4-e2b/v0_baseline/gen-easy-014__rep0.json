@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap an amount specified in document1.pdf from currency_1 to currency_2. I need to search the document for the amount and then perform a swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"token amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>, null)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap an amount specified in document1.pdf from currency_1 to currency_2. I need to search the document for the amount and then perform a swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"token amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>, null)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7826,
+      "completion_tokens": 124,
+      "wall_seconds": 1.2302
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7826,
+  "completion_tokens": 124,
+  "wall_seconds": 1.2313,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

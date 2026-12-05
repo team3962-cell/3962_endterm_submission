@@ -1,0 +1,36 @@
+{
+  "case_id": "pipe_gen_063",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "I want to swap 1500 USDC to WBTC, my roommate mentioned Bitcoin might rally.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "1500"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>I want to swap <amount_1> <currency_1> to WBTC, my roommate mentioned Bitcoin might rally.</user>",
+    "RULES": "<user>swap <amount_1> <currency_1> to WBTC, my roommate mentioned Bitcoin might rally.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.21,
+    "RULES": 0.0234
+  },
+  "final_output": "<user>swap <amount_1> <currency_1> to WBTC, my roommate mentioned Bitcoin might rally.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2334,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

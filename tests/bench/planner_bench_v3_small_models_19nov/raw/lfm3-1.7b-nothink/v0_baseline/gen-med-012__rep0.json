@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-012",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Split the user's balance of <currency_1> evenly between two addresses; need get_bal for total, then math to divide by 2, then three send calls (one per half? Actually even split means each gets half of remaining after previous sends. But here it's just one transaction? The example 2 shows splitting among multiple names using n2/n3 etc. For two addresses, we can compute total balance / 2 and send that amount to each address? However typical 'split\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2, n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_2>, <output_2>, <currency_1>)\", parents: [n2, n1]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_2>, <currency_1>)\", parents: []}\n  - {id: n6, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <output_4>, <currency_1>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_2>, <output_5>, <currency_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"send(<output_3>, <output_4>, <currency_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_3>, <output_5>, <currency_1>)\", parents: [n8]}\n  - {id: n11, type: tool, call: \"send(<output_4>, <output_6>, <currency_1>)\", parents: []}\n  - {id: n12, type: tool, call: \"send(<output_5>, <output_6>, <currency_1>)\", parents: [n8]}\n  - {id: n13, type: tool, call: \"send(<output_4>, <output_7>, <currency_1>)\", parents: []}\n  - {id: n14, type: tool, call: \"send(<output_5>, <output_7>, <currency_1>)\", parents: [n8]}\n  - {id: n15, type: tool, call: \"math(<output_8> / 2)\", parents: []}\n  - {id: n16, type: tool, call: \"send(<crypto_address_1>, <output_9>, <currency_1>)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_2>, <output_10>, <currency_1>)\", parents: [n15]}\n  - {id: n18, type: tool, call: \"send(<output_8>, <output_9>, <currency_1>)\", parents: [n16]}\n  - {id: n19, type: tool, call: \"send(<output_10>, <output_9>, <currency_1>)\", parents: [n18]}\n  - {id: n20, type: tool, call: \"math(<output_11> / 2)\", parents: [n17]}\n  - {id: n21, type: tool, call: \"send(<crypto_address_1>, <output_12>, <currency_1>)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_2>, <output_12>, <currency_1>)\", parents: [n20]}\n  - {id: n23, type: tool, call: \"math(<output_13> / 2)\", parents: []}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <output_14>, <currency_1>)",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 27, column 33:\n      - {id: n24, type: tool, call: \"send(<crypto_address_1>, <outpu ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 27, column 85:\n     ... s_1>, <output_14>, <currency_1>)\n                                         ^",
+      "prompt_tokens": 8043,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.3732
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8043,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.381,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 27, column 33:\n      - {id: n24, type: tool, call: \"send(<crypto_address_1>, <outpu ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 27, column 85:\n     ... s_1>, <output_14>, <currency_1>)\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-035",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4812,
+      "completion_tokens": 47,
+      "wall_seconds": 0.6663
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts for Uniswap's Permit2 allowance check\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts for Uniswap's Permit2 allowance check"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4897,
+      "completion_tokens": 25,
+      "wall_seconds": 0.3434
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9709,
+  "completion_tokens": 72,
+  "wall_seconds": 1.0106,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

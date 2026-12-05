@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: approve Aave and Permit2 | Have: <amount_1>, <amount_2>, <currency_1>, 'aave', 'permit2' | Steps: parallel approves n1, n2 | Sign: n1, n2\"\nnodes:\n  - {id: n1, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"approve_permit2(<currency_1>, <amount_2>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: approve Aave and Permit2 | Have: <amount_1>, <amount_2>, <currency_1>, 'aave', 'permit2' | Steps: parallel approves n1, n2 | Sign: n1, n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_2>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8479,
+      "completion_tokens": 135,
+      "wall_seconds": 3.7461
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8479,
+  "completion_tokens": 135,
+  "wall_seconds": 3.7472,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

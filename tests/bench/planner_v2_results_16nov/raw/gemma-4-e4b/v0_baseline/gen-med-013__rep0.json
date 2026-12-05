@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-013",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, send the initial amount. Then, get the balance after the send. Use the balance to calculate one-third and two-thirds. Swap one-third to the second currency. Finally, approve the remaining two-thirds for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2> / 3)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(<output_2> - <output_3>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'uniswap', <output_4>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, send the initial amount. Then, get the balance after the send. Use the balance to calculate one-third and two-thirds. Swap one-third to the second currency. Finally, approve the remaining two-thirds for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 3)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_2> - <output_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7832,
+      "completion_tokens": 275,
+      "wall_seconds": 4.7923
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7832,
+  "completion_tokens": 275,
+  "wall_seconds": 4.7952,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_3> is not from a parent"
+  }
+}

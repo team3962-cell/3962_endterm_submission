@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-017",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check doc_1 for a yes/no answer about payout, then either send funds or revoke an allowance. First I need to read the document to understand its contents. The attachment doc_1 is mentioned as containing a yes_no value. I'll search for it to get the actual value.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'payout approval')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check doc_1 for a yes/no answer about payout, then either send funds or revoke an allowance. First I need to read the document to understand its contents. The attachment doc_1 is mentioned as containing a yes_no value. I'll search for it to get the actual value.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'payout approval')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8084,
+      "completion_tokens": 185,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.5694
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8084,
+  "completion_tokens": 185,
+  "wall_seconds": 2.571,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: revoke_allowance takes 2..2 args, got 3",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

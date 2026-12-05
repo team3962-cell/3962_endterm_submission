@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Perform a swap of <amount_1> <currency_1> to <currency_2> with a slippage calculation based on <number_1>.\"\nnodes:\n  - {id: n1, type: math, call: \"math(<number_1> * 0.01)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Perform a swap of <amount_1> <currency_1> to <currency_2> with a slippage calculation based on <number_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "math",
+            "call": "math(<number_1> * 0.01)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3130,
+      "completion_tokens": 121,
+      "wall_seconds": 1.9178
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3130,
+  "completion_tokens": 121,
+  "wall_seconds": 1.9188,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_bound",
+    "failure_detail": "[dag.static_checks] literal_bound: literal must be 'yes', 'no' or a whole number of at most 30 digits without leading zeros"
+  }
+}

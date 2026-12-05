@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-033",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8271,
+      "completion_tokens": 20,
+      "wall_seconds": 0.9526
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the contact name <name_1> is not in the registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the contact name <name_1> is not in the registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8314,
+      "completion_tokens": 28,
+      "wall_seconds": 1.5306
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16585,
+  "completion_tokens": 48,
+  "wall_seconds": 2.4841,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": "",
+    "exact_correct": true,
+    "match": "exact",
+    "acceptable": true
+  }
+}

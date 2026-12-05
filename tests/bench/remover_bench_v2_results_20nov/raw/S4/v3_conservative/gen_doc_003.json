@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_003",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_sow",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:27:21.793708+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "VELOX DATA NETWORKS INC.\n88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] VELOX DATA NETWORKS INC.\n[2] 88 Spear Street, 4th Floor, San Francisco, CA 94105\n[3] Statement of Work & Completion Notice #SOW-VDN-2026-77\n[4] Engagement: Solstice Protocol Labs | Date: November 15, 2026\n[5] Project Milestone: Subgraph Ingestion and Data Pipeline Upgrade\n[6] The engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline\n[7] for the Solstice orderbook settlement contract.\n[8] On-Chain Payment Directive\n[9] : Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt\n[10] , no later than December 10\n[11] , 2026.\n[12] Deliverables Accepted:\n[13] - WebSocket ingestion cluster for live event streams\n[14] - PostgreSQL partition schema for historical trade query caching\n[15] - Automated failover health probes and Grafana dashboard alerts\n[16] Standard Corporate Wire Information (Non-Crypto):\n[17] Depository: Commonwealth Pacific Bank\n[18] Legal Notice\n[19] : Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc.\n[20] until final remittance clearance.\n[21] Approved by: Kenji Takahashi, Lead Infrastructure Engineer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}\"}}],\"created\":1794954441,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":79,\"prompt_tokens\":554,\"total_tokens\":633,\"prompt_tokens_details\":{\"cached_tokens\":497}},\"id\":\"chatcmpl-OKGZAdL5AVIAkkhSb4Sn83O9cx3wpXsD\",\"timings\":{\"cache_n\":497,\"prompt_n\":57,\"prompt_ms\":32.086,\"prompt_per_token_ms\":0.5629122807017544,\"prompt_per_second\":1776.475721498473,\"predicted_n\":79,\"predicted_ms\":239.253,\"predicted_per_token_ms\":3.0673461538461537,\"predicted_per_second\":326.01472081854774}}",
+      "response_sha256": "061f51a144cf065dcfb10d8aafe13bc43001bed9025427f24d6fadfc546f046b",
+      "timings": {
+        "cache_n": 497,
+        "prompt_n": 57,
+        "prompt_ms": 32.086,
+        "prompt_per_token_ms": 0.5629122807017544,
+        "prompt_per_second": 1776.475721498473,
+        "predicted_n": 79,
+        "predicted_ms": 239.253,
+        "predicted_per_token_ms": 3.0673461538461537,
+        "predicted_per_second": 326.01472081854774
+      },
+      "prompt_tokens": 57,
+      "completion_tokens": 79,
+      "wall_ms": 283.2453,
+      "timestamp_utc": "2026-11-17T22:27:21.509597+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "VELOX DATA NETWORKS INC.\n88 Spear Street, 4th Floor, San Francisco, CA 94105\nStatement of Work & Completion Notice #SOW-VDN-2026-77\nEngagement: Solstice Protocol Labs | Date: November 15, 2026\n\nProject Milestone: Subgraph Ingestion and Data Pipeline Upgrade\nThe engineering team at Velox Data Networks has successfully deployed the dedicated data extraction pipeline for the Solstice orderbook settlement contract.\n\nOn-Chain Payment Directive: Remit 6200 DAI to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 upon receipt, no later than December 10, 2026.\n\nDeliverables Accepted:\n- WebSocket ingestion cluster for live event streams\n- PostgreSQL partition schema for historical trade query caching\n- Automated failover health probes and Grafana dashboard alerts\n\nStandard Corporate Wire Information (Non-Crypto):\nDepository: Commonwealth Pacific Bank\nABA Routing: 122105155 | Account: 0092-4817-3310 | SWIFT: CPBKUS6S\n\nLegal Notice: Deliverables accepted under this statement of work remain intellectual property of Velox Data Networks Inc. until final remittance clearance.\n\nApproved by: Kenji Takahashi, Lead Infrastructure Engineer",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 283.2917,
+  "total_prompt_tokens": 57,
+  "total_completion_tokens": 79,
+  "total_server_prompt_ms": 32.086,
+  "total_server_predicted_ms": 239.253
+}

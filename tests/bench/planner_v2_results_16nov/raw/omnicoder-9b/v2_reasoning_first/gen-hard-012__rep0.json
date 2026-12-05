@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: sentiment, rate, conditional swaps, then ENS resolve + send | Have: <url_1>, <currency_1>, <currency_2>, <number_1..2>, <amount_1..4>, <ens_1>, <currency_3> | Steps: websearch sentiment n1, rate n2, cond > n3 / <= n4; nested n6/n7 on [n4,n2]; swap n8, n9, n10 on branches; ens_resolve n11; send n12 on all leaves | Sign: n8, n9, n10, n12\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'market sentiment')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n4, n2]}\n  - {id: n7, type: cond, call: \"math(<output_2> <= <number_2>)\", parents: [n4, n2]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n3]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n6]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"send(<output_5>, <amount_4>, <currency_3>)\", parents: [n8, n9, n10, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: sentiment, rate, conditional swaps, then ENS resolve + send | Have: <url_1>, <currency_1>, <currency_2>, <number_1..2>, <amount_1..4>, <ens_1>, <currency_3> | Steps: websearch sentiment n1, rate n2, cond > n3 / <= n4; nested n6/n7 on [n4,n2]; swap n8, n9, n10 on branches; ens_resolve n11; send n12 on all leaves | Sign: n8, n9, n10, n12",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'market sentiment')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_5>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n8",
+              "n9",
+              "n10",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8532,
+      "completion_tokens": 556,
+      "wall_seconds": 14.1378
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8532,
+  "completion_tokens": 556,
+  "wall_seconds": 14.1424,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n3 and n4"
+  }
+}

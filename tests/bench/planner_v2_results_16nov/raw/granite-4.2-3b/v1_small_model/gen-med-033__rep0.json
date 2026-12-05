@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-033",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4788,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4689
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts <name_1> and <name_2> not found in registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts <name_1> and <name_2> not found in registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4853,
+      "completion_tokens": 31,
+      "wall_seconds": 0.4192
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9641,
+  "completion_tokens": 64,
+  "wall_seconds": 0.889,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-013",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap and send amount 1 from currency 1 to currency 2 for address 1 | Have: <amount_1>, <currency_1>, <currency_2>, <crypto_address_1>, <number_1> | Steps: swap_and_send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap and send amount 1 from currency 1 to currency 2 for address 1 | Have: <amount_1>, <currency_1>, <currency_2>, <crypto_address_1>, <number_1> | Steps: swap_and_send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8798,
+      "completion_tokens": 130,
+      "wall_seconds": 2.3573
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8798,
+  "completion_tokens": 130,
+  "wall_seconds": 2.3582,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

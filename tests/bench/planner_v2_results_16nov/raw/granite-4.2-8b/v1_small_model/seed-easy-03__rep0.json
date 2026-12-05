@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Approve amounts for Aave and Permit2 separately.\"\nnodes:\n  - {id: n1, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"approve_permit2(<currency_1>, <amount_2>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Approve amounts for Aave and Permit2 separately.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_2>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4784,
+      "completion_tokens": 93,
+      "wall_seconds": 1.6105
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4784,
+  "completion_tokens": 93,
+  "wall_seconds": 1.6115,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

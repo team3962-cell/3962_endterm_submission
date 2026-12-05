@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-002",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check expiry then ask then conditional send | Have: <currency_1>, <amount_1>, <ens_1> | Steps: expiry n1 -> ask n2 -> cond yes n3 / no n4 -> send n5 | Sign: n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Permit2 allowance for <currency_1> expires in <output_1>. Send <amount_1> <currency_1> to <ens_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check expiry then ask then conditional send | Have: <currency_1>, <amount_1>, <ens_1> | Steps: expiry n1 -> ask n2 -> cond yes n3 / no n4 -> send n5 | Sign: n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Permit2 allowance for <currency_1> expires in <output_1>. Send <amount_1> <currency_1> to <ens_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8496,
+      "completion_tokens": 276,
+      "wall_seconds": 7.0842
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8496,
+  "completion_tokens": 276,
+  "wall_seconds": 7.0863,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for send.to"
+  }
+}

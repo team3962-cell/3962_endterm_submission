@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7573,
+      "completion_tokens": 32,
+      "wall_seconds": 0.365
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"duplicate contact name <name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "duplicate contact name <name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7635,
+      "completion_tokens": 22,
+      "wall_seconds": 0.2499
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15208,
+  "completion_tokens": 54,
+  "wall_seconds": 0.6157,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

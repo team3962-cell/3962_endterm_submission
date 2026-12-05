@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract amount from document, then swap the whole balance from <currency_1> to <currency_2> using the amount from the document.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"amount from document\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency from document\\\")\", parents: []}\n  - {id: n6, type: tool, call: \"doc_search(<doc_1>, 'currency_2', \\\"target currency from document\\\")\", parents: []}\n  - {id: n7, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"amount from document\\\")\", parents: []}\n  - {id: n8, type: tool, call: \"doc_search(<doc_1>, 'currency_2', \\\"target currency from document\\\")\", parents: []}\n  - {id: n9, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"original currency from document\\\")\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n5, n6]}\n  - {id: n11, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n7, n8]}\n  - {id: n12, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n9, n10]}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract amount from document, then swap the whole balance from <currency_1> to <currency_2> using the amount from the document.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"amount from document\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"currency from document\")",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency_2', \"target currency from document\")",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"amount from document\")",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency_2', \"target currency from document\")",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"original currency from document\")",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n7",
+              "n8"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n9",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4793,
+      "completion_tokens": 502,
+      "wall_seconds": 6.5289
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4793,
+  "completion_tokens": 502,
+  "wall_seconds": 6.5333,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

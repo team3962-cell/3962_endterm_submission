@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-015",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to: 1) get the exchange rate from currency_1 to currency_2, 2) multiply it by amount_1, and 3) send the result to crypto_address_1. I need to first look up the exchange rate using get_exchange_Rate, then do the math, and finally send. Since no contact lookup is needed (crypto_address_1 is already resolved), I can proceed directly to the DAG with these steps.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"math(<output_1> * <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to: 1) get the exchange rate from currency_1 to currency_2, 2) multiply it by amount_1, and 3) send the result to crypto_address_1. I need to first look up the exchange rate using get_exchange_Rate, then do the math, and finally send. Since no contact lookup is needed (crypto_address_1 is already resolved), I can proceed directly to the DAG with these steps.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "math(<output_1> * <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8060,
+      "completion_tokens": 219,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.016
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8060,
+  "completion_tokens": 219,
+  "wall_seconds": 3.0176,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

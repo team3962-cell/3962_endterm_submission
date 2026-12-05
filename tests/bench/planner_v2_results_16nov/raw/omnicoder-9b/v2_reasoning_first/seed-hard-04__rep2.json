@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check web approval then send or split | Have: <url_1>, <doc_1>, <currency_1>, <name_1>, <ens_1> | Steps: websearch yes n1 & amt n2 & addr n3 -> cond yes/no -> send n4 or split n5..n7 | Sign: n4, n5, n6, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is payout approved?\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout destination address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_3>, <output_2>, <output_2>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"send(<name_1>, <output_5>, <currency_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<ens_1>, <output_5>, <currency_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check web approval then send or split | Have: <url_1>, <doc_1>, <currency_1>, <name_1>, <ens_1> | Steps: websearch yes n1 & amt n2 & addr n3 -> cond yes/no -> send n4 or split n5..n7 | Sign: n4, n5, n6, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is payout approved?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout destination address\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_3>, <output_2>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<name_1>, <output_5>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<ens_1>, <output_5>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8544,
+      "completion_tokens": 356,
+      "wall_seconds": 9.0548
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8544,
+  "completion_tokens": 356,
+  "wall_seconds": 9.0576,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

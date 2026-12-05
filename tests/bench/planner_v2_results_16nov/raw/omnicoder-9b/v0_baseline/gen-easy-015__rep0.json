@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the URL for the recommended swap amount and address, then swap that amount of currency_1 to currency_2.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', \\\"recommended swap amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'address', \\\"swap recipient address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the URL for the recommended swap amount and address, then swap that amount of currency_1 to currency_2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"recommended swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"swap recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7522,
+      "completion_tokens": 149,
+      "wall_seconds": 3.8603
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7522,
+  "completion_tokens": 149,
+  "wall_seconds": 3.8616,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (2 nodes)."
+  }
+}

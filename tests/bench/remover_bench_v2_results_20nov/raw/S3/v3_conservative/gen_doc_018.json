@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_018",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_sow",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:21:43.030845+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "SOLSTICE FRONTEND ENGINEERING COLLECTIVE\n1600 Wynkoop Street, Suite 300, Denver, CO 80202\nStatement of Work & Milestone Completion Invoice\nContract Code: SFE-M3-11\nInvoice Issue Date: November 26, 2026\nClient Organization: Helios Decentralized Exchange DAO\n\n1. Project Narrative & Milestone 3 Scope:\nThis formal statement marks the complete delivery and acceptance of Milestone 3 (DApp Interface Modernization and Viem/Wagmi Migration). Solstice Collective has completed all interface deliverables specified under the Master Services Agreement, including full accessibility compliance and performance optimization across mobile and desktop viewports. The upgraded frontend improves transaction reliability, reduces provider connection drops, and delivers an intuitive user experience for cross-chain liquidity providers.\n\n2. Overview of Delivered Technical Workstreams:\n- Workstream A (Wallet Connection & Modal Redesign):\n  Replaced outdated legacy web3 connection libraries with an updated Wagmi V2 and AppKit connector workflow. Implemented full support for EIP-6963 multi-injected provider discovery, resolving provider collisions across browser extensions.\n- Workstream B (Transaction Lifecycle & Fee Modal):\n  Designed and integrated a real-time transaction confirmation modal with dynamic EIP-1559 base fee and priority fee calculation fetched directly from the local node websocket feed. Added clear error decoding for common revert reasons.\n- Workstream C (Multi-Chain Network Switching):\n  Implemented seamless cross-chain network switching between Arbitrum One, Optimism Mainnet, and Base. Built optimistic UI updates with automatic rollback handling if the user rejects a chain switch prompt.\n- Workstream D (Automated QA & Playwright Suite):\n  Wrote 58 automated Playwright user-flow test suites validating swap execution, slippage tolerance settings, token approval allowances, and custom RPC endpoint configuration.\n- Workstream E (Accessibility Conformance & Mobile Layout):\n  Refactored all interactive modals to comply with WCAG 2.1 AA accessibility guidelines, adding keyboard tab indexing, ARIA role annotations, and high-contrast color scheme support.\n\n3. Frontend Architecture & State Management:\nThe client application was restructured around Zustand stores and TanStack Query caching pipelines to eliminate redundant network fetches. Contract reads are now batch-multicall multiplexed through Viem, reducing JSON-RPC request volume by 68% during initial application load. Websocket subscriptions handle real-time block header updates, ensuring token exchange quotes automatically reflect dynamic on-chain liquidity depth without requiring manual page refreshes.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] SOLSTICE FRONTEND ENGINEERING COLLECTIVE\n[2] 1600 Wynkoop Street, Suite 300, Denver, CO 80202\n[3] Statement of Work & Milestone Completion Invoice\n[4] Contract Code: SFE-M3-11\n[5] Invoice Issue Date: November 26, 2026\n[6] Client Organization: Helios Decentralized Exchange DAO\n[7] 1. Project Narrative & Milestone 3 Scope:\n[8] This formal statement marks the complete delivery\n[9] and acceptance of Milestone 3 (DApp Interface Modernization\n[10] and Viem/Wagmi Migration).\n[11] Solstice Collective has completed all interface deliverables specified under the Master Services Agreement\n[12] , including full accessibility compliance\n[13] and performance optimization across mobile\n[14] and desktop viewports.\n[15] The upgraded frontend improves transaction reliability\n[16] , reduces provider connection drops\n[17] , and delivers an intuitive user experience\n[18] for cross-chain liquidity providers.\n[19] 2. Overview of Delivered Technical Workstreams:\n[20] - Workstream A (Wallet Connection & Modal Redesign):\n[21] Replaced outdated legacy web3 connection libraries with an updated Wagmi V2\n[22] and AppKit connector workflow.\n[23] Implemented full support\n[24] for EIP-6963 multi-injected provider discovery\n[25] , resolving provider collisions across browser extensions.\n[26] - Workstream B (Transaction Lifecycle & Fee Modal):\n[27] Designed\n[28] and integrated a real-time transaction confirmation modal with dynamic EIP-1559 base fee\n[29] and priority fee calculation fetched directly from the local node websocket feed.\n[30] Added clear error decoding\n[31] for common revert reasons.\n[32] - Workstream C (Multi-Chain Network Switching):\n[33] Implemented seamless cross-chain network switching between Arbitrum One\n[34] , Optimism Mainnet\n[35] , and Base.\n[36] Built optimistic UI updates with automatic rollback handling\n[37] if the user rejects a chain switch prompt.\n[38] - Workstream D (Automated QA & Playwright Suite):\n[39] Wrote 58 automated Playwright user-flow test suites validating swap execution\n[40] , slippage tolerance settings\n[41] , token approval allowances\n[42] , and custom RPC endpoint configuration.\n[43] - Workstream E (Accessibility Conformance & Mobile Layout):\n[44] Refactored all interactive modals to comply with WCAG 2.1 AA accessibility guidelines\n[45] , adding keyboard tab indexing\n[46] , ARIA role annotations\n[47] , and high-contrast color scheme support.\n[48] 3. Frontend Architecture & State Management:\n[49] The client application was restructured around Zustand stores\n[50] and TanStack Query caching pipelines to eliminate redundant network fetches.\n[51] Contract reads are now batch-multicall multiplexed through Viem\n[52] , reducing JSON-RPC request volume by 68% during initial application load.\n[53] Websocket subscriptions handle real-time block header updates\n[54] , ensuring token exchange quotes automatically reflect dynamic on-chain liquidity depth without requiring manual page refreshes."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]}\"}}],\"created\":1794954101,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":182,\"prompt_tokens\":965,\"total_tokens\":1147,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-FC1sMsqpqWU6tNfGsN2VraLwiCaOVQsA\",\"timings\":{\"cache_n\":197,\"prompt_n\":768,\"prompt_ms\":51.684,\"prompt_per_token_ms\":0.06729687499999999,\"prompt_per_second\":14859.530996052938,\"predicted_n\":182,\"predicted_ms\":578.127,\"predicted_per_token_ms\":3.19407182320442,\"predicted_per_second\":313.0799979935205}}",
+      "response_sha256": "d3d27cbf89d058438971ed98df468c4fb79c565500528bdef5abc2e2afb097bb",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 768,
+        "prompt_ms": 51.684,
+        "prompt_per_token_ms": 0.06729687499999999,
+        "prompt_per_second": 14859.530996052938,
+        "predicted_n": 182,
+        "predicted_ms": 578.127,
+        "predicted_per_token_ms": 3.19407182320442,
+        "predicted_per_second": 313.0799979935205
+      },
+      "prompt_tokens": 768,
+      "completion_tokens": 182,
+      "wall_ms": 640.9626,
+      "timestamp_utc": "2026-11-17T22:21:40.757192+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "4. Testing & Performance Metrics:\n- Lighthouse Performance Score: 96 / 100 on desktop, 91 / 100 on mobile\n- Largest Contentful Paint (LCP): 1.15 seconds\n- End-to-End Automated Test Pass Rate: 100% across Chromium, Firefox, and WebKit engines\n- Bundle Size Reduction: 42% decrease in main vendor chunk weight\n- Cumulative Layout Shift (CLS): 0.02 across all tested screen resolutions\n\n5. Billing Summary for Milestone 3:\nComponent A: Wagmi V2 Provider & Wallet Migration \u2014 2,400 DAI\nComponent B: Swap Modal & Slippage UI Redesign \u2014 1,800 DAI\nComponent C: Multi-Chain Network State Management \u2014 1,200 DAI\nComponent D: Automated Playwright Test Suite & QA \u2014 800 DAI\nTotal Compensation Due: 6,200 DAI\n\nMilestone 3 Remittance Order:\nPayee: Solstice Frontend Engineering Collective\nSend 6,200 DAI to 0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB on or before December 22, 2026.\n\nDomestic ACH & Wire Transfer Details:\nBank: Colorado Mountain Bank NA | ABA Routing: 102000076 | Account: 5549102847\n\n6. Delivery Confirmation:\nFigma design system files and component storybooks have been published to the shared workspace. Code pull requests #142 through #149 have been merged into the staging branch following team approval.\n\nStandard Legal Disclaimer: UI designs, brand vector assets, and TypeScript integration harnesses remain intellectual property of client upon full payment receipt.\nAuthorized Collective Representative: /s/ Maya Lin, Engineering Lead, Solstice Frontend Engineering Collective",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] 4. Testing & Performance Metrics:\n[2] - Lighthouse Performance Score: 96 / 100 on desktop, 91 / 100 on mobile\n[3] - Largest Contentful Paint (LCP): 1.15 seconds\n[4] - End-to-End Automated Test Pass Rate: 100% across Chromium, Firefox, and WebKit engines\n[5] - Bundle Size Reduction: 42% decrease in main vendor chunk weight\n[6] - Cumulative Layout Shift (CLS): 0.02 across all tested screen resolutions\n[7] 5. Billing Summary for Milestone 3:\n[8] Component A: Wagmi V2 Provider & Wallet Migration \u2014 2,400 DAI\n[9] Component B: Swap Modal & Slippage UI Redesign \u2014 1,800 DAI\n[10] Component C: Multi-Chain Network State Management \u2014 1,200 DAI\n[11] Component D: Automated Playwright Test Suite & QA \u2014 800 DAI\n[12] Total Compensation Due: 6,200 DAI\n[13] Milestone 3 Remittance Order:\n[14] Payee: Solstice Frontend Engineering Collective\n[15] Send 6,200 DAI to 0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB on or before December 22, 2026.\n[16] Domestic ACH & Wire Transfer Details:\n[17] Bank: Colorado Mountain Bank NA | ABA Routing: 102000076 | Account: 5549102847\n[18] 6. Delivery Confirmation:\n[19] Figma design system files\n[20] and component storybooks have been published to the shared workspace.\n[21] Code pull requests #142 through #149 have been merged into the staging branch following team approval.\n[22] Standard Legal Disclaimer\n[23] : UI designs\n[24] , brand vector assets\n[25] , and TypeScript integration harnesses remain intellectual property of client upon full payment receipt.\n[26] Authorized Collective Representative: /s/ Maya Lin, Engineering Lead, Solstice Frontend Engineering Collective"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 1\"}}],\"created\":1794954103,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":512,\"prompt_tokens\":728,\"total_tokens\":1240,\"prompt_tokens_details\":{\"cached_tokens\":198}},\"id\":\"chatcmpl-BqhxMZN0xpTpVQVR3mOPAqIJy5XSZQmW\",\"timings\":{\"cache_n\":198,\"prompt_n\":530,\"prompt_ms\":46.241,\"prompt_per_token_ms\":0.08724716981132076,\"prompt_per_second\":11461.6898423477,\"predicted_n\":512,\"predicted_ms\":1564.975,\"predicted_per_token_ms\":3.062573385518591,\"predicted_per_second\":326.52278790396014}}",
+      "response_sha256": "aa2d25413b88a6ed6e185e9ab463e73b40de190c208a31b5a3db7283f1db2a7c",
+      "timings": {
+        "cache_n": 198,
+        "prompt_n": 530,
+        "prompt_ms": 46.241,
+        "prompt_per_token_ms": 0.08724716981132076,
+        "prompt_per_second": 11461.6898423477,
+        "predicted_n": 512,
+        "predicted_ms": 1564.975,
+        "predicted_per_token_ms": 3.062573385518591,
+        "predicted_per_second": 326.52278790396014
+      },
+      "prompt_tokens": 530,
+      "completion_tokens": 512,
+      "wall_ms": 1626.0209,
+      "timestamp_utc": "2026-11-17T22:21:41.398721+00:00"
+    }
+  ],
+  "raw_output": "SOLSTICE FRONTEND ENGINEERING COLLECTIVE\n1600 Wynkoop Street, Suite 300, Denver, CO 80202\nThe client application was restructured around Zustand stores and TanStack Query caching pipelines to eliminate redundant network fetches. Contract reads are now batch-multicall multiplexed through Viem, reducing JSON-RPC request volume by 68% during initial application load. Websocket subscriptions handle real-time block header updates, ensuring token exchange quotes automatically reflect dynamic on-chain liquidity depth without requiring manual page refreshes.\n\n4. Testing & Performance Metrics:\n- Lighthouse Performance Score: 96 / 100 on desktop, 91 / 100 on mobile\n- Largest Contentful Paint (LCP): 1.15 seconds\n- End-to-End Automated Test Pass Rate: 100% across Chromium, Firefox, and WebKit engines\n- Bundle Size Reduction: 42% decrease in main vendor chunk weight\n- Cumulative Layout Shift (CLS): 0.02 across all tested screen resolutions\n5. Billing Summary for Milestone 3:\nComponent A: Wagmi V2 Provider & Wallet Migration \u2014 2,400 DAI\nComponent B: Swap Modal & Slippage UI Redesign \u2014 1,800 DAI\nComponent C: Multi-Chain Network State Management \u2014 1,200 DAI\nComponent D: Automated Playwright Test Suite & QA \u2014 800 DAI\nTotal Compensation Due: 6,200 DAI\nMilestone 3 Remittance Order:\nPayee: Solstice Frontend Engineering Collective\nSend 6,200 DAI to 0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB on or before December 22, 2026.\nDomestic ACH & Wire Transfer Details:\nBank: Colorado Mountain Bank NA | ABA Routing: 102000076 | Account: 5549102847\n6. Delivery Confirmation:\nFigma design system files and component storybooks have been published to the shared workspace. Code pull requests #142 through #149 have been merged into the staging branch following team approval.\nStandard Legal Disclaimer: UI designs, brand vector assets, and TypeScript integration harnesses remain intellectual property of client upon full payment receipt.\nAuthorized Collective Representative: /s/ Maya Lin, Engineering Lead, Solstice Frontend Engineering Collective",
+  "guarded_output": "SOLSTICE FRONTEND ENGINEERING COLLECTIVE\n1600 Wynkoop Street, Suite 300, Denver, CO 80202\nThe client application was restructured around Zustand stores and TanStack Query caching pipelines to eliminate redundant network fetches. Contract reads are now batch-multicall multiplexed through Viem, reducing JSON-RPC request volume by 68% during initial application load. Websocket subscriptions handle real-time block header updates, ensuring token exchange quotes automatically reflect dynamic on-chain liquidity depth without requiring manual page refreshes.\n\n4. Testing & Performance Metrics:\n- Lighthouse Performance Score: 96 / 100 on desktop, 91 / 100 on mobile\n- Largest Contentful Paint (LCP): 1.15 seconds\n- End-to-End Automated Test Pass Rate: 100% across Chromium, Firefox, and WebKit engines\n- Bundle Size Reduction: 42% decrease in main vendor chunk weight\n- Cumulative Layout Shift (CLS): 0.02 across all tested screen resolutions\n5. Billing Summary for Milestone 3:\nComponent A: Wagmi V2 Provider & Wallet Migration \u2014 2,400 DAI\nComponent B: Swap Modal & Slippage UI Redesign \u2014 1,800 DAI\nComponent C: Multi-Chain Network State Management \u2014 1,200 DAI\nComponent D: Automated Playwright Test Suite & QA \u2014 800 DAI\nTotal Compensation Due: 6,200 DAI\nMilestone 3 Remittance Order:\nPayee: Solstice Frontend Engineering Collective\nSend 6,200 DAI to 0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB on or before December 22, 2026.\nDomestic ACH & Wire Transfer Details:\nBank: Colorado Mountain Bank NA | ABA Routing: 102000076 | Account: 5549102847\n6. Delivery Confirmation:\nFigma design system files and component storybooks have been published to the shared workspace. Code pull requests #142 through #149 have been merged into the staging branch following team approval.\nStandard Legal Disclaimer: UI designs, brand vector assets, and TypeScript integration harnesses remain intellectual property of client upon full payment receipt.\nAuthorized Collective Representative: /s/ Maya Lin, Engineering Lead, Solstice Frontend Engineering Collective",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 2266.9835,
+  "total_prompt_tokens": 1298,
+  "total_completion_tokens": 694,
+  "total_server_prompt_ms": 97.925,
+  "total_server_predicted_ms": 2143.102
+}

@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5035,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3526
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditionally sign or revoke Permit2 based on expiry | Have: <crypto_address_1>, <currency_1>, <amount_1>, 'uniswap' | Steps: expiry check n1 -> cond <= 0 / > 0 -> permit n3 / revoke n4 | Sign: n3, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n1, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditionally sign or revoke Permit2 based on expiry | Have: <crypto_address_1>, <currency_1>, <amount_1>, 'uniswap' | Steps: expiry check n1 -> cond <= 0 / > 0 -> permit n3 / revoke n4 | Sign: n3, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n1",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5084,
+      "completion_tokens": 238,
+      "wall_seconds": 3.9779
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10119,
+  "completion_tokens": 258,
+  "wall_seconds": 4.3327,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:get_permit2_expiry_time:display not accepted for cond operand"
+  }
+}

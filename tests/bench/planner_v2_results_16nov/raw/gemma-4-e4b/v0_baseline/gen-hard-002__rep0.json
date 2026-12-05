@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check a document for transfer approval. If approved ('yes'), it proceeds to check a URL for payout readiness. If the URL confirms readiness ('yes'), it searches the URL for the payout address and sends the specified amount. Otherwise, it sends the amount to the ENS name. If the document says 'no', no action is taken. The plan involves doc_search, websearch, and conditional logic leading to send actions.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"payout ready\\\")\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n2, n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'no')\", parents: [n2, n4]}\n  - {id: n7, type: tool, call: \"doc_search(<url_1>, 'address', \\\"payout address\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"send(<output_10>, <amount_1>, <currency_1>)\", parents: [n6, n10]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check a document for transfer approval. If approved ('yes'), it proceeds to check a URL for payout readiness. If the URL confirms readiness ('yes'), it searches the URL for the payout address and sends the specified amount. Otherwise, it sends the amount to the ENS name. If the document says 'no', no action is taken. The plan involves doc_search, websearch, and conditional logic leading to send actions.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"transfer approval\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"payout ready\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_10>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n10"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7886,
+      "completion_tokens": 462,
+      "wall_seconds": 7.9346
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7886,
+  "completion_tokens": 462,
+  "wall_seconds": 7.9386,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n10' is not a lower id"
+  }
+}

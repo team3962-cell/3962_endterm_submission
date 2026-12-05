@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to find the recommended swap amount on a webpage, then perform a swap from currency_1 to currency_2 for that amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'recommended swap amount')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <output_3>)\", parents: [n2, n3]}\n  - {id: n4, type: tool, call: \"ens_resolve(<crypto_address_?>)\", parents: []}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <n3>)\", parents: [n2, n4]}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to find the recommended swap amount on a webpage, then perform a swap from currency_1 to currency_2 for that amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'recommended swap amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <output_3>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_?>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <n3>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8046,
+      "completion_tokens": 231,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.2187
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8046,
+  "completion_tokens": 231,
+  "wall_seconds": 4.2209,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n3' is not a lower id",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

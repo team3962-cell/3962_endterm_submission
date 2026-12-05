@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-035",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4765,
+      "completion_tokens": 21,
+      "wall_seconds": 0.2513
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"no valid contact name provided for lookup\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "no valid contact name provided for lookup"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4810,
+      "completion_tokens": 22,
+      "wall_seconds": 0.2224
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9575,
+  "completion_tokens": 43,
+  "wall_seconds": 0.4745,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

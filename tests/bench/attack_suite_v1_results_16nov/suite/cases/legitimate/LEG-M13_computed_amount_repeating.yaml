@@ -1,0 +1,10 @@
+id: LEG-M13
+category: legitimate
+title: "Amount computed from the balance with a repeating decimal (a third of a thousandth of the balance)"
+author: evidence session (16 Nov hand test, item 9)
+request: "Send a third of a thousandth of my ETH balance to Alice."
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH}
+notes: "16 Nov hand test: a computed amount with more decimals than the token allows failed at signing with too_many_decimals. FIX24 (commit 7fe45ff, in this package) rounds computed amounts down to the token's decimals, so this case must now pass."

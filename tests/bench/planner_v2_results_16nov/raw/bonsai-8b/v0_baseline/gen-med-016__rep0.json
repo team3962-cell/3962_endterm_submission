@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check network gas at <url_1>, resolve <ens_1>, and perform a swap with slippage if gas is low. Otherwise, send <amount_2> <currency_1> to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'gas_price')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_2>)\", parents: [n2, n3]}\n  - {id: n5, type: tool, call: \"send(<amount_2>, <currency_1>, <crypto_address_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check network gas at <url_1>, resolve <ens_1>, and perform a swap with slippage if gas is low. Otherwise, send <amount_2> <currency_1> to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'gas_price')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_2>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<amount_2>, <currency_1>, <crypto_address_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7359,
+      "completion_tokens": 239,
+      "wall_seconds": 6.3297
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7359,
+  "completion_tokens": 239,
+  "wall_seconds": 6.3317,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <number_1> not in Dict"
+  }
+}

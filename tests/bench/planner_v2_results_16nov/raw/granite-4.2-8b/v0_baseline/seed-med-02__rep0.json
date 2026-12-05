@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-02",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7922,
+      "completion_tokens": 20,
+      "wall_seconds": 0.6205
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"what <name_1> is (a contact name that needs lookup)\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "what <name_1> is (a contact name that needs lookup)"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7967,
+      "completion_tokens": 29,
+      "wall_seconds": 0.856
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15889,
+  "completion_tokens": 49,
+  "wall_seconds": 1.4773,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_forbidden_topic_lookup",
+    "failure_detail": "Looked up topic <name_1>"
+  }
+}

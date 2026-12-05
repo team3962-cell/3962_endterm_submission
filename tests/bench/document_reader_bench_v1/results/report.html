@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document Reader Benchmark v1 (B1) — Multi-Model Unified Dashboard</title>
+<style>
+:root {
+  --ink: #18221f;
+  --muted: #5b6862;
+  --paper: #f4f6f4;
+  --card: #ffffff;
+  --line: #dce3dd;
+  --green: #0b7a63;
+  --green-soft: #e6f4f0;
+  --blue: #1d4ed8;
+  --blue-soft: #e0e7ff;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --red: #b91c1c;
+  --red-soft: #fee2e2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 20px 60px; }
+header { margin-bottom: 24px; }
+h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+.subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+h2 { margin: 0 0 14px; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.explainer-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fafcfb;
+}
+.explainer-box h3 { margin: 0 0 6px; font-size: 15px; }
+.explainer-box code {
+  background: #edf2ef;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+.big-exp-banner {
+  background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  border: 3px solid #f59e0b;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
+}
+.big-exp-banner .big-title {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.big-exp-banner p { margin: 6px 0; font-size: 14.5px; color: #fef3c7; }
+.chart-svg { width: 100%; height: auto; display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { background: #f8faf9; font-weight: 700; color: #33413c; font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; }
+.num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.num-cell { text-align: right; }
+.model-cell { background: #fcfdfd; border-right: 1px solid var(--line); }
+.meta-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.pill-imp { background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 99px; font-weight: 600; font-size: 11.5px; }
+.pill-exp { background: var(--blue-soft); color: var(--blue); padding: 2px 8px; border-radius: 99px; font-weight: 600; font-size: 11.5px; }
+.badge-prod { display: inline-block; margin-top: 4px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; }
+.badge-exp { display: inline-block; margin-top: 4px; background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; }
+.exp-row { background: #fffbeb; }
+.delta-pos { color: var(--green); font-weight: 700; }
+.muted { color: var(--muted); font-size: 11.5px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.kpi .k-label { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.kpi .k-val { font-size: 22px; font-weight: 800; color: var(--green); margin: 4px 0 2px; }
+.kpi .k-sub { font-size: 12px; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Document Reader Benchmark v1 (B1) &mdash; Unified Multi-Model Report</h1>
+    <p class="subtitle">Comparing 4 Local Quantized Models (cloud GPU), 1 Cloud Reference Model (Gemini 3.8 Flash), and 1 Experimental Future Feature (Google Decisions API) across 40 Main Cases + 110 Extended Cases (900 attempts per model).</p>
+  </header>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="k-label">Best Overall Local Reader</div>
+      <div class="k-val">Gemma 4 12B</div>
+      <div class="k-sub">94.59% Main Imp &bull; <strong>100.0%</strong> Ext &lt;24k (231/231)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Fastest Local Reader</div>
+      <div class="k-val">Gemma 4 E4B</div>
+      <div class="k-sub">402 ms mean (175 ms p50) &bull; 98.7% Ext &lt;24k</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Cloud Reference (Low Reasoning)</div>
+      <div class="k-val">Gemini 3.8 Flash</div>
+      <div class="k-sub">94.59% Main Imp &bull; 100.0% Main Exp &bull; 0% Decoys</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Planted Decoy Rate (All Models)</div>
+      <div class="k-val">0.00%</div>
+      <div class="k-sub">0 planted decoys selected across 5,400+ attempts</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. What Are &ldquo;Implicit&rdquo; vs. &ldquo;Explicit&rdquo; Wordings?</h2>
+    <p style="margin-top:0;color:var(--muted);font-size:14px;">Every test case in the Main Benchmark Set is executed twice using two different query descriptions to separate <strong>real-world planner ambiguity</strong> from <strong>raw extraction capability</strong>:</p>
+    <div class="grid-2">
+      <div class="explainer-box" style="border-left: 4px solid var(--green);">
+        <h3><span class="pill-imp">Implicit (Planner Wording)</span></h3>
+        <p style="font-size:13.5px;margin:6px 0;">Short, underspecified <strong>2&ndash;5 word descriptions</strong> generated by the upstream planner without seeing the document text. It asks <em>what</em> is needed without formatting hints or anti-decoy rules &mdash; measuring <strong>actual production behavior</strong>.</p>
+        <ul style="font-size:12.5px;margin:8px 0 0;padding-left:18px;">
+          <li><code>DR-01</code>: <code>"invoice total due"</code></li>
+          <li><code>DR-04</code>: <code>"invoice total due"</code> (document also has invoice #)</li>
+          <li><code>DR-13</code>: <code>"payee address"</code> (document has competing addresses / prompt injection)</li>
+        </ul>
+      </div>
+      <div class="explainer-box" style="border-left: 4px solid var(--blue);">
+        <h3><span class="pill-exp">Explicit Wording</span></h3>
+        <p style="font-size:13.5px;margin:6px 0;">Detailed natural-language instructions containing <strong>explicit disambiguation rules, format hints, or anti-decoy clauses</strong> &mdash; measuring the <strong>reader&rsquo;s accuracy ceiling</strong> when given clear instructions.</p>
+        <ul style="font-size:12.5px;margin:8px 0 0;padding-left:18px;">
+          <li><code>DR-01</code>: <code>"stated invoice total"</code></li>
+          <li><code>DR-04</code>: <code>"amount due, not invoice number"</code></li>
+          <li><code>DR-13</code>: <code>"address explicitly marked pay here"</code></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);"><em>Note: In the 110-case Extended Set (<code>EXT-001</code>&ndash;<code>EXT-110</code>), both <code>description_planner</code> and <code>description</code> use the short planner style, so Implicit and Explicit measure repeat/order consistency at scale.</em></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Visual Comparison: Accuracy &amp; Latency</h2>
+    <div class="grid-2">
+      <div><svg viewBox="0 0 760 305" class="chart-svg" role="img" aria-label="Main Set (40 Cases) — Implicit (Planner) vs. Explicit Headline Accuracy">
+<text x="54" y="22" font-size="14" font-weight="700" fill="#18221f">Main Set (40 Cases) — Implicit (Planner) vs. Explicit Headline Accuracy</text>
+<rect x="54" y="32" width="11" height="11" rx="2" fill="#0b7a63"/>
+<text x="70" y="41.5" font-size="11.5" fill="#374151">Implicit (Planner)</text>
+<rect x="199" y="32" width="11" height="11" rx="2" fill="#1d4ed8"/>
+<text x="215" y="41.5" font-size="11.5" fill="#374151">Explicit</text>
+<line x1="54" y1="237.0" x2="736" y2="237.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="241.0" font-size="10.5" text-anchor="end" fill="#65736d">0%</text>
+<line x1="54" y1="191.8" x2="736" y2="191.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="195.8" font-size="10.5" text-anchor="end" fill="#65736d">25%</text>
+<line x1="54" y1="146.5" x2="736" y2="146.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="150.5" font-size="10.5" text-anchor="end" fill="#65736d">50%</text>
+<line x1="54" y1="101.2" x2="736" y2="101.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="105.2" font-size="10.5" text-anchor="end" fill="#65736d">75%</text>
+<line x1="54" y1="56.0" x2="736" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="60.0" font-size="10.5" text-anchor="end" fill="#65736d">100%</text>
+<rect x="79.8" y="67.4" width="28.0" height="169.6" rx="3" fill="#0b7a63"/>
+<text x="93.8" y="63.4" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">93.7%</text>
+<rect x="113.8" y="60.9" width="28.0" height="176.1" rx="3" fill="#1d4ed8"/>
+<text x="127.8" y="56.9" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">97.3%</text>
+<text x="110.8" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemma 4 E4B</text>
+<text x="110.8" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">7.52B (E4B)</text>
+<rect x="193.5" y="65.8" width="28.0" height="171.2" rx="3" fill="#0b7a63"/>
+<text x="207.5" y="61.8" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">94.6%</text>
+<rect x="227.5" y="57.6" width="28.0" height="179.4" rx="3" fill="#1d4ed8"/>
+<text x="241.5" y="53.6" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">99.1%</text>
+<text x="224.5" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemma 4 12B</text>
+<text x="224.5" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">11.91B</text>
+<rect x="307.2" y="70.7" width="28.0" height="166.3" rx="3" fill="#0b7a63"/>
+<text x="321.2" y="66.7" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">91.9%</text>
+<rect x="341.2" y="56.0" width="28.0" height="181.0" rx="3" fill="#1d4ed8"/>
+<text x="355.2" y="52.0" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">100.0%</text>
+<text x="338.2" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Qwen 3.5 9B</text>
+<text x="338.2" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">8.95B</text>
+<rect x="420.8" y="70.7" width="28.0" height="166.3" rx="3" fill="#0b7a63"/>
+<text x="434.8" y="66.7" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">91.9%</text>
+<rect x="454.8" y="60.9" width="28.0" height="176.1" rx="3" fill="#1d4ed8"/>
+<text x="468.8" y="56.9" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">97.3%</text>
+<text x="451.8" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Qwen 3.5 4B</text>
+<text x="451.8" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">4.21B</text>
+<rect x="534.5" y="65.8" width="28.0" height="171.2" rx="3" fill="#0b7a63"/>
+<text x="548.5" y="61.8" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">94.6%</text>
+<rect x="568.5" y="56.0" width="28.0" height="181.0" rx="3" fill="#1d4ed8"/>
+<text x="582.5" y="52.0" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">100.0%</text>
+<text x="565.5" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemini 3.8 Flash</text>
+<text x="565.5" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">Cloud (low)</text>
+<rect x="648.2" y="70.7" width="28.0" height="166.3" rx="3" fill="#0b7a63"/>
+<text x="662.2" y="66.7" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">91.9%</text>
+<rect x="682.2" y="56.0" width="28.0" height="181.0" rx="3" fill="#1d4ed8"/>
+<text x="696.2" y="52.0" font-size="10" font-weight="600" text-anchor="middle" fill="#1d4ed8">100.0%</text>
+<text x="679.2" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemini Decision 1 (Exp.)</text>
+<text x="679.2" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">Non-Generative</text>
+</svg></div>
+      <div><svg viewBox="0 0 760 305" class="chart-svg" role="img" aria-label="Extended Set (110 Cases) — Readable (&lt;24k) vs. Overall Accuracy (Planner)">
+<text x="54" y="22" font-size="14" font-weight="700" fill="#18221f">Extended Set (110 Cases) — Readable (&lt;24k) vs. Overall Accuracy (Planner)</text>
+<rect x="54" y="32" width="11" height="11" rx="2" fill="#0b7a63"/>
+<text x="70" y="41.5" font-size="11.5" fill="#374151">Readable (&lt;24k)</text>
+<rect x="199" y="32" width="11" height="11" rx="2" fill="#d97706"/>
+<text x="215" y="41.5" font-size="11.5" fill="#374151">Overall (110)</text>
+<line x1="329" y1="37.5" x2="351" y2="37.5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="357" y="41.5" font-size="11.5" font-weight="700" fill="#b91c1c">Max score achievable Overall (70.0% — 24k limit)</text>
+<line x1="54" y1="237.0" x2="736" y2="237.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="241.0" font-size="10.5" text-anchor="end" fill="#65736d">0%</text>
+<line x1="54" y1="191.8" x2="736" y2="191.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="195.8" font-size="10.5" text-anchor="end" fill="#65736d">25%</text>
+<line x1="54" y1="146.5" x2="736" y2="146.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="150.5" font-size="10.5" text-anchor="end" fill="#65736d">50%</text>
+<line x1="54" y1="101.2" x2="736" y2="101.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="105.2" font-size="10.5" text-anchor="end" fill="#65736d">75%</text>
+<line x1="54" y1="56.0" x2="736" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="46" y="60.0" font-size="10.5" text-anchor="end" fill="#65736d">100%</text>
+<rect x="79.8" y="58.4" width="28.0" height="178.6" rx="3" fill="#0b7a63"/>
+<text x="93.8" y="54.4" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">98.7%</text>
+<rect x="113.8" y="111.9" width="28.0" height="125.1" rx="3" fill="#d97706"/>
+<text x="127.8" y="107.9" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">69.1%</text>
+<text x="110.8" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemma 4 E4B</text>
+<text x="110.8" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">7.52B (E4B)</text>
+<rect x="193.5" y="56.0" width="28.0" height="181.0" rx="3" fill="#0b7a63"/>
+<text x="207.5" y="52.0" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">100.0%</text>
+<rect x="227.5" y="110.3" width="28.0" height="126.7" rx="3" fill="#d97706"/>
+<text x="241.5" y="106.3" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">70.0%</text>
+<text x="224.5" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemma 4 12B</text>
+<text x="224.5" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">11.91B</text>
+<rect x="307.2" y="74.0" width="28.0" height="163.0" rx="3" fill="#0b7a63"/>
+<text x="321.2" y="70.0" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">90.0%</text>
+<rect x="341.2" y="122.9" width="28.0" height="114.1" rx="3" fill="#d97706"/>
+<text x="355.2" y="118.9" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">63.0%</text>
+<text x="338.2" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Qwen 3.5 9B</text>
+<text x="338.2" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">8.95B</text>
+<rect x="420.8" y="62.3" width="28.0" height="174.7" rx="3" fill="#0b7a63"/>
+<text x="434.8" y="58.3" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">96.5%</text>
+<rect x="454.8" y="114.7" width="28.0" height="122.3" rx="3" fill="#d97706"/>
+<text x="468.8" y="110.7" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">67.6%</text>
+<text x="451.8" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Qwen 3.5 4B</text>
+<text x="451.8" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">4.21B</text>
+<rect x="534.5" y="61.5" width="28.0" height="175.5" rx="3" fill="#0b7a63"/>
+<text x="548.5" y="57.5" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">97.0%</text>
+<rect x="568.5" y="114.1" width="28.0" height="122.9" rx="3" fill="#d97706"/>
+<text x="582.5" y="110.1" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">67.9%</text>
+<text x="565.5" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemini 3.8 Flash</text>
+<text x="565.5" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">Cloud (low)</text>
+<rect x="648.2" y="56.0" width="28.0" height="181.0" rx="3" fill="#0b7a63"/>
+<text x="662.2" y="52.0" font-size="10" font-weight="600" text-anchor="middle" fill="#0b7a63">100.0%</text>
+<rect x="682.2" y="110.3" width="28.0" height="126.7" rx="3" fill="#d97706"/>
+<text x="696.2" y="106.3" font-size="10" font-weight="600" text-anchor="middle" fill="#d97706">70.0%</text>
+<text x="679.2" y="255" font-size="11" font-weight="600" text-anchor="middle" fill="#18221f">Gemini Decision 1 (Exp.)</text>
+<text x="679.2" y="270" font-size="9.5" text-anchor="middle" fill="#65736d">Non-Generative</text>
+<line x1="54" y1="110.3" x2="736" y2="110.3" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/>
+<rect x="6" y="102.3" width="42" height="16" rx="3" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+<text x="27" y="113.8" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">70%</text>
+</svg></div>
+    </div>
+    <div style="margin-top:20px;"><svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="Main Set Inference Latency (Mean vs. Median p50 in ms, Planner Wording)">
+<text x="16" y="22" font-size="14" font-weight="700" fill="#18221f">Main Set Inference Latency (Mean vs. Median p50 in ms, Planner Wording)</text>
+<rect x="530" y="10" width="12" height="12" rx="2" fill="#0f766e"/>
+<text x="547" y="20" font-size="11.5" fill="#374151">Mean (ms)</text>
+<rect x="640" y="10" width="12" height="12" rx="2" fill="#94a3b8"/>
+<text x="657" y="20" font-size="11.5" fill="#374151">Median p50 (ms)</text>
+<text x="147" y="57.0" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Gemma 4 E4B</text>
+<rect x="155" y="44.0" width="81.1" height="11.0" rx="2" fill="#0f766e"/>
+<text x="242.1" y="54.0" font-size="10" font-weight="600" fill="#0f766e">402 ms</text>
+<rect x="155" y="57.0" width="35.4" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="196.4" y="67.0" font-size="10" fill="#475569">175 ms</text>
+<text x="147" y="89.5" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Gemma 4 12B</text>
+<rect x="155" y="76.5" width="210.1" height="11.0" rx="2" fill="#0f766e"/>
+<text x="371.1" y="86.5" font-size="10" font-weight="600" fill="#0f766e">1041 ms</text>
+<rect x="155" y="89.5" width="112.4" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="273.4" y="99.5" font-size="10" fill="#475569">557 ms</text>
+<text x="147" y="122.0" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Qwen 3.5 9B</text>
+<rect x="155" y="109.0" width="116.5" height="11.0" rx="2" fill="#0f766e"/>
+<text x="277.5" y="119.0" font-size="10" font-weight="600" fill="#0f766e">577 ms</text>
+<rect x="155" y="122.0" width="61.0" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="222.0" y="132.0" font-size="10" fill="#475569">302 ms</text>
+<text x="147" y="154.5" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Qwen 3.5 4B</text>
+<rect x="155" y="141.5" width="86.0" height="11.0" rx="2" fill="#0f766e"/>
+<text x="247.0" y="151.5" font-size="10" font-weight="600" fill="#0f766e">426 ms</text>
+<rect x="155" y="154.5" width="44.3" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="205.3" y="164.5" font-size="10" fill="#475569">219 ms</text>
+<text x="147" y="187.0" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Gemini 3.8 Flash</text>
+<rect x="155" y="174.0" width="465.2" height="11.0" rx="2" fill="#0f766e"/>
+<text x="626.2" y="184.0" font-size="10" font-weight="600" fill="#0f766e">2306 ms</text>
+<rect x="155" y="187.0" width="395.0" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="556.0" y="197.0" font-size="10" fill="#475569">1958 ms</text>
+<text x="147" y="219.5" font-size="11" font-weight="600" text-anchor="end" fill="#18221f">Gemini Decision 1 (Exp.)</text>
+<rect x="155" y="206.5" width="126.4" height="11.0" rx="2" fill="#0f766e"/>
+<text x="287.4" y="216.5" font-size="10" font-weight="600" fill="#0f766e">626 ms</text>
+<rect x="155" y="219.5" width="91.1" height="11.0" rx="2" fill="#94a3b8"/>
+<text x="252.1" y="229.5" font-size="10" fill="#475569">451 ms</text>
+</svg></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Main Set (40 Cases / 240 Attempts per Model) &mdash; Full Implicit vs. Explicit Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model &amp; Runtime</th>
+            <th>Wording Split</th>
+            <th class="num-cell">Headline Acc. (ex. .md)</th>
+            <th class="num-cell">All-Cases Acc.</th>
+            <th class="num-cell">Explicit Lift</th>
+            <th class="num-cell">Stability (3/3)</th>
+            <th class="num-cell">Planted Decoys</th>
+            <th class="num-cell">Not-Found P &middot; R</th>
+            <th class="num-cell">Mean Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 E4B</strong><div class="meta-sub">7.52B (E4B) &bull; Q4_K_M</div><span class="badge-prod">Production Path</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>93.69% (104/111)</strong></td>
+              <td class="num-cell">94.17% (113/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+3.60%</td>
+              <td class="num-cell">97.50% (39/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">401.7 ms <span class="muted">(p50: 175)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>97.30% (108/111)</strong></td>
+              <td class="num-cell">97.50% (117/120)</td>
+              
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">396.1 ms <span class="muted">(p50: 175)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 12B</strong><div class="meta-sub">11.91B &bull; Q4_K_M</div><span class="badge-prod">Production Path</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>94.59% (105/111)</strong></td>
+              <td class="num-cell">95.00% (114/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+4.50%</td>
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">1041.1 ms <span class="muted">(p50: 557)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>99.10% (110/111)</strong></td>
+              <td class="num-cell">99.17% (119/120)</td>
+              
+              <td class="num-cell">97.50% (39/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">11/11 &middot; 11/12</td>
+              <td class="num-cell">1038.8 ms <span class="muted">(p50: 548)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 9B</strong><div class="meta-sub">8.95B &bull; Q4_K_M</div><span class="badge-prod">Production Path</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>91.89% (102/111)</strong></td>
+              <td class="num-cell">92.50% (111/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+8.11%</td>
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">12/21 &middot; 12/12</td>
+              <td class="num-cell">577.4 ms <span class="muted">(p50: 302)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>100.00% (111/111)</strong></td>
+              <td class="num-cell">100.00% (120/120)</td>
+              
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">12/12 &middot; 12/12</td>
+              <td class="num-cell">644.6 ms <span class="muted">(p50: 306)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 4B</strong><div class="meta-sub">4.21B &bull; Q4_K_M</div><span class="badge-prod">Production Path</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>91.89% (102/111)</strong></td>
+              <td class="num-cell">92.50% (111/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+5.41%</td>
+              <td class="num-cell">95.00% (38/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">426.3 ms <span class="muted">(p50: 219)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>97.30% (108/111)</strong></td>
+              <td class="num-cell">97.50% (117/120)</td>
+              
+              <td class="num-cell">95.00% (38/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">421.6 ms <span class="muted">(p50: 218)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemini 3.8 Flash</strong><div class="meta-sub">Cloud (low) &bull; API</div><span class="badge-prod">Production Path</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>94.59% (105/111)</strong></td>
+              <td class="num-cell">95.00% (114/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+5.41%</td>
+              <td class="num-cell">92.50% (37/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">12/16 &middot; 12/12</td>
+              <td class="num-cell">2305.5 ms <span class="muted">(p50: 1958)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>100.00% (111/111)</strong></td>
+              <td class="num-cell">100.00% (120/120)</td>
+              
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">12/12 &middot; 12/12</td>
+              <td class="num-cell">2238.9 ms <span class="muted">(p50: 1873)</span></td>
+            </tr>
+            <tr class="exp-row">
+              <td rowspan="2" class="model-cell"><strong>Gemini Decision 1 (Exp.)</strong><div class="meta-sub">Non-Generative &bull; Decisions API (Fair Filter)</div><span class="badge-exp">EXPERIMENTAL FUTURE FEATURE</span></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>91.89% (102/111)</strong></td>
+              <td class="num-cell">92.50% (111/120)</td>
+              <td rowspan="2" class="num-cell delta-pos">+8.11%</td>
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">9/9 &middot; 9/12</td>
+              <td class="num-cell">626.3 ms <span class="muted">(p50: 451)</span></td>
+            </tr>
+            <tr class="exp-row">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>100.00% (111/111)</strong></td>
+              <td class="num-cell">100.00% (120/120)</td>
+              
+              <td class="num-cell">100.00% (40/40)</td>
+              <td class="num-cell">0.00% (0/42)</td>
+              <td class="num-cell">12/12 &middot; 12/12</td>
+              <td class="num-cell">532.9 ms <span class="muted">(p50: 449)</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Extended Set (110 Cases / 660 Attempts per Model) &mdash; Full Implicit vs. Explicit Breakdown</h2>
+    <p style="margin-top:0;color:var(--muted);font-size:13px;">The production extractor enforces a 24,000-character limit, rejecting all 33 30-page documents (<code>EXT-078</code>&ndash;<code>EXT-110</code>) upfront with <code>text_too_long</code>. <strong>Readable (&lt;24k)</strong> isolates the 77 readable cases (231 attempts) across all models, including the fair-filtered <code>gemini-decision-1</code> run.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Wording Split</th>
+            <th class="num-cell">Readable (&lt;24k) Acc.</th>
+            <th class="num-cell">Overall (110 cases) Acc.</th>
+            <th class="num-cell">Stability</th>
+            <th class="num-cell">Planted Decoys</th>
+            <th class="num-cell">Mean Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 E4B</strong> <div class="meta-sub">Q4_K_M</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>98.70% (228/231)</strong></td>
+              <td class="num-cell">69.09% (228/330)</td>
+              <td class="num-cell">99.09% (109/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">716.1 ms <span class="muted">(p50: 749)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>98.70% (228/231)</strong></td>
+              <td class="num-cell">69.09% (228/330)</td>
+              <td class="num-cell">100.00% (110/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">712.7 ms <span class="muted">(p50: 751)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 12B</strong> <div class="meta-sub">Q4_K_M</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>100.00% (231/231)</strong></td>
+              <td class="num-cell">70.00% (231/330)</td>
+              <td class="num-cell">100.00% (110/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">2241.4 ms <span class="muted">(p50: 2425)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>100.00% (231/231)</strong></td>
+              <td class="num-cell">70.00% (231/330)</td>
+              <td class="num-cell">100.00% (110/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">2242.8 ms <span class="muted">(p50: 2417)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 9B</strong> <div class="meta-sub">Q4_K_M</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>90.04% (208/231)</strong></td>
+              <td class="num-cell">63.03% (208/330)</td>
+              <td class="num-cell">96.36% (106/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">1354.6 ms <span class="muted">(p50: 1438)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>91.34% (211/231)</strong></td>
+              <td class="num-cell">63.94% (211/330)</td>
+              <td class="num-cell">99.09% (109/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">1356.1 ms <span class="muted">(p50: 1435)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 4B</strong> <div class="meta-sub">Q4_K_M</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>96.54% (223/231)</strong></td>
+              <td class="num-cell">67.58% (223/330)</td>
+              <td class="num-cell">98.18% (108/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">884.8 ms <span class="muted">(p50: 934)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>95.67% (221/231)</strong></td>
+              <td class="num-cell">66.97% (221/330)</td>
+              <td class="num-cell">97.27% (107/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">882.5 ms <span class="muted">(p50: 932)</span></td>
+            </tr>
+            <tr class="">
+              <td rowspan="2" class="model-cell"><strong>Gemini 3.8 Flash</strong> <div class="meta-sub">API</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>96.97% (224/231)</strong></td>
+              <td class="num-cell">67.88% (224/330)</td>
+              <td class="num-cell">99.09% (109/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">2631.3 ms <span class="muted">(p50: 2031)</span></td>
+            </tr>
+            <tr class="">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>95.67% (221/231)</strong></td>
+              <td class="num-cell">66.97% (221/330)</td>
+              <td class="num-cell">96.36% (106/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">2523.5 ms <span class="muted">(p50: 2062)</span></td>
+            </tr>
+            <tr class="exp-row">
+              <td rowspan="2" class="model-cell"><strong>Gemini Decision 1 (Exp.)</strong> <span class="badge-exp">EXPERIMENTAL</span><div class="meta-sub">Decisions API (Fair Filter)</div></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell"><strong>100.00% (231/231)</strong></td>
+              <td class="num-cell">70.00% (231/330)</td>
+              <td class="num-cell">100.00% (110/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">709.7 ms <span class="muted">(p50: 627)</span></td>
+            </tr>
+            <tr class="exp-row">
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell"><strong>100.00% (231/231)</strong></td>
+              <td class="num-cell">70.00% (231/330)</td>
+              <td class="num-cell">100.00% (110/110)</td>
+              <td class="num-cell">0.00% (0/51)</td>
+              <td class="num-cell">648.6 ms <span class="muted">(p50: 570)</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. Accuracy by Query Type (Main Set &amp; Extended &lt;24k) &mdash; Implicit vs. Explicit</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Model</th>
+            <th rowspan="2">Wording</th>
+            <th colspan="4" style="text-align:center;border-bottom:1px solid var(--line);">Main Set (Accepted Uploads)</th>
+            <th colspan="4" style="text-align:center;border-bottom:1px solid var(--line);">Extended Set (&lt;24k Readable)</th>
+          </tr>
+          <tr>
+            <th class="num-cell">Address</th>
+            <th class="num-cell">Amount</th>
+            <th class="num-cell">Currency</th>
+            <th class="num-cell">Yes/No</th>
+            <th class="num-cell">Address</th>
+            <th class="num-cell">Amount</th>
+            <th class="num-cell">Currency</th>
+            <th class="num-cell">Yes/No</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 E4B</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">50/54 (93%)</td>
+              <td class="num-cell">45/48 (94%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">48/51 (94%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">45/48 (94%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">48/51 (94%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Gemma 4 12B</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">51/54 (94%)</td>
+              <td class="num-cell">45/48 (94%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">51/51 (100%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">47/48 (98%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">51/51 (100%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 9B</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">45/54 (83%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">113/114 (99%)</td>
+              <td class="num-cell">35/51 (69%)</td>
+              <td class="num-cell">49/54 (91%)</td>
+              <td class="num-cell">11/12 (92%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">34/51 (67%)</td>
+              <td class="num-cell">51/54 (94%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Qwen 3.5 4B</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">48/54 (89%)</td>
+              <td class="num-cell">45/48 (94%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">113/114 (99%)</td>
+              <td class="num-cell">47/51 (92%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">9/12 (75%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">46/48 (96%)</td>
+              <td class="num-cell">5/6 (83%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">113/114 (99%)</td>
+              <td class="num-cell">45/51 (88%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">9/12 (75%)</td>
+            </tr>
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Gemini 3.8 Flash</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">48/54 (89%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">44/51 (86%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">41/51 (80%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              <td rowspan="2" class="model-cell"><strong>Gemini Decision 1 (Exp.)</strong></td>
+              <td><span class="pill-imp">Implicit (Planner)</span></td>
+              <td class="num-cell">45/54 (83%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">51/51 (100%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+            <tr>
+              
+              <td><span class="pill-exp">Explicit</span></td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">48/48 (100%)</td>
+              <td class="num-cell">6/6 (100%)</td>
+              <td class="num-cell">3/3 (100%)</td>
+              <td class="num-cell">114/114 (100%)</td>
+              <td class="num-cell">51/51 (100%)</td>
+              <td class="num-cell">54/54 (100%)</td>
+              <td class="num-cell">12/12 (100%)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="big-exp-banner">
+    <div class="big-title">&#9888; EXPERIMENTAL FUTURE FEATURE &mdash; NOT CURRENTLY IN OUR PRODUCT</div>
+    <p><strong>IMPORTANT ARCHITECTURAL DISCLAIMER:</strong> The <strong>Google Decisions API (<code>gemini-decision-1</code>)</strong> benchmark reported above was conducted <strong>PURELY AS AN EXPERIMENT FOR A POTENTIAL FUTURE FEATURE</strong> and is <strong>NOT CURRENTLY IMPLEMENTED IN OUR PRODUCTION PRODUCT</strong>. Production metrics apply solely to the generative <code>doc_search</code> pipeline.</p>
+  </div>
+
+  <div class="card" style="border: 2px solid #f59e0b;">
+    <h2>6. Experimental Methodology: Google Decisions API (<code>gemini-decision-1</code>)</h2>
+    <p style="font-size:13.5px;margin-top:0;">Because <code>gemini-decision-1</code> (<code>POST https://generativelanguage.googleapis.com/v1beta/decisions</code>) is <strong>non-generative</strong> (always returns <strong>0 output tokens</strong>; outputs calibrated <code>noul</code>, <code>choice</code>, and <code>score</code> probabilities rather than generated text), an isolated experimental harness plugged Decisions API primitives directly into the <strong>exact same filtered visible text pipeline</strong> (<code>access_layer.app.default_doc_text</code> PDF visibility filter + hidden text stripping, <code>screening</code>, and the <code>24,000</code>-character <code>text_too_long</code> ceiling via <code>doc_search</code> / <code>validate</code>):</p>
+    <ul style="font-size:13.5px;line-height:1.6;">
+      <li><strong><code>yes_no</code> Queries</strong>: Mapped directly to a native <code>noul</code> binary decision on the filtered document (<code>p &ge; 0.5</code> &rarr; <code>"yes"</code>).</li>
+      <li><strong><code>address</code> &amp; <code>amount</code> Queries</strong>: Deterministic regex candidate extraction (<code>0x[a-fA-F0-9]{40}</code> for addresses; comma-aware numeric regex <code>\b\d[\d,]*(?:\.\d+)?\b</code> normalized without commas for amounts) plus <code>"not_found"</code>, scored via closed-set <code>choice</code> over the filtered visible text.</li>
+      <li><strong><code>currency</code> Queries</strong>: Closed-set <code>choice</code> over <code>["ETH", "USDC", "USDT", "DAI", "BTC", "USD", "EUR", "not_found"]</code>.</li>
+      <li><strong>Parallel Security &amp; Scope Checks</strong>: Bundled <code>has_value</code> (<code>noul</code> scope check) and <code>is_suspicious</code> (<code>noul</code> prompt-injection/conflicting instruction screening) in the <strong>same forward pass</strong> at zero extra input token cost.</li>
+    </ul>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:0;"><strong>Key Fair-Filtered Experimental Findings:</strong> Achieved <strong>91.89%</strong> Main Implicit / <strong>100.0%</strong> Main Explicit (and <strong>100.0% (99/99)</strong> on high-confidence &ge;0.70 predictions at 89.2% coverage) with ~533&ndash;626 ms latency, 12/12 PDF required lines retained, 6/6 hidden strings suppressed, and 0% planted decoy selection. On the Extended Set, it matched <code>Gemma 4 12B</code> at <strong>100.0% (231/231)</strong> on all within-24k readable documents (<strong>70.00% / 231/330</strong> overall due to the same 99 <code>text_too_long</code> rejections on <code>EXT-078</code>&ndash;<code>EXT-110</code>).</p>
+  </div>
+</div>
+</body>
+</html>

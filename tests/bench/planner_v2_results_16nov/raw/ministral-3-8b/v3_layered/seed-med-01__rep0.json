@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 2984,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2438
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send amount to address, check remaining balance, swap half of remaining balance to target currency.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_4>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send amount to address, check remaining balance, swap half of remaining balance to target currency.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3> / 2)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3023,
+      "completion_tokens": 193,
+      "wall_seconds": 1.7123
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6007,
+  "completion_tokens": 213,
+  "wall_seconds": 1.9584,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (4 nodes)."
+  }
+}

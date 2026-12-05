@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_131",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "multi_step",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:04.214959+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Please split <amount_1> <currency_1> equally between <crypto_address_1> and <crypto_address_2>, then send <amount_2> <currency_2> to <ens_1> as a small tip.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Please\n[KEEP] split <amount_1> <currency_1> equally between <crypto_address_1>\n[KEEP] and <crypto_address_2>\n[2] , then\n[KEEP] send <amount_2> <currency_2> to <ens_1>\n[3] as a small tip.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3]}\"}}],\"created\":1794954064,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":14,\"prompt_tokens\":282,\"total_tokens\":296,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-z7pHfRK5YHnpipPSdj0GK8cn2kKbLOJn\",\"timings\":{\"cache_n\":203,\"prompt_n\":79,\"prompt_ms\":31.299,\"prompt_per_token_ms\":0.3961898734177215,\"prompt_per_second\":2524.04230167098,\"predicted_n\":14,\"predicted_ms\":63.616,\"predicted_per_token_ms\":4.893538461538461,\"predicted_per_second\":204.35110663983903}}",
+      "response_sha256": "48ce35577951a26df922dd11e9de8ea553d919de925615a7732d284cdd60fa3d",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 79,
+        "prompt_ms": 31.299,
+        "prompt_per_token_ms": 0.3961898734177215,
+        "prompt_per_second": 2524.04230167098,
+        "predicted_n": 14,
+        "predicted_ms": 63.616,
+        "predicted_per_token_ms": 4.893538461538461,
+        "predicted_per_second": 204.35110663983903
+      },
+      "prompt_tokens": 79,
+      "completion_tokens": 14,
+      "wall_ms": 98.6516,
+      "timestamp_utc": "2026-11-17T22:21:04.115710+00:00"
+    }
+  ],
+  "raw_output": "<user>split <amount_1> <currency_1> equally between <crypto_address_1> and <crypto_address_2> send <amount_2> <currency_2> to <ens_1></user>",
+  "guarded_output": "<user>split <amount_1> <currency_1> equally between <crypto_address_1> and <crypto_address_2> send <amount_2> <currency_2> to <ens_1></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 98.6516,
+  "total_prompt_tokens": 79,
+  "total_completion_tokens": 14,
+  "total_server_prompt_ms": 31.299,
+  "total_server_predicted_ms": 63.616
+}

@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check balance, branch with complementary conds, swap whole balance via math, copy permit to both leaves.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n2]}\n  - {id: n5, type: math, call: \"math(<output_1>)\", parents: [n3, n1]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_5>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"permit(<output_2>, <amount_3>, <currency_1>)\", parents: [n6, n3]}\n  - {id: n8, type: tool, call: \"permit(<output_2>, <amount_3>, <currency_1>)\", parents: [n4, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check balance, branch with complementary conds, swap whole balance via math, copy permit to both leaves.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<output_2>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "permit(<output_2>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 2999,
+      "completion_tokens": 304,
+      "wall_seconds": 7.207
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 2999,
+  "completion_tokens": 304,
+  "wall_seconds": 7.2101,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4904,
+      "completion_tokens": 67,
+      "wall_seconds": 1.797
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_2>, <name_3>, <name_4>, <name_5> are not in the registry.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_2>, <name_3>, <name_4>, <name_5> are not in the registry."
+      },
+      "parse_error": null,
+      "prompt_tokens": 5027,
+      "completion_tokens": 38,
+      "wall_seconds": 1.1204
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9931,
+  "completion_tokens": 105,
+  "wall_seconds": 2.9184,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-02",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Search fee status, get exchange rate, ask the user whether to swap and send, and if confirmed resolve ENS and execute swap and send.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(\\\"<name_1>\\\", 'text', \\\"whether fees are low right now\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_exchange_Rate(<currency_1>, <currency_2>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"ask_user(\\\"The exchange rate is <output_2>. Swap <amount_1> <currency_1> to <currency_2> and send to <ens_1>?\\\")\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> == 'yes')\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> == 'no')\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_6>)\",\n      \"parents\": [\"n6\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search fee status, get exchange rate, ask the user whether to swap and send, and if confirmed resolve ENS and execute swap and send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(\"<name_1>\", 'text', \"whether fees are low right now\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"The exchange rate is <output_2>. Swap <amount_1> <currency_1> to <currency_2> and send to <ens_1>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_6>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8284,
+      "completion_tokens": 7552,
+      "finish_reason": "STOP",
+      "candidates_tokens": 447,
+      "thoughts_tokens": 7105,
+      "wall_seconds": 66.4374
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8284,
+  "completion_tokens": 7552,
+  "wall_seconds": 66.4389,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

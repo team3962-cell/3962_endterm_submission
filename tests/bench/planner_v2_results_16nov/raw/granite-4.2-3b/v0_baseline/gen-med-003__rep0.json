@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7883,
+      "completion_tokens": 47,
+      "wall_seconds": 1.1876
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts for <name_1>, <name_2>, and <name_3> are not found\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts for <name_1>, <name_2>, and <name_3> are not found"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7968,
+      "completion_tokens": 36,
+      "wall_seconds": 0.5248
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15851,
+  "completion_tokens": 83,
+  "wall_seconds": 1.7136,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check Aave allowance | Have: <currency_1>, 'me', 'aave' | Steps: allowance n1 | Sign: none\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Aave allowance | Have: <currency_1>, 'me', 'aave' | Steps: allowance n1 | Sign: none",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8784,
+      "completion_tokens": 77,
+      "wall_seconds": 0.8397
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8784,
+  "completion_tokens": 77,
+  "wall_seconds": 0.8404,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (1 nodes)."
+  }
+}

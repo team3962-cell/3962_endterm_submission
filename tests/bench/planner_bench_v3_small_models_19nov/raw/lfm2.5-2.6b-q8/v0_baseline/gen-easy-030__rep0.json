@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-030",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8034,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.4287
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The user wants to approve <amount_1> <currency_1> for <name_1>. The registry lookup shows that <name_1> is resolved to <crypto_address_1>. I need to create a DAG with an approval node that uses these resolved values.\"\nnodes:\n  - {id: n1, type: tool, call: \"approve(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to approve <amount_1> <currency_1> for <name_1>. The registry lookup shows that <name_1> is resolved to <crypto_address_1>. I need to create a DAG with an approval node that uses these resolved values.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8081,
+      "completion_tokens": 107,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.4987
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16115,
+  "completion_tokens": 131,
+  "wall_seconds": 1.9286,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

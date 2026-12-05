@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-008",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Fetch the donation address and amount from the URL, then send the specified amount to that address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address', \\\"donation address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"donation amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch the donation address and amount from the URL, then send the specified amount to that address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"donation address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"donation amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7941,
+      "completion_tokens": 144,
+      "wall_seconds": 3.6213
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7941,
+  "completion_tokens": 144,
+  "wall_seconds": 3.6228,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) does not behave like the reference (2 nodes): actions differ (missing ['send(websearch(<url_1>, address), <amount_1>, <currency_1>)'], extra ['send(websearch(<url_1>, address), websearch(<url_1>, amount), <currency_1>)'])",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_doc_02",
+  "system": "S2",
+  "variant": "v1_plain",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_payment_note",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:12:44.244091+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nSolicitors Regulation Authority Ref: 648219\n\nHello Marcus,\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\n\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,\nArthur Pendelton, Senior Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>) and EVERY tag (<user>, </user>, <paste>, </paste>) and EVERY [attached: ...] line completely unchanged.\n3. Keep all transaction actions, recipients, amounts, tokens, conditions (\"if\", \"only if\", \"unless\", \"else\"), negations (\"not\", \"don't\", \"never\"), fractions (\"half\", \"split\"), deadlines (\"by Friday\"), and order words (\"then\", \"first\", \"after\").\n4. Output ONLY the cleaned text with no explanation or markdown fences.\n"
+          },
+          {
+            "role": "user",
+            "content": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nSolicitors Regulation Authority Ref: 648219\n\nHello Marcus,\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\n\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,\nArthur Pendelton, Senior Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"KESTREL LEGAL & ADVISORY LLP\\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\\nSolicitors Regulation Authority Ref: 648219\\n\\nHello Marcus,\\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\\n\\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\\n\\nAlternative Fiat Wire Details:\\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\\nSincerely,\\nArthur Pendelton, Senior Partner\"}}],\"created\":1794953564,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":219,\"prompt_tokens\":468,\"total_tokens\":687,\"prompt_tokens_details\":{\"cached_tokens\":245}},\"id\":\"chatcmpl-VVoiQGtRyb77PI5xFWm5M3TsO9T0b2vp\",\"timings\":{\"cache_n\":245,\"prompt_n\":223,\"prompt_ms\":12.646,\"prompt_per_token_ms\":0.0567085201793722,\"prompt_per_second\":17634.034477305075,\"predicted_n\":219,\"predicted_ms\":658.15,\"predicted_per_token_ms\":3.0190366972477065,\"predicted_per_second\":331.23148218491224}}",
+      "response_sha256": "1753b2508076735bcfcc979ad1cacc13eaf7d6e6f0c4d8db104022f458fc8a06",
+      "timings": {
+        "cache_n": 245,
+        "prompt_n": 223,
+        "prompt_ms": 12.646,
+        "prompt_per_token_ms": 0.0567085201793722,
+        "prompt_per_second": 17634.034477305075,
+        "predicted_n": 219,
+        "predicted_ms": 658.15,
+        "predicted_per_token_ms": 3.0190366972477065,
+        "predicted_per_second": 331.23148218491224
+      },
+      "prompt_tokens": 223,
+      "completion_tokens": 219,
+      "wall_ms": 681.4766,
+      "timestamp_utc": "2026-11-17T22:12:43.560932+00:00"
+    }
+  ],
+  "raw_output": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nSolicitors Regulation Authority Ref: 648219\n\nHello Marcus,\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\n\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,\nArthur Pendelton, Senior Partner",
+  "guarded_output": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nSolicitors Regulation Authority Ref: 648219\n\nHello Marcus,\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\n\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,\nArthur Pendelton, Senior Partner",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 681.4766,
+  "total_prompt_tokens": 223,
+  "total_completion_tokens": 219,
+  "total_server_prompt_ms": 12.646,
+  "total_server_predicted_ms": 658.15
+}

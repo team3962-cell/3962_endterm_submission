@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-027",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7891,
+      "completion_tokens": 21,
+      "wall_seconds": 0.2637
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send the specified amount of the specified currency to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send the specified amount of the specified currency to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7941,
+      "completion_tokens": 62,
+      "wall_seconds": 0.531
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15832,
+  "completion_tokens": 83,
+  "wall_seconds": 0.7958,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

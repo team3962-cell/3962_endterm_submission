@@ -1,0 +1,74 @@
+{
+  "case_id": "gen_doc_015__q0",
+  "doc_id": "gen_doc_015",
+  "query_index": 0,
+  "query": "the payment address for Tranche 1",
+  "system": "Q5",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_msa_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:46:08.959638+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "CYGNUS DISTRIBUTED STORAGE CORP\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\n\nMonthly Capacity & Data Preservation Billing Statement:\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n\nRemittance Directive:\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n\nReplication Proof Metrics:\n- Total storage sectors verified: 154,200 sectors\n- Proof verification gas consumed on layer 1: 8.65 ETH\n- Challenge response latency: 99.4% inside the 60-second window\n\nTraditional Wire Clearance Details (ACH / FedWire):\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\n\nExecutive Sign-off: Miriam Thorne, VP Operations",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the payment address for Tranche 1\n\n[1] CYGNUS DISTRIBUTED STORAGE CORP\n[2] 200 Continental Boulevard, Suite 300, El Segundo, CA 90245\n[3] Master Services Agreement Invoice #: CYG-MSA-2026-914\n[4] Customer Entity: Aetheria Archival Collective | Date: November 19, 2026\n[5] Monthly Capacity & Data Preservation Billing Statement:\n[6] During November\n[7] , Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication\n[8] for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n[9] Remittance Directive:\n[10] - Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n[11] - Tranche 2\n[12] : Transfer 3.20 ETH to cygnus-vault.eth on January 10\n[13] , 2027\n[14] ; do not transfer\n[15] if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n[16] Replication Proof Metrics:\n[17] - Total storage sectors verified: 154,200 sectors\n[18] - Proof verification gas consumed on layer 1: 8.65 ETH\n[19] - Challenge response latency: 99.4% inside the 60-second window\n[20] Traditional Wire Clearance Details (ACH / FedWire):\n[21] Bank: Silicon Valley Heritage Bank, Santa Clara, CA\n[22] ABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n[23] Confidentiality Notice & Liability Disclaimer\n[24] : Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025.\n[25] Proprietary network topology data enclosed.\n[26] Executive Sign-off: Miriam Thorne, VP Operations"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [16]}\"}}],\"created\":1794959168,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":8,\"prompt_tokens\":686,\"total_tokens\":694,\"prompt_tokens_details\":{\"cached_tokens\":151}},\"id\":\"chatcmpl-JN0uJg3o7GJKZxVVhRNMtOR1alAnsMCD\",\"timings\":{\"cache_n\":151,\"prompt_n\":535,\"prompt_ms\":44.313,\"prompt_per_token_ms\":0.08282803738317758,\"prompt_per_second\":12073.206508248142,\"predicted_n\":8,\"predicted_ms\":43.145,\"predicted_per_token_ms\":6.163571428571429,\"predicted_per_second\":162.24359717232588}}",
+      "response_sha256": "8d847824073ad8e6b29764bd654612cc98649a1b856e887f18d9b581985d48c0",
+      "timings": {
+        "cache_n": 151,
+        "prompt_n": 535,
+        "prompt_ms": 44.313,
+        "prompt_per_token_ms": 0.08282803738317758,
+        "prompt_per_second": 12073.206508248142,
+        "predicted_n": 8,
+        "predicted_ms": 43.145,
+        "predicted_per_token_ms": 6.163571428571429,
+        "predicted_per_second": 162.24359717232588
+      },
+      "prompt_tokens": 535,
+      "completion_tokens": 8,
+      "wall_ms": 103.7198,
+      "timestamp_utc": "2026-11-17T23:46:08.854273+00:00"
+    }
+  ],
+  "raw_output": "Replication Proof Metrics:",
+  "guarded_output": "Replication Proof Metrics:",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 103.7198,
+  "total_prompt_tokens": 535,
+  "total_completion_tokens": 8,
+  "total_server_prompt_ms": 44.313,
+  "total_server_predicted_ms": 43.145
+}

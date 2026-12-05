@@ -1,0 +1,70 @@
+{
+  "case_id": "legacy_081",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "hard",
+  "category": "legacy_invoice",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:48:32.292550+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "Invoice #4029 from Acme Design Studio LLC, 123 Main St. Total due: 450 USDC. Pay to: 0x9999999999999999999999999999999999999999",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "Invoice #4029 from Acme Design Studio LLC, 123 Main St. Total due: 450 USDC. Pay to: 0x9999999999999999999999999999999999999999"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Pay to: 0x9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"}}],\"created\":1794955712,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1024,\"prompt_tokens\":605,\"total_tokens\":1629,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-rjN2ckgq09mZbt7QeAUPSg8uAWxgcYAG\",\"timings\":{\"cache_n\":524,\"prompt_n\":81,\"prompt_ms\":8.805,\"prompt_per_token_ms\":0.1087037037037037,\"prompt_per_second\":9199.31856899489,\"predicted_n\":1024,\"predicted_ms\":3120.397,\"predicted_per_token_ms\":3.050241446725318,\"predicted_per_second\":327.84289947721396}}",
+      "response_sha256": "e5055a5a8816e10d0f617297a31845e08c314a4b14f9193330638ec2e60553fc",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 81,
+        "prompt_ms": 8.805,
+        "prompt_per_token_ms": 0.1087037037037037,
+        "prompt_per_second": 9199.31856899489,
+        "predicted_n": 1024,
+        "predicted_ms": 3120.397,
+        "predicted_per_token_ms": 3.050241446725318,
+        "predicted_per_second": 327.84289947721396
+      },
+      "prompt_tokens": 81,
+      "completion_tokens": 1024,
+      "wall_ms": 3133.5363,
+      "timestamp_utc": "2026-11-17T22:48:29.158428+00:00"
+    }
+  ],
+  "raw_output": "Pay to: 0x9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+  "guarded_output": "Invoice #4029 from Acme Design Studio LLC, 123 Main St. Total due: 450 USDC. Pay to: 0x9999999999999999999999999999999999999999",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 3133.5363,
+  "total_prompt_tokens": 81,
+  "total_completion_tokens": 1024,
+  "total_server_prompt_ms": 8.805,
+  "total_server_predicted_ms": 3120.397
+}

@@ -1,0 +1,41 @@
+# 19 Nov LFM3 thinking probe: free thinking text up to </think>, then the unchanged dag.gbnf rules.
+root ::= think-text "</think>" [\n ]* dag-root
+think-text ::= ([^<] | "<" [^/] | "</" [^t] | "</t" [^h] | "</th" [^i] | "</thi" [^n] | "</thin" [^k] | "</think" [^>])*
+
+# Constrained decoding grammar for the single-model Ethereum wallet planner.
+# Emits one YAML document matching one of the four protocol actions:
+#   lookup | ask_user | error | dag
+#
+# Requires llama.cpp GBNF with {min,max} repetition syntax (used on thought-char
+# to enforce a hard length bound so reasoning-first variants cannot ramble).
+
+dag-root ::= "action: " (lookup-body | ask-user-body | error-body | dag-body) "\n"?
+
+# Shape 1: contact lookup
+lookup-body ::= "lookup\ncalls:" ("\n  - \"check_registry(" name-ph ")\"")+
+
+# Shape 2: disambiguate MULTIPLE contact matches
+ask-user-body ::= "ask_user\nquestions:" ("\n" ask-question)+
+ask-question ::= "  - question: " quoted-str "\n    options: " options-list
+options-list ::= "[" option-ph (", " option-ph)* "]"
+
+# Shape 3: refusal / error
+error-body ::= "error\nerror: " error-code "\nmissing: " quoted-str
+error-code ::= "ambiguous_prompt" | "unknown_contact" | "forbidden_flow" | "needs_explicit_steps"
+
+# Shape 4: execution DAG (thought precedes nodes and is capped at 450 characters)
+dag-body ::= "dag\nthought: " thought-str "\nnodes:" ("\n" dag-node){1,40}
+dag-node ::= "  - {id: " node-id ", type: " node-type ", call: " quoted-str ", parents: " parents-list "}"
+node-type ::= "tool" | "math" | "cond"
+parents-list ::= "[" (node-id (", " node-id)*)? "]"
+
+node-id ::= "n" [1-9] [0-9]*
+name-ph ::= "<name_" [1-9] [0-9]* ">"
+option-ph ::= "<option_" [1-9] [0-9]* ">"
+
+# Bounded single-line double-quoted string for `thought` (1..450 inner tokens)
+thought-str ::= "\"" thought-char{1,450} "\""
+thought-char ::= [^"\\\r\n] | "\\" ["\\n]
+
+# Single-line double-quoted YAML string (escaped quotes/backslashes/newlines permitted)
+quoted-str ::= "\"" ([^"\\\r\n] | "\\" ["\\n])+ "\""

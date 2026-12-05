@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-029",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Find the required collateral deposit amount at the URL and approve that amount of the specified currency for Aave.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'amount', \\\"required collateral deposit amount\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'aave', <output_1>)\",\n      \"parents\": [\n        \"n1\"\n      ]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Find the required collateral deposit amount at the URL and approve that amount of the specified currency for Aave.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"required collateral deposit amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8236,
+      "completion_tokens": 5032,
+      "finish_reason": "STOP",
+      "candidates_tokens": 160,
+      "thoughts_tokens": 4872,
+      "wall_seconds": 44.642
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8236,
+  "completion_tokens": 5032,
+  "wall_seconds": 44.6426,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

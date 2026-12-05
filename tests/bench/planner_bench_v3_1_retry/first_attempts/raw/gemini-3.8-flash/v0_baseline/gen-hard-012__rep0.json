@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Display text sentiment from the web, resolve the ENS address, check the exchange rate, branch on thresholds to swap varying amounts, and finish each branch by sending to the resolved ENS address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'text', \\\"market sentiment\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"get_exchange_Rate(<currency_1>, <currency_2>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> > <number_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> <= <number_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"swap(<currency_1>, <currency_2>, <amount_1>)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_2>, <amount_4>, <currency_3>)\",\n      \"parents\": [\"n6\", \"n2\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> > <number_2>)\",\n      \"parents\": [\"n5\", \"n3\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> <= <number_2>)\",\n      \"parents\": [\"n5\", \"n3\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"tool\",\n      \"call\": \"swap(<currency_1>, <currency_2>, <amount_2>)\",\n      \"parents\": [\"n8\"]\n    },\n    {\n      \"id\": \"n11\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_2>, <amount_4>, <currency_3>)\",\n      \"parents\": [\"n10\", \"n2\"]\n    },\n    {\n      \"id\": \"n12\",\n      \"type\": \"tool\",\n      \"call\": \"swap(<currency_1>, <currency_2>, <amount_3>)\",\n      \"parents\": [\"n9\"]\n    },\n    {\n      \"id\": \"n13\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_2>, <amount_4>, <currency_3>)\",\n      \"parents\": [\"n12\", \"n2\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display text sentiment from the web, resolve the ENS address, check the exchange rate, branch on thresholds to swap varying amounts, and finish each branch by sending to the resolved ENS address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market sentiment\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n6",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_3> > <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n10",
+              "n2"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n12",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8296,
+      "completion_tokens": 3901,
+      "finish_reason": "STOP",
+      "candidates_tokens": 768,
+      "thoughts_tokens": 3133,
+      "wall_seconds": 29.9919
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8296,
+  "completion_tokens": 3901,
+  "wall_seconds": 29.9944,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

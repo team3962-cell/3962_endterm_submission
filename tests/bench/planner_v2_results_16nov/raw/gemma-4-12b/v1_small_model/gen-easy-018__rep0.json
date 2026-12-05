@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-018",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the balance of <currency_1>, pass it through math, and send the full amount to the resolved address of <ens_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_3>, <currency_1>)\", parents: [n1, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the balance of <currency_1>, pass it through math, and send the full amount to the resolved address of <ens_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_3>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4670,
+      "completion_tokens": 170,
+      "wall_seconds": 2.4275
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4670,
+  "completion_tokens": 170,
+  "wall_seconds": 2.4292,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

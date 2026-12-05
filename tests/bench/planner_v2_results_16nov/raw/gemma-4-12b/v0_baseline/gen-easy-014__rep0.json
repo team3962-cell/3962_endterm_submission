@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap a token amount from a document. I need to extract the amount from the document first, then perform the swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"token amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap a token amount from a document. I need to extract the amount from the document first, then perform the swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"token amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7830,
+      "completion_tokens": 114,
+      "wall_seconds": 1.8346
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7830,
+  "completion_tokens": 114,
+  "wall_seconds": 1.8357,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-010",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7503,
+      "completion_tokens": 32,
+      "wall_seconds": 0.3757
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Swap <amount_1> <currency_1> to <currency_2> with slippage <number_1> percent; no contacts to resolve.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap <amount_1> <currency_1> to <currency_2> with slippage <number_1> percent; no contacts to resolve.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7559,
+      "completion_tokens": 85,
+      "wall_seconds": 0.8291
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15062,
+  "completion_tokens": 117,
+  "wall_seconds": 1.206,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

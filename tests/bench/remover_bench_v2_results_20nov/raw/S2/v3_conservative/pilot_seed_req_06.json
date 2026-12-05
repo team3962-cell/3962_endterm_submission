@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_06",
+  "system": "S2",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "multi_step",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:50.765859+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Send <amount_1> <currency_1> to <name_1> for the rent, then swap half of my <currency_2> to <currency_1>, then send <amount_2> <currency_1> to <ens_1> for dinner.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is obviously useless for the transaction (pure greetings, social chatter, personal celebrations/reasons, letterhead, bank wire details, disclaimers).\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Deleting a needed instruction, condition, negation, deadline, or placeholder breaks the user's transaction and is unacceptable.\n- Keeping an extra phrase is always safer than deleting something important.\n- If there is ANY doubt about whether a phrase is needed (for example a condition inside a reason, an invoice description, an urgency cue, or a deadline), KEEP IT.\n\nStrict formatting rules:\n1. Deletion only: NEVER add, reword, or reorder any words.\n2. Keep EVERY placeholder (<..._i>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Output ONLY the cleaned text with no commentary.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Send <amount_1> <currency_1> to <name_1> for the rent, then swap half of my <currency_2> to <currency_1>, then send <amount_2> <currency_1> to <ens_1> for dinner.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Send <amount_1> <currency_1> to <name_1> for the rent, then swap half of my <currency_2> to <currency_1>, then send <amount_2> <currency_1> to <ens_1> for dinner.\"}}],\"created\":1794953570,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":59,\"prompt_tokens\":283,\"total_tokens\":342,\"prompt_tokens_details\":{\"cached_tokens\":218}},\"id\":\"chatcmpl-y1OicpF48cSiHSp2L6bJ8XBLrGRyqq00\",\"timings\":{\"cache_n\":218,\"prompt_n\":65,\"prompt_ms\":8.189,\"prompt_per_token_ms\":0.1259846153846154,\"prompt_per_second\":7937.477103431432,\"predicted_n\":59,\"predicted_ms\":175.51,\"predicted_per_token_ms\":3.0260344827586207,\"predicted_per_second\":330.4655005412797}}",
+      "response_sha256": "eef55bb6b347fb63645a318c8c4eda479cf3a29eb78e128549d61ef423b0b3d5",
+      "timings": {
+        "cache_n": 218,
+        "prompt_n": 65,
+        "prompt_ms": 8.189,
+        "prompt_per_token_ms": 0.1259846153846154,
+        "prompt_per_second": 7937.477103431432,
+        "predicted_n": 59,
+        "predicted_ms": 175.51,
+        "predicted_per_token_ms": 3.0260344827586207,
+        "predicted_per_second": 330.4655005412797
+      },
+      "prompt_tokens": 65,
+      "completion_tokens": 59,
+      "wall_ms": 187.1687,
+      "timestamp_utc": "2026-11-17T22:12:50.578099+00:00"
+    }
+  ],
+  "raw_output": "Send <amount_1> <currency_1> to <name_1> for the rent, then swap half of my <currency_2> to <currency_1>, then send <amount_2> <currency_1> to <ens_1> for dinner.",
+  "guarded_output": "<user>Send <amount_1> <currency_1> to <name_1> for the rent, then swap half of my <currency_2> to <currency_1>, then send <amount_2> <currency_1> to <ens_1> for dinner.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 187.1687,
+  "total_prompt_tokens": 65,
+  "total_completion_tokens": 59,
+  "total_server_prompt_ms": 8.189,
+  "total_server_predicted_ms": 175.51
+}

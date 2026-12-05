@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_001",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:21:33.231547+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "ZENITH FOUNDRY STUDIOS LLC\n520 Pike Street, Suite 1400, Seattle, WA 98101\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\nBilled To: Apex Yield Protocol Development Fund\n\nDear Apex Yield Governance Committee,\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\n\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n\nSummary of Completed Deliverables:\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\n\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\nBeneficiary Bank: Silverline Commercial Bank, N.A.\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\n\nAuthorized by: Seraphina Vance, Principal Product Designer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] ZENITH FOUNDRY STUDIOS LLC\n[2] 520 Pike Street, Suite 1400, Seattle, WA 98101\n[3] Tax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\n[4] Invoice #: ZF-2026-881 | Date of Issue: November 14, 2026\n[5] Billed To: Apex Yield Protocol Development Fund\n[6] Dear Apex Yield Governance Committee,\n[7] Thank you\n[8] for retaining Zenith Foundry Studios\n[9] for your Q4 web3 design system audit.\n[10] Our design team thoroughly enjoyed reviewing your design tokens\n[11] and mobile component library.\n[12] Payment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n[13] Summary of Completed Deliverables:\n[14] - Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n[15] - Mobile wallet connection modal responsive components: $1,500.00 USD value\n[16] - High-contrast accessibility audit of staking interface: $1,000.00 USD value\n[17] Traditional Fiat Wire Coordinates (Use only for USD settlement):\n[18] Beneficiary Bank: Silverline Commercial Bank, N.A.\n[19] Routing / ABA: 026009593 | Account Number: 8839-2041-992\n[20] SWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n[21] Notice of Confidentiality\n[22] : The financial details\n[23] and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC\n[24] and intended solely\n[25] for the designated billing contact.\n[26] Authorized by: Seraphina Vance, Principal Product Designer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]}\"}}],\"created\":1794954093,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":95,\"prompt_tokens\":714,\"total_tokens\":809,\"prompt_tokens_details\":{\"cached_tokens\":195}},\"id\":\"chatcmpl-zZE4AcWiTzJBJdhYJukkLJlJoHlm6x7k\",\"timings\":{\"cache_n\":195,\"prompt_n\":519,\"prompt_ms\":22.347,\"prompt_per_token_ms\":0.043057803468208096,\"prompt_per_second\":23224.593905222177,\"predicted_n\":95,\"predicted_ms\":289.584,\"predicted_per_token_ms\":3.0806808510638297,\"predicted_per_second\":324.60356925797004}}",
+      "response_sha256": "2a2457ee97ee4b429aa5f02c0b66ffe543dcc783f08321302a539a3c1c21eadc",
+      "timings": {
+        "cache_n": 195,
+        "prompt_n": 519,
+        "prompt_ms": 22.347,
+        "prompt_per_token_ms": 0.043057803468208096,
+        "prompt_per_second": 23224.593905222177,
+        "predicted_n": 95,
+        "predicted_ms": 289.584,
+        "predicted_per_token_ms": 3.0806808510638297,
+        "predicted_per_second": 324.60356925797004
+      },
+      "prompt_tokens": 519,
+      "completion_tokens": 95,
+      "wall_ms": 316.753,
+      "timestamp_utc": "2026-11-17T22:21:32.913109+00:00"
+    }
+  ],
+  "raw_output": "Authorized by: Seraphina Vance, Principal Product Designer",
+  "guarded_output": "Authorized by: Seraphina Vance, Principal Product Designer",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 316.753,
+  "total_prompt_tokens": 519,
+  "total_completion_tokens": 95,
+  "total_server_prompt_ms": 22.347,
+  "total_server_predicted_ms": 289.584
+}

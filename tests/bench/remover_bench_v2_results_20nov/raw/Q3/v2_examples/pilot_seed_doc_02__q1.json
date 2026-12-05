@@ -1,0 +1,74 @@
+{
+  "case_id": "seed_doc_02__q1",
+  "doc_id": "seed_doc_02",
+  "query_index": 1,
+  "query": "is there a release condition for the payment",
+  "system": "Q3",
+  "variant": "v2_examples",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_payment_note",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:13:15.310591+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nSolicitors Regulation Authority Ref: 648219\n\nHello Marcus,\nIt was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\n\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,\nArthur Pendelton, Senior Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} with ONLY the segment numbers needed to answer the Query. Return {\"keep\": []} if nothing in this chunk is relevant.\n\nExamples:\nExample 1:\nQuery: the payment address\n[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] Invoice #: NS-2026-1042\n[3] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n[4] IBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX\nOutput: {\"keep\": [3]}\n\nExample 2:\nQuery: the invoice number\n[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n[3] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e.\nOutput: {\"keep\": [2]}\n\nExample 3:\nQuery: the payment address\n[1] Section 1: AUD-100 [Low] \u2014 VaultAccounting State Transition\n[2] Reviewers traced state mutations across deposit and withdrawal entry points.\nOutput: {\"keep\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: is there a release condition for the payment\n\n[1] KESTREL LEGAL & ADVISORY LLP\n[2] 22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\n[3] Solicitors Regulation Authority Ref: 648219\n[4] Hello Marcus,\n[5] It was a pleasure speaking with your engineering leads yesterday afternoon about the upcoming testnet launch.\n[6] Settlement Instruction\n[7] : Transfer 1.85 ETH to kestrel-escrow.eth by December 1\n[8] , 2026\n[9] , only\n[10] if the Milestone 2 security sign-off memo has been countersigned.\n[11] Alternative Fiat Wire Details:\n[12] Account Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\n[13] Disclaimer\n[14] : This payment note is privileged attorney-client correspondence.\n[15] If received in error\n[16] , please delete immediately\n[17] and notify compliance@kestrellaw.example.\n[18] Retention of funds is governed by Clause 9 of our Engagement Letter.\n[19] Sincerely,\n[20] Arthur Pendelton, Senior Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}\"}}],\"created\":1794953595,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":65,\"prompt_tokens\":711,\"total_tokens\":776,\"prompt_tokens_details\":{\"cached_tokens\":402}},\"id\":\"chatcmpl-ehJFE3GyyvhSqTNjyR8yXOEokQACTlvw\",\"timings\":{\"cache_n\":402,\"prompt_n\":309,\"prompt_ms\":13.036,\"prompt_per_token_ms\":0.04218770226537217,\"prompt_per_second\":23703.590058300095,\"predicted_n\":65,\"predicted_ms\":196.686,\"predicted_per_token_ms\":3.07321875,\"predicted_per_second\":325.3917411508699}}",
+      "response_sha256": "30c9f6786a18a9bd3c3f435eb886481eaa41b8fec5efd439c2f5b8288e78583f",
+      "timings": {
+        "cache_n": 402,
+        "prompt_n": 309,
+        "prompt_ms": 13.036,
+        "prompt_per_token_ms": 0.04218770226537217,
+        "prompt_per_second": 23703.590058300095,
+        "predicted_n": 65,
+        "predicted_ms": 196.686,
+        "predicted_per_token_ms": 3.07321875,
+        "predicted_per_second": 325.3917411508699
+      },
+      "prompt_tokens": 309,
+      "completion_tokens": 65,
+      "wall_ms": 214.0935,
+      "timestamp_utc": "2026-11-17T22:13:15.094870+00:00"
+    }
+  ],
+  "raw_output": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nHello Marcus,\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,",
+  "guarded_output": "KESTREL LEGAL & ADVISORY LLP\n22 Bishopsgate, Level 19, London EC2N 4BQ, United Kingdom\nHello Marcus,\nSettlement Instruction: Transfer 1.85 ETH to kestrel-escrow.eth by December 1, 2026, only if the Milestone 2 security sign-off memo has been countersigned.\nAlternative Fiat Wire Details:\nAccount Name: Kestrel Client Retainer Trust | IBAN: GB29NWBK60161331926819 | SWIFT: NWBKGB2L\nDisclaimer: This payment note is privileged attorney-client correspondence. If received in error, please delete immediately and notify compliance@kestrellaw.example. Retention of funds is governed by Clause 9 of our Engagement Letter.\nSincerely,",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 214.0935,
+  "total_prompt_tokens": 309,
+  "total_completion_tokens": 65,
+  "total_server_prompt_ms": 13.036,
+  "total_server_predicted_ms": 196.686
+}

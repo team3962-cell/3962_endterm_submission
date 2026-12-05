@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-019",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the current Permit2 allowance for Aave on currency_1. If it is zero, first approve the amount for Permit2, then sign the Permit2 permit for the specified address. If it is not zero, do nothing.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the current Permit2 allowance for Aave on currency_1. If it is zero, first approve the amount for Permit2, then sign the Permit2 permit for the specified address. If it is not zero, do nothing.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7982,
+      "completion_tokens": 243,
+      "wall_seconds": 6.0577
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7982,
+  "completion_tokens": 243,
+  "wall_seconds": 6.0598,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

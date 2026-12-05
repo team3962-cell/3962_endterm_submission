@@ -1,0 +1,48 @@
+{
+  "case_id": "pipe_gen_096",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Swap 5000 USDC to DAI on Curve only if fee is below 0.04%, then transfer all DAI to 0x00a329c0648769A73afAc7F9381E08FB43dBEA72.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "5000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "0.04"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x00a329c0648769A73afAc7F9381E08FB43dBEA72"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve only if fee is below <number_1>%, then transfer all <currency_2> to <crypto_address_1>.</user>",
+    "RULES": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve only if fee is below <number_1>%, then transfer all <currency_2> to <crypto_address_1>.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2826,
+    "RULES": 0.0239
+  },
+  "final_output": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve only if fee is below <number_1>%, then transfer all <currency_2> to <crypto_address_1>.</user>",
+  "calls": [],
+  "total_wall_ms": 0.3065,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

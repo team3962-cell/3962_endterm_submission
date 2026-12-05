@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap with slippage constraint using swap_and_send tool.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap_and_send(<crypto_address_1>, <currency_2>, <amount_1>, <output_3>, slippage=<number_1>)\", parents: [n3]}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap with slippage constraint using swap_and_send tool.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<crypto_address_1>, <currency_2>, <amount_1>, <output_3>, slippage=<number_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4781,
+      "completion_tokens": 177,
+      "wall_seconds": 2.296
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4781,
+  "completion_tokens": 177,
+  "wall_seconds": 2.2977,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'slippage=<'"
+  }
+}

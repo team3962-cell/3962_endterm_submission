@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"The attached document <doc_1> contains amount and currency, but the request asks to get the destination address from <url_1>. If <url_1> does not contain an address, the 'yes' branch cannot execute. Additionally, the 'else' branch requires <name_1> and <ens_1> which are not in the registry.\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "The attached document <doc_1> contains amount and currency, but the request asks to get the destination address from <url_1>. If <url_1> does not contain an address, the 'yes' branch cannot execute. Additionally, the 'else' branch requires <name_1> and <ens_1> which are not in the registry."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4909,
+      "completion_tokens": 87,
+      "wall_seconds": 2.1858
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4909,
+  "completion_tokens": 87,
+  "wall_seconds": 2.1864,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

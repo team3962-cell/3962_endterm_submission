@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check URL for approval \u2192 if yes, send doc amount to resolved URL address; else split <currency_1> balance evenly between <name_1> and <ens_1> | Have: <url_1>, <doc_1> (amount/currency), <currency_1>, <name_1>, <ens_1> | Steps: websearch <url_1> for 'yes_no' (n1) \u2192 if yes: doc_search <doc_1> for addr/amt/currency (n2..n4) \u2192 send (n5); else: get_bal <currency_1> (n6) \u2192 math split (n7) \u2192 ens_resolve <ens_1> (n8) \u2192 send to <name_1> (n9) & send/\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', 'payout approval status')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payout amount')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'payout currency')\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', 'payout destination address')\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_4>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n7, type: math, call: \"math(<output_1> / 2)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <output_5>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(<output_8>, <output_5>, <currency_1>)\", parents: [n7]}\n  - {id: n11, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n12, type: tool, call: \"send(<crypto_address_1>, <output_5>, <currency_1>)\", parents: [n11, n9]}\n  - {id: n13, type: tool, call: \"send(<output_8>, <output_5>, <currency_1>)\", parents: [n11, n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check URL for approval \u2192 if yes, send doc amount to resolved URL address; else split <currency_1> balance evenly between <name_1> and <ens_1> | Have: <url_1>, <doc_1> (amount/currency), <currency_1>, <name_1>, <ens_1> | Steps: websearch <url_1> for 'yes_no' (n1) \u2192 if yes: doc_search <doc_1> for addr/amt/currency (n2..n4) \u2192 send (n5); else: get_bal <currency_1> (n6) \u2192 math split (n7) \u2192 ens_resolve <ens_1> (n8) \u2192 send to <name_1> (n9) & send/",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'payout approval status')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payout amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'payout currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', 'payout destination address')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_4>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_5>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_8>, <output_5>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_5>, <currency_1>)",
+            "parents": [
+              "n11",
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_8>, <output_5>, <currency_1>)",
+            "parents": [
+              "n11",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4920,
+      "completion_tokens": 659,
+      "wall_seconds": 6.003
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4920,
+  "completion_tokens": 659,
+  "wall_seconds": 6.0079,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

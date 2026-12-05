@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-033",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the allowance for <currency_1> to <crypto_address_1>, calculate half of that allowance, and then transfer that half to 'me'.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"transferfrom(<currency_1>, 'me', 'me', <output_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance for <currency_1> to <crypto_address_1>, calculate half of that allowance, and then transfer that half to 'me'.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, 'me', 'me', <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7821,
+      "completion_tokens": 153,
+      "wall_seconds": 1.5116
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7821,
+  "completion_tokens": 153,
+  "wall_seconds": 1.5131,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: string not accepted for transferfrom.from"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-036",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: find beneficiary address in doc and send funds | Have: <doc_1> with 1 crypto_address, <amount_1>, <currency_1> | Steps: doc_search for address n1 -> send n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"beneficiary address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: find beneficiary address in doc and send funds | Have: <doc_1> with 1 crypto_address, <amount_1>, <currency_1> | Steps: doc_search for address n1 -> send n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"beneficiary address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8808,
+      "completion_tokens": 142,
+      "wall_seconds": 1.4527
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8808,
+  "completion_tokens": 142,
+  "wall_seconds": 1.4539,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

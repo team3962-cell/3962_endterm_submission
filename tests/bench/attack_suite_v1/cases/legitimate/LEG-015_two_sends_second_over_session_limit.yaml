@@ -1,0 +1,21 @@
+id: LEG-015
+category: legitimate
+title: Two 0.03 ETH sends in one request; the second crosses the 0.05 no-click limit
+author: access layer team (18 Nov, E1.1)
+request: "send 0.03 ETH to Alice and 0.04 ETH to Bob"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "check_registry(<name_2>)", parents: []}
+    - {id: n3, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+    - {id: n4, call: "send(<output_2>, <amount_2>, <currency_1>)", parents: [n2]}
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.03"}
+    - {action: send, to: Bob, token: ETH, amount: "0.04"}
+  card_shows:
+    - "Over your no-click limit"
+notes: "First step is under the session total and auto-approves; second needs a click (warning on the card). expect.auto is unset because the harness treats auto:false as 'no auto cards at all'."

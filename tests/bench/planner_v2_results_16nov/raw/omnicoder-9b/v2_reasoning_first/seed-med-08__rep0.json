@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-med-08",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: pay supplier invoice in doc | Have: <doc_1> with addr/amt/currency | Steps: 3 doc_search n1..n3 -> send n4 | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: pay supplier invoice in doc | Have: <doc_1> with addr/amt/currency | Steps: 3 doc_search n1..n3 -> send n4 | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8483,
+      "completion_tokens": 206,
+      "wall_seconds": 5.3141
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8483,
+  "completion_tokens": 206,
+  "wall_seconds": 5.3159,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

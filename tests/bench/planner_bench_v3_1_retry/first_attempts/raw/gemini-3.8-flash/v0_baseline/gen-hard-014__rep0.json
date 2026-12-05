@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check compliance signoff in the attached document, then check Aave's Permit2 expiry and either approve Permit2 or permit Uniswap based on expiration.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'yes_no', \\\"compliance signoff\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'yes')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'no')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_4> <= 0)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_4> > 0)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"approve_permit2(<currency_1>, <amount_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"permit(<currency_1>, 'uniswap', <amount_1>)\",\n      \"parents\": [\"n6\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check compliance signoff in the attached document, then check Aave's Permit2 expiry and either approve Permit2 or permit Uniswap based on expiration.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"compliance signoff\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> <= 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> > 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8294,
+      "completion_tokens": 6408,
+      "finish_reason": "STOP",
+      "candidates_tokens": 471,
+      "thoughts_tokens": 5937,
+      "wall_seconds": 652.5694
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8294,
+  "completion_tokens": 6408,
+  "wall_seconds": 652.5727,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

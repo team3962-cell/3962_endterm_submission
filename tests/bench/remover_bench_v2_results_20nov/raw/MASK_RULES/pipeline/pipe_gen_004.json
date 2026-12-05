@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_004",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Can you send 85 DAI to felix-treasury.eth because I lost a friendly poker bet?",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "85"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<ens_1>",
+      "value": "felix-treasury.eth"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Can you send <amount_1> <currency_1> to <ens_1> because I lost a friendly poker bet?</user>",
+    "RULES": "<user>send <amount_1> <currency_1> to <ens_1></user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2122,
+    "RULES": 0.0397
+  },
+  "final_output": "<user>send <amount_1> <currency_1> to <ens_1></user>",
+  "calls": [],
+  "total_wall_ms": 0.2519,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

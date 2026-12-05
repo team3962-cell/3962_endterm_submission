@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check rate, then conditional swap_and_send or send, plus final send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <ens_1>, <ens_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1> | Steps: websearch rate n1, websearch addr n2, cond > n3, cond <= n4, swap_and_send n5, send n6, send n7 | Sign: n5, n6, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', 'gas commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'address', 'gas commentary')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_1>, <output_2>, 0)\", parents: [n3, n2]}\n  - {id: n6, type: tool, call: \"send(<ens_2>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check rate, then conditional swap_and_send or send, plus final send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <ens_1>, <ens_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1> | Steps: websearch rate n1, websearch addr n2, cond > n3, cond <= n4, swap_and_send n5, send n6, send n7 | Sign: n5, n6, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_1>, <output_2>, 0)",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<ens_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8562,
+      "completion_tokens": 404,
+      "wall_seconds": 10.3193
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8562,
+  "completion_tokens": 404,
+  "wall_seconds": 10.3222,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

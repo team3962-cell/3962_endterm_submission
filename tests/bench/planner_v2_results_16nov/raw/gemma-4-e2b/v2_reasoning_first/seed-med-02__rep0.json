@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-med-02",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: search name, check exchange rate, and conditionally swap and send | Have: <name_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch n1 -> get_exchange_Rate n2 -> ask_user n3 -> cond yes/no n4 -> swap_and_send n5 | Sign: n5\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(\\\"fees are low right now\\\", 'text', \\\"search <name_1>\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\\\")\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: search name, check exchange rate, and conditionally swap and send | Have: <name_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch n1 -> get_exchange_Rate n2 -> ask_user n3 -> cond yes/no n4 -> swap_and_send n5 | Sign: n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(\"fees are low right now\", 'text', \"search <name_1>\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to swap <amount_1> <currency_1> to <currency_2> and send it to <ens_1>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8836,
+      "completion_tokens": 312,
+      "wall_seconds": 3.1082
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8836,
+  "completion_tokens": 312,
+  "wall_seconds": 3.1104,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:placeholder_in_description",
+    "failure_detail": "[dag.static_checks] placeholder_in_description: placeholder <name_1> is not allowed in websearch description; use plain words"
+  }
+}

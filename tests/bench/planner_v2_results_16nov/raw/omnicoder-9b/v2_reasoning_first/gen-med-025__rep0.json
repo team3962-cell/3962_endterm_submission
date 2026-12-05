@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8479,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6097
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: transferFrom full allowance | Have: <currency_1>, <crypto_address_2>, <crypto_address_1>, 'me' | Steps: allowance n1 -> transferfrom n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_2>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transferFrom full allowance | Have: <currency_1>, <crypto_address_2>, <crypto_address_1>, 'me' | Steps: allowance n1 -> transferfrom n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_2>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8526,
+      "completion_tokens": 138,
+      "wall_seconds": 3.6446
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17005,
+  "completion_tokens": 157,
+  "wall_seconds": 4.2558,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (2 nodes)."
+  }
+}

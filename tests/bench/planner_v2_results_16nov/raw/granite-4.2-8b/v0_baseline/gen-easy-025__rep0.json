@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Ask the user for a yes/no decision before sending.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Send <amount_1> <currency_1> to <output_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Ask the user for a yes/no decision before sending.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Send <amount_1> <currency_1> to <output_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7878,
+      "completion_tokens": 205,
+      "wall_seconds": 1.8865
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7878,
+  "completion_tokens": 205,
+  "wall_seconds": 1.8885,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (5 nodes)."
+  }
+}

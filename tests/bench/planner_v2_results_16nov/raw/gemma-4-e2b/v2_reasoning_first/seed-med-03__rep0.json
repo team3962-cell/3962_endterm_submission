@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-med-03",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: pay invoice, check Permit2 allowance, and revoke approval | Have: <doc_1> with addr/amt/currency | Steps: doc_search for address/amount/currency n1..n3 -> send n4 -> allowance n5 | Sign: n5\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"payee address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total due\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'me', 'aave')\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: pay invoice, check Permit2 allowance, and revoke approval | Have: <doc_1> with addr/amt/currency | Steps: doc_search for address/amount/currency n1..n3 -> send n4 -> allowance n5 | Sign: n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"payee address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total due\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'me', 'aave')",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8827,
+      "completion_tokens": 262,
+      "wall_seconds": 2.6338
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8827,
+  "completion_tokens": 262,
+  "wall_seconds": 2.6359,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: revoke_allowance takes 2..2 args, got 3"
+  }
+}

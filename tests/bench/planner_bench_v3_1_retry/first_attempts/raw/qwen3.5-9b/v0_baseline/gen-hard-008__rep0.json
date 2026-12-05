@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-008",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve the ENS name, then check balance, compute half, and branch on the threshold to either swap half or the whole remaining balance, finally sending the result to the target address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n4, n3]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_2>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <output_6>, <currency_2>)\", parents: [n6, n1]}\n  - {id: n9, type: tool, call: \"send(<output_1>, <output_7>, <currency_3>)\", parents: [n7, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name, then check balance, compute half, and branch on the threshold to either swap half or the whole remaining balance, finally sending the result to the target address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <output_6>, <currency_2>)",
+            "parents": [
+              "n6",
+              "n1"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_1>, <output_7>, <currency_3>)",
+            "parents": [
+              "n7",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7980,
+      "completion_tokens": 370,
+      "wall_seconds": 9.2416
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7980,
+  "completion_tokens": 370,
+  "wall_seconds": 9.2453,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

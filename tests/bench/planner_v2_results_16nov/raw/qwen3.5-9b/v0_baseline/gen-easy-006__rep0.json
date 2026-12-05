@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-006",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve the ENS name to an address, then perform a swap with the specified amount and currency, sending the result to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <currency_2>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name to an address, then perform a swap with the specified amount and currency, sending the result to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7520,
+      "completion_tokens": 145,
+      "wall_seconds": 3.7157
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7520,
+  "completion_tokens": 145,
+  "wall_seconds": 3.7171,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for send.amount"
+  }
+}

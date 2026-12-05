@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-013",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional transferFrom or swap half balance | Have: <currency_1>, <currency_2>, <crypto_address_1>, 'uniswap', 'me' | Steps: expiry('no') n1 -> cond <= 0 n2 / > 0 n3 -> allowance n4 -> transferFrom n5, n6 -> get_bal n7 -> math /2 n8 -> swap n9 | Sign: n5, n6, n9\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n2, n4]}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n8, type: math, call: \"math(<output_7> / 2)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_8>)\", parents: [n3, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional transferFrom or swap half balance | Have: <currency_1>, <currency_2>, <crypto_address_1>, 'uniswap', 'me' | Steps: expiry('no') n1 -> cond <= 0 n2 / > 0 n3 -> allowance n4 -> transferFrom n5, n6 -> get_bal n7 -> math /2 n8 -> swap n9 | Sign: n5, n6, n9",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_7> / 2)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_8>)",
+            "parents": [
+              "n3",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8821,
+      "completion_tokens": 456,
+      "wall_seconds": 8.1755
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8821,
+  "completion_tokens": 456,
+  "wall_seconds": 8.179,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (9 nodes) did not match reference (8 nodes)."
+  }
+}

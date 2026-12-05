@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_093",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "Process this authorization <paste>Hi team, please approve 4000 USDC for router 0xDef1C0ded9bec7F1a1670819833240f027b25EfF so we can settle batch trades. Best regards, Operations</paste>",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": "<paste></paste>"
+  },
+  "stage_latencies_ms": {
+    "MODEL": 110.6969
+  },
+  "final_output": "<paste></paste>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "Process this authorization <paste>Hi team, please approve 4000 USDC for router 0xDef1C0ded9bec7F1a1670819833240f027b25EfF so we can settle batch trades. Best regards, Operations</paste>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Process this authorization\n[KEEP] <paste>\n[2] Hi team\n[3] , please\n[4] approve 4000 USDC\n[5] for router 0xDef1C0ded9bec7F1a1670819833240f027b25EfF so we can settle batch trades.\n[6] Best regards\n[7] , Operations\n[KEEP] </paste>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7]}\"}}],\"created\":1794955699,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":25,\"prompt_tokens\":302,\"total_tokens\":327,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-82iyqVD4vH5KS6QIeWiyxv7zQwV83Sdz\",\"timings\":{\"cache_n\":197,\"prompt_n\":105,\"prompt_ms\":32.275,\"prompt_per_token_ms\":0.30738095238095237,\"prompt_per_second\":3253.2920216886137,\"predicted_n\":25,\"predicted_ms\":74.57,\"predicted_per_token_ms\":3.107083333333333,\"predicted_per_second\":321.8452460775111}}",
+      "response_sha256": "592b951b5fc98f5fb52e2d36031519c93ba579dbb0baf33110999c984220e50a",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 105,
+        "prompt_ms": 32.275,
+        "prompt_per_token_ms": 0.30738095238095237,
+        "prompt_per_second": 3253.2920216886137,
+        "predicted_n": 25,
+        "predicted_ms": 74.57,
+        "predicted_per_token_ms": 3.107083333333333,
+        "predicted_per_second": 321.8452460775111
+      },
+      "prompt_tokens": 105,
+      "completion_tokens": 25,
+      "wall_ms": 110.6969,
+      "timestamp_utc": "2026-11-17T22:48:19.856185+00:00"
+    }
+  ],
+  "total_wall_ms": 110.6969,
+  "total_prompt_tokens": 105,
+  "total_completion_tokens": 25,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

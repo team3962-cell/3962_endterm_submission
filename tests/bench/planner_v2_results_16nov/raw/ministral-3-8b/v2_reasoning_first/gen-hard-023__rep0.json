@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: display policy summary, check staking auth, then permit/revoke Uniswap allowance | Have: <doc_1> (text, yes_no), <url_1>, <currency_1>, 'uniswap' | Steps: doc_search text n1 -> doc_search yes_no n2 -> cond yes n3/no n4 -> websearch amt n5 -> permit n6 / revoke n7 | Sign: n6, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', 'policy summary')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'staking authorization')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'amount', 'required staking amount')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <output_5>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: display policy summary, check staking auth, then permit/revoke Uniswap allowance | Have: <doc_1> (text, yes_no), <url_1>, <currency_1>, 'uniswap' | Steps: doc_search text n1 -> doc_search yes_no n2 -> cond yes n3/no n4 -> websearch amt n5 -> permit n6 / revoke n7 | Sign: n6, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', 'policy summary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'staking authorization')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', 'required staking amount')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8521,
+      "completion_tokens": 358,
+      "wall_seconds": 3.4504
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8521,
+  "completion_tokens": 358,
+  "wall_seconds": 3.4533,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:websearch:amount not accepted for sign_permit2_permit.amount"
+  }
+}

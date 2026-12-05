@@ -1,0 +1,48 @@
+{
+  "case_id": "pipe_gen_045",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Approve 3000 USDC for 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199, then swap 1500 USDC to WETH, because I am rebalancing my portfolio.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "3000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"
+    },
+    {
+      "placeholder": "<amount_2>",
+      "value": "1500"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "WETH"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Approve <amount_1> <currency_1> for <crypto_address_1>, then swap <amount_2> <currency_1> to <currency_2>, because I am rebalancing my portfolio.</user>",
+    "RULES": "<user>Approve <amount_1> <currency_1> for <crypto_address_1>, then swap <amount_2> <currency_1> to <currency_2>,</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2865,
+    "RULES": 0.043
+  },
+  "final_output": "<user>Approve <amount_1> <currency_1> for <crypto_address_1>, then swap <amount_2> <currency_1> to <currency_2>,</user>",
+  "calls": [],
+  "total_wall_ms": 0.3295,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

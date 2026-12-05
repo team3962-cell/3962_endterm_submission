@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4520,
+      "completion_tokens": 31,
+      "wall_seconds": 0.6032
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"No contact address found for <ens_1>.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "No contact address found for <ens_1>."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4581,
+      "completion_tokens": 24,
+      "wall_seconds": 0.504
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9101,
+  "completion_tokens": 55,
+  "wall_seconds": 1.1081,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

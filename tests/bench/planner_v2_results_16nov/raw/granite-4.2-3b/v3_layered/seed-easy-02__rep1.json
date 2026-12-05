@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract needed values from attached document, then perform conditional swap with slippage constraint.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"from address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"swap amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"from currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'to currency', \\\"to currency\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'slippage percent', \\\"slippage threshold\\\")\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_2> > <output_5>)\", parents: [n2, n5]}\n  - {id: n7, type: tool, call: \"swap(<output_1>, <output_3>, <output_4>, slippage=<output_6>)\", parents: [n1, n2, n3, n4, n5, n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract needed values from attached document, then perform conditional swap with slippage constraint.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"from address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"from currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'to currency', \"to currency\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'slippage percent', \"slippage threshold\")",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> > <output_5>)",
+            "parents": [
+              "n2",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<output_1>, <output_3>, <output_4>, slippage=<output_6>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n5",
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3197,
+      "completion_tokens": 314,
+      "wall_seconds": 3.8135
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3197,
+  "completion_tokens": 314,
+  "wall_seconds": 3.8163,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'slippage=<'"
+  }
+}

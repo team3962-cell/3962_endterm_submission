@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3038,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6303
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve Permit2 expiry, then branch on user confirmation to either sign permit or revoke allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> != 'yes')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'permit2')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"math(<output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve Permit2 expiry, then branch on user confirmation to either sign permit or revoke allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> != 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'permit2')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3085,
+      "completion_tokens": 299,
+      "wall_seconds": 7.4054
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6123,
+  "completion_tokens": 318,
+  "wall_seconds": 8.0387,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond"
+  }
+}

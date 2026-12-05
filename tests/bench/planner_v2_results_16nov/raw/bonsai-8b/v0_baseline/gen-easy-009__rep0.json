@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-009",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap a specified amount of currency 1 to currency 2.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap a specified amount of currency 1 to currency 2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7308,
+      "completion_tokens": 59,
+      "wall_seconds": 1.5739
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7308,
+  "completion_tokens": 59,
+  "wall_seconds": 1.5746,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

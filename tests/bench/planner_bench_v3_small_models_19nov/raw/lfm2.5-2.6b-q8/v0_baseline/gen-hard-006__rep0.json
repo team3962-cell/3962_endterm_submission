@@ -1,0 +1,154 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check document1.pdf for authorization, then perform a series of swaps based on the balance. First, I need to read the document to see what it contains. The document is attached as doc_1 and contains a yes_no value. I'll search for it to get the actual content.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'rebalancing authorized')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_2>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_2>)\", parents: [n5]}\n  - {id: n9, type: tool, call: \"send(<output_3>, <output_4>, <currency_2>)\", parents: [n7, n8]}\n  - {id: n10, type: tool, call: \"send(<output_3>, <output_5>, <currency_3>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}\n  - {id: n12, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_2>)\", parents: [n5]}\n  - {id: n13, type: tool, call: \"send(<output_3>, <output_4>, <currency_2>)\", parents: [n11, n12]}\n  - {id: n14, type: tool, call: \"send(<output_3>, <output_5>, <currency_3>)\", parents: [n13, n14]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check document1.pdf for authorization, then perform a series of swaps based on the balance. First, I need to read the document to see what it contains. The document is attached as doc_1 and contains a yes_no value. I'll search for it to get the actual content.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'rebalancing authorized')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <currency_2>)",
+            "parents": [
+              "n7",
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_3>, <output_5>, <currency_3>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <currency_2>)",
+            "parents": [
+              "n11",
+              "n12"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<output_3>, <output_5>, <currency_3>)",
+            "parents": [
+              "n13",
+              "n14"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8102,
+      "completion_tokens": 606,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 8.2322
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8102,
+  "completion_tokens": 606,
+  "wall_seconds": 8.2374,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n14' is not a lower id",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

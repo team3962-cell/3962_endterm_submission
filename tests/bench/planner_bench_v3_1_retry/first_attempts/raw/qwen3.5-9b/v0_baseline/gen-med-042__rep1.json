@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-042",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the allowance, then branch: if zero, search the URL; otherwise do nothing.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'text', \\\"Check Uniswap allowance for <currency_1>\\\")\", parents: [n2]}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'text', \\\"Allowance is not zero\\\")\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the allowance, then branch: if zero, search the URL; otherwise do nothing.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"Check Uniswap allowance for <currency_1>\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"Allowance is not zero\")",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7944,
+      "completion_tokens": 214,
+      "wall_seconds": 5.3398
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7944,
+  "completion_tokens": 214,
+  "wall_seconds": 5.3419,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:placeholder_in_description",
+    "failure_detail": "[dag.static_checks] placeholder_in_description: placeholder <currency_1> is not allowed in websearch description; use plain words",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

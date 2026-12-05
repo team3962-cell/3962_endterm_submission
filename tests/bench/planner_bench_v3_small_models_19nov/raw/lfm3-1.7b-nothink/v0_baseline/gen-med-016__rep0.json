@@ -1,0 +1,220 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to websearch the URL for gas info, resolve ENS if needed (but user mentions <ens_1>, <currency_1>, etc. without providing values; need to look up contacts? Actually there is no name lookup mentioned besides <ens_1>. The request: 'Search <url_1> to check whether network gas is low. If yes, resolve <ens_1> and swap_and_send <amount_1> <currency_1> to <currency_2> for <ens_1>; otherwise send <amount_2> <currency_1> to <crypto_address_1>.' We're\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'gas')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: math, call: \"math(is_gas_low)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n8, type: math, call: \"math(get_bal_result > amount_1?) ...\", parents: []}\n  - {id: n9, type: tool, call: \"send(...)\", parents: [n4]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n11, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)\", parents: [n3, n10]}\n  - {id: n12, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n13, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n14, type: math, call: \"math(get_bal_result <= amount_2?)\", parents: [n7]}\n  - {id: n15, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n14]}\n  - {id: n16, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)\", parents: []}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <amount_3?>... )\", parents: [n4]}\n  - {id: n18, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n19, type: tool, call: \"ask_user(...)\", parents: []}\n  - {id: n20, type: tool, call: \"math(...)\", parents: [n18]}\n  - {id: n21, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n22, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n23, type: math, call: \"math(...)\", parents: [n22]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <amount_4?>... )\", parents: [n21]}\n  - {id: n25, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_3>, <slippage>)\", parents: []}\n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to websearch the URL for gas info, resolve ENS if needed (but user mentions <ens_1>, <currency_1>, etc. without providing values; need to look up contacts? Actually there is no name lookup mentioned besides <ens_1>. The request: 'Search <url_1> to check whether network gas is low. If yes, resolve <ens_1> and swap_and_send <amount_1> <currency_1> to <currency_2> for <ens_1>; otherwise send <amount_2> <currency_1> to <crypto_address_1>.' We're",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'gas')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(is_gas_low)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(get_bal_result > amount_1?) ...",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(...)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)",
+            "parents": [
+              "n3",
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n14",
+            "type": "math",
+            "call": "math(get_bal_result <= amount_2?)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n14"
+            ]
+          },
+          {
+            "id": "n16",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <to_address_ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n17",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3?>... )",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n18",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n19",
+            "type": "tool",
+            "call": "ask_user(...)",
+            "parents": []
+          },
+          {
+            "id": "n20",
+            "type": "tool",
+            "call": "math(...)",
+            "parents": [
+              "n18"
+            ]
+          },
+          {
+            "id": "n21",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n22",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n23",
+            "type": "math",
+            "call": "math(...)",
+            "parents": [
+              "n22"
+            ]
+          },
+          {
+            "id": "n24",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_4?>... )",
+            "parents": [
+              "n21"
+            ]
+          },
+          {
+            "id": "n25",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_3>, <slippage>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8088,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.9458
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8088,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.9542,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'is_gas_low'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

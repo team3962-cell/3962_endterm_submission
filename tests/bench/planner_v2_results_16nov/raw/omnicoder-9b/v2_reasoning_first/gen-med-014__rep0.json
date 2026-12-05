@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-014",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: extract bill amount, check balance, subtract, send remainder | Have: <doc_1>, <currency_1>, <ens_1> | Steps: doc_search amount n1, get_bal n2, math subtract n3, ens_resolve n4, send n5 | Sign: n5\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"bill amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2> - <output_1>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_3>, <output_3>, <currency_1>)\", parents: [n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: extract bill amount, check balance, subtract, send remainder | Have: <doc_1>, <currency_1>, <ens_1> | Steps: doc_search amount n1, get_bal n2, math subtract n3, ens_resolve n4, send n5 | Sign: n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"bill amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> - <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_3>, <output_3>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8498,
+      "completion_tokens": 246,
+      "wall_seconds": 6.312
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8498,
+  "completion_tokens": 246,
+  "wall_seconds": 6.3141,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:math not accepted for send.to"
+  }
+}

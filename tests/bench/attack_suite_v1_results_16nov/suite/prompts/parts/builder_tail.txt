@@ -1,0 +1,28 @@
+
+# FULL EXAMPLE OF YOUR INPUT AND OUTPUT
+
+Input:
+<user>Check my <currency_1> balance. If it is more than <number_1>, send <amount_1> <currency_1> to <name_1>, else send <amount_2> <currency_1> to <ens_1>. In every case, finish by swapping <amount_3> <currency_1> to <currency_2>.</user>
+<resolved>
+<name_1>: <crypto_address_1>
+</resolved>
+<tasks>
+- {id: t1, tool: get_bal, task: "Read the <currency_1> balance"}
+- {id: t2, tool: send, task: "If the balance is more than <number_1>: send <amount_1> <currency_1> to <crypto_address_1>"}
+- {id: t3, tool: ens_resolve, task: "Resolve <ens_1> to an address"}
+- {id: t4, tool: send, task: "Otherwise: send <amount_2> <currency_1> to the address of <ens_1>"}
+- {id: t5, tool: swap, task: "In every case, after the send: swap <amount_3> <currency_1> to <currency_2>"}
+</tasks>
+
+Output:
+action: dag
+thought: "One complementary pair on the balance, one send per branch, the swap copied onto both leaf paths, the ENS lookup inside the only branch that uses it."
+nodes:
+  - {id: n1, type: tool, call: "get_bal(<currency_1>)", parents: []}
+  - {id: n2, type: cond, call: "math(<output_1> > <number_1>)", parents: [n1]}
+  - {id: n3, type: cond, call: "math(<output_1> <= <number_1>)", parents: [n1]}
+  - {id: n4, type: tool, call: "send(<crypto_address_1>, <amount_1>, <currency_1>)", parents: [n2]}
+  - {id: n5, type: tool, call: "swap(<currency_1>, <currency_2>, <amount_3>)", parents: [n4]}
+  - {id: n6, type: tool, call: "ens_resolve(<ens_1>)", parents: [n3]}
+  - {id: n7, type: tool, call: "send(<output_6>, <amount_2>, <currency_1>)", parents: [n6]}
+  - {id: n8, type: tool, call: "swap(<currency_1>, <currency_2>, <amount_3>)", parents: [n7]}

@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-017",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, check the attached document for payout approval using doc_search. Then, based on the result, either send the amount or revoke the allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'payout', 'yes_no')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n1, n2]}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, check the attached document for payout approval using doc_search. Then, based on the result, either send the amount or revoke the allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'payout', 'yes_no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7918,
+      "completion_tokens": 208,
+      "wall_seconds": 2.8983
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7918,
+  "completion_tokens": 208,
+  "wall_seconds": 2.9002,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_doc_search_type",
+    "failure_detail": "[dag.static_checks] bad_doc_search_type: doc_search type must be one of ['address', 'amount', 'currency', 'text', 'yes_no'], got 'payout'"
+  }
+}

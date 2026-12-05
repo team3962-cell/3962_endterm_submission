@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to extract a donation cap from document1.pdf (doc_1), then search url_1 for a charity drive and decide whether to send a donation. The document contains 1 amount. I need to first resolve the contact <ens_1> and then look up the donation cap from the document. Since the document is attached, I should search it first to get the amount and currency. Then I'll need to check the web address for the charity drive. Let me start by looking\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'donation cap')\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'charity drive', 'donation cap')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to extract a donation cap from document1.pdf (doc_1), then search url_1 for a charity drive and decide whether to send a donation. The document contains 1 amount. I need to first resolve the contact <ens_1> and then look up the donation cap from the document. Since the document is attached, I should search it first to get the amount and currency. Then I'll need to check the web address for the charity drive. Let me start by looking",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'donation cap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'charity drive', 'donation cap')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8097,
+      "completion_tokens": 260,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.6621
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8097,
+  "completion_tokens": 260,
+  "wall_seconds": 3.6642,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_websearch_type",
+    "failure_detail": "[dag.static_checks] bad_websearch_type: websearch type must be one of ['address', 'amount', 'text', 'yes_no'], got 'charity drive'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

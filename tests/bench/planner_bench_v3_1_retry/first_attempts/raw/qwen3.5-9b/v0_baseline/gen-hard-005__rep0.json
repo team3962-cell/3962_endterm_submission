@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-005",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS to address, fetch market signal and trade amount from URL, fetch exchange rate, ask user, then branch: if yes do swap+send to resolved address; if no do swap to currency_3.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"market favorable\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'amount', \\\"recommended trade amount\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: tool, call: \"ask_user(\\\"Market favorable: <output_2>. Recommended trade amount: <output_3>. Rate <currency_1>/<currency_2>: <output_4>. Swap <output_3> <currency_1> to <currency_2> and send to <output_1>?\\\")\", parents: [n2, n3, n4, n1]}\n  - {id: n6, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> == 'no')\", parents: [n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"send(<output_1>, <output_3>, <currency_2>)\", parents: [n8, n1]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve ENS to address, fetch market signal and trade amount from URL, fetch exchange rate, ask user, then branch: if yes do swap+send to resolved address; if no do swap to currency_3.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"market favorable\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"recommended trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ask_user(\"Market favorable: <output_2>. Recommended trade amount: <output_3>. Rate <currency_1>/<currency_2>: <output_4>. Swap <output_3> <currency_1> to <currency_2> and send to <output_1>?\")",
+            "parents": [
+              "n2",
+              "n3",
+              "n4",
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> == 'no')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_1>, <output_3>, <currency_2>)",
+            "parents": [
+              "n8",
+              "n1"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8014,
+      "completion_tokens": 474,
+      "wall_seconds": 11.8118
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8014,
+  "completion_tokens": 474,
+  "wall_seconds": 11.8156,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_3> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

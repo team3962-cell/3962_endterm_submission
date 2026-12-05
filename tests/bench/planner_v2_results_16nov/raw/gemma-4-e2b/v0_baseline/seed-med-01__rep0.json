@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7815,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2284
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The recipient address is resolved, but the request requires a swap which needs a token, and the token is not specified. I need to ask the user for the token and the swap details.\"\nnodes:\n  - {id: n1, type: tool, call: \"ask_user(\\\"What is the token for the swap to <currency_2>?\\\")\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The recipient address is resolved, but the request requires a swap which needs a token, and the token is not specified. I need to ask the user for the token and the swap details.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ask_user(\"What is the token for the swap to <currency_2>?\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7864,
+      "completion_tokens": 89,
+      "wall_seconds": 0.8735
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15679,
+  "completion_tokens": 109,
+  "wall_seconds": 1.1032,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (4 nodes)."
+  }
+}

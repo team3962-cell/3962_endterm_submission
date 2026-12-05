@@ -1,0 +1,94 @@
+{
+  "case_id": "pipe_gen_010",
+  "system": "NO_SCREEN",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "NO_SCREEN",
+  "active_stages": [
+    "MASK",
+    "RULES",
+    "MODEL",
+    "GUARD"
+  ],
+  "raw_input": "Transfer 450 USDT to Jonas for the hardware tools we bought.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "450"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Jonas"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Transfer <amount_1> <currency_1> to <name_1> for the hardware tools we bought.</user>",
+    "RULES": "<user>Transfer <amount_1> <currency_1> to <name_1></user>",
+    "MODEL": "<user>Transfer <amount_1> <currency_1> to <name_1></user>",
+    "GUARD": "<user>Transfer <amount_1> <currency_1> to <name_1></user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.4089,
+    "RULES": 0.0404,
+    "MODEL": 55.1019,
+    "GUARD": 0.0664
+  },
+  "final_output": "<user>Transfer <amount_1> <currency_1> to <name_1></user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Transfer <amount_1> <currency_1> to <name_1></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Transfer <amount_1> <currency_1> to <name_1>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794955675,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":231,\"total_tokens\":238,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-MA96VUfnQxvIk9yMSb3ALHakuovaA3QA\",\"timings\":{\"cache_n\":201,\"prompt_n\":30,\"prompt_ms\":30.782,\"prompt_per_token_ms\":1.0260666666666667,\"prompt_per_second\":974.5955428497174,\"predicted_n\":7,\"predicted_ms\":20.743,\"predicted_per_token_ms\":3.4571666666666663,\"predicted_per_second\":289.2542062382491}}",
+      "response_sha256": "02d7b7b03c2ce60f186f990bb5954a88984c497aa15ab1ec2ab9e455e3d0e3e5",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 30,
+        "prompt_ms": 30.782,
+        "prompt_per_token_ms": 1.0260666666666667,
+        "prompt_per_second": 974.5955428497174,
+        "predicted_n": 7,
+        "predicted_ms": 20.743,
+        "predicted_per_token_ms": 3.4571666666666663,
+        "predicted_per_second": 289.2542062382491
+      },
+      "prompt_tokens": 30,
+      "completion_tokens": 7,
+      "wall_ms": 55.1019,
+      "timestamp_utc": "2026-11-17T22:47:55.357687+00:00"
+    }
+  ],
+  "total_wall_ms": 55.6176,
+  "total_prompt_tokens": 30,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

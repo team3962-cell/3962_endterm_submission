@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to read and display the text from the attached document. I will create a doc_search node to retrieve the text and then a math node to display it.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"agreement terms summary\\\")\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to read and display the text from the attached document. I will create a doc_search node to retrieve the text and then a math node to display it.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"agreement terms summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7524,
+      "completion_tokens": 111,
+      "wall_seconds": 2.882
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7524,
+  "completion_tokens": 111,
+  "wall_seconds": 2.8832,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

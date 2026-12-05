@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-017",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check payout approval from the document, then either send the payment or revoke Uniswap allowance based on the result.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'yes_no', \\\"payout approval status\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'yes')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'no')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"revoke_allowance(<currency_1>, 'uniswap')\",\n      \"parents\": [\"n3\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check payout approval from the document, then either send the payment or revoke Uniswap allowance based on the result.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"payout approval status\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8279,
+      "completion_tokens": 916,
+      "finish_reason": "STOP",
+      "candidates_tokens": 307,
+      "thoughts_tokens": 609,
+      "wall_seconds": 9.2389
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8279,
+  "completion_tokens": 916,
+  "wall_seconds": 9.2422,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

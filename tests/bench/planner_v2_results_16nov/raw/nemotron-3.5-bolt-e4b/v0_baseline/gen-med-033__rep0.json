@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-033",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Calculate half of the allowance for <currency_1> from <crypto_address_1> to 'me', then execute transferFrom with that amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Calculate half of the allowance for <currency_1> from <crypto_address_1> to 'me', then execute transferFrom with that amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7821,
+      "completion_tokens": 157,
+      "wall_seconds": 2.8224
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7821,
+  "completion_tokens": 157,
+  "wall_seconds": 2.8238,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (3 nodes)."
+  }
+}

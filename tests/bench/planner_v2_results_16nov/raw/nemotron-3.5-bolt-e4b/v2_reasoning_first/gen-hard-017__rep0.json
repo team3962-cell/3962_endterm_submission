@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-017",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: display doc notes then conditional send then approve | Have: <doc_1>, <currency_1>, <number_1>, <amount_1>, <amount_2>, <amount_3>, <name_1>, <name_2> | Steps: doc_search n1 -> check_registry n2, n3 -> cond > n4 / <= n5 -> send n6, n7 -> approve n8 | Sign: n6, n7, n8\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"check_registry(<name_2>)\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n6, type: tool, call: \"send(<output_2>, <amount_1>, <currency_1>)\", parents: [n4, n2]}\n  - {id: n7, type: tool, call: \"send(<output_3>, <amount_2>, <currency_1>)\", parents: [n5, n3]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n6, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: display doc notes then conditional send then approve | Have: <doc_1>, <currency_1>, <number_1>, <amount_1>, <amount_2>, <amount_3>, <name_1>, <name_2> | Steps: doc_search n1 -> check_registry n2, n3 -> cond > n4 / <= n5 -> send n6, n7 -> approve n8 | Sign: n6, n7, n8",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "check_registry(<name_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n6",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8859,
+      "completion_tokens": 401,
+      "wall_seconds": 7.1972
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8859,
+  "completion_tokens": 401,
+  "wall_seconds": 7.2004,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>', '<name_2>']"
+  }
+}

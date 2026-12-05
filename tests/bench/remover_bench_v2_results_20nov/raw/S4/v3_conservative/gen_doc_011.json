@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_011",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_msa_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:27:24.133609+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NEBULA RPC INFRASTRUCTURE INC.\n500 West 2nd Street, Suite 1900, Austin, TX 78701\nMaster Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\nCustomer: Vortex DEX Aggregator Protocol\n\nServices Rendered: Enterprise Tier High-Throughput RPC Routing\nDuring the past billing interval, Nebula RPC Infrastructure served 85.4 million read and transaction broadcast requests across our geographically distributed clusters in Virginia and Frankfurt.\n\nOn-Chain Remittance Directive: Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22, 2026, with an automatic 15% reduction if global uptime falls below 99.95% during November.\n\nCluster Performance Summary:\n- US-East Archival Node Cluster: 99.99% uptime, p95 response time 18ms\n- EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n- Total invalid response errors: 0.0003%\n\nCommercial Wire Details (USD Only):\nBank: Wells Fargo Bank, N.A., San Francisco, CA\nRouting: 121000247 | Account: 3381-9024-551 | SWIFT: WFBICUS6S",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] NEBULA RPC INFRASTRUCTURE INC.\n[2] 500 West 2nd Street, Suite 1900, Austin, TX 78701\n[3] Master Services Invoice #: NRI-MSA-2026-108 | Date: November 19, 2026\n[4] Customer: Vortex DEX Aggregator Protocol\n[5] Services Rendered: Enterprise Tier High-Throughput RPC Routing\n[6] During the past billing interval\n[7] , Nebula RPC Infrastructure served 85.4 million read\n[8] and transaction broadcast requests across our geographically distributed clusters in Virginia\n[9] and Frankfurt.\n[10] On-Chain Remittance Directive\n[11] : Transfer 7600 USDT to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 by December 22\n[12] , 2026\n[13] , with an automatic 15% reduction\n[14] if global uptime falls below 99.95% during November.\n[15] Cluster Performance Summary:\n[16] - US-East Archival Node Cluster: 99.99% uptime, p95 response time 18ms\n[17] - EU-Central Read-Replica Cluster: 99.97% uptime, p95 response time 24ms\n[18] - Total invalid response errors: 0.0003%\n[19] Commercial Wire Details (USD Only):\n[20] Bank: Wells Fargo Bank, N.A., San Francisco, CA\n[21] Routing: 121000247 | Account: 3381-9024-551 | SWIFT: WFBICUS6S"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}\"}}],\"created\":1794954444,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":76,\"prompt_tokens\":631,\"total_tokens\":707,\"prompt_tokens_details\":{\"cached_tokens\":626}},\"id\":\"chatcmpl-krqpRuzTMnhbDea98w4NBdMIjWVLOECa\",\"timings\":{\"cache_n\":626,\"prompt_n\":5,\"prompt_ms\":5.56,\"prompt_per_token_ms\":1.1119999999999999,\"prompt_per_second\":899.2805755395684,\"predicted_n\":76,\"predicted_ms\":231.163,\"predicted_per_token_ms\":3.0821733333333334,\"predicted_per_second\":324.4463863161492}}",
+      "response_sha256": "b7e478d515492e869e747583dd20fe63d6f899d9feb1a2d1d6502e2321ed8501",
+      "timings": {
+        "cache_n": 626,
+        "prompt_n": 5,
+        "prompt_ms": 5.56,
+        "prompt_per_token_ms": 1.1119999999999999,
+        "prompt_per_second": 899.2805755395684,
+        "predicted_n": 76,
+        "predicted_ms": 231.163,
+        "predicted_per_token_ms": 3.0821733333333334,
+        "predicted_per_second": 324.4463863161492
+      },
+      "prompt_tokens": 5,
+      "completion_tokens": 76,
+      "wall_ms": 249.1674,
+      "timestamp_utc": "2026-11-17T22:27:23.882855+00:00"
+    }
+  ],
+  "raw_output": "NEBULA RPC INFRASTRUCTURE INC.",
+  "guarded_output": "NEBULA RPC INFRASTRUCTURE INC.",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 249.2401,
+  "total_prompt_tokens": 5,
+  "total_completion_tokens": 76,
+  "total_server_prompt_ms": 5.56,
+  "total_server_predicted_ms": 231.163
+}

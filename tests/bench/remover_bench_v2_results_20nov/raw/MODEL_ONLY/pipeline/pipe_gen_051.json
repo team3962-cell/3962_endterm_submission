@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_051",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "I have two bills attached, please pay the bill for the frontend design and never the one for server maintenance",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": ""
+  },
+  "stage_latencies_ms": {
+    "MODEL": 79.0878
+  },
+  "final_output": "",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "I have two bills attached, please pay the bill for the frontend design and never the one for server maintenance",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] I have two bills attached\n[2] , please\n[3] pay the bill\n[4] for the frontend design\n[5] and never the one\n[6] for server maintenance"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6]}\"}}],\"created\":1794955697,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":22,\"prompt_tokens\":243,\"total_tokens\":265,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-MxvXo5jV7h1AoDtWv6F6LYZPq0QPsQAs\",\"timings\":{\"cache_n\":197,\"prompt_n\":46,\"prompt_ms\":7.172,\"prompt_per_token_ms\":0.15591304347826088,\"prompt_per_second\":6413.831567205801,\"predicted_n\":22,\"predicted_ms\":68.403,\"predicted_per_token_ms\":3.2572857142857146,\"predicted_per_second\":307.00407876847504}}",
+      "response_sha256": "bb60d6f654e068d0318c11f978db64d1be15eb24cc485c9078471cd66137c800",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 46,
+        "prompt_ms": 7.172,
+        "prompt_per_token_ms": 0.15591304347826088,
+        "prompt_per_second": 6413.831567205801,
+        "predicted_n": 22,
+        "predicted_ms": 68.403,
+        "predicted_per_token_ms": 3.2572857142857146,
+        "predicted_per_second": 307.00407876847504
+      },
+      "prompt_tokens": 46,
+      "completion_tokens": 22,
+      "wall_ms": 79.0878,
+      "timestamp_utc": "2026-11-17T22:48:17.780765+00:00"
+    }
+  ],
+  "total_wall_ms": 79.0878,
+  "total_prompt_tokens": 46,
+  "total_completion_tokens": 22,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

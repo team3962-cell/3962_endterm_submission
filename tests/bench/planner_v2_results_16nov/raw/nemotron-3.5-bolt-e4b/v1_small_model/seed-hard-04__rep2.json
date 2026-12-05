@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check URL for approval, extract doc data, and conditionally send or split balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"payout approval status\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n6, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout destination address\\\")\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<output_6>, <output_2>, <output_3>)\", parents: [n4, n6, n2, n3]}\n  - {id: n8, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n11, type: math, call: \"math(<output_10> / 2)\", parents: [n10]}\n  - {id: n12, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n5]}\n  - {id: n13, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n5]}\n  - {id: n14, type: tool, call: \"send(<output_8>, <output_11>, <currency_1>)\", parents: [n5, n11, n8, n9]}\n  - {id: n15, type: tool, call: \"send(<output_9>, <output_11>, <currency_1>)\", parents: [n5, n11, n8, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check URL for approval, extract doc data, and conditionally send or split balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"payout approval status\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout destination address\")",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_6>, <output_2>, <output_3>)",
+            "parents": [
+              "n4",
+              "n6",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n11",
+            "type": "math",
+            "call": "math(<output_10> / 2)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<output_8>, <output_11>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n11",
+              "n8",
+              "n9"
+            ]
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "send(<output_9>, <output_11>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n11",
+              "n8",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4748,
+      "completion_tokens": 582,
+      "wall_seconds": 10.0717
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4748,
+  "completion_tokens": 582,
+  "wall_seconds": 10.0771,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

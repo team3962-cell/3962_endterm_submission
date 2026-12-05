@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-002",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: transfer amount to ENS | Have: <amount_1>, <currency_1>, <ens_1> | Steps: ens_resolve n1 -> transferfrom n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <user>, <crypto_address_1>, <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transfer amount to ENS | Have: <amount_1>, <currency_1>, <ens_1> | Steps: ens_resolve n1 -> transferfrom n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <user>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8780,
+      "completion_tokens": 128,
+      "wall_seconds": 1.2807
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8780,
+  "completion_tokens": 128,
+  "wall_seconds": 1.2818,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'user>, <cr'"
+  }
+}

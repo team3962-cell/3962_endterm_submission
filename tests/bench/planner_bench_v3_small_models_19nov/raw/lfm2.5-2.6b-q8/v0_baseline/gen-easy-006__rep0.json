@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-006",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap <amount_1> of <currency_1> to <currency_2> and then send the result to <ens_1>. I need to first resolve the contact <ens_1> to get its address, then perform the swap and send. Since no contact lookup has been done yet, I should start by looking up <ens_1> to get its resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap <amount_1> of <currency_1> to <currency_2> and then send the result to <ens_1>. I need to first resolve the contact <ens_1> to get its address, then perform the swap and send. Since no contact lookup has been done yet, I should start by looking up <ens_1> to get its resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8043,
+      "completion_tokens": 200,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.7991
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8043,
+  "completion_tokens": 200,
+  "wall_seconds": 2.8007,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <crypto_address_1> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

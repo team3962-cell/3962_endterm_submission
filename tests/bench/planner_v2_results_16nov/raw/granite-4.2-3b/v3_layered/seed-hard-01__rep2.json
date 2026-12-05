@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract needed values from attached document, then build DAG with complementary conds and required actions.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"sender address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"sender amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"sender currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_4>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"approve(token=<currency_1>, spender='aave', amount=<amount_3>)\", parents: [n6]}\n  - {id: n10, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n5]}\n  - {id: n11, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n6]}\n  - {id: n12, type: tool, call: \"approve(token=<currency_1>, spender='aave', amount=<amount_3>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract needed values from attached document, then build DAG with complementary conds and required actions.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"sender address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"sender amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"sender currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_4>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(token=<currency_1>, spender='aave', amount=<amount_3>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n6"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "approve(token=<currency_1>, spender='aave', amount=<amount_3>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3262,
+      "completion_tokens": 503,
+      "wall_seconds": 6.1571
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3262,
+  "completion_tokens": 503,
+  "wall_seconds": 6.1617,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

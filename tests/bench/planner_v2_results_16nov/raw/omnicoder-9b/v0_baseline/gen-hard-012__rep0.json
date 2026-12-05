@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, fetch market sentiment from the URL and resolve the ENS name. Then, get the exchange rate. Based on the rate, perform one of three swaps (branching). Finally, in every case, resolve the ENS name and send the fixed amount there.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'market sentiment')\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= <number_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n5]}\n  - {id: n8, type: cond, call: \"math(<output_3> > <number_2>)\", parents: [n5, n3]}\n  - {id: n9, type: cond, call: \"math(<output_3> <= <number_2>)\", parents: [n5, n3]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<output_2>, <amount_4>, <currency_3>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, fetch market sentiment from the URL and resolve the ENS name. Then, get the exchange rate. Based on the rate, perform one of three swaps (branching). Finally, in every case, resolve the ENS name and send the fixed amount there.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'market sentiment')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_3> > <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7579,
+      "completion_tokens": 465,
+      "wall_seconds": 11.812
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7579,
+  "completion_tokens": 465,
+  "wall_seconds": 11.8161,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (11 nodes) did not match reference (15 nodes)."
+  }
+}

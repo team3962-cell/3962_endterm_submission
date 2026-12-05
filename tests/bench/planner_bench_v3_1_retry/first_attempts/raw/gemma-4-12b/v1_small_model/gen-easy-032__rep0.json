@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-032",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5131,
+      "completion_tokens": 20,
+      "wall_seconds": 1.0988
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Sign the permit for the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Sign the permit for the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5180,
+      "completion_tokens": 63,
+      "wall_seconds": 2.7066
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10311,
+  "completion_tokens": 83,
+  "wall_seconds": 3.8064,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) does not behave like the reference (1 nodes): actions differ (missing ['permit(<currency_1>, <crypto_address_1>, <amount_1>)'], extra ['sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)'])",
+    "acceptable": false
+  }
+}

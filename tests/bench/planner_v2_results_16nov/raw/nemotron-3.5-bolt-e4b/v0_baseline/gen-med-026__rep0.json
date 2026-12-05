@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-026",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract the swap amount and target token from doc_1 and perform a swap from currency_1 to the target token.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"swap amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <output_2>, <output_1>, 0)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract the swap amount and target token from doc_1 and perform a swap from currency_1 to the target token.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <output_1>, 0)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7835,
+      "completion_tokens": 151,
+      "wall_seconds": 2.7216
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7835,
+  "completion_tokens": 151,
+  "wall_seconds": 2.7229,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_position",
+    "failure_detail": "[dag.static_checks] literal_position: literal outside math"
+  }
+}

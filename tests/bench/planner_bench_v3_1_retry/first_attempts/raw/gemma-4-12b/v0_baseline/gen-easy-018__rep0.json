@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-018",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8244,
+      "completion_tokens": 20,
+      "wall_seconds": 1.1868
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the contact <ens_1> is not in the registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the contact <ens_1> is not in the registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8287,
+      "completion_tokens": 27,
+      "wall_seconds": 1.499
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16531,
+  "completion_tokens": 47,
+  "wall_seconds": 2.6865,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

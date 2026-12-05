@@ -1,0 +1,152 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-001",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Display document notes, inspect balance against two thresholds, resolve ENS recipients in each corresponding branch, and append the final send in all branches.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'text', \\\"notes\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_5>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <amount_4>, <currency_2>)\",\n      \"parents\": [\"n6\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <number_2>)\",\n      \"parents\": [\"n4\", \"n2\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <number_2>)\",\n      \"parents\": [\"n4\", \"n2\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_2>)\",\n      \"parents\": [\"n8\"]\n    },\n    {\n      \"id\": \"n11\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_10>, <amount_2>, <currency_1>)\",\n      \"parents\": [\"n10\"]\n    },\n    {\n      \"id\": \"n12\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <amount_4>, <currency_2>)\",\n      \"parents\": [\"n11\"]\n    },\n    {\n      \"id\": \"n13\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n9\"]\n    },\n    {\n      \"id\": \"n14\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <amount_4>, <currency_2>)\",\n      \"parents\": [\"n13\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display document notes, inspect balance against two thresholds, resolve ENS recipients in each corresponding branch, and append the final send in all branches.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_4>, <currency_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_10>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_4>, <currency_2>)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_4>, <currency_2>)",
+            "parents": [
+              "n13"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8347,
+      "completion_tokens": 3839,
+      "finish_reason": "STOP",
+      "candidates_tokens": 800,
+      "thoughts_tokens": 3039,
+      "wall_seconds": 31.8319
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8347,
+  "completion_tokens": 3839,
+  "wall_seconds": 31.8347,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-011",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check rate then swap | Have: <currency_1>, <currency_2>, <amount_1> | Steps: rate n1 -> swap n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, null)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check rate then swap | Have: <currency_1>, <currency_2>, <amount_1> | Steps: rate n1 -> swap n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, null)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8797,
+      "completion_tokens": 127,
+      "wall_seconds": 2.3035
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8797,
+  "completion_tokens": 127,
+  "wall_seconds": 2.3046,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

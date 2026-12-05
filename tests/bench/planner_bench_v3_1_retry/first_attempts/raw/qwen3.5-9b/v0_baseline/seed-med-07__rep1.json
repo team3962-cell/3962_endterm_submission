@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-07",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check balance, conditionally search market strategies, and in every case show the balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'text', \\\"market strategies\\\")\", parents: [n2]}\n  - {id: n5, type: tool, call: \"math(<output_1>)\", parents: [n3, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check balance, conditionally search market strategies, and in every case show the balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market strategies\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7943,
+      "completion_tokens": 195,
+      "wall_seconds": 4.8847
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7943,
+  "completion_tokens": 195,
+  "wall_seconds": 4.8866,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Execute swap with specified parameters.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Execute swap with specified parameters.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4532,
+      "completion_tokens": 59,
+      "wall_seconds": 0.9872
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4532,
+  "completion_tokens": 59,
+  "wall_seconds": 0.9879,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

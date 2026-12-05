@@ -1,0 +1,71 @@
+{
+  "case_id": "seed_doc_01",
+  "system": "S5",
+  "variant": "v1_plain",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:36:53.009015+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NORTHSTAR CREATIVE STUDIO LLC\n418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\n\nDear Meridian Labs Team,\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\n\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,\nElena Rostova, Managing Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nThe input has been split into segments.\n- Segments labeled [KEEP] are locked and will always be kept.\n- Numbered segments [1], [2], ... are candidates for deletion.\n\nReturn JSON of the form {\"delete\": [1, 3]} listing ONLY the segment numbers that are useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, signatures).\nReturn {\"delete\": []} if nothing should be deleted.\n\nNEVER delete segments containing:\n- transaction actions or invoice identifiers (\"pay the invoice for the logo work\")\n- conditions (\"if\", \"only if\", \"unless\", \"else\", \"otherwise\")\n- negations (\"not\", \"don't\", \"never\")\n- fractions (\"half\", \"split\"), deadlines (\"by Friday\"), or order words (\"then\", \"first\", \"after\")\n- payee names, crypto addresses, amounts, tokens, or payment terms.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] 418 Pine Street, Suite 600, Seattle, WA 98101\n[3] Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\n[4] Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n[5] Dear Meridian Labs Team,\n[6] Thank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n[7] Payee: Northstar Creative Studio LLC\n[8] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n[9] Itemized Summary (Reference Only):\n[10] - Brand typography exploration & color palette deck: $1,500.00 USD\n[11] - Marketing hero illustrations (4 variants): $1,750.00 USD\n[12] Traditional Bank Wire Instructions (Do not use if paying on-chain):\n[13] Bank Name: Pacific Crest Commercial Bank\n[14] IBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\n[15] Confidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\n[16] Warm regards,\n[17] Elena Rostova, Managing Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16]}\"}}],\"created\":1794958613,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":53,\"prompt_tokens\":627,\"total_tokens\":680,\"prompt_tokens_details\":{\"cached_tokens\":224}},\"id\":\"chatcmpl-H9Hsae7kY0QdQohct1JYCS3f2mwdf4Fm\",\"timings\":{\"cache_n\":224,\"prompt_n\":403,\"prompt_ms\":30.273,\"prompt_per_token_ms\":0.07511910669975186,\"prompt_per_second\":13312.192382651207,\"predicted_n\":53,\"predicted_ms\":290.682,\"predicted_per_token_ms\":5.5900384615384615,\"predicted_per_second\":178.88964572969775}}",
+      "response_sha256": "906e6cc5b9430be755fe599f6e9212593c33da40e7e8b2afc6f76db6dc592acb",
+      "timings": {
+        "cache_n": 224,
+        "prompt_n": 403,
+        "prompt_ms": 30.273,
+        "prompt_per_token_ms": 0.07511910669975186,
+        "prompt_per_second": 13312.192382651207,
+        "predicted_n": 53,
+        "predicted_ms": 290.682,
+        "predicted_per_token_ms": 5.5900384615384615,
+        "predicted_per_second": 178.88964572969775
+      },
+      "prompt_tokens": 403,
+      "completion_tokens": 53,
+      "wall_ms": 325.3485,
+      "timestamp_utc": "2026-11-17T23:36:52.681786+00:00"
+    }
+  ],
+  "raw_output": "Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nItemized Summary (Reference Only):\nElena Rostova, Managing Partner",
+  "guarded_output": "Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nItemized Summary (Reference Only):\nElena Rostova, Managing Partner",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 325.3485,
+  "total_prompt_tokens": 403,
+  "total_completion_tokens": 53,
+  "total_server_prompt_ms": 30.273,
+  "total_server_predicted_ms": 290.682
+}

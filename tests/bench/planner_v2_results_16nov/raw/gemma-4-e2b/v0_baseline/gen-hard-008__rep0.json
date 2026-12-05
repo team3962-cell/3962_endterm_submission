@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-008",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send an amount to an ENS, check the remaining balance, and then conditionally swap or send the remainder based on the balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>, <number_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_3>, 0)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send an amount to an ENS, check the remaining balance, and then conditionally swap or send the remainder based on the balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>, <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_3>, 0)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7847,
+      "completion_tokens": 228,
+      "wall_seconds": 2.2363
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7847,
+  "completion_tokens": 228,
+  "wall_seconds": 2.2383,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_position",
+    "failure_detail": "[dag.static_checks] literal_position: literal outside math"
+  }
+}

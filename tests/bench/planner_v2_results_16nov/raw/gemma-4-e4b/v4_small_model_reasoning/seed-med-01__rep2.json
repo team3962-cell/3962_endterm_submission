@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5000,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3531
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: send amount, then swap remaining half | Have: <crypto_address_1>, <amount_1>, <currency_1>, <currency_2> | Steps: get_bal n1 -> send n2 -> math n3 (half) -> get_bal n4 (remaining) -> math n5 (half) -> swap n6 | Sign: n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_1> - <amount_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n2]}\n  - {id: n5, type: math, call: \"math(<output_4> / 2)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_5>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send amount, then swap remaining half | Have: <crypto_address_1>, <amount_1>, <currency_1>, <currency_2> | Steps: get_bal n1 -> send n2 -> math n3 (half) -> get_bal n4 (remaining) -> math n5 (half) -> swap n6 | Sign: n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1> - <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_4> / 2)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5049,
+      "completion_tokens": 297,
+      "wall_seconds": 4.959
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10049,
+  "completion_tokens": 317,
+  "wall_seconds": 5.3149,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (4 nodes)."
+  }
+}

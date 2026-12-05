@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-007",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send amount from doc to address in doc | Have: <doc_1> with crypto_address, <amount_1>, <currency_1> | Steps: doc_search addr n1 -> doc_search amt n2 -> doc_search currency n3 -> send n4 | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'recipient address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payment amount')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'payment currency')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send amount from doc to address in doc | Have: <doc_1> with crypto_address, <amount_1>, <currency_1> | Steps: doc_search addr n1 -> doc_search amt n2 -> doc_search currency n3 -> send n4 | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'recipient address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payment amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'payment currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8482,
+      "completion_tokens": 220,
+      "wall_seconds": 2.1274
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8482,
+  "completion_tokens": 220,
+  "wall_seconds": 2.1292,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) did not match reference (2 nodes)."
+  }
+}

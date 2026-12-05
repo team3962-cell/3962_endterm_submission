@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-035",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check Permit2 expiry, approve if expired, then sign permit | Have: <currency_1>, <amount_1>, <crypto_address_1>, 'uniswap' | Steps: expiry n1 -> cond <=0 n2 / >0 n3 -> approve n4 on n2, sign n5 on n2 | Sign: n4, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'me', <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Permit2 expiry, approve if expired, then sign permit | Have: <currency_1>, <amount_1>, <crypto_address_1>, 'uniswap' | Steps: expiry n1 -> cond <=0 n2 / >0 n3 -> approve n4 on n2, sign n5 on n2 | Sign: n4, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'me', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8506,
+      "completion_tokens": 276,
+      "wall_seconds": 7.0911
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8506,
+  "completion_tokens": 276,
+  "wall_seconds": 7.0937,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_spender",
+    "failure_detail": "[dag.static_checks] unknown_spender: unknown spender 'me'"
+  }
+}

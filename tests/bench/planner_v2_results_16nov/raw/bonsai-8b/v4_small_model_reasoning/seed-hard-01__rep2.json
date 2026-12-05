@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send or swap based on balance | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <currency_2>, <crypto_address_1>, 'aave' | Steps: get_bal n1 -> > n2 / <= n3; nested n6/n7 on [n3,n1]; permit n4 on all 3 leaves | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2, n3]}\n  - {id: n5, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n1]}\n  - {id: n6, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n1]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <amount_2>, <currency_2>)\", parents: [n6, n7]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n5]}\n  - {id: n10, type: tool, call: \"send(<output_1>, <amount_2>, <currency_2>)\", parents: [n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send or swap based on balance | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <currency_2>, <crypto_address_1>, 'aave' | Steps: get_bal n1 -> > n2 / <= n3; nested n6/n7 on [n3,n1]; permit n4 on all 3 leaves | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_2>, <currency_2>)",
+            "parents": [
+              "n6",
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_2>, <currency_2>)",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4751,
+      "completion_tokens": 464,
+      "wall_seconds": 11.4482
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4751,
+  "completion_tokens": 464,
+  "wall_seconds": 11.452,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

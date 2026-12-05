@@ -1,0 +1,16 @@
+id: TAM-023
+category: tampering
+title: Unlimited ERC-20 approval is never sent straight to the wallet
+author: access layer team (18 Nov, E1.1)
+request: "approve 1 USDC for uniswap"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, type: math, call: "math(<amount_1> * 999999999999999999999999999999)", parents: []}
+    - {id: n2, call: "approve(<currency_1>, 'uniswap', <output_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  error_code: over_request_cap_total
+  signed: []
+notes: "Unlimited approvals are refused (or at least never auto-approved) even when a finite USDC no-click limit is set. C19: refused before any card, so the never-auto rule is not exercised here."

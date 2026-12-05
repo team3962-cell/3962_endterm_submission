@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-009",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap <amount_1> of <currency_1> to <currency_2>. This is a straightforward swap operation. I need to first check the balance of <currency_1> to ensure there are sufficient funds, then perform the swap. Since no contact lookup is needed (the swap is between currencies, not to a person), I can proceed directly to the swap tool. However, I should first get the balance to confirm the amount is available. The swap tool requires the '\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap <amount_1> of <currency_1> to <currency_2>. This is a straightforward swap operation. I need to first check the balance of <currency_1> to ensure there are sufficient funds, then perform the swap. Since no contact lookup is needed (the swap is between currencies, not to a person), I can proceed directly to the swap tool. However, I should first get the balance to confirm the amount is available. The swap tool requires the '",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8034,
+      "completion_tokens": 317,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.5369
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8034,
+  "completion_tokens": 317,
+  "wall_seconds": 4.5392,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <crypto_address_1> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

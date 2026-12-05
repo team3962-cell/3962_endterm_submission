@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-003",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"dag\",\"thought\":\"Fetch whole balance, forward via math, and send to the recipient address.\",\"nodes\":[{\"id\":\"n1\",\"type\":\"tool\",\"call\":\"get_bal(<currency_1>)\",\"parents\":[]},{\"id\":\"n2\",\"type\":\"math\",\"call\":\"math(<output_1>)\",\"parents\":[\"n1\"]},{\"id\":\"n3\",\"type\":\"tool\",\"call\":\"send(<crypto_address_1>, <output_2>, <currency_1>)\",\"parents\":[\"n2\"]}]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch whole balance, forward via math, and send to the recipient address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8229,
+      "completion_tokens": 305,
+      "finish_reason": "STOP",
+      "candidates_tokens": 108,
+      "thoughts_tokens": 197,
+      "wall_seconds": 5.1008
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8229,
+  "completion_tokens": 305,
+  "wall_seconds": 5.1016,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

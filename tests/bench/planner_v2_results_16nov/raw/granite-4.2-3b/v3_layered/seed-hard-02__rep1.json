@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n  - \"check_registry(<name_6>)\"\n  - \"check_registry(<name_7>)\"\n  - \"check_registry(<name_8>)\"\n  - \"check_registry(<name_9>)\"\n  - \"check_registry(<name_10>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)",
+          "check_registry(<name_6>)",
+          "check_registry(<name_7>)",
+          "check_registry(<name_8>)",
+          "check_registry(<name_9>)",
+          "check_registry(<name_10>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3234,
+      "completion_tokens": 137,
+      "wall_seconds": 1.7317
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"registry returned NONE for all names; no valid contacts to proceed.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "registry returned NONE for all names; no valid contacts to proceed."
+      },
+      "parse_error": null,
+      "prompt_tokens": 3465,
+      "completion_tokens": 27,
+      "wall_seconds": 0.3657
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6699,
+  "completion_tokens": 164,
+  "wall_seconds": 2.0986,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

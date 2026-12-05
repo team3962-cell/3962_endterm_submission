@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-04",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7954,
+      "completion_tokens": 19,
+      "wall_seconds": 0.3589
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check allowance, then transferFrom the full amount from the resolved address to 'me'.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance, then transferFrom the full amount from the resolved address to 'me'.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8001,
+      "completion_tokens": 110,
+      "wall_seconds": 1.8244
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15955,
+  "completion_tokens": 129,
+  "wall_seconds": 2.1846,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) does not behave like the reference (2 nodes): actions differ (missing ['transferfrom(<currency_1>, <crypto_address_1>, me, allowance(<currency_1>, <crypto_address_1>, me))'], extra ['transferfrom(<currency_1>, <crypto_address_1>, me, allowance(<currency_1>, me, <crypto_address_1>))'])",
+    "acceptable": true
+  }
+}

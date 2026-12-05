@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-026",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7882,
+      "completion_tokens": 21,
+      "wall_seconds": 0.2608
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"Uniswap\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "Uniswap"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7927,
+      "completion_tokens": 18,
+      "wall_seconds": 0.219
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15809,
+  "completion_tokens": 39,
+  "wall_seconds": 0.4805,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

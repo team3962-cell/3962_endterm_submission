@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8504,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5146
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: show expiry, rate, and ask for swap | Have: <currency_1>, <currency_2>, <amount_1>, 'uniswap' | Steps: expiry('yes') n1 -> rate n2 -> ask_user n3 -> cond yes n4 / no n5 -> swap n6 | Sign: n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Permit2 allowance expires in <output_1> seconds. Current rate: <output_2>. Swap <amount_1> <currency_1> to <currency_2>?\\\")\", parents: [n1, n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: show expiry, rate, and ask for swap | Have: <currency_1>, <currency_2>, <amount_1>, 'uniswap' | Steps: expiry('yes') n1 -> rate n2 -> ask_user n3 -> cond yes n4 / no n5 -> swap n6 | Sign: n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Permit2 allowance expires in <output_1> seconds. Current rate: <output_2>. Swap <amount_1> <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8580,
+      "completion_tokens": 333,
+      "wall_seconds": 3.1672
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17084,
+  "completion_tokens": 377,
+  "wall_seconds": 3.6851,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-030",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to extract invoice summary (text), total due (amount) and currency from doc1; then send that amount of the extracted currency to the resolved address for crypto_address_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"invoice summary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"total due\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"ens_resolve(<crypto_address_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_3>, <output_4>, <output_5>)\", parents: [n2, n3, n4]}\n  - {id: n6, type: math, call: \"math(<output_2> = total due?)\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to extract invoice summary (text), total due (amount) and currency from doc1; then send that amount of the extracted currency to the resolved address for crypto_address_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"invoice summary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"total due\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <output_5>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_2> = total due?)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8072,
+      "completion_tokens": 266,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.7139
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8072,
+  "completion_tokens": 266,
+  "wall_seconds": 4.7163,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at '= total du'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

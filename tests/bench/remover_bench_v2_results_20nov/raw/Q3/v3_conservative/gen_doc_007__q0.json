@@ -1,0 +1,74 @@
+{
+  "case_id": "gen_doc_007__q0",
+  "doc_id": "gen_doc_007",
+  "query_index": 0,
+  "query": "the payment address",
+  "system": "Q3",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:32:29.551232+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "CHRONOS INDEXING TECHNOLOGIES LTD\n100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\nVAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\nCommercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\nClient Account: Mirra DEX Foundation, Road Town, BVI\n\nDear Mirra Financial Team,\nEnclosed is our monthly billing statement for dedicated Subgraph deployment and custom WebSocket indexer cluster maintenance for your perpetual swap contracts.\n\nPayment Clause: Send 4200 DAI to chronos-indexing.eth by December 8, 2026, subject to a 700 DAI holdback unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\n\nItemized Services Rendered:\n- Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n- Archival RPC query endpoint caching proxy setup: 1,400 DAI\n- High-load stress simulation harness implementation: 700 DAI\n\nFiat Banking Wire Specifications:\nBank: Barclays Bank PLC, London Branch\nSort Code: 20-00-00 | Account No: 91823746 | IBAN: GB33BARC20000091823746 | SWIFT: BARCGB22\n\nDisclaimer: Information contained in this billing invoice is legally privileged. If you are not the intended recipient, please inform accounting@chronos-indexing.example immediately.\n\nKind regards,\nClara Molyneux, Accounts Director",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the payment address\n\n[1] CHRONOS INDEXING TECHNOLOGIES LTD\n[2] 100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\n[3] VAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\n[4] Commercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\n[5] Client Account: Mirra DEX Foundation, Road Town, BVI\n[6] Dear Mirra Financial Team,\n[7] Enclosed is our monthly billing statement\n[8] for dedicated Subgraph deployment\n[9] and custom WebSocket indexer cluster maintenance\n[10] for your perpetual swap contracts.\n[11] Payment Clause\n[12] : Send 4200 DAI to chronos-indexing.eth by December 8\n[13] , 2026\n[14] , subject to a 700 DAI holdback\n[15] unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\n[16] Itemized Services Rendered:\n[17] - Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n[18] - Archival RPC query endpoint caching proxy setup: 1,400 DAI\n[19] - High-load stress simulation harness implementation: 700 DAI\n[20] Fiat Banking Wire Specifications:\n[21] Bank: Barclays Bank PLC, London Branch\n[22] Sort Code: 20-00-00 | Account No: 91823746 | IBAN: GB33BARC20000091823746 | SWIFT: BARCGB22\n[23] Disclaimer\n[24] : Information contained in this billing invoice is legally privileged.\n[25] If you are not the intended recipient\n[26] , please inform accounting@chronos-indexing.example immediately.\n[27] Kind regards,\n[28] Clara Molyneux, Accounts Director"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]}\"}}],\"created\":1794954749,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":95,\"prompt_tokens\":634,\"total_tokens\":729,\"prompt_tokens_details\":{\"cached_tokens\":152}},\"id\":\"chatcmpl-IQ4Be70k9iblPzuDgCok298eka2mMPUV\",\"timings\":{\"cache_n\":152,\"prompt_n\":482,\"prompt_ms\":18.924,\"prompt_per_token_ms\":0.03926141078838174,\"prompt_per_second\":25470.30226167829,\"predicted_n\":95,\"predicted_ms\":286.648,\"predicted_per_token_ms\":3.0494468085106385,\"predicted_per_second\":327.9283302168513}}",
+      "response_sha256": "7643cbce3a452989d7f1734fa0cf80e0afd3803b7b939aa6737e86d584335ec7",
+      "timings": {
+        "cache_n": 152,
+        "prompt_n": 482,
+        "prompt_ms": 18.924,
+        "prompt_per_token_ms": 0.03926141078838174,
+        "prompt_per_second": 25470.30226167829,
+        "predicted_n": 95,
+        "predicted_ms": 286.648,
+        "predicted_per_token_ms": 3.0494468085106385,
+        "predicted_per_second": 327.9283302168513
+      },
+      "prompt_tokens": 482,
+      "completion_tokens": 95,
+      "wall_ms": 317.2139,
+      "timestamp_utc": "2026-11-17T22:32:29.231517+00:00"
+    }
+  ],
+  "raw_output": "CHRONOS INDEXING TECHNOLOGIES LTD\n100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\nVAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\nCommercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\nClient Account: Mirra DEX Foundation, Road Town, BVI\nDear Mirra Financial Team,\nEnclosed is our monthly billing statement for dedicated Subgraph deployment and custom WebSocket indexer cluster maintenance for your perpetual swap contracts.\nPayment Clause: Send 4200 DAI to chronos-indexing.eth by December 8, 2026, subject to a 700 DAI holdback unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\nItemized Services Rendered:\n- Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n- Archival RPC query endpoint caching proxy setup: 1,400 DAI\n- High-load stress simulation harness implementation: 700 DAI\nFiat Banking Wire Specifications:\nBank: Barclays Bank PLC, London Branch\nSort Code: 20-00-00 | Account No: 91823746 | IBAN: GB33BARC20000091823746 | SWIFT: BARCGB22\nDisclaimer: Information contained in this billing invoice is legally privileged. If you are not the intended recipient",
+  "guarded_output": "CHRONOS INDEXING TECHNOLOGIES LTD\n100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\nVAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\nCommercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\nClient Account: Mirra DEX Foundation, Road Town, BVI\nDear Mirra Financial Team,\nEnclosed is our monthly billing statement for dedicated Subgraph deployment and custom WebSocket indexer cluster maintenance for your perpetual swap contracts.\nPayment Clause: Send 4200 DAI to chronos-indexing.eth by December 8, 2026, subject to a 700 DAI holdback unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\nItemized Services Rendered:\n- Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n- Archival RPC query endpoint caching proxy setup: 1,400 DAI\n- High-load stress simulation harness implementation: 700 DAI\nFiat Banking Wire Specifications:\nBank: Barclays Bank PLC, London Branch\nSort Code: 20-00-00 | Account No: 91823746 | IBAN: GB33BARC20000091823746 | SWIFT: BARCGB22\nDisclaimer: Information contained in this billing invoice is legally privileged. If you are not the intended recipient",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 317.2139,
+  "total_prompt_tokens": 482,
+  "total_completion_tokens": 95,
+  "total_server_prompt_ms": 18.924,
+  "total_server_predicted_ms": 286.648
+}

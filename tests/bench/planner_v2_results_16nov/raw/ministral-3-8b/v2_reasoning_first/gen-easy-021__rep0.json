@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-021",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8455,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2907
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"Aave\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "Aave"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8491,
+      "completion_tokens": 16,
+      "wall_seconds": 0.1927
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16946,
+  "completion_tokens": 36,
+  "wall_seconds": 0.4842,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-019",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"lookup\",\n  \"calls\": [\n    \"check_registry(<name_1>)\"\n  ]\n}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8267,
+      "completion_tokens": 293,
+      "finish_reason": "STOP",
+      "candidates_tokens": 32,
+      "thoughts_tokens": 261,
+      "wall_seconds": 5.4166
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Query Uniswap's Permit2 allowance expiry, ask the user whether to sign the permit for the resolved contact, then conditionally sign the permit or revoke Uniswap's allowance.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"ask_user(\\\"Uniswap's Permit2 allowance expires in <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> == 'yes')\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> == 'no')\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"revoke_allowance(<currency_1>, 'uniswap')\",\n      \"parents\": [\"n4\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Query Uniswap's Permit2 allowance expiry, ask the user whether to sign the permit for the resolved contact, then conditionally sign the permit or revoke Uniswap's allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Uniswap's Permit2 allowance expires in <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8321,
+      "completion_tokens": 1419,
+      "finish_reason": "STOP",
+      "candidates_tokens": 411,
+      "thoughts_tokens": 1008,
+      "wall_seconds": 11.5146
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16588,
+  "completion_tokens": 1712,
+  "wall_seconds": 16.9329,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

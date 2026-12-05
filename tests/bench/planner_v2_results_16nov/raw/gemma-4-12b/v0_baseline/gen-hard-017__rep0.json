@@ -1,0 +1,139 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-017",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7885,
+      "completion_tokens": 33,
+      "wall_seconds": 1.1184
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7966,
+      "completion_tokens": 39,
+      "wall_seconds": 1.0366
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Display notes from the document, then perform a conditional send based on the balance of currency_1, followed by a mandatory approval for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_3>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display notes from the document, then perform a conditional send based on the balance of currency_1, followed by a mandatory approval for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8034,
+      "completion_tokens": 370,
+      "wall_seconds": 5.1773
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 23885,
+  "completion_tokens": 442,
+  "wall_seconds": 7.3366,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-016",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check network gas condition on the web; if yes, resolve the ENS address and execute swap_and_send, otherwise send directly.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'yes_no')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'yes')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_1> == 'no')\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_2>, <currency_1>)\",\n      \"parents\": [\"n3\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check network gas condition on the web; if yes, resolve the ENS address and execute swap_and_send, otherwise send directly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_4>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8282,
+      "completion_tokens": 2348,
+      "finish_reason": "STOP",
+      "candidates_tokens": 364,
+      "thoughts_tokens": 1984,
+      "wall_seconds": 31.0304
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8282,
+  "completion_tokens": 2348,
+  "wall_seconds": 31.0347,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

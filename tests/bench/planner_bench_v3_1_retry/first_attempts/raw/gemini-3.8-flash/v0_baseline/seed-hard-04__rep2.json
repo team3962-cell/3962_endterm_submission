@@ -1,0 +1,152 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"lookup\",\n  \"calls\": [\n    \"check_registry(<name_1>)\"\n  ]\n}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8309,
+      "completion_tokens": 313,
+      "finish_reason": "STOP",
+      "candidates_tokens": 32,
+      "thoughts_tokens": 281,
+      "wall_seconds": 4.42
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Check payout approval on the web and document details; if approved, fetch destination and send, otherwise split the balance between the contact and ENS name.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'yes_no', \\\"payout approval\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> == 'yes')\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_3> == 'no')\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'address', \\\"destination address\\\")\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_6>, <output_1>, <output_2>)\",\n      \"parents\": [\"n6\", \"n1\", \"n2\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_8> / 2)\",\n      \"parents\": [\"n8\"]\n    },\n    {\n      \"id\": \"n11\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_10>, <currency_1>)\",\n      \"parents\": [\"n10\"]\n    },\n    {\n      \"id\": \"n12\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_9>, <output_10>, <currency_1>)\",\n      \"parents\": [\"n9\", \"n10\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check payout approval on the web and document details; if approved, fetch destination and send, otherwise split the balance between the contact and ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"payout approval\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_6>, <output_1>, <output_2>)",
+            "parents": [
+              "n6",
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "math",
+            "call": "math(<output_8> / 2)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_10>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_9>, <output_10>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8363,
+      "completion_tokens": 3848,
+      "finish_reason": "STOP",
+      "candidates_tokens": 690,
+      "thoughts_tokens": 3158,
+      "wall_seconds": 28.6814
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16672,
+  "completion_tokens": 4161,
+  "wall_seconds": 33.1078,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

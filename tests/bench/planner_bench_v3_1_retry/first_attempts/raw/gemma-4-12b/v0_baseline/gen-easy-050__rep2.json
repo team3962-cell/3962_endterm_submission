@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-050",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send a specified amount of currency to a provided crypto address. Since the amount is 'some', I need to determine the amount first. I will use get_bal to see the balance and then ask the user for the amount, or since 'some' is ambiguous, I'll first check the balance and then ask for a specific amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"How much <currency_1> would you like to send to <crypto_address_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send a specified amount of currency to a provided crypto address. Since the amount is 'some', I need to determine the amount first. I will use get_bal to see the balance and then ask the user for the amount, or since 'some' is ambiguous, I'll first check the balance and then ask for a specific amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"How much <currency_1> would you like to send to <crypto_address_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8243,
+      "completion_tokens": 308,
+      "wall_seconds": 10.9739
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8243,
+  "completion_tokens": 308,
+  "wall_seconds": 10.9765,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

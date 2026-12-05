@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-010",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check balance and distribute funds | Have: <currency_1>, <crypto_address_1>, <ens_1>, <currency_2> | Steps: get_bal n1 -> math / 3 n2 -> send n3 -> ens_resolve n4 -> swap_and_send n5 -> approve n6 | Sign: n3, n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 3)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <ens_1>, null)\", parents: [n2, n4]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'permit2', <output_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check balance and distribute funds | Have: <currency_1>, <crypto_address_1>, <ens_1>, <currency_2> | Steps: get_bal n1 -> math / 3 n2 -> send n3 -> ens_resolve n4 -> swap_and_send n5 -> approve n6 | Sign: n3, n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 3)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <ens_1>, null)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8826,
+      "completion_tokens": 313,
+      "wall_seconds": 3.1094
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8826,
+  "completion_tokens": 313,
+  "wall_seconds": 3.1119,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

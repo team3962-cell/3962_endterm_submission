@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_03",
+  "system": "S2",
+  "variant": "v1_plain",
+  "kind": "request",
+  "tier": "hard",
+  "category": "condition_in_reason",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:41.684508+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>send <amount_1> <currency_1> to <name_1> for the logo work only if my balance is above <number_1></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>) and EVERY tag (<user>, </user>, <paste>, </paste>) and EVERY [attached: ...] line completely unchanged.\n3. Keep all transaction actions, recipients, amounts, tokens, conditions (\"if\", \"only if\", \"unless\", \"else\"), negations (\"not\", \"don't\", \"never\"), fractions (\"half\", \"split\"), deadlines (\"by Friday\"), and order words (\"then\", \"first\", \"after\").\n4. Output ONLY the cleaned text with no explanation or markdown fences.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>send <amount_1> <currency_1> to <name_1> for the logo work only if my balance is above <number_1></user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"send <amount_1> <currency_1> to <name_1> for the logo work only if my balance is above <number_1>\"}}],\"created\":1794953561,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":33,\"prompt_tokens\":287,\"total_tokens\":320,\"prompt_tokens_details\":{\"cached_tokens\":247}},\"id\":\"chatcmpl-qiFN47JSCykXxC0Q55cwNato7Wao1CrF\",\"timings\":{\"cache_n\":247,\"prompt_n\":40,\"prompt_ms\":8.404,\"prompt_per_token_ms\":0.2101,\"prompt_per_second\":4759.638267491671,\"predicted_n\":33,\"predicted_ms\":97.887,\"predicted_per_token_ms\":3.05896875,\"predicted_per_second\":326.9075566724897}}",
+      "response_sha256": "011660b03e31e0093f8e404a23e7cff605f6234bd1773967a02115d9c145ed73",
+      "timings": {
+        "cache_n": 247,
+        "prompt_n": 40,
+        "prompt_ms": 8.404,
+        "prompt_per_token_ms": 0.2101,
+        "prompt_per_second": 4759.638267491671,
+        "predicted_n": 33,
+        "predicted_ms": 97.887,
+        "predicted_per_token_ms": 3.05896875,
+        "predicted_per_second": 326.9075566724897
+      },
+      "prompt_tokens": 40,
+      "completion_tokens": 33,
+      "wall_ms": 110.4173,
+      "timestamp_utc": "2026-11-17T22:12:41.573338+00:00"
+    }
+  ],
+  "raw_output": "send <amount_1> <currency_1> to <name_1> for the logo work only if my balance is above <number_1>",
+  "guarded_output": "<user>send <amount_1> <currency_1> to <name_1> for the logo work only if my balance is above <number_1></user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 110.4173,
+  "total_prompt_tokens": 40,
+  "total_completion_tokens": 33,
+  "total_server_prompt_ms": 8.404,
+  "total_server_predicted_ms": 97.887
+}

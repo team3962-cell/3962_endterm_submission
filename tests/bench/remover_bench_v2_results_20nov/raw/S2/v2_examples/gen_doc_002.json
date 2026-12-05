@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_002",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_payment_note",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:01.562753+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "STRATA SYSTEMS CONSULTING CORP\n100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\nCompany Registration No: 11984203 | contact@stratasystems.example\nPayment Note Reference: STR-NT-4091 | Date: November 16, 2026\nRecipient: Helios Foundation Infrastructure Core\n\nDear Helios Infrastructure Leads,\nFollowing our technical briefing on rust-based EVM execution client optimizations, we are pleased to submit this settlement note for the completed profiling review.\n\nSettlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n\nScope of Technical Advisory Completed:\n1. Memory allocation profiling across heavy re-exec blocks.\n2. Trie cache hit rate benchmarks under high synthetic state churn.\n3. Concurrency bottleneck identification within the block production loop.\n\nDomestic & International Wire Settlement:\nFinancial Institution: First Alpine Trust Corp\nIBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\nSort Code: 70-01-92 | Account: 83746152\n\nConfidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\n\nRespectfully submitted,\nDarius Thorne, Systems Architect",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "STRATA SYSTEMS CONSULTING CORP\n100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\nCompany Registration No: 11984203 | contact@stratasystems.example\nPayment Note Reference: STR-NT-4091 | Date: November 16, 2026\nRecipient: Helios Foundation Infrastructure Core\n\nDear Helios Infrastructure Leads,\nFollowing our technical briefing on rust-based EVM execution client optimizations, we are pleased to submit this settlement note for the completed profiling review.\n\nSettlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n\nScope of Technical Advisory Completed:\n1. Memory allocation profiling across heavy re-exec blocks.\n2. Trie cache hit rate benchmarks under high synthetic state churn.\n3. Concurrency bottleneck identification within the block production loop.\n\nDomestic & International Wire Settlement:\nFinancial Institution: First Alpine Trust Corp\nIBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\nSort Code: 70-01-92 | Account: 83746152\n\nConfidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\n\nRespectfully submitted,\nDarius Thorne, Systems Architect"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Strata Systems Consulting Corp, 100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom, Company Registration No: 11984203 | contact@stratasystems.example, Payment Note Reference: STR-NT-4091 | Date: November 16, 2026, Recipient: Helios Foundation Infrastructure Core, Dear Helios Infrastructure Leads, Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026. Domestic & International Wire Settlement: Financial Institution: First Alpine Trust Corp, IBAN: GB44FALT70019283746152, BIC/SWIFT: FALTECL1XXX, Sort Code: 70-01-92, Account: 83746152, Confidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\"}}],\"created\":1794953641,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":232,\"prompt_tokens\":844,\"total_tokens\":1076,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-WHQa03QsU55fyhgmrdC614t2laqdhCAB\",\"timings\":{\"cache_n\":524,\"prompt_n\":320,\"prompt_ms\":13.85,\"prompt_per_token_ms\":0.04328125,\"prompt_per_second\":23104.693140794225,\"predicted_n\":232,\"predicted_ms\":700.091,\"predicted_per_token_ms\":3.0306969696969697,\"predicted_per_second\":329.95710557627507}}",
+      "response_sha256": "f545f96c8ca08adeb6ba1bebbed604672531ca681b1915fa7a7788e48168922c",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 320,
+        "prompt_ms": 13.85,
+        "prompt_per_token_ms": 0.04328125,
+        "prompt_per_second": 23104.693140794225,
+        "predicted_n": 232,
+        "predicted_ms": 700.091,
+        "predicted_per_token_ms": 3.0306969696969697,
+        "predicted_per_second": 329.95710557627507
+      },
+      "prompt_tokens": 320,
+      "completion_tokens": 232,
+      "wall_ms": 727.5087,
+      "timestamp_utc": "2026-11-17T22:14:00.832905+00:00"
+    }
+  ],
+  "raw_output": "Strata Systems Consulting Corp, 100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom, Company Registration No: 11984203 | contact@stratasystems.example, Payment Note Reference: STR-NT-4091 | Date: November 16, 2026, Recipient: Helios Foundation Infrastructure Core, Dear Helios Infrastructure Leads, Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026. Domestic & International Wire Settlement: Financial Institution: First Alpine Trust Corp, IBAN: GB44FALT70019283746152, BIC/SWIFT: FALTECL1XXX, Sort Code: 70-01-92, Account: 83746152, Confidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.",
+  "guarded_output": "STRATA SYSTEMS CONSULTING CORP\n100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\nCompany Registration No: 11984203 | contact@stratasystems.example\nPayment Note Reference: STR-NT-4091 | Date: November 16, 2026\nRecipient: Helios Foundation Infrastructure Core\n\nDear Helios Infrastructure Leads,\nFollowing our technical briefing on rust-based EVM execution client optimizations, we are pleased to submit this settlement note for the completed profiling review.\n\nSettlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n\nScope of Technical Advisory Completed:\n1. Memory allocation profiling across heavy re-exec blocks.\n2. Trie cache hit rate benchmarks under high synthetic state churn.\n3. Concurrency bottleneck identification within the block production loop.\n\nDomestic & International Wire Settlement:\nFinancial Institution: First Alpine Trust Corp\nIBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\nSort Code: 70-01-92 | Account: 83746152\n\nConfidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\n\nRespectfully submitted,\nDarius Thorne, Systems Architect",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 727.5087,
+  "total_prompt_tokens": 320,
+  "total_completion_tokens": 232,
+  "total_server_prompt_ms": 13.85,
+  "total_server_predicted_ms": 700.091
+}

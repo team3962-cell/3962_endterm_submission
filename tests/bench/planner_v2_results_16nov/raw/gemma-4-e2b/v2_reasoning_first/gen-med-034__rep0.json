@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-034",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: revoke allowance then approve permit | Have: <currency_1>, <amount_1>, 'uniswap', 'uniswap_universal_router' | Steps: revoke allowance n1 -> approve permit n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"revoke_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'uniswap_universal_router', <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: revoke allowance then approve permit | Have: <currency_1>, <amount_1>, 'uniswap', 'uniswap_universal_router' | Steps: revoke allowance n1 -> approve permit n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap_universal_router', <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8794,
+      "completion_tokens": 139,
+      "wall_seconds": 1.4235
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8794,
+  "completion_tokens": 139,
+  "wall_seconds": 1.4246,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: revoke_allowance takes 2..2 args, got 3"
+  }
+}

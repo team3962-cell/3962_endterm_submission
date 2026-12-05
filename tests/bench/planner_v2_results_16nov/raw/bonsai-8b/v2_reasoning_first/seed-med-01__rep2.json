@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send and swap | Have: <amount_1>, <currency_1>, <name_1>, <currency_2> | Steps: get_bal n1 -> math /2 n2 -> send n3 -> swap n4 | Sign: n3, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send and swap | Have: <amount_1>, <currency_1>, <name_1>, <currency_2> | Steps: get_bal n1 -> math /2 n2 -> send n3 -> swap n4 | Sign: n3, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8263,
+      "completion_tokens": 203,
+      "wall_seconds": 5.4454
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8263,
+  "completion_tokens": 203,
+  "wall_seconds": 5.4471,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

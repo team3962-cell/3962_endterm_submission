@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send amount to contact then swap half remaining balance | Have: <amount_1>, <currency_1>, <currency_2>, <name_1> | Steps: lookup <name_1> \u2192 send n1 \u2192 get_bal n2 \u2192 math n3 \u2192 swap n4 | Sign: n1, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_1> / 2)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send amount to contact then swap half remaining balance | Have: <amount_1>, <currency_1>, <currency_2>, <name_1> | Steps: lookup <name_1> \u2192 send n1 \u2192 get_bal n2 \u2192 math n3 \u2192 swap n4 | Sign: n1, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4851,
+      "completion_tokens": 216,
+      "wall_seconds": 1.974
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4851,
+  "completion_tokens": 216,
+  "wall_seconds": 1.9758,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

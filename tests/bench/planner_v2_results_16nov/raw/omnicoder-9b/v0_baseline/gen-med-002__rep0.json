@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-002",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get the Permit2 expiry time for Uniswap, ask the user, and if yes, send the amount to the ENS-resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"ask_user(\\\"Permit2 allowance for <currency_1> expires in <output_1> seconds. Send <amount_1> <currency_1> to <output_2>?\\\")\", parents: [n1, n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> == 'no')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<output_2>, <amount_1>, <currency_1>)\", parents: [n4, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get the Permit2 expiry time for Uniswap, ask the user, and if yes, send the amount to the ENS-resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"Permit2 allowance for <currency_1> expires in <output_1> seconds. Send <amount_1> <currency_1> to <output_2>?\")",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7543,
+      "completion_tokens": 285,
+      "wall_seconds": 7.2807
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7543,
+  "completion_tokens": 285,
+  "wall_seconds": 7.2831,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (6 nodes)."
+  }
+}

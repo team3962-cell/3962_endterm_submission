@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7806,
+      "completion_tokens": 20,
+      "wall_seconds": 5.7653
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"no contact found for <name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "no contact found for <name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7849,
+      "completion_tokens": 23,
+      "wall_seconds": 1.3823
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15655,
+  "completion_tokens": 43,
+  "wall_seconds": 7.1486,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

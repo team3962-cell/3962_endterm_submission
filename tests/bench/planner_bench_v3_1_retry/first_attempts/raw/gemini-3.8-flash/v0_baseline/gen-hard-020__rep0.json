@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"lookup\",\"calls\":[\"check_registry(<name_1>)\"]}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8293,
+      "completion_tokens": 259,
+      "finish_reason": "STOP",
+      "candidates_tokens": 16,
+      "thoughts_tokens": 243,
+      "wall_seconds": 5.5768
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Extract the invoice amount and currency from the document to send to the resolved supplier contact, and extract the backup address to send the specified amount.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <output_1>, <output_2>)\",\n      \"parents\": [\"n1\", \"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'address', \\\"backup recipient address\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_4>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n4\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract the invoice amount and currency from the document to send to the resolved supplier contact, and extract the backup address to send the specified amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_1>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_4>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8331,
+      "completion_tokens": 942,
+      "finish_reason": "STOP",
+      "candidates_tokens": 324,
+      "thoughts_tokens": 618,
+      "wall_seconds": 8.4658
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16624,
+  "completion_tokens": 1201,
+  "wall_seconds": 14.0441,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

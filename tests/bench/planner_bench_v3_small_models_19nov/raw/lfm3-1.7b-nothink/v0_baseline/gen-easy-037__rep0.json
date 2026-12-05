@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-037",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to find reward amount at a URL (websearch for 'reward' or similar) then send that amount of currency_1 to the given crypto address. First, look up if any names needed? The request mentions <crypto_address_1> and <currency_1>, but no explicit name lookup. However, we need to find reward amount at url_1; likely websearch for 'reward' on that URL.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n1, n2, n3]}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, ???)}\", parents: []}\n  - {id: n5, type: tool, call: \"math(<output_?, ...>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(...)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"ens_resolve(<crypto_address_1>)\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to find reward amount at a URL (websearch for 'reward' or similar) then send that amount of currency_1 to the given crypto address. First, look up if any names needed? The request mentions <crypto_address_1> and <currency_1>, but no explicit name lookup. However, we need to find reward amount at url_1; likely websearch for 'reward' on that URL.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, ???)}",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "math(<output_?, ...>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(...)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ens_resolve(<crypto_address_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8045,
+      "completion_tokens": 330,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 6.2831
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8045,
+  "completion_tokens": 330,
+  "wall_seconds": 6.2859,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n3' is not a lower id",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

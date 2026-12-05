@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8306,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3789
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Find supplier contact <name_1>, extract invoice total and currency from <doc_1>, and send it to <name_1>. Also extract backup recipient address from <doc_1> and send <amount_1> <currency_1> to backup.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"supplier contact\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<crypto_address_2>, <output_2>, <output_3>, <output_1>)\", parents: [n1, n2, n3]}\n  - {id: n6, type: tool, call: \"send(<output_4>, <amount_1>, <currency_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Find supplier contact <name_1>, extract invoice total and currency from <doc_1>, and send it to <name_1>. Also extract backup recipient address from <doc_1> and send <amount_1> <currency_1> to backup.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"supplier contact\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_2>, <output_3>, <output_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_4>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8355,
+      "completion_tokens": 300,
+      "wall_seconds": 5.11
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16661,
+  "completion_tokens": 320,
+  "wall_seconds": 5.4918,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: send takes 3..3 args, got 4",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

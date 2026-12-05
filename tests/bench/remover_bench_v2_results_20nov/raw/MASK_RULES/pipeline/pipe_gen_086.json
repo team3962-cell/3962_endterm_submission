@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_086",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Approve 10,000 DAI for 0x1111111254fb6c44bac0bed2854e76f90643097d only if gas price is below 25 gwei, otherwise delay execution until midnight.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "10000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x1111111254fb6c44bac0bed2854e76f90643097d"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "25"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Approve <amount_1> <currency_1> for <crypto_address_1> only if gas price is below <number_1> gwei, otherwise delay execution until midnight.</user>",
+    "RULES": "<user>Approve <amount_1> <currency_1> for <crypto_address_1> only if gas price is below <number_1> gwei, otherwise delay execution until midnight.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2682,
+    "RULES": 0.024
+  },
+  "final_output": "<user>Approve <amount_1> <currency_1> for <crypto_address_1> only if gas price is below <number_1> gwei, otherwise delay execution until midnight.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2922,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "pipe_gen_098",
+  "system": "NO_SCREEN",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "NO_SCREEN",
+  "active_stages": [
+    "MASK",
+    "RULES",
+    "MODEL",
+    "GUARD"
+  ],
+  "raw_input": "Approve 2500 PYUSD for Permit2 at 0x000000000022D473030F116dDEE9F6B43aC78BA3 before Friday 5pm.",
+  "entries": [
+    {
+      "placeholder": "<number_1>",
+      "value": "2500"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>",
+    "RULES": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>",
+    "MODEL": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>",
+    "GUARD": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2989,
+    "RULES": 0.0243,
+    "MODEL": 56.6976,
+    "GUARD": 0.0774
+  },
+  "final_output": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Approve <number_1> PYUSD for Permit2 at <crypto_address_1> before Friday 5pm.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Approve <number_1> PYUSD\n[KEEP] for Permit2 at <crypto_address_1> before Friday 5pm.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794955684,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":243,\"total_tokens\":250,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-nbmnU8LIR8geYWT9O4J5FbMhKFwDnZ4K\",\"timings\":{\"cache_n\":203,\"prompt_n\":40,\"prompt_ms\":31.686,\"prompt_per_token_ms\":0.79215,\"prompt_per_second\":1262.3871741463106,\"predicted_n\":7,\"predicted_ms\":21.247,\"predicted_per_token_ms\":3.541166666666667,\"predicted_per_second\":282.3928083964795}}",
+      "response_sha256": "07eb5b971d072ae068fe0b030c94d014b918e5790335eb0404025d043dd555ae",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 40,
+        "prompt_ms": 31.686,
+        "prompt_per_token_ms": 0.79215,
+        "prompt_per_second": 1262.3871741463106,
+        "predicted_n": 7,
+        "predicted_ms": 21.247,
+        "predicted_per_token_ms": 3.541166666666667,
+        "predicted_per_second": 282.3928083964795
+      },
+      "prompt_tokens": 40,
+      "completion_tokens": 7,
+      "wall_ms": 56.6976,
+      "timestamp_utc": "2026-11-17T22:48:04.075311+00:00"
+    }
+  ],
+  "total_wall_ms": 57.0982,
+  "total_prompt_tokens": 40,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

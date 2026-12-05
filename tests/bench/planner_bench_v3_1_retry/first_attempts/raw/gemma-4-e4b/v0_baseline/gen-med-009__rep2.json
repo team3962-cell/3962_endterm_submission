@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, swap <amount_1> <currency_1> to <currency_2>. Then, get the balance of <currency_1> after the first swap, calculate half of it, and swap that amount to <currency_3>.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, null)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n3, type: math, call: \"math(<output_2> / 2)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_3>, null)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, swap <amount_1> <currency_1> to <currency_2>. Then, get the balance of <currency_1> after the first swap, calculate half of it, and swap that amount to <currency_3>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, null)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_3>, null)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8260,
+      "completion_tokens": 203,
+      "wall_seconds": 3.4248
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8260,
+  "completion_tokens": 203,
+  "wall_seconds": 3.4266,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

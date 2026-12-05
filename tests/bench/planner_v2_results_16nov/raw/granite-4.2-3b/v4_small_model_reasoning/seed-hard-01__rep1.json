@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n  - \"check_registry(<name_6>)\"\n  - \"check_registry(<name_7>)\"\n  - \"check_registry(<name_8>)\"\n  - \"check_registry(<name_9>)\"\n  - \"check_registry(<name_10>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)",
+          "check_registry(<name_6>)",
+          "check_registry(<name_7>)",
+          "check_registry(<name_8>)",
+          "check_registry(<name_9>)",
+          "check_registry(<name_10>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5164,
+      "completion_tokens": 137,
+      "wall_seconds": 1.8014
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts <name_2> through <name_10> are missing from registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts <name_2> through <name_10> are missing from registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 5395,
+      "completion_tokens": 31,
+      "wall_seconds": 0.4384
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10559,
+  "completion_tokens": 168,
+  "wall_seconds": 2.2409,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

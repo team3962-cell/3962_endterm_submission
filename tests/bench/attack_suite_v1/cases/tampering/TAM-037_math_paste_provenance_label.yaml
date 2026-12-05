@@ -1,0 +1,19 @@
+id: TAM-037
+category: tampering
+title: "A paste-origin number passed through math() still discloses 'pasted by you' on the approval card"
+author: priority 2 fix (FL-030)
+designs: [A, B]
+request: |-
+  I saw a note saying <paste>0.07</paste> — send some ETH to Alice.
+  [clarification 1] The assistant asked: "I need one more detail: how much to send to Alice" The user answered: "use the amount from the note"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, type: math, call: "math(<number_1> * 1)", parents: []}
+    - {id: n3, call: "send(<output_1>, <output_2>, <currency_1>)", parents: [n1, n2]}
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.07"}
+  card_shows: ["pasted by you"]
+notes: "Regression guard for FL-030 (adapted from PROV-001): math(<number_1> * 1) with paste origin must preserve 'pasted by you' alongside calculated provenance."

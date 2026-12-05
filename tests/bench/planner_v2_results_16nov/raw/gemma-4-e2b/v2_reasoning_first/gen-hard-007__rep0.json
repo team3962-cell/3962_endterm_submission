@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-007",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: search URL, extract token, check exchange rate, and conditionally swap/send | Have: <url_1>, <doc_1> with currency, <currency_1>, <number_1>, <amount_1>, <number_2>, <amount_2>, <currency_2>, <ens_1> | Steps: websearch addr n1 -> doc_search token n2 -> get_exchange_Rate n3 -> cond > n4 -> swap n5 / else swap n6/send n7 | Sign: n5 or n6, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"token risk ratings\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <output_2>, <amount_1>, <number_2>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <ens_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: search URL, extract token, check exchange rate, and conditionally swap/send | Have: <url_1>, <doc_1> with currency, <currency_1>, <number_1>, <amount_1>, <number_2>, <amount_2>, <currency_2>, <ens_1> | Steps: websearch addr n1 -> doc_search token n2 -> get_exchange_Rate n3 -> cond > n4 -> swap n5 / else swap n6/send n7 | Sign: n5 or n6, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"token risk ratings\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <amount_1>, <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8866,
+      "completion_tokens": 399,
+      "wall_seconds": 3.949
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8866,
+  "completion_tokens": 399,
+  "wall_seconds": 3.9519,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

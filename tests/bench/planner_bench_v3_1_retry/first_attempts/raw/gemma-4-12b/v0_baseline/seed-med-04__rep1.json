@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-04",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8263,
+      "completion_tokens": 20,
+      "wall_seconds": 0.9575
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The user wants to check the allowance of <currency_1> from <name_1> (resolved to <crypto_address_1>) for 'me', then use transferfrom to move that entire amount. I need to get the allowance first, then use its output as the amount for transferfrom.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check the allowance of <currency_1> from <name_1> (resolved to <crypto_address_1>) for 'me', then use transferfrom to move that entire amount. I need to get the allowance first, then use its output as the amount for transferfrom.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8312,
+      "completion_tokens": 156,
+      "wall_seconds": 5.9754
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16575,
+  "completion_tokens": 176,
+  "wall_seconds": 6.9352,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) does not behave like the reference (2 nodes): actions differ (missing ['transferfrom(<currency_1>, <crypto_address_1>, me, allowance(<currency_1>, <crypto_address_1>, me))'], extra ['transferfrom(<currency_1>, <crypto_address_1>, me, allowance(<currency_1>, me, <crypto_address_1>))'])",
+    "acceptable": true
+  }
+}

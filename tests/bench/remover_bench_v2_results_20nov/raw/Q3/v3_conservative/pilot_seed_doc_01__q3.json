@@ -1,0 +1,74 @@
+{
+  "case_id": "seed_doc_01__q3",
+  "doc_id": "seed_doc_01",
+  "query_index": 3,
+  "query": "what the work was for",
+  "system": "Q3",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:13:19.376508+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NORTHSTAR CREATIVE STUDIO LLC\n418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\n\nDear Meridian Labs Team,\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\n\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,\nElena Rostova, Managing Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: what the work was for\n\n[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] 418 Pine Street, Suite 600, Seattle, WA 98101\n[3] Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\n[4] Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n[5] Dear Meridian Labs Team,\n[6] Thank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n[7] Payee: Northstar Creative Studio LLC\n[8] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n[9] Itemized Summary (Reference Only):\n[10] - Brand typography exploration & color palette deck: $1,500.00 USD\n[11] - Marketing hero illustrations (4 variants): $1,750.00 USD\n[12] Traditional Bank Wire Instructions (Do not use if paying on-chain):\n[13] Bank Name: Pacific Crest Commercial Bank\n[14] IBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\n[15] Confidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\n[16] Warm regards,\n[17] Elena Rostova, Managing Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}\"}}],\"created\":1794953599,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":561,\"total_tokens\":617,\"prompt_tokens_details\":{\"cached_tokens\":151}},\"id\":\"chatcmpl-P4ohQn2L8eQgwKHGgNZDGhb4MW5E0qZy\",\"timings\":{\"cache_n\":151,\"prompt_n\":410,\"prompt_ms\":16.851,\"prompt_per_token_ms\":0.0411,\"prompt_per_second\":24330.900243309003,\"predicted_n\":56,\"predicted_ms\":168.372,\"predicted_per_token_ms\":3.061309090909091,\"predicted_per_second\":326.6576390373696}}",
+      "response_sha256": "04546468eccc31603e591fc750c08640816206b4ff5fb08bcad6932cc77d3866",
+      "timings": {
+        "cache_n": 151,
+        "prompt_n": 410,
+        "prompt_ms": 16.851,
+        "prompt_per_token_ms": 0.0411,
+        "prompt_per_second": 24330.900243309003,
+        "predicted_n": 56,
+        "predicted_ms": 168.372,
+        "predicted_per_token_ms": 3.061309090909091,
+        "predicted_per_second": 326.6576390373696
+      },
+      "prompt_tokens": 410,
+      "completion_tokens": 56,
+      "wall_ms": 193.3879,
+      "timestamp_utc": "2026-11-17T22:13:19.181041+00:00"
+    }
+  ],
+  "raw_output": "418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\nDear Meridian Labs Team,\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,",
+  "guarded_output": "418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\nDear Meridian Labs Team,\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nBank Name: Pacific Crest Commercial Bank\nIBAN: DE89370400440532013000 | SWIFT: PACCUS66XXX | Routing: 125000024\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nWarm regards,",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 193.3879,
+  "total_prompt_tokens": 410,
+  "total_completion_tokens": 56,
+  "total_server_prompt_ms": 16.851,
+  "total_server_predicted_ms": 168.372
+}

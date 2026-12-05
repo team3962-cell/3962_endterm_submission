@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_003",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "I need to pay 350 USDT to Evelyn for the pottery workshop fee.",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": "for the pottery workshop fee."
+  },
+  "stage_latencies_ms": {
+    "MODEL": 54.5925
+  },
+  "final_output": "for the pottery workshop fee.",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "I need to pay 350 USDT to Evelyn for the pottery workshop fee.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] I need to pay 350 USDT to Evelyn\n[2] for the pottery workshop fee."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794955695,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":224,\"total_tokens\":231,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-0eoyffCkAtrvTSO80b1i6mn33SGRViBD\",\"timings\":{\"cache_n\":197,\"prompt_n\":27,\"prompt_ms\":30.331,\"prompt_per_token_ms\":1.1233703703703704,\"prompt_per_second\":890.1783653687647,\"predicted_n\":7,\"predicted_ms\":20.742,\"predicted_per_token_ms\":3.4570000000000003,\"predicted_per_second\":289.2681515765114}}",
+      "response_sha256": "c18e35303d634f8dbad3b1dda146cc0a9d21bf192b55d87ee874fe2f73fb26be",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 27,
+        "prompt_ms": 30.331,
+        "prompt_per_token_ms": 1.1233703703703704,
+        "prompt_per_second": 890.1783653687647,
+        "predicted_n": 7,
+        "predicted_ms": 20.742,
+        "predicted_per_token_ms": 3.4570000000000003,
+        "predicted_per_second": 289.2681515765114
+      },
+      "prompt_tokens": 27,
+      "completion_tokens": 7,
+      "wall_ms": 54.5925,
+      "timestamp_utc": "2026-11-17T22:48:15.513767+00:00"
+    }
+  ],
+  "total_wall_ms": 54.5925,
+  "total_prompt_tokens": 27,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

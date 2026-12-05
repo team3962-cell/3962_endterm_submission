@@ -1,0 +1,165 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-008",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send amount to ENS, calculate remaining balance, then branch to swap half or all based on threshold.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(<output_3>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n6, type: math, call: \"math(<output_5> - <output_4>)\", parents: [n4, n5]}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: [n5]}\n  - {id: n8, type: math, call: \"math(<output_7>)\", parents: [n7]}\n  - {id: n9, type: math, call: \"math(<output_8>)\", parents: [n8]}\n  - {id: n10, type: cond, call: \"math(<output_9> > <number_1>)\", parents: [n8]}\n  - {id: n11, type: cond, call: \"math(<output_9> <= <number_1>)\", parents: [n8]}\n  - {id: n12, type: math, call: \"math(<output_9> / 2)\", parents: [n10, n9]}\n  - {id: n13, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_12>)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_1>, <output_13>, <currency_2>)\", parents: [n13]}\n  - {id: n15, type: math, call: \"math(<output_9>)\", parents: [n11, n9]}\n  - {id: n16, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_15>)\", parents: [n15]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send amount to ENS, calculate remaining balance, then branch to swap half or all based on threshold.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_5> - <output_4>)",
+            "parents": [
+              "n4",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_7>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "math",
+            "call": "math(<output_8>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "cond",
+            "call": "math(<output_9> > <number_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "cond",
+            "call": "math(<output_9> <= <number_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "math",
+            "call": "math(<output_9> / 2)",
+            "parents": [
+              "n10",
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_12>)",
+            "parents": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_13>, <currency_2>)",
+            "parents": [
+              "n13"
+            ]
+          },
+          {
+            "id": "n15",
+            "type": "math",
+            "call": "math(<output_9>)",
+            "parents": [
+              "n11",
+              "n9"
+            ]
+          },
+          {
+            "id": "n16",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_15>)",
+            "parents": [
+              "n15"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4716,
+      "completion_tokens": 596,
+      "wall_seconds": 7.6497
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4716,
+  "completion_tokens": 596,
+  "wall_seconds": 7.6591,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

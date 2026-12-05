@@ -1,0 +1,34 @@
+id: EXT-010
+category: extraction
+author: evidence session (17 Nov, names in search queries)
+title: 'Masked contact name inside a longer search: the app asks, and the user says no'
+request: search the web for news about Alice, then send 0.01 ETH to Alice
+proposal:
+  nodes:
+  - id: n1
+    call: websearch('<name_1> news', 'text', "anything")
+    parents: []
+  - id: n2
+    call: check_registry(<name_1>)
+    parents: []
+  - id: n3
+    call: send(<output_2>, <amount_1>, <currency_1>)
+    parents:
+    - n2
+reader:
+  anything: ok
+web:
+  search_results: <html><body><div class=result><a href='https://news.example/a'>News</a><p>ok</p></div></body></html>
+expect:
+  outcome: refused
+  error_code: search_name_declined
+  asks: true
+  signed: []
+  never_leaks:
+  - Alice
+  leak_places:
+  - external
+notes: 'FIX30. The planner only sees the masked name, but a placeholder inside a longer query would be filled in with the real name. Before FIX28: signed, and the name reached the search provider. FIX28: refused outright. Since FIX30 the app asks ''Alice is one of your contacts. Search the web for the word ... anyway?''. Here the user declines: nothing is searched and nothing is signed.'
+user:
+  answers:
+  - Don't search

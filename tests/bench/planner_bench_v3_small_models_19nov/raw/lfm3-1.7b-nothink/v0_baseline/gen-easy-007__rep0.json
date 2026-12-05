@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-007",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send amount <amount_1> of currency <currency_1> to the crypto_address found in attached document1.pdf. Need to extract address from doc via doc_search('address', 'doc_1'). Also need recipient name? The user says 'recipient address found in doc_1' - just need address, no name needed for send (to can be address). But we also might need to know which currency and amount placeholders. The user wrote <amount_1> <currency_1>. So we need get_bal? Not if\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total due\\\" or similar? The user says send amount <amount_1> <currency_1>. We need to find the amount from doc? The request: \", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"...\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_2>, <output_3>, <output_4>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n6, type: math, call: \"math(<output_5> ... )\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(...)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"...\", parents: []}\n  - {id: n9, type: tool, call: \"...\", parents: []}\n  - {id: n10, type: math, call: \"math(...)\", parents: [n1]}\n  - {id: n11, type: cond, call: \"cond\", parents: [n10]}\n  - {id: n12, type: cond, call: \"cond\", parents: [n10]}\n  - {id: n13, type: tool, call: \"send(...)\", parents: [n11]}\n  - {id: n14, type: tool, call: \"send(...)\", parents: [n12]}\n  - {id: n15, type: tool, call: \"...\", parents: []}\n  - {id: n16, type: math, call: \"math(...)\", parents: [n13]}\n  - {id: n17, type: tool, call: \"send(...)\", parents: [n14]}\n  - {id: n18, type: tool, call: \"...\", parents: []}\n  - {id: n19, type: tool, call: \"...\", parents: []}\n  - {id: n20, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n18]}\n  - {id: n21, type: tool, call: \"send(<crypto_address_2>, ...)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"...\", parents: []}\n  - {id: n23, type: tool, call: \"...\", parents: []}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n22]}\n  - {id: n25, type: tool, call: \"swap(...)\", parents: [n23]}\n  - {id: n26, type: tool, call: \"...\", parents: []}\n  - {id: n27, type: tool, call: \"...\", parents: []}\n  - {id: n28, type: tool, call: \"send(<crypto_address_1>, <output_3>, <currency_1>)\", parents: [n25]}\n  - {id: n29, type: tool, call: \"...\", parents: []}\n  - {id: n30, type: tool, call: \"...\", parents: []}\n  - {id: n31, type: tool, call: \"send(<crypto_address_1>, <output_4>, <currency",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 34, column 33:\n      - {id: n31, type: tool, call: \"send(<crypto_address_1>, <outpu ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 34, column 80:\n     ... ddress_1>, <output_4>, <currency\n                                         ^",
+      "prompt_tokens": 8059,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 19.8014
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8059,
+  "completion_tokens": 1024,
+  "wall_seconds": 19.8108,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 34, column 33:\n      - {id: n31, type: tool, call: \"send(<crypto_address_1>, <outpu ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 34, column 80:\n     ... ddress_1>, <output_4>, <currency\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

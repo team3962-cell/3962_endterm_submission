@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap the token amount from document1.pdf. The attachment contains 1 amount, but I need to first resolve the contact and get the amount value from the document. I'll start by looking up the contacts and then reading the document to get the amount and currencies involved.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payee address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n6, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n7, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n8, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n9, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n4, n5, n6, n7, n8, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap the token amount from document1.pdf. The attachment contains 1 amount, but I need to first resolve the contact and get the amount value from the document. I'll start by looking up the contacts and then reading the document to get the amount and currencies involved.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n5",
+              "n6",
+              "n7",
+              "n8",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8057,
+      "completion_tokens": 451,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 6.1374
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8057,
+  "completion_tokens": 451,
+  "wall_seconds": 6.1414,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:doc_search:amount not accepted for send.to",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

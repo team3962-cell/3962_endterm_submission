@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-024",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8489,
+      "completion_tokens": 19,
+      "wall_seconds": 0.614
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: swap and send | Have: <currency_1>, <currency_2>, <amount_1>, <crypto_address_1> | Steps: swap n1 -> send n2 | Sign: n1, n2\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_2>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap and send | Have: <currency_1>, <currency_2>, <amount_1>, <crypto_address_1> | Steps: swap n1 -> send n2 | Sign: n1, n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_2>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8536,
+      "completion_tokens": 136,
+      "wall_seconds": 3.5928
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17025,
+  "completion_tokens": 155,
+  "wall_seconds": 4.2083,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for send.amount"
+  }
+}

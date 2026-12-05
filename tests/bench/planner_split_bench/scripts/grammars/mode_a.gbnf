@@ -1,0 +1,18 @@
+root ::= "action: " (lookup-body | ask-user-body | error-body | dag-body) "\n"?
+
+lookup-body ::= "lookup\ncalls:" ("\n  - \"check_registry(" name-ph ")\"")+
+
+ask-user-body ::= "ask_user\nquestions:" ("\n" ask-question)+
+ask-question ::= "  - question: " quoted-str "\n    options: " options-list
+options-list ::= "[" option-ph (", " option-ph)* "]"
+
+error-body ::= "error\nerror: " ("ambiguous_prompt" | "unknown_contact" | "forbidden_flow" | "needs_explicit_steps") "\nmissing: " quoted-str
+
+dag-body ::= "dag\nthought: " quoted-str "\nnodes:" ("\n" dag-node)+
+dag-node ::= "  - {id: " node-id ", type: " ("tool" | "math" | "cond") ", call: " quoted-str ", parents: " parents-list "}"
+parents-list ::= "[" (node-id (", " node-id)*)? "]"
+
+node-id ::= "n" [1-9] [0-9]*
+name-ph ::= "<name_" [1-9] [0-9]* ">"
+option-ph ::= "<option_" [1-9] [0-9]* ">"
+quoted-str ::= "\"" ([^"\\\r\n] | "\\" ["\\])+ "\""

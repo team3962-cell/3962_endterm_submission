@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-032",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8483,
+      "completion_tokens": 34,
+      "wall_seconds": 0.4693
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: check Permit2 allowance then approve if below threshold | Have: <currency_1>, <number_1>, <amount_1>, 'me', 'permit2' | Steps: get_permit2_allowance n1 -> cond < n2 / >= n3 -> approve_permit2 n4 | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'permit2')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Permit2 allowance then approve if below threshold | Have: <currency_1>, <number_1>, <amount_1>, 'me', 'permit2' | Steps: get_permit2_allowance n1 -> cond < n2 / >= n3 -> approve_permit2 n4 | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'permit2')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8539,
+      "completion_tokens": 228,
+      "wall_seconds": 2.1873
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17022,
+  "completion_tokens": 262,
+  "wall_seconds": 2.6628,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (4 nodes) did not match reference (4 nodes)."
+  }
+}

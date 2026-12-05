@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-028",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7874,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2187
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Swap <currency_1> to <currency_2> and send to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap <currency_1> to <currency_2> and send to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7925,
+      "completion_tokens": 82,
+      "wall_seconds": 0.7781
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15799,
+  "completion_tokens": 102,
+  "wall_seconds": 0.9978,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

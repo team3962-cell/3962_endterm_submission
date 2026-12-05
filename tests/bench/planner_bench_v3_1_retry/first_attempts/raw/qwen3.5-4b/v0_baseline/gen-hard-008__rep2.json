@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-008",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7980,
+      "completion_tokens": 31,
+      "wall_seconds": 0.5866
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<ens_1> and <crypto_address_1> are not found in the registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<ens_1> and <crypto_address_1> are not found in the registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8041,
+      "completion_tokens": 31,
+      "wall_seconds": 0.6301
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16021,
+  "completion_tokens": 62,
+  "wall_seconds": 1.2174,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

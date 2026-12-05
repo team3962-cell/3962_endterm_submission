@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-052",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5139,
+      "completion_tokens": 20,
+      "wall_seconds": 1.1206
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> is not in the address book.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> is not in the address book."
+      },
+      "parse_error": null,
+      "prompt_tokens": 5182,
+      "completion_tokens": 25,
+      "wall_seconds": 1.4046
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10321,
+  "completion_tokens": 45,
+  "wall_seconds": 2.5259,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": "",
+    "exact_correct": true,
+    "match": "exact",
+    "acceptable": true
+  }
+}

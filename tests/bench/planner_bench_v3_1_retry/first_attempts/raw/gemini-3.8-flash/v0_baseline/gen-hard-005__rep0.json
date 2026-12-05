@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-005",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Search for market conditions and recommended trade amount, fetch the exchange rate, ask the user whether to swap and send to the ENS recipient, and branch accordingly.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'yes_no', \\\"market is favorable\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'amount', \\\"recommended trade amount\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"get_exchange_Rate(<currency_1>, <currency_2>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"ask_user(\\\"Market favorable: <output_1>, rate: <output_3>. Swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\\\")\",\n      \"parents\": [\"n1\", \"n2\", \"n3\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_4> == 'yes')\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_4> == 'no')\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_7>)\",\n      \"parents\": [\"n2\", \"n5\", \"n7\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"tool\",\n      \"call\": \"swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)\",\n      \"parents\": [\"n6\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search for market conditions and recommended trade amount, fetch the exchange rate, ask the user whether to swap and send to the ENS recipient, and branch accordingly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"market is favorable\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"recommended trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Market favorable: <output_1>, rate: <output_3>. Swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\")",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_7>)",
+            "parents": [
+              "n2",
+              "n5",
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8306,
+      "completion_tokens": 12719,
+      "finish_reason": "STOP",
+      "candidates_tokens": 580,
+      "thoughts_tokens": 12139,
+      "wall_seconds": 90.0924
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8306,
+  "completion_tokens": 12719,
+  "wall_seconds": 90.0943,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (9 nodes) does not behave like the reference (9 nodes): actions differ (missing ['ask_user[<currency_2>,<ens_1>]', 'swap_and_send(<currency_1>, <currency_2>, websearch(<url_1>, amount), ens_resolve(<ens_1>))'], extra ['ask_user[<currency_1>,<currency_2>,<ens_1>]', 'swap_and_send(<currency_1>, <currency_2>, websearch(<url_1>, amount), ens_resolve(<ens_1>))'])",
+    "acceptable": false
+  }
+}

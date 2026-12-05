@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7526,
+      "completion_tokens": 19,
+      "wall_seconds": 0.4156
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check allowance for <currency_1> from <crypto_address_2> to 'me', then transferFrom all of it to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance for <currency_1> from <crypto_address_2> to 'me', then transferFrom all of it to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7573,
+      "completion_tokens": 128,
+      "wall_seconds": 2.1312
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15099,
+  "completion_tokens": 147,
+  "wall_seconds": 2.5484,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (2 nodes)."
+  }
+}

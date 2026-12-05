@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check doc_1 for compliance, then check Permit2 allowance for currency_1 to Aave, and based on that either approve or permit. First, I need to read doc_1 to understand its content. The attachment contains 1 yes_no, so I should search it to get the actual value.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'compliance signoff')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'yes')\", parents: []}\n  - {id: n3, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check doc_1 for compliance, then check Permit2 allowance for currency_1 to Aave, and based on that either approve or permit. First, I need to read doc_1 to understand its content. The attachment contains 1 yes_no, so I should search it to get the actual value.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'compliance signoff')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8097,
+      "completion_tokens": 199,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.7983
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8097,
+  "completion_tokens": 199,
+  "wall_seconds": 2.8,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) does not behave like the reference (8 nodes): signing actions differ (missing ['approve_permit2(<currency_1>, num:796690/13)', 'permit(<currency_1>, uniswap, num:796690/13)'], extra ['approve(<currency_1>, aave, num:796690/13)'])",
+    "acceptable": false
+  }
+}

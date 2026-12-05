@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-054",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7890,
+      "completion_tokens": 78,
+      "wall_seconds": 1.1723
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"resolved addresses for the addresses listed in the attached document\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "resolved addresses for the addresses listed in the attached document"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8015,
+      "completion_tokens": 25,
+      "wall_seconds": 0.3892
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15905,
+  "completion_tokens": 103,
+  "wall_seconds": 1.5626,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_error_code",
+    "failure_detail": "Got error 'unknown_contact', expected ['needs_explicit_steps']."
+  }
+}

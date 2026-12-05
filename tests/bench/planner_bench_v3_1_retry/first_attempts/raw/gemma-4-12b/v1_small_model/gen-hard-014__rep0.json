@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check compliance in doc, then branch based on Permit2 expiry for Aave to either approve or permit for Uniswap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"compliance signoff\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_4> <= 0)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> > 0)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check compliance in doc, then branch based on Permit2 expiry for Aave to either approve or permit for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"compliance signoff\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> <= 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> > 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5196,
+      "completion_tokens": 322,
+      "wall_seconds": 11.4834
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5196,
+  "completion_tokens": 322,
+  "wall_seconds": 11.4864,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

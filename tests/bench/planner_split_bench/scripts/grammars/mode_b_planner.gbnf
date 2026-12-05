@@ -1,0 +1,22 @@
+root ::= "action: " (lookup-body | ask-user-body | error-body | plan-body) "\n"?
+
+lookup-body ::= "lookup\ncalls:" ("\n  - \"check_registry(" name-ph ")\"")+
+
+ask-user-body ::= "ask_user\nquestions:" ("\n" ask-question)+
+ask-question ::= "  - question: " quoted-str "\n    options: " options-list
+options-list ::= "[" option-ph (", " option-ph)* "]"
+
+error-body ::= "error\nerror: " ("ambiguous_prompt" | "unknown_contact" | "forbidden_flow") "\nmissing: " quoted-str
+
+plan-body ::= "plan\nthought: " quoted-str "\n" resolved-block "\n" tasks-block
+resolved-block ::= "resolved:" (" {}" | ("\n" resolved-entry)+)
+resolved-entry ::= "  " name-ph ": " addr-ph
+tasks-block ::= "tasks:" ("\n" task-entry)+
+task-entry ::= "  - {id: " task-id ", tool: " tool-name ", task: " quoted-str "}"
+tool-name ::= "get_bal" | "get_exchange_Rate" | "ens_resolve" | "websearch" | "ask_user" | "send" | "swap" | "swap_and_send" | "approve" | "permit"
+
+task-id ::= "t" [1-9] [0-9]*
+name-ph ::= "<name_" [1-9] [0-9]* ">"
+addr-ph ::= "<crypto_address_" [1-9] [0-9]* ">"
+option-ph ::= "<option_" [1-9] [0-9]* ">"
+quoted-str ::= "\"" ([^"\\\r\n] | "\\" ["\\])+ "\""

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-03",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Three independent tasks: extract invoice details from the attachment, check Permit2 allowance for Aave, and revoke Aave approval. No lookups needed as Aave is a known protocol name.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"invoice payee address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Three independent tasks: extract invoice details from the attachment, check Permit2 allowance for Aave, and revoke Aave approval. No lookups needed as Aave is a known protocol name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"invoice payee address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7556,
+      "completion_tokens": 229,
+      "wall_seconds": 5.7615
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7556,
+  "completion_tokens": 229,
+  "wall_seconds": 5.7637,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (6 nodes)."
+  }
+}

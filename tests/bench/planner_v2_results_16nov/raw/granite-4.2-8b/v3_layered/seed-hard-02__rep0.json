@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3234,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2437
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Get expiry time, ask yes/no, branch yes->permit, no->revoke, both->send nothing extra.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2')\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"ask_user(yes_no_q)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n6, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n4, n5, n3]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4, n6, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get expiry time, ask yes/no, branch yes->permit, no->revoke, both->send nothing extra.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(yes_no_q)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n4",
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4",
+              "n6",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3285,
+      "completion_tokens": 341,
+      "wall_seconds": 2.8808
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6519,
+  "completion_tokens": 361,
+  "wall_seconds": 3.1278,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'yes_no_q'"
+  }
+}

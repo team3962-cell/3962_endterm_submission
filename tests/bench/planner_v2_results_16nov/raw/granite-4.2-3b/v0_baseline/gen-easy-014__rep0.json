@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"We need to swap token amount from currency_1 to currency_2 as per the user request, using the amount from the attached document. First, we must resolve the amount from the document using doc_search. Then we need to perform the swap. However, the request does not specify the recipient address or slippage. We'll assume the swap is to be done with the amount from the document, but we need more details. Let's first extract the amount from the doc.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'amount from the document')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>, 0)\", parents: [n2, n1]}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "We need to swap token amount from currency_1 to currency_2 as per the user request, using the amount from the attached document. First, we must resolve the amount from the document using doc_search. Then we need to perform the swap. However, the request does not specify the recipient address or slippage. We'll assume the swap is to be done with the amount from the document, but we need more details. Let's first extract the amount from the doc.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'amount from the document')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>, 0)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7890,
+      "completion_tokens": 230,
+      "wall_seconds": 3.2541
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7890,
+  "completion_tokens": 230,
+  "wall_seconds": 3.2558,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:literal_position",
+    "failure_detail": "[dag.static_checks] literal_position: literal outside math"
+  }
+}

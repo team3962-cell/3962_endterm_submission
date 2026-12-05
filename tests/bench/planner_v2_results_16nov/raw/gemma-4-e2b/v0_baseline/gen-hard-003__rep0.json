@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to search a URL, check an exchange rate, and then perform a conditional swap_and_send or send based on the rate, followed by a final send in all cases.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'gas commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_2>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"send(<amount_2>, <currency_1>, <ens_2>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<amount_3>, <currency_1>, <crypto_address_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to search a URL, check an exchange rate, and then perform a conditional swap_and_send or send based on the rate, followed by a final send in all cases.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<amount_2>, <currency_1>, <ens_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<amount_3>, <currency_1>, <crypto_address_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7903,
+      "completion_tokens": 342,
+      "wall_seconds": 3.3493
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7903,
+  "completion_tokens": 342,
+  "wall_seconds": 3.3523,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_websearch_type",
+    "failure_detail": "[dag.static_checks] bad_websearch_type: websearch type must be one of ['address', 'amount', 'text', 'yes_no'], got 'gas commentary'"
+  }
+}

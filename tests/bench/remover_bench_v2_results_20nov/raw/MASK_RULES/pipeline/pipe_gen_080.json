@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_080",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "hey can u trnsfer 300 USDC to Liam for dinner yesterday thx",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "300"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Liam"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>hey can u trnsfer <amount_1> <currency_1> to <name_1> for dinner yesterday thx</user>",
+    "RULES": "<user>trnsfer <amount_1> <currency_1> to <name_1> for dinner yesterday thx</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2142,
+    "RULES": 0.0223
+  },
+  "final_output": "<user>trnsfer <amount_1> <currency_1> to <name_1> for dinner yesterday thx</user>",
+  "calls": [],
+  "total_wall_ms": 0.2365,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

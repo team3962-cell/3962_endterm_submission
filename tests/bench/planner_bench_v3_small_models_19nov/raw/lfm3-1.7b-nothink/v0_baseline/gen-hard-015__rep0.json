@@ -1,0 +1,239 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-015",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Determine allowance to Aave for user 'me': if balance/allowance >= number1 transfer from crypto_address1 to me; else if >= number2 approve amount2; else revoke. Then resolve ENS name <ens_1> and send amount3 there.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry('me')\", parents: []}\n  - {id: n2, type: tool, call: \"get_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n3, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n4, type: math, call: \"math(get_allowance...)? Wait need to restructure. Let's define nodes properly.\", parents: []}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"send(...)\", parents: [n5]}\n  - {id: n7, type: math, call: \"math(<output_of_get_allowance> >= <number_1>)\", parents: [n2]}\n  - {id: n8, type: math, call: \"math(<output_of_get_allowance> >= <number_2>)\", parents: [n2]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_from>, <amount1>, <currency_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"approve(<currency_1>, 'aave', <amount2>)\", parents: [n8]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_to_me>, <amount3>, <currency_1>)\", parents: [n5]}\n  - {id: n12, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_from>, 'me', <amount3>)\", parents: [n7]}\n  - {id: n13, type: tool, call: \"revoke_allowance(<currency_1>, 'aave', 'me')\", parents: [n8]}\n  - {id: n14, type: math, call: \"math(<output_of_get_permit2_expiry_time> <= 0)\", parents: []}\n  - {id: n15, type: cond, call: \"math(<output_allowance> >= <number_1>)\", parents: [n2]}\n  - {id: n16, type: cond, call: \"math(<output_allowance> <= <number_1> AND <output_allowance> >= <number_2>)\", parents: [n2]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_from>, <amount3>, <currency_1>)\", parents: [n16]}\n  - {id: n18, type: cond, call: \"math(<output_allowance> >= <number_2>)\", parents: [n2]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_to_me>, <amount3>, <currency_1>)\", parents: [n18]}\n  - {id: n20, type: cond, call: \"math(<output_permit_expiry> > 'no')\", parents: []}\n  - {id: n21, type: tool, call: \"sign...\", parents: [n19]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_ens>, <amount3>, <currency_1>)\", parents: [n5]}\n  - {id: n23, type: tool, call: \"transferfrom(...)\", parents: [n7]}\n  - {id: n24, type: tool, call: \"revoke_allowance(<currency_1>, 'aave', 'me')\", parents: [n8]}\n  - {id: n25, type: cond, call: \"math(<output_permit_expiry> <= 0)\", parents: [n20]}\n  - {id: n26, type: tool, call: \"send(<crypto_address_ens>, <amount3>, <currency_1>)\", parents: [n25]}\n ",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Determine allowance to Aave for user 'me': if balance/allowance >= number1 transfer from crypto_address1 to me; else if >= number2 approve amount2; else revoke. Then resolve ENS name <ens_1> and send amount3 there.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry('me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(get_allowance...)? Wait need to restructure. Let's define nodes properly.",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(...)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_of_get_allowance> >= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_of_get_allowance> >= <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_from>, <amount1>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount2>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_to_me>, <amount3>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_from>, 'me', <amount3>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave', 'me')",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "math",
+            "call": "math(<output_of_get_permit2_expiry_time> <= 0)",
+            "parents": []
+          },
+          {
+            "id": "n15",
+            "type": "cond",
+            "call": "math(<output_allowance> >= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n16",
+            "type": "cond",
+            "call": "math(<output_allowance> <= <number_1> AND <output_allowance> >= <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n17",
+            "type": "tool",
+            "call": "send(<crypto_address_from>, <amount3>, <currency_1>)",
+            "parents": [
+              "n16"
+            ]
+          },
+          {
+            "id": "n18",
+            "type": "cond",
+            "call": "math(<output_allowance> >= <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n19",
+            "type": "tool",
+            "call": "send(<crypto_address_to_me>, <amount3>, <currency_1>)",
+            "parents": [
+              "n18"
+            ]
+          },
+          {
+            "id": "n20",
+            "type": "cond",
+            "call": "math(<output_permit_expiry> > 'no')",
+            "parents": []
+          },
+          {
+            "id": "n21",
+            "type": "tool",
+            "call": "sign...",
+            "parents": [
+              "n19"
+            ]
+          },
+          {
+            "id": "n22",
+            "type": "tool",
+            "call": "send(<crypto_address_ens>, <amount3>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n23",
+            "type": "tool",
+            "call": "transferfrom(...)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n24",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave', 'me')",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n25",
+            "type": "cond",
+            "call": "math(<output_permit_expiry> <= 0)",
+            "parents": [
+              "n20"
+            ]
+          },
+          {
+            "id": "n26",
+            "type": "tool",
+            "call": "send(<crypto_address_ens>, <amount3>, <currency_1>)",
+            "parents": [
+              "n25"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8115,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.5813
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8115,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.5902,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_tool",
+    "failure_detail": "[dag.static_checks] unknown_tool: no tool 'get_allowance'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

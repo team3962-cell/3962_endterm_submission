@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-041",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7812,
+      "completion_tokens": 20,
+      "wall_seconds": 1.1517
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"no contact found for <name_1>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "no contact found for <name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7855,
+      "completion_tokens": 23,
+      "wall_seconds": 0.8109
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15667,
+  "completion_tokens": 43,
+  "wall_seconds": 1.9636,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

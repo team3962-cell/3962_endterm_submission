@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I will search the URL for gas commentary and get the exchange rate. Then, I will use a conditional node to decide whether to resolve <ens_1> or <ens_2> based on the rate comparison. If the rate is greater than <number_1>, I will execute the swap_and_send to <ens_1>. Otherwise, I will execute the send to <ens_2>. Finally, in every case, I will send <amount_3> <currency_1> to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"gas commentary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <number_1>)\", parents: [n3, n5]}\n  - {id: n7, type: tool, call: \"ens_resolve(<ens_2>)\", parents: [n4]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n4, n7]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n6, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I will search the URL for gas commentary and get the exchange rate. Then, I will use a conditional node to decide whether to resolve <ens_1> or <ens_2> based on the rate comparison. If the rate is greater than <number_1>, I will execute the swap_and_send to <ens_1>. Otherwise, I will execute the send to <ens_2>. Finally, in every case, I will send <amount_3> <currency_1> to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"gas commentary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <number_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8342,
+      "completion_tokens": 471,
+      "wall_seconds": 7.9848
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8342,
+  "completion_tokens": 471,
+  "wall_seconds": 7.9886,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n3 and n4",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

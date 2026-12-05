@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-004",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4790,
+      "completion_tokens": 33,
+      "wall_seconds": 0.3304
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"no known contacts for <name_1> and <name_2>\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "no known contacts for <name_1> and <name_2>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4855,
+      "completion_tokens": 29,
+      "wall_seconds": 0.2845
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9645,
+  "completion_tokens": 62,
+  "wall_seconds": 0.6158,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

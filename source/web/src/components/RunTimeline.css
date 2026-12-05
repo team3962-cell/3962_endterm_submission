@@ -1,0 +1,29 @@
+.kibo-stage-line {
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.kibo-stage-line-fading {
+  opacity: 0;
+}
+
+@keyframes kibo-stage-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kibo-stage-line-enter {
+  animation: kibo-stage-fade-in 150ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kibo-stage-line,
+  .kibo-stage-line-enter {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-022",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to conditionally send funds based on their balance, requiring a get_bal call, a comparison, and a send call.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to conditionally send funds based on their balance, requiring a get_bal call, a comparison, and a send call.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7820,
+      "completion_tokens": 143,
+      "wall_seconds": 1.4227
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7820,
+  "completion_tokens": 143,
+  "wall_seconds": 1.4241,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

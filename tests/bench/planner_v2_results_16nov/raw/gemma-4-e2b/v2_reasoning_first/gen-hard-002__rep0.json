@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check doc for approval then conditionally send payment | Have: <doc_1> with yes_no, <url_1>, <amount_1>, <currency_1>, <ens_1> | Steps: doc_search yes_no n1 -> cond == 'yes' n2 / != n3 -> websearch if yes n4 -> doc_search address n5 -> send n6 / send to ens n7 | Sign: n6 or n7\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'text', \\\"payout is ready\\\")\", parents: [n2]}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout address\\\")\", parents: [n2]}\n  - {id: n6, type: tool, call: \"send(<output_5>, <output_2>, <output_3>, <currency_1>)\", parents: [n4, n5]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check doc for approval then conditionally send payment | Have: <doc_1> with yes_no, <url_1>, <amount_1>, <currency_1>, <ens_1> | Steps: doc_search yes_no n1 -> cond == 'yes' n2 / != n3 -> websearch if yes n4 -> doc_search address n5 -> send n6 / send to ens n7 | Sign: n6 or n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"payout is ready\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <output_2>, <output_3>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8864,
+      "completion_tokens": 370,
+      "wall_seconds": 3.6826
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8864,
+  "completion_tokens": 370,
+  "wall_seconds": 3.6857,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

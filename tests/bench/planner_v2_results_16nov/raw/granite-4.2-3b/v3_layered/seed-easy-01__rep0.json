@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract address, amount, currency from attached document and perform single send.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"send amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"send currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract address, amount, currency from attached document and perform single send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"send amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"send currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3185,
+      "completion_tokens": 178,
+      "wall_seconds": 3.1827
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3185,
+  "completion_tokens": 178,
+  "wall_seconds": 3.1847,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_attachment",
+    "failure_detail": "[dag.static_checks] unknown_attachment: <doc_1> not in attachments"
+  }
+}

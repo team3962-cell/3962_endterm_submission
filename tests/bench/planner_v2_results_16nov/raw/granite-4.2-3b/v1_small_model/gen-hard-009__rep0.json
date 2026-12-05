@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract document fields, check balance, branch based on conditions, and perform required actions.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'recipient address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'amount to send')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'currency code')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'balance_threshold', 'balance threshold')\", parents: []}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n6, n1]}\n  - {id: n8, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n5]}\n  - {id: n9, type: tool, call: \"send(<output_2>, <amount_2>, <currency_1>)\", parents: [n8, n2, n3]}\n  - {id: n10, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n9]}\n",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract document fields, check balance, branch based on conditions, and perform required actions.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'recipient address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'amount to send')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'currency code')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'balance_threshold', 'balance threshold')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4849,
+      "completion_tokens": 438,
+      "wall_seconds": 5.6081
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4849,
+  "completion_tokens": 438,
+  "wall_seconds": 5.6121,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-011",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Fetch the threshold and balance, resolve the ENS address, then branch to send or swap the full balance.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'amount')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <output_1>)\",\n      \"parents\": [\"n1\", \"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <output_1>)\",\n      \"parents\": [\"n1\", \"n2\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_3>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n3\", \"n4\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_2>)\",\n      \"parents\": [\"n2\", \"n5\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"swap(<currency_1>, <currency_2>, <output_7>)\",\n      \"parents\": [\"n7\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch the threshold and balance, resolve the ENS address, then branch to send or swap the full balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2",
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_7>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8281,
+      "completion_tokens": 2006,
+      "finish_reason": "STOP",
+      "candidates_tokens": 453,
+      "thoughts_tokens": 1553,
+      "wall_seconds": 18.276
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8281,
+  "completion_tokens": 2006,
+  "wall_seconds": 18.2799,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

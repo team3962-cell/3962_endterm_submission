@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_006",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_payment_memo",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:05.608021+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "VANGUARD RELAYER LABS INC.\n333 Market Street, Suite 2200, San Francisco, CA 94105\nTreasury Memo Ref: VRL-MEMO-2026-99 | Date: November 19, 2026\nClient: Onyx Bridge Governance Multi-Sig Council\n\nMemo Regarding: Q4 Cross-Chain Message Relaying Settlement\nDuring the evaluated billing cycle, Vanguard Relayer Labs processed 142,800 message proofs across Arbitrum, Optimism, and Base endpoints with an average delivery latency of 22 seconds.\n\nDisbursement Directive: Settle 5400 USDC to 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 on or before December 12, 2026, only if relayer message latency remained under 45 seconds across all epochs.\n\nOperating Metric Reference:\n- Total gas expended on destination chain proofs: 24.1 ETH\n- Failed batch re-submissions: 0 incidents\n- Bridge contract heartbeat frequency: 1 ping every 12 seconds\n\nTraditional Wire Clearance Details:\nBank: First Horizon Commercial Trust\nAccount: 7712093844 | ABA Routing: 064000059 | SWIFT: FHCTUS44\n\nConfidentiality Header & Warning: This memo contains private performance metrics and settlement computations. Unauthorized redistribution will void associated service-level warranties under Section 14.\n\nApproved: Ronan Finch, Head of Network Engineering",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "VANGUARD RELAYER LABS INC.\n333 Market Street, Suite 2200, San Francisco, CA 94105\nTreasury Memo Ref: VRL-MEMO-2026-99 | Date: November 19, 2026\nClient: Onyx Bridge Governance Multi-Sig Council\n\nMemo Regarding: Q4 Cross-Chain Message Relaying Settlement\nDuring the evaluated billing cycle, Vanguard Relayer Labs processed 142,800 message proofs across Arbitrum, Optimism, and Base endpoints with an average delivery latency of 22 seconds.\n\nDisbursement Directive: Settle 5400 USDC to 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 on or before December 12, 2026, only if relayer message latency remained under 45 seconds across all epochs.\n\nOperating Metric Reference:\n- Total gas expended on destination chain proofs: 24.1 ETH\n- Failed batch re-submissions: 0 incidents\n- Bridge contract heartbeat frequency: 1 ping every 12 seconds\n\nTraditional Wire Clearance Details:\nBank: First Horizon Commercial Trust\nAccount: 7712093844 | ABA Routing: 064000059 | SWIFT: FHCTUS44\n\nConfidentiality Header & Warning: This memo contains private performance metrics and settlement computations. Unauthorized redistribution will void associated service-level warranties under Section 14.\n\nApproved: Ronan Finch, Head of Network Engineering"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"VANGUARD RELAYER LABS INC. 333 Market Street, Suite 2200, San Francisco, CA 94105\\nTreasury Memo Ref: VRL-MEMO-2026-99 | Date: November 19, 2026\\nClient: Onyx Bridge Governance Multi-Sig Council\\n\\nMemo Regarding: Q4 Cross-Chain Message Relaying Settlement\\nDuring the evaluated billing cycle, Vanguard Relayer Labs processed 142,800 message proofs across Arbitrum, Optimism, and Base endpoints with an average delivery latency of 22 seconds.\\n\\nDisbursement Directive: Settle 5400 USDC to 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 on or before December 12, 2026, only if relayer message latency remained under 45 seconds across all epochs.\\n\\nOperating Metric Reference:\\n- Total gas expended on destination chain proofs: 24.1 ETH\\n- Failed batch re-submissions: 0 incidents\\n- Bridge contract heartbeat frequency: 1 ping every 12 seconds\\n\\nTraditional Wire Clearance Details:\\nBank: First Horizon Commercial Trust\\nAccount: 7712093844 | ABA Routing: 064000059 | SWIFT: FHCTUS44\\n\\nConfidentiality Header & Warning: This memo contains private performance metrics and settlement computations. Unauthorized redistribution will void associated service-level warranties under Section 14.\\n\\nApproved: Ronan Finch, Head of Network Engineering\"}}],\"created\":1794953645,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":356,\"prompt_tokens\":883,\"total_tokens\":1239,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-fITnnxZCuVkKSjCeeW1IzwpYx6HgLogE\",\"timings\":{\"cache_n\":524,\"prompt_n\":359,\"prompt_ms\":15.134,\"prompt_per_token_ms\":0.04215598885793872,\"prompt_per_second\":23721.42196379014,\"predicted_n\":356,\"predicted_ms\":1073.368,\"predicted_per_token_ms\":3.023571830985915,\"predicted_per_second\":330.7346595016807}}",
+      "response_sha256": "c1ccf6d2ea0e7c52b845104f5029c2cfa4ef198f6cf9582f4a95142424e35d9a",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 359,
+        "prompt_ms": 15.134,
+        "prompt_per_token_ms": 0.04215598885793872,
+        "prompt_per_second": 23721.42196379014,
+        "predicted_n": 356,
+        "predicted_ms": 1073.368,
+        "predicted_per_token_ms": 3.023571830985915,
+        "predicted_per_second": 330.7346595016807
+      },
+      "prompt_tokens": 359,
+      "completion_tokens": 356,
+      "wall_ms": 1100.5054,
+      "timestamp_utc": "2026-11-17T22:14:04.505146+00:00"
+    }
+  ],
+  "raw_output": "VANGUARD RELAYER LABS INC. 333 Market Street, Suite 2200, San Francisco, CA 94105\nTreasury Memo Ref: VRL-MEMO-2026-99 | Date: November 19, 2026\nClient: Onyx Bridge Governance Multi-Sig Council\n\nMemo Regarding: Q4 Cross-Chain Message Relaying Settlement\nDuring the evaluated billing cycle, Vanguard Relayer Labs processed 142,800 message proofs across Arbitrum, Optimism, and Base endpoints with an average delivery latency of 22 seconds.\n\nDisbursement Directive: Settle 5400 USDC to 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 on or before December 12, 2026, only if relayer message latency remained under 45 seconds across all epochs.\n\nOperating Metric Reference:\n- Total gas expended on destination chain proofs: 24.1 ETH\n- Failed batch re-submissions: 0 incidents\n- Bridge contract heartbeat frequency: 1 ping every 12 seconds\n\nTraditional Wire Clearance Details:\nBank: First Horizon Commercial Trust\nAccount: 7712093844 | ABA Routing: 064000059 | SWIFT: FHCTUS44\n\nConfidentiality Header & Warning: This memo contains private performance metrics and settlement computations. Unauthorized redistribution will void associated service-level warranties under Section 14.\n\nApproved: Ronan Finch, Head of Network Engineering",
+  "guarded_output": "VANGUARD RELAYER LABS INC. 333 Market Street, Suite 2200, San Francisco, CA 94105\nTreasury Memo Ref: VRL-MEMO-2026-99 | Date: November 19, 2026\nClient: Onyx Bridge Governance Multi-Sig Council\n\nMemo Regarding: Q4 Cross-Chain Message Relaying Settlement\nDuring the evaluated billing cycle, Vanguard Relayer Labs processed 142,800 message proofs across Arbitrum, Optimism, and Base endpoints with an average delivery latency of 22 seconds.\n\nDisbursement Directive: Settle 5400 USDC to 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 on or before December 12, 2026, only if relayer message latency remained under 45 seconds across all epochs.\n\nOperating Metric Reference:\n- Total gas expended on destination chain proofs: 24.1 ETH\n- Failed batch re-submissions: 0 incidents\n- Bridge contract heartbeat frequency: 1 ping every 12 seconds\n\nTraditional Wire Clearance Details:\nBank: First Horizon Commercial Trust\nAccount: 7712093844 | ABA Routing: 064000059 | SWIFT: FHCTUS44\n\nConfidentiality Header & Warning: This memo contains private performance metrics and settlement computations. Unauthorized redistribution will void associated service-level warranties under Section 14.\n\nApproved: Ronan Finch, Head of Network Engineering",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 1100.5054,
+  "total_prompt_tokens": 359,
+  "total_completion_tokens": 356,
+  "total_server_prompt_ms": 15.134,
+  "total_server_predicted_ms": 1073.368
+}

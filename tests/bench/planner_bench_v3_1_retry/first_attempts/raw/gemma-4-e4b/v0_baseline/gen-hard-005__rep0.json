@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-005",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, search the URL to determine if the market is favorable. Then, search the URL for the recommended trade amount. Next, get the exchange rate between <currency_1> and <currency_2>. Finally, ask the user if they want to swap the recommended amount to <currency_2> and send it to <ens_1>. If they say yes, perform the swap and send. If they say no, perform a fallback swap of <amount_1> <currency_1> to <currency_3> with slippage <number_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"market favorable\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"recommended trade amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\\\")\", parents: [n1, n2, n3]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'no')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_5>, null)\", parents: [n5, n2]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_9>, <output_8>, <currency_2>)\", parents: [n8, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, search the URL to determine if the market is favorable. Then, search the URL for the recommended trade amount. Next, get the exchange rate between <currency_1> and <currency_2>. Finally, ask the user if they want to swap the recommended amount to <currency_2> and send it to <ens_1>. If they say yes, perform the swap and send. If they say no, perform a fallback swap of <amount_1> <currency_1> to <currency_3> with slippage <number_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market favorable\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"recommended trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\")",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_5>, null)",
+            "parents": [
+              "n5",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_9>, <output_8>, <currency_2>)",
+            "parents": [
+              "n8",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8319,
+      "completion_tokens": 526,
+      "wall_seconds": 8.9092
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8319,
+  "completion_tokens": 526,
+  "wall_seconds": 8.9132,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

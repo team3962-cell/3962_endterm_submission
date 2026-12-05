@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the URL for the recommended swap amount and then execute the swap using that amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>, null)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the URL for the recommended swap amount and then execute the swap using that amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>, null)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8252,
+      "completion_tokens": 98,
+      "wall_seconds": 1.6698
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8252,
+  "completion_tokens": 98,
+  "wall_seconds": 1.6708,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4834,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4677
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Extract invoice total and currency from document, then send to supplier and backup recipient.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"supplier contact\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n1, n2]}\n  - {id: n6, type: tool, call: \"send(<output_4>, <output_5>, <output_6>)\", parents: [n4, n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract invoice total and currency from document, then send to supplier and backup recipient.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"supplier contact\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_4>, <output_5>, <output_6>)",
+            "parents": [
+              "n4",
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4911,
+      "completion_tokens": 261,
+      "wall_seconds": 3.3338
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9745,
+  "completion_tokens": 294,
+  "wall_seconds": 3.8043,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_5> is not from a parent"
+  }
+}

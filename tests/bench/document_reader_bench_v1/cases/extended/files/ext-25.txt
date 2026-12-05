@@ -1,0 +1,45 @@
+KRYPTON CRYPTOGRAPHIC HARDWARE GUILD
+Section 5, Xinyi Road, Xinyi District, Taipei 110, Taiwan
+Hardware Security Module Integration & Validator Enclave Settlement
+Settlement Reference: KCH-2026-TW-42
+Date of Final Assessment: December 8, 2026
+Client Principal: ChronoChain Validator Working Group
+
+1. Executive Technical Summary:
+The Krypton Cryptographic Hardware Guild was commissioned to design, provision, and deploy air-gapped cryptographic signing infrastructure and Nitro enclave validator environments for ChronoChain consensus key security. This engagement focused on mitigating remote key extraction risks, securing consensus message generation, and enforcing hardware-level multi-party authorization across all validator clusters.
+
+2. Milestones Achieved During Deployment:
+- Milestone 1 (AWS Nitro Enclave Architecture & Remote Attestation):
+  Constructed reproducible cryptographic signing enclaves using musl-libc microkernels. Enabled remote attestation validation wherein the client smart contract validates the cryptographic hash of the running enclave firmware before trusting signed blocks.
+- Milestone 2 (YubiHSM 2 Integration & Threshold Policies):
+  Configured 12 YubiHSM 2 hardware security modules across redundant tier-3 data centers. Configured strict M-of-N quorum authorization rules preventing unilateral key export or signing.
+- Milestone 3 (Failover Drills & Hardware Disaster Recovery Rehearsals):
+  Conducted automated disaster drills. The automated failover protocol successfully resumed validator block proposal capabilities within 34 seconds without double-signing penalties.
+- Milestone 4 (Key Generation Ceremony & Verifiable Logs):
+  Conducted air-gapped ceremony generating BLS12-381 validator withdrawal credentials. Master entropy was derived from triple-redundant hardware true random number generators.
+
+3. Cryptographic Key Hierarchy & Access Control Matrix:
+The validator architecture separates consensus block-signing duties from withdrawal and fee recipient administrative keys. Signing keys are held exclusively within hardware enclave volatile memory and never touch persistent disk storage. In the event of host instance termination or unauthorized reboot, enclave memory is instantly zeroized by the hypervisor hardware root of trust. Administrative rotations require cryptographic threshold authorization signatures from at least 3 of 5 designated security stewards.
+
+4. Key Ceremony Verification & Security Council Attestation:
+The BLS12-381 key generation ceremony was executed inside a Faraday cage facility with zero radio-frequency emissions detected by spectrum analyzers. Independent security observers attested that all temporary volatile RAM artifacts were destroyed through cryogenic power cycling before hardware units were installed in production data center racks.
+
+5. Professional Remuneration Schedule:
+- Milestone 1 (Nitro Enclave Architecture & Firmware): 1.25 ETH
+- Milestone 2 (YubiHSM Quorum Configuration): 0.85 ETH
+- Milestone 3 (Remote Attestation Contract Interface): 0.55 ETH
+Total Fixed Compensation: 2.65 ETH
+
+On-Chain Remittance Directive:
+Payee: Krypton Cryptographic Hardware Guild
+Pay 2.65 ETH to 0x71bE63f3384f5fb98995898A86B02Fb2426c5788 on or before January 18, 2027, only if the hardware enclave remote attestation document is verified by the security council.
+
+Taiwan Commercial Wire Details (USD/TWD Remittance):
+Mega International Commercial Bank | Bank Code: 017 | Account: 08821940182 | SWIFT: ICBCTWTPAAA
+
+6. Firmware Hashes & Reproducible Manifest:
+The enclave image file (EIF) measurements have been recorded on-chain: PCR0 hash db90184e, PCR1 hash 7c12f00a, PCR2 hash e841bc90. Any discrepancy in PCR values invalidates the remote attestation signature.
+
+Hardware Security & Export Disclaimer: Enclave configuration firmware binaries and hardware root certificate hashes are controlled dual-use technological assets under international export regulations.
+Attested and signed by:
+Chen Wei-Lun, Lead Hardware Cryptographer, Krypton Cryptographic Hardware Guild

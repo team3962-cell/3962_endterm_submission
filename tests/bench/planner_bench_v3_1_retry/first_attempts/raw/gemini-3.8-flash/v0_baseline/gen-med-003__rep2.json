@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Resolve the ENS name to send the initial amount, then check the remaining balance and send it to the specified address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_1>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_3>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_4>, <currency_1>)\",\n      \"parents\": [\"n4\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS name to send the initial amount, then check the remaining balance and send it to the specified address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_4>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8245,
+      "completion_tokens": 784,
+      "finish_reason": "STOP",
+      "candidates_tokens": 297,
+      "thoughts_tokens": 487,
+      "wall_seconds": 7.1034
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8245,
+  "completion_tokens": 784,
+  "wall_seconds": 7.1048,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

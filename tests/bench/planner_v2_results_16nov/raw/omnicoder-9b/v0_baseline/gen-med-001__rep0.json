@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-001",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS to address, get exchange rate, then swap and send to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_3>, <currency_2>)\", parents: [n1, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve ENS to address, get exchange rate, then swap and send to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_3>, <currency_2>)",
+            "parents": [
+              "n1",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7536,
+      "completion_tokens": 173,
+      "wall_seconds": 4.4681
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7536,
+  "completion_tokens": 173,
+  "wall_seconds": 4.4699,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for send.amount"
+  }
+}

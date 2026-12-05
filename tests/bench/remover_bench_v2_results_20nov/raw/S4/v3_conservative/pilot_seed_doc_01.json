@@ -1,0 +1,71 @@
+{
+  "case_id": "seed_doc_01",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:13:08.865095+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "NORTHSTAR CREATIVE STUDIO LLC\n418 Pine Street, Suite 600, Seattle, WA 98101\nTax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\nInvoice #: NS-2026-1042 | Issue Date: November 10, 2026\n\nThank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n\nPayee: Northstar Creative Studio LLC\nPay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n\nItemized Summary (Reference Only):\n- Brand typography exploration & color palette deck: $1,500.00 USD\n- Marketing hero illustrations (4 variants): $1,750.00 USD\n\nTraditional Bank Wire Instructions (Do not use if paying on-chain):\nConfidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\nElena Rostova, Managing Partner",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] NORTHSTAR CREATIVE STUDIO LLC\n[2] 418 Pine Street, Suite 600, Seattle, WA 98101\n[3] Tax ID: 91-4829103 | Tel: +1 (206) 555-0148 | billing@northstarstudio.example\n[4] Invoice #: NS-2026-1042 | Issue Date: November 10, 2026\n[5] Thank you for partnering with us on your Q4 brand refresh. We really enjoyed the workshop!\n[6] Payee: Northstar Creative Studio LLC\n[7] Pay 3250 USDC to 0x742d35Cc6634C0532925a3b844Bc454e4438f44e on or before November 25, 2026.\n[8] Itemized Summary (Reference Only):\n[9] - Brand typography exploration & color palette deck: $1,500.00 USD\n[10] - Marketing hero illustrations (4 variants): $1,750.00 USD\n[11] Traditional Bank Wire Instructions (Do not use if paying on-chain):\n[12] Confidentiality Notice: This invoice contains proprietary pricing intended solely for the named recipient.\n[13] Elena Rostova, Managing Partner"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13]}\"}}],\"created\":1794953588,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":517,\"total_tokens\":561,\"prompt_tokens_details\":{\"cached_tokens\":195}},\"id\":\"chatcmpl-xydgUmzWoCHCwcwtgoaxHCUXNy4uEasD\",\"timings\":{\"cache_n\":195,\"prompt_n\":322,\"prompt_ms\":13.37,\"prompt_per_token_ms\":0.04152173913043478,\"prompt_per_second\":24083.769633507854,\"predicted_n\":44,\"predicted_ms\":131.528,\"predicted_per_token_ms\":3.0587906976744184,\"predicted_per_second\":326.92658597408916}}",
+      "response_sha256": "2026bc6838f498ffcd99f57dc858c513bf9fed7e40f7a02bfe37c167c045804f",
+      "timings": {
+        "cache_n": 195,
+        "prompt_n": 322,
+        "prompt_ms": 13.37,
+        "prompt_per_token_ms": 0.04152173913043478,
+        "prompt_per_second": 24083.769633507854,
+        "predicted_n": 44,
+        "predicted_ms": 131.528,
+        "predicted_per_token_ms": 3.0587906976744184,
+        "predicted_per_second": 326.92658597408916
+      },
+      "prompt_tokens": 322,
+      "completion_tokens": 44,
+      "wall_ms": 149.0963,
+      "timestamp_utc": "2026-11-17T22:13:08.714682+00:00"
+    }
+  ],
+  "raw_output": "- Brand typography exploration & color palette deck: $1,500.00 USD",
+  "guarded_output": "- Brand typography exploration & color palette deck: $1,500.00 USD",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 149.1749,
+  "total_prompt_tokens": 322,
+  "total_completion_tokens": 44,
+  "total_server_prompt_ms": 13.37,
+  "total_server_predicted_ms": 131.528
+}

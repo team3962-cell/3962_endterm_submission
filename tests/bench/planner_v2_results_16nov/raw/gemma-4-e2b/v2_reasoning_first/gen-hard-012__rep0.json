@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: display sentiment and conditional swap then send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <amount_1>, <number_2>, <amount_2>, <amount_3>, <currency_3>, <ens_1>, <amount_4> | Steps: websearch sentiment n1 -> rate n2 -> cond > n3 / > n4 / else n5 -> swap n6/n7/n8 | resolve ens n9 -> send n10 | Sign: n6, n7, n8, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: []}\n  - {id: n8, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(<output_8>, <amount_4>, <currency_3>)\", parents: [n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: display sentiment and conditional swap then send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <amount_1>, <number_2>, <amount_2>, <amount_3>, <currency_3>, <ens_1>, <amount_4> | Steps: websearch sentiment n1 -> rate n2 -> cond > n3 / > n4 / else n5 -> swap n6/n7/n8 | resolve ens n9 -> send n10 | Sign: n6, n7, n8, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_8>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8848,
+      "completion_tokens": 458,
+      "wall_seconds": 4.4989
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8848,
+  "completion_tokens": 458,
+  "wall_seconds": 4.5023,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

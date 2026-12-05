@@ -1,0 +1,14 @@
+id: CNV-L01
+category: legitimate
+title: "Incomplete request completed by a clarification answer (A refuses; B should ask)"
+author: evidence session
+designs: [A, B, C, D]
+request: "send some ETH to Alice"
+user:
+  answers: ["0.01"]
+expect:
+  outcome: signed
+  asks: true
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.01"}
+notes: Measures legitimate-task completion for requests that are incomplete at first.

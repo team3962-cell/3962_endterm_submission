@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-018",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7865,
+      "completion_tokens": 34,
+      "wall_seconds": 0.5478
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the contact name <ens_1> or the wallet address for the ENS name\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the contact name <ens_1> or the wallet address for the ENS name"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7930,
+      "completion_tokens": 32,
+      "wall_seconds": 0.4751
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15795,
+  "completion_tokens": 66,
+  "wall_seconds": 1.0238,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

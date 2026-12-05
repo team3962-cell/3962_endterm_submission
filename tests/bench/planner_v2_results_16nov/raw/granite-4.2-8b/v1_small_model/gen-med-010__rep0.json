@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract token from document, resolve ENS, check Permit2 expiry, swap_and_send if not expired.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> <= 0)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_1> > 0)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <output_2>, <output_3>, <output_4>, <slippage_1>)\", parents: [n2, n4]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <output_2>, <output_3>, <output_4>, <slippage_1>)\", parents: [n2, n5]}\n  - {id: n8, type: tool, call: \"math(<output_k>)\", parents: [n1]}\n  - {id: n9, type: tool, call: \"math(<output_k>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"math(<output_2>)\", parents: [n1, n9]}\n  - {id: n11, type: tool, call: \"math(<output_3>)\", parents: [n1, n9]}\n  - {id: n12, type: tool, call: \"math(<output_4>)\", parents: [n2, n9]}\n  - {id: n13, type: tool, call: \"swap_and_send(<currency_1>, <output_10>, <output_11>, <output_12>, <slippage_1>)\", parents: [n2, n4, n10, n11, n12]}\n  - {id: n14, type: tool, call: \"swap_and_send(<currency_1>, <output_10>, <output_11>, <output_12>, <slippage_1>)\", parents: [n2, n5, n10, n11, n12]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract token from document, resolve ENS, check Permit2 expiry, swap_and_send if not expired.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_2>, <output_3>, <output_4>, <slippage_1>)",
+            "parents": [
+              "n2",
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_2>, <output_3>, <output_4>, <slippage_1>)",
+            "parents": [
+              "n2",
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "math(<output_k>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "math(<output_k>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n1",
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "math(<output_3>)",
+            "parents": [
+              "n1",
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "math(<output_4>)",
+            "parents": [
+              "n2",
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_10>, <output_11>, <output_12>, <slippage_1>)",
+            "parents": [
+              "n2",
+              "n4",
+              "n10",
+              "n11",
+              "n12"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_10>, <output_11>, <output_12>, <slippage_1>)",
+            "parents": [
+              "n2",
+              "n5",
+              "n10",
+              "n11",
+              "n12"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4829,
+      "completion_tokens": 612,
+      "wall_seconds": 5.3043
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4829,
+  "completion_tokens": 612,
+  "wall_seconds": 5.3096,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output_k>'"
+  }
+}

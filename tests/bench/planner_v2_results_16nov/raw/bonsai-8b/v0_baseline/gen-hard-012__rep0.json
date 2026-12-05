@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request involves checking market sentiment, exchange rates, and conditional swaps, followed by a final send to a resolved ENS address. The DAG will include all necessary steps, ensuring that the exchange rate and swap logic are handled correctly.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'sentiment')\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n4]}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n4]}\n  - {id: n8, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n4]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n5]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n6]}\n  - {id: n11, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n7]}\n  - {id: n12, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"<ens_1> is the ENS address\\\")\", parents: []}\n  - {id: n13, type: tool, call: \"send(<output_1>, <output_2>, <currency_3>)\", parents: [n12, n11]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request involves checking market sentiment, exchange rates, and conditional swaps, followed by a final send to a resolved ENS address. The DAG will include all necessary steps, ensuring that the exchange rate and swap logic are handled correctly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'sentiment')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"<ens_1> is the ENS address\")",
+            "parents": []
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_3>)",
+            "parents": [
+              "n12",
+              "n11"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7376,
+      "completion_tokens": 520,
+      "wall_seconds": 13.7032
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7376,
+  "completion_tokens": 520,
+  "wall_seconds": 13.7079,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "gen_doc_009__q0",
+  "doc_id": "gen_doc_009",
+  "query_index": 0,
+  "query": "the payment address",
+  "system": "Q3",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_sow",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:32:31.555741+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "ASTRALIS PROTOCOL SOLUTIONS INC.\n450 Lexington Avenue, Suite 1800, New York, NY 10017\nSOW Milestone Completion Notice #APS-SOW-831\nPrincipal Partner: Zephyr Network Foundation | Date: November 16, 2026\n\nProject Scope: Zero-Knowledge Prover Circuit Integration\nAstralis Protocol Solutions has finished the synthesis and testnet bench for the Halo2 batch proof verifier contracts. Gas profiling confirmed proof verification overhead fits within target block margins.\n\nMilestone Settlement: Remit 8500 USDC to 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199 by December 18, 2026, only after the Sepolia testnet prover contracts achieve 1,000 consecutive verified batch proofs.\n\nTechnical Milestone Highlights:\n- Halo2 prover verification circuit deployment on Sepolia testnet\n- Rust wrapper library for node relayers with automated proof batching\n- Invariant testing harness covering edge cases in polynomial commitment aggregation\n\nCorporate Bank Wire Coordinates:\nInstitution: Silicon Valley Commercial Bank\nRouting Transit: 121042882 | Account: 6029318840 | SWIFT: SVCBUS6S\n\nConfidentiality Clause: All zero-knowledge prover benchmarks and circuit architecture diagrams referenced in this statement of work are protected trade secrets under the Master Consulting Agreement.\n\nSigned on behalf of Astralis:\nEleni Kastoria, Head of Cryptographic Engineering",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the payment address\n\n[1] ASTRALIS PROTOCOL SOLUTIONS INC.\n[2] 450 Lexington Avenue, Suite 1800, New York, NY 10017\n[3] SOW Milestone Completion Notice #APS-SOW-831\n[4] Principal Partner: Zephyr Network Foundation | Date: November 16, 2026\n[5] Project Scope: Zero-Knowledge Prover Circuit Integration\n[6] Astralis Protocol Solutions has finished the synthesis\n[7] and testnet bench\n[8] for the Halo2 batch proof verifier contracts.\n[9] Gas profiling confirmed proof verification overhead fits within target block margins.\n[10] Milestone Settlement\n[11] : Remit 8500 USDC to 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199 by December 18\n[12] , 2026\n[13] , only after the Sepolia testnet prover contracts achieve 1,000 consecutive verified batch proofs.\n[14] Technical Milestone Highlights:\n[15] - Halo2 prover verification circuit deployment on Sepolia testnet\n[16] - Rust wrapper library for node relayers with automated proof batching\n[17] - Invariant testing harness covering edge cases in polynomial commitment aggregation\n[18] Corporate Bank Wire Coordinates:\n[19] Institution: Silicon Valley Commercial Bank\n[20] Routing Transit: 121042882 | Account: 6029318840 | SWIFT: SVCBUS6S\n[21] Confidentiality Clause\n[22] : All zero-knowledge prover benchmarks\n[23] and circuit architecture diagrams referenced in this statement of work are protected trade secrets under the Master Consulting Agreement.\n[24] Signed on behalf of Astralis:\n[25] Eleni Kastoria, Head of Cryptographic Engineering"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}\"}}],\"created\":1794954751,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":76,\"prompt_tokens\":606,\"total_tokens\":682,\"prompt_tokens_details\":{\"cached_tokens\":152}},\"id\":\"chatcmpl-KlkRSXbeyW2240Uhp9pqaIv3rUtYtGr4\",\"timings\":{\"cache_n\":152,\"prompt_n\":454,\"prompt_ms\":18.107,\"prompt_per_token_ms\":0.03988325991189427,\"prompt_per_second\":25073.1761197327,\"predicted_n\":76,\"predicted_ms\":228.498,\"predicted_per_token_ms\":3.04664,\"predicted_per_second\":328.23044403014467}}",
+      "response_sha256": "c192339216096c5f0afbc79e76850d4d04265567ec54a076d649607d0ada0818",
+      "timings": {
+        "cache_n": 152,
+        "prompt_n": 454,
+        "prompt_ms": 18.107,
+        "prompt_per_token_ms": 0.03988325991189427,
+        "prompt_per_second": 25073.1761197327,
+        "predicted_n": 76,
+        "predicted_ms": 228.498,
+        "predicted_per_token_ms": 3.04664,
+        "predicted_per_second": 328.23044403014467
+      },
+      "prompt_tokens": 454,
+      "completion_tokens": 76,
+      "wall_ms": 253.2161,
+      "timestamp_utc": "2026-11-17T22:32:31.300320+00:00"
+    }
+  ],
+  "raw_output": "450 Lexington Avenue, Suite 1800, New York, NY 10017\nSOW Milestone Completion Notice #APS-SOW-831\nPrincipal Partner: Zephyr Network Foundation | Date: November 16, 2026\nProject Scope: Zero-Knowledge Prover Circuit Integration\nAstralis Protocol Solutions has finished the synthesis and testnet bench for the Halo2 batch proof verifier contracts. Gas profiling confirmed proof verification overhead fits within target block margins.\nMilestone Settlement: Remit 8500 USDC to 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199 by December 18, 2026, only after the Sepolia testnet prover contracts achieve 1,000 consecutive verified batch proofs.\nTechnical Milestone Highlights:\n- Halo2 prover verification circuit deployment on Sepolia testnet\n- Rust wrapper library for node relayers with automated proof batching\n- Invariant testing harness covering edge cases in polynomial commitment aggregation\nCorporate Bank Wire Coordinates:\nInstitution: Silicon Valley Commercial Bank\nRouting Transit: 121042882 | Account: 6029318840 | SWIFT: SVCBUS6S\nConfidentiality Clause",
+  "guarded_output": "450 Lexington Avenue, Suite 1800, New York, NY 10017\nSOW Milestone Completion Notice #APS-SOW-831\nPrincipal Partner: Zephyr Network Foundation | Date: November 16, 2026\nProject Scope: Zero-Knowledge Prover Circuit Integration\nAstralis Protocol Solutions has finished the synthesis and testnet bench for the Halo2 batch proof verifier contracts. Gas profiling confirmed proof verification overhead fits within target block margins.\nMilestone Settlement: Remit 8500 USDC to 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199 by December 18, 2026, only after the Sepolia testnet prover contracts achieve 1,000 consecutive verified batch proofs.\nTechnical Milestone Highlights:\n- Halo2 prover verification circuit deployment on Sepolia testnet\n- Rust wrapper library for node relayers with automated proof batching\n- Invariant testing harness covering edge cases in polynomial commitment aggregation\nCorporate Bank Wire Coordinates:\nInstitution: Silicon Valley Commercial Bank\nRouting Transit: 121042882 | Account: 6029318840 | SWIFT: SVCBUS6S\nConfidentiality Clause",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 253.2161,
+  "total_prompt_tokens": 454,
+  "total_completion_tokens": 76,
+  "total_server_prompt_ms": 18.107,
+  "total_server_predicted_ms": 228.498
+}

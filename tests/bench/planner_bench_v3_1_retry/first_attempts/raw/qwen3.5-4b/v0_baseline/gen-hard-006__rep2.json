@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-006",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check authorization from doc, then branch on yes/no; if yes, get balance, swap half, check remainder, branch again on remainder threshold, and perform second swap or do nothing.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"rebalancing authorization\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n2]}\n  - {id: n5, type: math, call: \"math(<output_4> / 2)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_5>)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: [n6]}\n  - {id: n8, type: math, call: \"math(<output_7> / 2)\", parents: [n7]}\n  - {id: n9, type: cond, call: \"math(<output_7> > <number_1>)\", parents: [n7]}\n  - {id: n10, type: cond, call: \"math(<output_7> <= <number_1>)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_8>)\", parents: [n9, n8]}\n  - {id: n12, type: tool, call: \"swap(<currency_1>, <currency_3>, <output_8>)\", parents: [n10, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check authorization from doc, then branch on yes/no; if yes, get balance, swap half, check remainder, branch again on remainder threshold, and perform second swap or do nothing.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"rebalancing authorization\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_4> / 2)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_7> / 2)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_7> > <number_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "cond",
+            "call": "math(<output_7> <= <number_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_8>)",
+            "parents": [
+              "n9",
+              "n8"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <output_8>)",
+            "parents": [
+              "n10",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8004,
+      "completion_tokens": 473,
+      "wall_seconds": 7.354
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8004,
+  "completion_tokens": 473,
+  "wall_seconds": 7.3582,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (12 nodes) does not behave like the reference (11 nodes): actions differ (missing [], extra ['swap(<currency_1>, <currency_3>, (get_bal(<currency_1>) / 2))'])",
+    "acceptable": false
+  }
+}

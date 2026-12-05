@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-010",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get balance, compute one-third via math, send to crypto_address_1, resolve ens_1, swap_and_send to ens_1, and approve_permit2 for one-third.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_1>, <slippage_1>)\", parents: [n3, n5]}\n  - {id: n7, type: tool, call: \"approve_permit2(<currency_1>, <output_2>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"math(<output_3>)\", parents: [n2]}\n  - {id: n9, type: math, call: \"math(<output_3> / 3)\", parents: [n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Get balance, compute one-third via math, send to crypto_address_1, resolve ens_1, swap_and_send to ens_1, and approve_permit2 for one-third.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_1>, <slippage_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "math(<output_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "math",
+            "call": "math(<output_3> / 3)",
+            "parents": [
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4815,
+      "completion_tokens": 367,
+      "wall_seconds": 3.19
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4815,
+  "completion_tokens": 367,
+  "wall_seconds": 3.1932,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond"
+  }
+}

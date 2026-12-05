@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-028",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check URL and send funds to treasury address | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch address n1 -> doc_search address n2 -> send n3 | Sign: n3\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<url_1>, 'address', \\\"latest treasury address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_2>, <amount_1>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check URL and send funds to treasury address | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch address n1 -> doc_search address n2 -> send n3 | Sign: n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<url_1>, 'address', \"latest treasury address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8801,
+      "completion_tokens": 173,
+      "wall_seconds": 1.7594
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8801,
+  "completion_tokens": 173,
+  "wall_seconds": 1.7609,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children"
+  }
+}

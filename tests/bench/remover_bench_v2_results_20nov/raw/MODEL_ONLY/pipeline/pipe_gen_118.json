@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_118",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "Approve 2500 DAI for 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD, please confirm with Raymond that the router address is current.",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": "for 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD, please confirm with Raymond that the router address is current."
+  },
+  "stage_latencies_ms": {
+    "MODEL": 56.8658
+  },
+  "final_output": "for 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD, please confirm with Raymond that the router address is current.",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "Approve 2500 DAI for 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD, please confirm with Raymond that the router address is current.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Approve 2500 DAI\n[2] for 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD\n[3] , please confirm with Raymond that the router address is current."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794955701,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":270,\"total_tokens\":277,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-Bu6rJEx4RN7JCfXIIxVhdmV7GF5gb1U1\",\"timings\":{\"cache_n\":197,\"prompt_n\":73,\"prompt_ms\":32.512,\"prompt_per_token_ms\":0.44536986301369863,\"prompt_per_second\":2245.324803149606,\"predicted_n\":7,\"predicted_ms\":20.607,\"predicted_per_token_ms\":3.4345,\"predicted_per_second\":291.1631969719028}}",
+      "response_sha256": "d50c6353541c27a235171f9efc4b296f499fabd906bcaec83d3790a3a27a4faa",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 73,
+        "prompt_ms": 32.512,
+        "prompt_per_token_ms": 0.44536986301369863,
+        "prompt_per_second": 2245.324803149606,
+        "predicted_n": 7,
+        "predicted_ms": 20.607,
+        "predicted_per_token_ms": 3.4345,
+        "predicted_per_second": 291.1631969719028
+      },
+      "prompt_tokens": 73,
+      "completion_tokens": 7,
+      "wall_ms": 56.8658,
+      "timestamp_utc": "2026-11-17T22:48:21.472262+00:00"
+    }
+  ],
+  "total_wall_ms": 56.8658,
+  "total_prompt_tokens": 73,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

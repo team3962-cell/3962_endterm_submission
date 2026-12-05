@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_183",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "attached_doc",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:08.031252+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Take a look at <doc_1> and approve <currency_1> spending for the contract listed there, honestly hope this audit finishes soon.</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 currency]",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Take a look at <doc_1>\n[1] and\n[KEEP] approve <currency_1> spending\n[2] for the contract listed there\n[3] , honestly hope this audit finishes soon.\n[KEEP] </user>\n[KEEP] [attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 currency]"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4]}\"}}],\"created\":1794954068,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":14,\"prompt_tokens\":283,\"total_tokens\":297,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-U99IWld43KoW1MSqUFxoW3FUZOH7sR1d\",\"timings\":{\"cache_n\":201,\"prompt_n\":82,\"prompt_ms\":31.232,\"prompt_per_token_ms\":0.3808780487804878,\"prompt_per_second\":2625.5122950819673,\"predicted_n\":14,\"predicted_ms\":64.087,\"predicted_per_token_ms\":4.929769230769231,\"predicted_per_second\":202.84925179833664}}",
+      "response_sha256": "4bd93f379354207958e9a712b15f2f8797ef95bd4c4a54551bce0fc7642e6438",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 82,
+        "prompt_ms": 31.232,
+        "prompt_per_token_ms": 0.3808780487804878,
+        "prompt_per_second": 2625.5122950819673,
+        "predicted_n": 14,
+        "predicted_ms": 64.087,
+        "predicted_per_token_ms": 4.929769230769231,
+        "predicted_per_second": 202.84925179833664
+      },
+      "prompt_tokens": 82,
+      "completion_tokens": 14,
+      "wall_ms": 99.1494,
+      "timestamp_utc": "2026-11-17T22:21:07.931419+00:00"
+    }
+  ],
+  "raw_output": "<user>Take a look at <doc_1> and approve <currency_1> spending</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 currency]",
+  "guarded_output": "<user>Take a look at <doc_1> and approve <currency_1> spending</user>\n[attached: document1.txt (<doc_1>) contains 1 crypto_address, 1 currency]",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 99.1494,
+  "total_prompt_tokens": 82,
+  "total_completion_tokens": 14,
+  "total_server_prompt_ms": 31.232,
+  "total_server_predicted_ms": 64.087
+}

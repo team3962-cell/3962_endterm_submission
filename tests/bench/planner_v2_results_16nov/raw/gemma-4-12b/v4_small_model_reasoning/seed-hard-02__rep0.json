@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5039,
+      "completion_tokens": 20,
+      "wall_seconds": 0.7467
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: check Permit2 expiry, ask user to permit or revoke | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: get_permit2_expiry_time n1 -> ask_user n2 -> cond n3/n4 -> sign_permit2_permit n5 / revoke_allowance n6 | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Uniswap's Permit2 allowance for your <currency_1> expires at <output_1>. Should I sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check Permit2 expiry, ask user to permit or revoke | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: get_permit2_expiry_time n1 -> ask_user n2 -> cond n3/n4 -> sign_permit2_permit n5 / revoke_allowance n6 | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Uniswap's Permit2 allowance for your <currency_1> expires at <output_1>. Should I sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5088,
+      "completion_tokens": 359,
+      "wall_seconds": 4.9223
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10127,
+  "completion_tokens": 379,
+  "wall_seconds": 5.6719,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (6 nodes)."
+  }
+}

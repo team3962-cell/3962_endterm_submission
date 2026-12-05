@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Approve currency_1 for Aave and approve Permit2 for currency_1 independently.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'aave', <amount_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"approve_permit2(<currency_1>, <amount_2>)\",\n      \"parents\": []\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Approve currency_1 for Aave and approve Permit2 for currency_1 independently.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_2>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8243,
+      "completion_tokens": 3260,
+      "finish_reason": "STOP",
+      "candidates_tokens": 145,
+      "thoughts_tokens": 3115,
+      "wall_seconds": 27.4133
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8243,
+  "completion_tokens": 3260,
+  "wall_seconds": 27.4144,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_016",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Pay 75 DAI to Liam.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "75"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Liam"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Pay <amount_1> <currency_1> to <name_1>.</user>",
+    "RULES": "<user>Pay <amount_1> <currency_1> to <name_1>.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2087,
+    "RULES": 0.0152
+  },
+  "final_output": "<user>Pay <amount_1> <currency_1> to <name_1>.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2239,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

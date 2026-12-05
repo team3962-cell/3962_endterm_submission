@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_156",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "paste_block",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:06.067761+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Execute this swap request <paste>Hi Marcus! Please swap <amount_1> <currency_1> to <currency_2> on CowSwap, hope you are having fun on vacation!</paste></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Execute this\n[2] swap request\n[KEEP] <paste>\n[3] Hi Marcus!\n[4] Please\n[KEEP] swap <amount_1> <currency_1> to <currency_2> on CowSwap\n[5] , hope you are having fun on vacation!\n[KEEP] </paste>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4, 5]}\"}}],\"created\":1794954066,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":17,\"prompt_tokens\":282,\"total_tokens\":299,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-qSryZvwhlZyxkvBCUIB7uRg9wylSxJTH\",\"timings\":{\"cache_n\":203,\"prompt_n\":79,\"prompt_ms\":31.92,\"prompt_per_token_ms\":0.4040506329113924,\"prompt_per_second\":2474.937343358396,\"predicted_n\":17,\"predicted_ms\":73.145,\"predicted_per_token_ms\":4.5715625,\"predicted_per_second\":218.7435914963429}}",
+      "response_sha256": "2021e86572a65379a171c26a6dce04fb94e415b5ab531369a4b0bd7ab82738c6",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 79,
+        "prompt_ms": 31.92,
+        "prompt_per_token_ms": 0.4040506329113924,
+        "prompt_per_second": 2474.937343358396,
+        "predicted_n": 17,
+        "predicted_ms": 73.145,
+        "predicted_per_token_ms": 4.5715625,
+        "predicted_per_second": 218.7435914963429
+      },
+      "prompt_tokens": 79,
+      "completion_tokens": 17,
+      "wall_ms": 108.8986,
+      "timestamp_utc": "2026-11-17T22:21:05.958232+00:00"
+    }
+  ],
+  "raw_output": "<user>Execute this <paste>swap <amount_1> <currency_1> to <currency_2> on CowSwap</paste></user>",
+  "guarded_output": "<user>Execute this <paste>swap <amount_1> <currency_1> to <currency_2> on CowSwap</paste></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 108.8986,
+  "total_prompt_tokens": 79,
+  "total_completion_tokens": 17,
+  "total_server_prompt_ms": 31.92,
+  "total_server_predicted_ms": 73.145
+}

@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Ask user for confirmation, then conditionally send the tokens.\"\nnodes:\n  - {id: n1, type: tool, call: \"ask_user(\\\"Should I send <amount_1> <currency_1> to <ens_1>?\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Ask user for confirmation, then conditionally send the tokens.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ask_user(\"Should I send <amount_1> <currency_1> to <ens_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4683,
+      "completion_tokens": 171,
+      "wall_seconds": 2.4518
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4683,
+  "completion_tokens": 171,
+  "wall_seconds": 2.4535,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for send.to"
+  }
+}

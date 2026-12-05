@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-07",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7874,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2346
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The request mentions a condition on balance and a market strategies lookup at a URL. No contact lookup needed. We need to get balance, compare, and if true, perform websearch for market strategies at url_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1} > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1} <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'market strategies')\", parents: []}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'market strategies')\", parents: [n2]}\n  - {id: n6, type: tool, call: \"websearch(<url_1>, 'market strategies')\", parents: [n3]}\n  - {id: n7, type: tool, call: \"ask_user(\\\"Market strategies at <url_1>:\\\")\", parents: [n4]}\n  - {id: n8, type: tool, call: \"ask_user(\\\"Market strategies at <url_1>:\\\")\", parents: [n5]}\n  - {id: n9, type: tool, call: \"ask_user(\\\"Market strategies at <url_1>:\\\")\", parents: [n6]}\n  - {id: n10, type: tool, call: \"send(<output_1}, <output_2>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request mentions a condition on balance and a market strategies lookup at a URL. No contact lookup needed. We need to get balance, compare, and if true, perform websearch for market strategies at url_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1} > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1} <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'market strategies')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'market strategies')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'market strategies')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ask_user(\"Market strategies at <url_1>:\")",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ask_user(\"Market strategies at <url_1>:\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ask_user(\"Market strategies at <url_1>:\")",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1}, <output_2>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7919,
+      "completion_tokens": 402,
+      "wall_seconds": 3.7367
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15793,
+  "completion_tokens": 422,
+  "wall_seconds": 3.9754,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output_1} '"
+  }
+}

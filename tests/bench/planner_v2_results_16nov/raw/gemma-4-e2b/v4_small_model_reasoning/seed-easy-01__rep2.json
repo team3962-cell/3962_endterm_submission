@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4987,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2641
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"Could not find the address for <name_1>.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "Could not find the address for <name_1>."
+      },
+      "parse_error": null,
+      "prompt_tokens": 5030,
+      "completion_tokens": 26,
+      "wall_seconds": 0.3382
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10017,
+  "completion_tokens": 46,
+  "wall_seconds": 0.6031,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

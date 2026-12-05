@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check trading window then swap or approve or send | Have: <url_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch active n1 & amt n2 -> cond yes n3 / no n4 -> swap n5 / send n6 -> approve n7 | Sign: n5, n7\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"trading window active\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"maximum trade amount\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n7, type: tool, call: \"send(<output_2>, <amount_1>, <currency_1>)\", parents: [n4, n6]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'aave', <output_2>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check trading window then swap or approve or send | Have: <url_1>, <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: websearch active n1 & amt n2 -> cond yes n3 / no n4 -> swap n5 / send n6 -> approve n7 | Sign: n5, n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"trading window active\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"maximum trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8534,
+      "completion_tokens": 379,
+      "wall_seconds": 9.6677
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8534,
+  "completion_tokens": 379,
+  "wall_seconds": 9.6708,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

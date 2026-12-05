@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_081",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "hard",
+  "category": "condition_in_reason",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:01.028548+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Approve Permit2 on <crypto_address_1> for <amount_1> <currency_1> for the freelance coding lesson only if nonce is exactly <number_1> and deadline is valid.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Approve Permit2 on <crypto_address_1>\n[KEEP] for <amount_1> <currency_1>\n[1] for the freelance coding lesson\n[2] only\n[KEEP] if nonce is exactly <number_1>\n[3] and deadline is valid.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 1]}\"}}],\"created\":1794954061,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":13,\"prompt_tokens\":273,\"total_tokens\":286,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-SpYcHeKV62XgP2DTdRrg3nlkQbMQR3T7\",\"timings\":{\"cache_n\":203,\"prompt_n\":70,\"prompt_ms\":31.877,\"prompt_per_token_ms\":0.4553857142857143,\"prompt_per_second\":2195.9406468613734,\"predicted_n\":13,\"predicted_ms\":38.79,\"predicted_per_token_ms\":3.2325,\"predicted_per_second\":309.3580819798917}}",
+      "response_sha256": "70e4f11820c91e38512f7a4b8ee41e3b86cb0c8c25a2fc85b757f7add033ab42",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 70,
+        "prompt_ms": 31.877,
+        "prompt_per_token_ms": 0.4553857142857143,
+        "prompt_per_second": 2195.9406468613734,
+        "predicted_n": 13,
+        "predicted_ms": 38.79,
+        "predicted_per_token_ms": 3.2325,
+        "predicted_per_second": 309.3580819798917
+      },
+      "prompt_tokens": 70,
+      "completion_tokens": 13,
+      "wall_ms": 74.9024,
+      "timestamp_utc": "2026-11-17T22:21:00.953033+00:00"
+    }
+  ],
+  "raw_output": "<user>Approve Permit2 on <crypto_address_1> for <amount_1> <currency_1> if nonce is exactly <number_1></user>",
+  "guarded_output": "<user>Approve Permit2 on <crypto_address_1> for <amount_1> <currency_1> if nonce is exactly <number_1></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 74.9024,
+  "total_prompt_tokens": 70,
+  "total_completion_tokens": 13,
+  "total_server_prompt_ms": 31.877,
+  "total_server_predicted_ms": 38.79
+}

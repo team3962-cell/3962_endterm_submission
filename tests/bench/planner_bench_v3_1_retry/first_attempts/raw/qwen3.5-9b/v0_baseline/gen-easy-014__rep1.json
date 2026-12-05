@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-014",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request asks to swap an amount from an attached document. I need to search the document for the amount, then execute the swap. The document has no address, so no lookup is needed.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"token amount to swap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request asks to swap an amount from an attached document. I need to search the document for the amount, then execute the swap. The document has no address, so no lookup is needed.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"token amount to swap\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7959,
+      "completion_tokens": 126,
+      "wall_seconds": 3.1697
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7959,
+  "completion_tokens": 126,
+  "wall_seconds": 3.1708,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

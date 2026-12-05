@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8464,
+      "completion_tokens": 19,
+      "wall_seconds": 0.4461
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> resolved to NONE\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> resolved to NONE"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8506,
+      "completion_tokens": 21,
+      "wall_seconds": 0.4762
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16970,
+  "completion_tokens": 40,
+  "wall_seconds": 0.923,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

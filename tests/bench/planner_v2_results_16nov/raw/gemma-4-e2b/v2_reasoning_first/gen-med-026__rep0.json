@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-026",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: extract swap amount and target token from document and perform swap | Have: <doc_1> with amount/currency | Steps: doc_search amount n1, doc_search currency n2 -> swap n3 | Sign: n3\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"swap amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <output_1>, <output_2>, <amount_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: extract swap amount and target token from document and perform swap | Have: <doc_1> with amount/currency | Steps: doc_search amount n1, doc_search currency n2 -> swap n3 | Sign: n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"swap amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_1>, <output_2>, <amount_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8813,
+      "completion_tokens": 181,
+      "wall_seconds": 1.8302
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8813,
+  "completion_tokens": 181,
+  "wall_seconds": 1.8317,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <amount_1> not in Dict"
+  }
+}

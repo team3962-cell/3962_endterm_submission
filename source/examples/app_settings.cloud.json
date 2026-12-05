@@ -1,0 +1,171 @@
+{
+  "rpc_options": [
+    {
+      "id": "anvil",
+      "label": "Local Anvil (test chain)",
+      "kind": "local",
+      "chain_id": 31337,
+      "url": "http://127.0.0.1:8545"
+    },
+    {
+      "id": "publicnode-sepolia",
+      "label": "PublicNode (Sepolia)",
+      "kind": "remote",
+      "chain_id": 11155111,
+      "url": "https://ethereum-sepolia-rpc.publicnode.com",
+      "_note": "checked 30 Nov 2026: no key; eth_getProof works for blocks near the head (what Helios asks for), fails beyond ~128 blocks"
+    },
+    {
+      "id": "pocket-sepolia",
+      "label": "Pocket Network (Sepolia)",
+      "kind": "remote",
+      "chain_id": 11155111,
+      "url": "https://eth-sepolia-testnet.api.pocket.network",
+      "_note": "checked 30 Nov 2026: answers chain 11155111, but eth_getProof fails (witness root mismatch, then 'exceeds maximum proof window'), so Helios cannot verify it; also blocks Tor exits (HTTP 403)",
+      "helios": false,
+      "tor": false
+    },
+    {
+      "id": "ankr-sepolia",
+      "label": "Ankr (Sepolia)",
+      "kind": "remote",
+      "chain_id": 11155111,
+      "url": "https://rpc.ankr.com/eth_sepolia",
+      "api_key_env": "ANKR_API_KEY",
+      "_note": "needs its API key in .env; eth_getProof window for Helios not checked (no key here)"
+    },
+    {
+      "id": "drpc-sepolia",
+      "label": "dRPC (Sepolia)",
+      "kind": "remote",
+      "chain_id": 11155111,
+      "url": "https://lb.drpc.org/ogrpc?network=sepolia&dkey={key}",
+      "api_key_env": "DRPC_API_KEY",
+      "_note": "needs its API key in .env; eth_getProof window for Helios not checked (no key here)"
+    }
+  ],
+  "rpc_default": "anvil",
+  "network": {
+    "mode": "tor",
+    "socks": "socks5h://127.0.0.1:9050",
+    "own_ip_fallback": "ask",
+    "_note": "FIX44: every outbound request goes through Tor; use port 9150 with Tor Browser; mode direct sends from your own IP"
+  },
+  "helios": {
+    "binary": "helios",
+    "consensus_rpc": {
+      "11155111": "http://unstable.sepolia.beacon-api.nimbus.team"
+    },
+    "allow_http": true,
+    "checkpoint": {
+      "11155111": null
+    },
+    "port": 8547,
+    "engine": "wasm",
+    "sync_timeout_seconds": 300,
+    "_note": "verify before use"
+  },
+  "address_book": "send_eth/address_book.json",
+  "address_books": {
+    "31337": "send_eth/address_book.anvil.json",
+    "11155111": "send_eth/address_book.sepolia.json"
+  },
+  "policy": "send_eth/policy.json",
+  "model_options": [
+    {
+      "id": "gemma-e4b",
+      "label": "Gemma 4 E4B (local)",
+      "kind": "local",
+      "base_url": "http://127.0.0.1:8080/v1",
+      "model": "local-model",
+      "timeout_seconds": 180
+    },
+    {
+      "id": "gemini-flash",
+      "label": "Gemini Flash (cloud)",
+      "kind": "cloud",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-flash-latest",
+      "api_key_env": "ACCESS_LAYER_LLM_API_KEY",
+      "timeout_seconds": 300,
+      "tor": false
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI: gpt-5.4-mini (cloud)",
+      "kind": "cloud",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5.4-mini",
+      "timeout_seconds": 300,
+      "api_key_env": "ACCESS_LAYER_OPENAI_API_KEY"
+    },
+    {
+      "id": "xai-grok",
+      "label": "Grok (xAI): grok-4.3 (cloud)",
+      "kind": "cloud",
+      "base_url": "https://api.x.ai/v1",
+      "model": "grok-4.3",
+      "timeout_seconds": 300,
+      "api_key_env": "ACCESS_LAYER_XAI_API_KEY"
+    },
+    {
+      "id": "anthropic-claude",
+      "label": "Anthropic Claude: claude-opus-5-5 (cloud)",
+      "kind": "cloud",
+      "base_url": "https://api.anthropic.com/v1",
+      "model": "claude-opus-5-5",
+      "timeout_seconds": 300,
+      "api_key_env": "ACCESS_LAYER_ANTHROPIC_API_KEY"
+    }
+  ],
+  "model_default": "gemma-e4b",
+  "exchange_options": [
+    {
+      "id": "uniswap-v2",
+      "label": "Uniswap V2",
+      "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "chain_id": 31337
+    },
+    {
+      "id": "sushiswap-v2",
+      "label": "SushiSwap V2",
+      "router": "0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F",
+      "chain_id": 31337,
+      "_note": "checked on chain 17 Nov 2026: code present, factory() and WETH() as expected"
+    },
+    {
+      "id": "uniswap-v2-sepolia",
+      "label": "Uniswap V2 (Sepolia)",
+      "router": "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
+      "chain_id": 11155111,
+      "verified": true,
+      "_note": "checked on chain 17 Nov 2026: code present, factory() and WETH() as expected"
+    }
+  ],
+  "exchange_default": "uniswap-v2",
+  "search_options": [
+    {
+      "id": "duckduckgo",
+      "label": "DuckDuckGo (no key)",
+      "kind": "duckduckgo"
+    },
+    {
+      "id": "searxng-local",
+      "label": "SearXNG (local)",
+      "kind": "searxng",
+      "url": "http://127.0.0.1:8888"
+    },
+    {
+      "id": "tavily",
+      "label": "Tavily (API key)",
+      "kind": "tavily",
+      "api_key_env": "TAVILY_API_KEY"
+    }
+  ],
+  "search_default": "duckduckgo",
+  "cloud_threshold": 5,
+  "cloud_planner_ask": true,
+  "planner_mode": "cloud",
+  "allow_remote_extractor": false,
+  "ask_before_every_signing": false
+}

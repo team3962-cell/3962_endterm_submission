@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-08",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7888,
+      "completion_tokens": 21,
+      "wall_seconds": 0.6541
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"what the attached document is and what to do with it\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "what the attached document is and what to do with it"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7933,
+      "completion_tokens": 26,
+      "wall_seconds": 0.7686
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15821,
+  "completion_tokens": 47,
+  "wall_seconds": 1.4234,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

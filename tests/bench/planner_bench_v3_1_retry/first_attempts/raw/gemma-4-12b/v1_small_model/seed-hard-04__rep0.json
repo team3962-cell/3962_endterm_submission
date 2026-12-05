@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5211,
+      "completion_tokens": 20,
+      "wall_seconds": 1.128
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check payout status via websearch, extract details from doc, and branch to either send the payout or split balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is payout approved\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', \\\"destination address\\\")\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n6, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n7, type: tool, call: \"send(<output_4>, <output_2>, <output_3>)\", parents: [n5, n2, n3, n4]}\n  - {id: n8, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n9, type: math, call: \"math(<output_8>)\", parents: [n8]}\n  - {id: n10, type: math, call: \"math(<output_9> / 2)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <output_10>, <currency_1>)\", parents: [n6, n10]}\n  - {id: n12, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n13, type: tool, call: \"send(<output_12>, <output_10>, <currency_1>)\", parents: [n6, n10, n12]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check payout status via websearch, extract details from doc, and branch to either send the payout or split balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is payout approved\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_4>, <output_2>, <output_3>)",
+            "parents": [
+              "n5",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "math",
+            "call": "math(<output_8>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "math",
+            "call": "math(<output_9> / 2)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_10>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_12>, <output_10>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n10",
+              "n12"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5260,
+      "completion_tokens": 513,
+      "wall_seconds": 18.2406
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10471,
+  "completion_tokens": 533,
+  "wall_seconds": 19.3736,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": false,
+    "match": "behaviour",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": false
+  }
+}

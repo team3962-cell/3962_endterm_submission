@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-006",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap amount_1 of currency_1 to currency_2 then send to ens_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <amount_1>, <currency_2>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap amount_1 of currency_1 to currency_2 then send to ens_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4778,
+      "completion_tokens": 138,
+      "wall_seconds": 1.2231
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4778,
+  "completion_tokens": 138,
+  "wall_seconds": 1.2244,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for send.to"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-019",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send a sum of two amounts to a specific address. I will create a math node to sum the amounts and then a send node.\"\nnodes:\n  - {id: n1, type: tool, call: \"math(<amount_1> + <amount_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <output_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send a sum of two amounts to a specific address. I will create a math node to sum the amounts and then a send node.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "math(<amount_1> + <amount_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8254,
+      "completion_tokens": 116,
+      "wall_seconds": 4.1904
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8254,
+  "completion_tokens": 116,
+  "wall_seconds": 4.1915,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

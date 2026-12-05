@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-035",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7798,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3567
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the name at <url_1> could not be resolved\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the name at <url_1> could not be resolved"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7841,
+      "completion_tokens": 27,
+      "wall_seconds": 0.3618
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15639,
+  "completion_tokens": 47,
+  "wall_seconds": 0.7193,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

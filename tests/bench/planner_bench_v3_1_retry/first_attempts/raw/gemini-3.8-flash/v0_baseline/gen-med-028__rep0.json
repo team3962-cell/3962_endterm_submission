@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-028",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"dag\",\"thought\":\"Fetch market updates and the treasury address from the website, then send the tokens to that address.\",\"nodes\":[{\"id\":\"n1\",\"type\":\"tool\",\"call\":\"websearch(<url_1>, 'text', \\\"market updates\\\")\",\"parents\":[]},{\"id\":\"n2\",\"type\":\"tool\",\"call\":\"websearch(<url_1>, 'address', \\\"latest treasury address\\\")\",\"parents\":[]},{\"id\":\"n3\",\"type\":\"tool\",\"call\":\"send(<output_2>, <amount_1>, <currency_1>)\",\"parents\":[\"n2\"]}]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch market updates and the treasury address from the website, then send the tokens to that address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market updates\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"latest treasury address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8249,
+      "completion_tokens": 2415,
+      "finish_reason": "STOP",
+      "candidates_tokens": 124,
+      "thoughts_tokens": 2291,
+      "wall_seconds": 19.2776
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8249,
+  "completion_tokens": 2415,
+  "wall_seconds": 19.2783,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

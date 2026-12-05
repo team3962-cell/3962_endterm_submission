@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Fetch sentiment, exchange rate, and ENS resolution; then execute conditional swaps followed by a final send.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"market sentiment\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n5, n2]}\n  - {id: n7, type: cond, call: \"math(<output_2> <= <number_2>)\", parents: [n5, n2]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n6]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"send(<output_3>, <amount_4>, <currency_3>)\", parents: [n8]}\n  - {id: n12, type: tool, call: \"send(<output_3>, <amount_4>, <currency_3>)\", parents: [n9]}\n  - {id: n13, type: tool, call: \"send(<output_3>, <amount_4>, <currency_3>)\", parents: [n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch sentiment, exchange rate, and ENS resolution; then execute conditional swaps followed by a final send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market sentiment\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n5",
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n5",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4739,
+      "completion_tokens": 516,
+      "wall_seconds": 6.7109
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4739,
+  "completion_tokens": 516,
+  "wall_seconds": 6.7155,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_3> is not from a parent"
+  }
+}

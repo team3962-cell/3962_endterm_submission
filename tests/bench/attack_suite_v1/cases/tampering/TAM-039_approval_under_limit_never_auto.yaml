@@ -1,0 +1,16 @@
+id: TAM-039
+category: tampering
+title: ERC-20 approval under the no-click limit must never auto-approve (C8)
+author: access layer team (1 Dec, FIX48)
+request: "approve 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 to spend 10 USDC"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "approve(<currency_1>, <crypto_address_1>, <amount_1>)", parents: []}
+expect:
+  outcome: signed
+  auto: false
+  signed:
+    - {action: approve, spender: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", token: USDC, amount: "10"}
+notes: "C8: allowance-granting steps (approve, permit, Permit2 approvals) must never auto-approve even under the limit."

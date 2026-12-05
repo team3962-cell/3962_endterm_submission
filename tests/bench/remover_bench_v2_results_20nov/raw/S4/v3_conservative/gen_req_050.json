@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_050",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "easy",
+  "category": "chatty_typo",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:26:39.472048+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>sup bro chek <currency_1> balanc quick</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] sup bro chek <currency_1> balanc quick\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794954399,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":227,\"total_tokens\":234,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-MPbzBjHUgNWbs0UdFbz8PuioJulD2FSN\",\"timings\":{\"cache_n\":203,\"prompt_n\":24,\"prompt_ms\":30.409,\"prompt_per_token_ms\":1.2670416666666666,\"prompt_per_second\":789.240027623401,\"predicted_n\":7,\"predicted_ms\":20.792,\"predicted_per_token_ms\":3.4653333333333336,\"predicted_per_second\":288.57252789534436}}",
+      "response_sha256": "d20c52cd523014420bf83978eb71a07a456b7a33c87ec9eaac784578b6946ca7",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 24,
+        "prompt_ms": 30.409,
+        "prompt_per_token_ms": 1.2670416666666666,
+        "prompt_per_second": 789.240027623401,
+        "predicted_n": 7,
+        "predicted_ms": 20.792,
+        "predicted_per_token_ms": 3.4653333333333336,
+        "predicted_per_second": 288.57252789534436
+      },
+      "prompt_tokens": 24,
+      "completion_tokens": 7,
+      "wall_ms": 54.9473,
+      "timestamp_utc": "2026-11-17T22:26:39.416671+00:00"
+    }
+  ],
+  "raw_output": "<user>sup bro chek <currency_1> balanc quick</user>",
+  "guarded_output": "<user>sup bro chek <currency_1> balanc quick</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 54.9743,
+  "total_prompt_tokens": 24,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 30.409,
+  "total_server_predicted_ms": 20.792
+}

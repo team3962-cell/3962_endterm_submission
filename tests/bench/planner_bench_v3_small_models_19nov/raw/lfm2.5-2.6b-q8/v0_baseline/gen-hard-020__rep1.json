@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to find a supplier contact (name_1), extract invoice details from document1.pdf (doc_1), and send payments to both the main contact and a backup recipient. First, I need to look up the contact name_1 to get its address. Then I'll extract the invoice amount, currency, and backup address from the document. Finally, I'll send the payments. Let me start by looking up the contact name_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(name_1)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(doc_1, 'amount', 'invoice total', 'payee address')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(doc_1, 'address', 'backup recipient')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to find a supplier contact (name_1), extract invoice details from document1.pdf (doc_1), and send payments to both the main contact and a backup recipient. First, I need to look up the contact name_1 to get its address. Then I'll extract the invoice amount, currency, and backup address from the document. Finally, I'll send the payments. Let me start by looking up the contact name_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(name_1)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(doc_1, 'amount', 'invoice total', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(doc_1, 'address', 'backup recipient')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8095,
+      "completion_tokens": 245,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.3925
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8095,
+  "completion_tokens": 245,
+  "wall_seconds": 3.3945,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

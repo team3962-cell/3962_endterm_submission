@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-010",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap with specified slippage using swap tool.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_3>, <crypto_address_1>, <number_1>%)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_3>, <currency_2>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n7, type: math, call: \"math(<output_4>)\", parents: [n6]}\n  - {id: n8, type: math, call: \"math(<output_4> - <output_2>)\", parents: [n7, n3]}\n  - {id: n9, type: math, call: \"math(<output_9> <= <number_1>%)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_1>, <output_10>, <currency_2>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <output_11>, <currency_2>)\", parents: [n10]}\n  - {id: n12, type: tool, call: \"send(<crypto_address_1>, <output_12>, <currency_2>)\", parents: [n11]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_1>, <output_13>, <currency_2>)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_1>, <output_14>, <currency_2>)\", parents: [n13]}\n  - {id: n15, type: tool, call: \"send(<crypto_address_1>, <output_15>, <currency_2>)\", parents: [n14]}\n  - {id: n16, type: tool, call: \"send(<crypto_address_1>, <output_16>, <currency_2>)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <output_17>, <currency_2>)\", parents: [n16]}\n  - {id: n18, type: tool, call: \"send(<crypto_address_1>, <output_18>, <currency_2>)\", parents: [n17]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_1>, <output_19>, <currency_2>)\", parents: [n18]}\n  - {id: n20, type: tool, call: \"send(<crypto_address_1>, <output_20>, <currency_2>)\", parents: [n19]}\n  - {id: n21, type: tool, call: \"send(<crypto_address_1>, <output_21>, <currency_2>)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_1>, <output_22>, <currency_2>)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_1>, <output_23>, <currency_2>)\", parents: [n22]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <output_24>, <currency_2>)\", parents: [n23]}\n  - {id: n25, type: tool, call: \"send(<crypto_address_1>, <output_25>, <currency_2>)\", parents: [n24]}\n  - {id: n26, type: tool, call: \"send(<crypto_address_",
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"send(<crypto_address_\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 55:\n     ... ol, call: \"send(<crypto_address_\n                                         ^",
+      "prompt_tokens": 4782,
+      "completion_tokens": 1024,
+      "wall_seconds": 13.5828
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4782,
+  "completion_tokens": 1024,
+  "wall_seconds": 13.5913,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"send(<crypto_address_\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 55:\n     ... ol, call: \"send(<crypto_address_\n                                         ^"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-04",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Please provide the name <name_1> (e.g., an ENS name or crypto address) to send to.\"\n    options: [<option_1>, <option_2>]\n  - question: \"What is the amount <amount_1> (in <currency_1>)?\"\n    options: [<option_3>, <option_4>]\n  - question: \"What is the recipient address (if <name_1> is not an ENS)?\"\n    options: [<option_5>, <option_6>]\n  - question: \"Do you want to send using the resolved ENS address or a raw crypto address?\"\n    options: [<option_7>, <option_8>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Please provide the name <name_1> (e.g., an ENS name or crypto address) to send to.",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "What is the amount <amount_1> (in <currency_1>)?",
+            "options": [
+              "<option_3>",
+              "<option_4>"
+            ]
+          },
+          {
+            "question": "What is the recipient address (if <name_1> is not an ENS)?",
+            "options": [
+              "<option_5>",
+              "<option_6>"
+            ]
+          },
+          {
+            "question": "Do you want to send using the resolved ENS address or a raw crypto address?",
+            "options": [
+              "<option_7>",
+              "<option_8>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3185,
+      "completion_tokens": 168,
+      "wall_seconds": 2.1022
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Two identical sends; use same node id with parallel parents.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Two identical sends; use same node id with parallel parents.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3397,
+      "completion_tokens": 101,
+      "wall_seconds": 1.2547
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6582,
+  "completion_tokens": 269,
+  "wall_seconds": 3.3594,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8049,
+      "completion_tokens": 35,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5659
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8116,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3717
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8163,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.3269
+    },
+    {
+      "turn": 4,
+      "raw_text": "action: dag\nthought: \"The registry lookup shows that <name_1> is resolved to <crypto_address_2> but <name_2> has no matching contact. Since the user wants to check how much <name_1> has allowed them to spend and transfer all of it to <crypto_address_1>, I need to first get the allowance for <name_1> (which is <crypto_address_2>) from the token <currency_1>. Then I can proceed with the transfer. However, the user also mentions <crypto_address_1> as the destination, so \"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_2>, 'me')\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The registry lookup shows that <name_1> is resolved to <crypto_address_2> but <name_2> has no matching contact. Since the user wants to check how much <name_1> has allowed them to spend and transfer all of it to <crypto_address_1>, I need to first get the allowance for <name_1> (which is <crypto_address_2>) from the token <currency_1>. Then I can proceed with the transfer. However, the user also mentions <crypto_address_1> as the destination, so ",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_2>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8206,
+      "completion_tokens": 212,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.9662
+    }
+  ],
+  "turn_count": 4,
+  "prompt_tokens": 32534,
+  "completion_tokens": 289,
+  "wall_seconds": 4.2333,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: transferfrom takes 4..4 args, got 3",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

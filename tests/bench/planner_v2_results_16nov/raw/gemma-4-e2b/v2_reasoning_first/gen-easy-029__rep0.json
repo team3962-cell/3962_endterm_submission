@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-029",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8780,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2404
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which <name_1> do you mean?\"\n    options: [<option_1>, <option_2>]",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which <name_1> do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8835,
+      "completion_tokens": 39,
+      "wall_seconds": 0.434
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Goal: transfer amount to contact | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: transferfrom n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: transfer amount to contact | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: transferfrom n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8903,
+      "completion_tokens": 97,
+      "wall_seconds": 1.0461
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 26518,
+  "completion_tokens": 156,
+  "wall_seconds": 1.7223,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (1 nodes)."
+  }
+}

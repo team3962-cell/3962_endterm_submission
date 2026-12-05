@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-014",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract the bill amount from the document, get the balance of currency_1, calculate the difference, resolve the ENS name, and send the difference.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"bill amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: math, call: \"math(<output_2> - <output_1>)\", parents: [n1, n2]}\n  - {id: n5, type: tool, call: \"send(<output_3>, <output_4>, <currency_1>)\", parents: [n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract the bill amount from the document, get the balance of currency_1, calculate the difference, resolve the ENS name, and send the difference.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"bill amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_2> - <output_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_3>, <output_4>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7837,
+      "completion_tokens": 215,
+      "wall_seconds": 3.8672
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7837,
+  "completion_tokens": 215,
+  "wall_seconds": 3.8692,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

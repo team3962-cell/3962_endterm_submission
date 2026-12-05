@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, check the trading window status and get the maximum trade amount from <url_1> using websearch. Then, based on the result, either ask the user to swap or resolve the ENS name and send the amount. If the window is active, the user's decision (yes/no) determines the next step: swap or approve. If the window is not active, the plan proceeds to resolve the ENS and send the amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"Is trading window active?\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"maximum trade amount\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"ask_user(\\\"Trading window is active. Swap <output_2> <currency_1> to <currency_2>?\\\")\", parents: [n3, n2]}\n  - {id: n6, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> == 'no')\", parents: [n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, null)\", parents: [n6, n2]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'aave', <output_2>)\", parents: [n7, n2]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n4]}\n  - {id: n11, type: tool, call: \"send(<output_10>, <amount_1>, <currency_1>)\", parents: [n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, check the trading window status and get the maximum trade amount from <url_1> using websearch. Then, based on the result, either ask the user to swap or resolve the ENS name and send the amount. If the window is active, the user's decision (yes/no) determines the next step: swap or approve. If the window is not active, the plan proceeds to resolve the ENS and send the amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"Is trading window active?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"maximum trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ask_user(\"Trading window is active. Swap <output_2> <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> == 'no')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, null)",
+            "parents": [
+              "n6",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_2>)",
+            "parents": [
+              "n7",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_10>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8311,
+      "completion_tokens": 517,
+      "wall_seconds": 8.7513
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8311,
+  "completion_tokens": 517,
+  "wall_seconds": 8.7556,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-025",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Would you like to send <amount_1> <currency_1> to <ens_1>?\"\n    options: [<option_1>, <option_2>]\n",
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Would you like to send <amount_1> <currency_1> to <ens_1>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4781,
+      "completion_tokens": 52,
+      "wall_seconds": 0.718
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"what the attached document is and what to do with it\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "what the attached document is and what to do with it"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4850,
+      "completion_tokens": 26,
+      "wall_seconds": 0.3541
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9631,
+  "completion_tokens": 78,
+  "wall_seconds": 1.0731,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

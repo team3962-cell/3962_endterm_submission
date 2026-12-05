@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-031",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7810,
+      "completion_tokens": 20,
+      "wall_seconds": 0.7013
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Transfer the specified amount of currency from the resolved address of name_1 to the user's wallet.\"\nnodes:\n  - {id: n1, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Transfer the specified amount of currency from the resolved address of name_1 to the user's wallet.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7859,
+      "completion_tokens": 75,
+      "wall_seconds": 1.4577
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15669,
+  "completion_tokens": 95,
+  "wall_seconds": 2.1602,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

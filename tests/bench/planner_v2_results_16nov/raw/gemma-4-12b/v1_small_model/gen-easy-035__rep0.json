@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-035",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Perform a web search to find the latest protocol governance update from the provided URL.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'latest protocol governance update')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Perform a web search to find the latest protocol governance update from the provided URL.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'latest protocol governance update')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4667,
+      "completion_tokens": 63,
+      "wall_seconds": 1.1328
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4667,
+  "completion_tokens": 63,
+  "wall_seconds": 1.1335,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

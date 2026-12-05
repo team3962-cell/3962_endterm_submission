@@ -1,0 +1,149 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract notes from doc, check balance, branch based on thresholds, and approve Aave in all cases.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= <number_1>)\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(<output_3> > <number_2>)\", parents: [n5, n3]}\n  - {id: n7, type: cond, call: \"math(<output_3> <= <number_2>)\", parents: [n5, n3]}\n  - {id: n8, type: math, call: \"math(<output_3> / 2)\", parents: [n4]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <output_8>, <currency_1>)\", parents: [n4]}\n  - {id: n10, type: math, call: \"math(<output_3> / 4)\", parents: [n6]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_2>, <output_10>, <currency_1>)\", parents: [n6]}\n  - {id: n12, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n9]}\n  - {id: n13, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n11]}\n  - {id: n14, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract notes from doc, check balance, branch based on thresholds, and approve Aave in all cases.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_3> > <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_2>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "math",
+            "call": "math(<output_3> / 2)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_8>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "math",
+            "call": "math(<output_3> / 4)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_10>, <currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5210,
+      "completion_tokens": 538,
+      "wall_seconds": 18.9426
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5210,
+  "completion_tokens": 538,
+  "wall_seconds": 18.9475,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_3> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

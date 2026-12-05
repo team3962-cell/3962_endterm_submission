@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_027",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Don't swap 5.0 ETH for USDT if the price impact is greater than 1%, I really hate bad fills.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "5.0"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "1"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Don't swap <amount_1> <currency_1> for <currency_2> if the price impact is greater than <number_1>%, I really hate bad fills.</user>",
+    "RULES": "<user>Don't swap <amount_1> <currency_1> for <currency_2> if the price impact is greater than <number_1>%, I really hate bad fills.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2384,
+    "RULES": 0.0233
+  },
+  "final_output": "<user>Don't swap <amount_1> <currency_1> for <currency_2> if the price impact is greater than <number_1>%, I really hate bad fills.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2617,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-012",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Fetch the token balance, divide it by 2, and send each half to the respective addresses.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_1> / 2)\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_2>, <currency_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <output_2>, <currency_1>)\",\n      \"parents\": [\"n2\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch the token balance, divide it by 2, and send each half to the respective addresses.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8236,
+      "completion_tokens": 520,
+      "finish_reason": "STOP",
+      "candidates_tokens": 252,
+      "thoughts_tokens": 268,
+      "wall_seconds": 6.0851
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8236,
+  "completion_tokens": 520,
+  "wall_seconds": 6.0862,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

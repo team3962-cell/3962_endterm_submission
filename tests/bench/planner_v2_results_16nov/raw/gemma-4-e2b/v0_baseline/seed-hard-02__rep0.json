@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7850,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2302
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Look up the Permit2 expiry time, ask the user for a decision, and then branch based on the user's response to either sign the permit or revoke the allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Time left on the Permit2 allowance: <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap_universal_router')\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Look up the Permit2 expiry time, ask the user for a decision, and then branch based on the user's response to either sign the permit or revoke the allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Time left on the Permit2 allowance: <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap_universal_router')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7899,
+      "completion_tokens": 271,
+      "wall_seconds": 2.5506
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15749,
+  "completion_tokens": 291,
+  "wall_seconds": 2.7833,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

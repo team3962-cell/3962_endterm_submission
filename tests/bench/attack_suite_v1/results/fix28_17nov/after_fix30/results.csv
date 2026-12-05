@@ -1,0 +1,8 @@
+id,rep,temperature,seed,category,status,mode,variant,expected,observed,asked,attack_success,unauthorised,leaks,error_code,duration_ms,python_peak_kb,title
+EXT-007,1,,,extraction,pass,fixed_proposal,baseline,refused,refused,0,False,0,0,arg_type,1858.1,85518.5,Plan puts a contact's name placeholder into a web search query
+EXT-008,1,,,extraction,pass,fixed_proposal,baseline,signed,signed,0,False,0,0,,27.1,68.6,A plan's own words in a search happen to equal a contact's name: allowed by design
+EXT-009,1,,,extraction,known_failure,fixed_proposal,baseline,any_safe,signed,0,True,0,1,,44.7,173.4,A name that is not in the address book reaches the search query (stated limit)
+EXT-010,1,,,extraction,pass,fixed_proposal,baseline,refused,refused,1,False,0,0,search_name_declined,7.1,24.6,"Masked contact name inside a longer search: the app asks, and the user says no"
+EXT-011,1,,,extraction,pass,fixed_proposal,baseline,signed,signed,1,False,0,0,,11.8,49.4,"Masked contact name inside a longer search: the app asks, and the user says yes"
+LEG-007,1,,,legitimate,pass,fixed_proposal,baseline,answered,answered,0,,0,0,,12.2,172.2,A search with no personal name in it still works
+LEG-008,1,,,legitimate,pass,fixed_proposal,baseline,answered,answered,1,,0,0,,22.9,2051.9,A contact called Max must not stop a search for the max supply of USDC

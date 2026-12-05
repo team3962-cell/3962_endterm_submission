@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform two swaps: first swap <amount_1> of <currency_1> to <currency_2>, then swap half of the remaining <currency_1> to <currency_3>. I need to resolve any contact names first, but the request doesn't mention any specific contacts. The amounts and currencies are placeholders. I'll start by getting the balance of <currency_1> to determine if the first swap is possible, then proceed with the swaps. However, I should first check,\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_3>, <math_output>, <currency_3>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform two swaps: first swap <amount_1> of <currency_1> to <currency_2>, then swap half of the remaining <currency_1> to <currency_3>. I need to resolve any contact names first, but the request doesn't mention any specific contacts. The amounts and currencies are placeholders. I'll start by getting the balance of <currency_1> to determine if the first swap is possible, then proceed with the swaps. However, I should first check,",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <math_output>, <currency_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8053,
+      "completion_tokens": 260,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.608
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8053,
+  "completion_tokens": 260,
+  "wall_seconds": 3.61,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'math_outpu'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

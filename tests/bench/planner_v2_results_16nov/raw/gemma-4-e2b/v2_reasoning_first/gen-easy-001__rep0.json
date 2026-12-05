@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-001",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send funds to an address | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send funds to an address | Have: <crypto_address_1>, <amount_1>, <currency_1> | Steps: send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8782,
+      "completion_tokens": 89,
+      "wall_seconds": 0.9
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8782,
+  "completion_tokens": 89,
+  "wall_seconds": 0.9007,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

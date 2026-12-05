@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-015",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Websearch the recommended amount from the URL, then perform the swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', 'recommended swap amount')\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Websearch the recommended amount from the URL, then perform the swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', 'recommended swap amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4682,
+      "completion_tokens": 99,
+      "wall_seconds": 1.5983
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4682,
+  "completion_tokens": 99,
+  "wall_seconds": 1.5994,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

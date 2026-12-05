@@ -1,0 +1,88 @@
+{
+  "case_id": "pipe_gen_082",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "Kindly approve 1500 DAI to 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D, I am setting up a small liquidity position.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "1500"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Kindly approve <amount_1> <currency_1> to <crypto_address_1>, I am setting up a small liquidity position.</user>",
+    "MODEL": "<user>approve <amount_1> <currency_1> to <crypto_address_1>, I am setting up a small liquidity position.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.36,
+    "MODEL": 87.2473
+  },
+  "final_output": "<user>approve <amount_1> <currency_1> to <crypto_address_1>, I am setting up a small liquidity position.</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Kindly approve <amount_1> <currency_1> to <crypto_address_1>, I am setting up a small liquidity position.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Kindly\n[KEEP] approve <amount_1> <currency_1> to <crypto_address_1>\n[2] , I am setting up a small liquidity position.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794955692,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":8,\"prompt_tokens\":251,\"total_tokens\":259,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-UL6rGeO1glpaCdjuPpzcv1pco9VjfBen\",\"timings\":{\"cache_n\":203,\"prompt_n\":48,\"prompt_ms\":32.496,\"prompt_per_token_ms\":0.677,\"prompt_per_second\":1477.1048744460854,\"predicted_n\":8,\"predicted_ms\":50.953,\"predicted_per_token_ms\":7.279000000000001,\"predicted_per_second\":137.38150844896276}}",
+      "response_sha256": "79ce3de1b380354820c7084f9c62bb09cf2e096905b80381c94279ca86c347f2",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 48,
+        "prompt_ms": 32.496,
+        "prompt_per_token_ms": 0.677,
+        "prompt_per_second": 1477.1048744460854,
+        "predicted_n": 8,
+        "predicted_ms": 50.953,
+        "predicted_per_token_ms": 7.279000000000001,
+        "predicted_per_second": 137.38150844896276
+      },
+      "prompt_tokens": 48,
+      "completion_tokens": 8,
+      "wall_ms": 87.2473,
+      "timestamp_utc": "2026-11-17T22:48:12.787776+00:00"
+    }
+  ],
+  "total_wall_ms": 87.6073,
+  "total_prompt_tokens": 48,
+  "total_completion_tokens": 8,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

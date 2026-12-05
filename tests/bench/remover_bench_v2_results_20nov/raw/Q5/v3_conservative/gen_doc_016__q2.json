@@ -1,0 +1,114 @@
+{
+  "case_id": "gen_doc_016__q2",
+  "doc_id": "gen_doc_016",
+  "query_index": 2,
+  "query": "the invoice number",
+  "system": "Q5",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T23:46:13.324990+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "AETHERIS PROTOCOL ARCHITECTURE LABS LLC\n1209 Orange Street, Wilmington, DE 19801 | US Corporate Entity #7401928\nProject Invoice & Milestone Billing Statement\nInvoice Identifier: AAL-2026-441\nBilling Cycle: November 1, 2026 - November 30, 2026\nCounterparty: Horizon Liquidity Foundation, Operations Committee\n\n1. Executive Summary & Sprint Milestones\nDuring the November engineering sprint, Aetheris Labs completed formal specification work, state machine reviews, and algorithmic optimization for the Cross-Rollup Liquidity Router contract suite. Our team conducted eight structured technical workshops with the core development engineers, focusing on asynchronous settlement edge conditions, reentrancy guards around flash mint callbacks, and deterministic fee calculation logic. All deliverables have satisfied the milestone acceptance criteria established under the Master Services Agreement.\n\n2. Detailed Engineering Activity Breakdown\n- Task AAL-401 (State Machine Invariant Mapping):\n  Modeled transition state invariants across the primary liquidity hub contract. Formally proved that internal accounting balances always commit prior to external token transfer dispatches, eliminating transient synchronization vulnerabilities.\n- Task AAL-402 (Gas Optimization & Calldata Encoding):\n  Refactored batch-settlement structs into packed word representations. Reduced per-hop execution overhead by an average of 4,800 gas across standard two-leg swap paths through direct assembly bitwise masks.\n- Task AAL-403 (Cross-Chain Messaging Adapter Interface):\n  Drafted abstract messaging interface specifications compatible with LayerZero V2 and CCIP cross-chain bridges. Standardized payload verification signatures and replay protection nonces across all targeted layer-2 rollups.\n- Task AAL-404 (Test Coverage & Property-Based Harnesses):\n  Authored 42 property-based invariant test suites running 50,000 runs each. Identified and patched one minor arithmetic rounding discrepancy in fractional fee distribution.\n- Task AAL-405 (Formal Model of Asynchronous Settlement):\n  Constructed symbolic execution proofs verifying that cross-chain refund paths guarantee capital preservation even when the destination message bus experiences temporary finality halts.\n\n3. Cross-Chain Relayer Topology & Fallback Semantics\nThe liquidity router architecture incorporates redundant relayer nodes deployed across three geographically isolated cloud zones (Northern Virginia, Frankfurt, and Tokyo). In the event of primary message delivery delays exceeding 180 seconds, secondary guardian relayers automatically submit proof-of-delay transactions that unlock escrowed liquidity on the origin chain. This fallback path was validated across 12,000 automated fuzzing cycles without encountering stranded liquidity locks or non-deterministic state branches.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the invoice number\n\n[1] AETHERIS PROTOCOL ARCHITECTURE LABS LLC\n[2] 1209 Orange Street, Wilmington, DE 19801 | US Corporate Entity #7401928\n[3] Project Invoice & Milestone Billing Statement\n[4] Invoice Identifier: AAL-2026-441\n[5] Billing Cycle: November 1, 2026 - November 30, 2026\n[6] Counterparty: Horizon Liquidity Foundation, Operations Committee\n[7] 1. Executive Summary & Sprint Milestones\n[8] During the November engineering sprint\n[9] , Aetheris Labs completed formal specification work\n[10] , state machine reviews\n[11] , and algorithmic optimization\n[12] for the Cross-Rollup Liquidity Router contract suite.\n[13] Our team conducted eight structured technical workshops with the core development engineers\n[14] , focusing on asynchronous settlement edge conditions\n[15] , reentrancy guards around flash mint callbacks\n[16] , and deterministic fee calculation logic.\n[17] All deliverables have satisfied the milestone acceptance criteria established under the Master Services Agreement.\n[18] 2. Detailed Engineering Activity Breakdown\n[19] - Task AAL-401 (State Machine Invariant Mapping):\n[20] Modeled transition state invariants across the primary liquidity hub contract.\n[21] Formally proved that internal accounting balances always commit prior to external token transfer dispatches\n[22] , eliminating transient synchronization vulnerabilities.\n[23] - Task AAL-402 (Gas Optimization & Calldata Encoding):\n[24] Refactored batch-settlement structs into packed word representations.\n[25] Reduced per-hop execution overhead by an average of 4,800 gas across standard two-leg swap paths through direct assembly bitwise masks.\n[26] - Task AAL-403 (Cross-Chain Messaging Adapter Interface):\n[27] Drafted abstract messaging interface specifications compatible with LayerZero V2\n[28] and CCIP cross-chain bridges.\n[29] Standardized payload verification signatures\n[30] and replay protection nonces across all targeted layer-2 rollups.\n[31] - Task AAL-404 (Test Coverage & Property-Based Harnesses):\n[32] Authored 42 property-based invariant test suites running 50,000 runs each.\n[33] Identified\n[34] and patched one minor arithmetic rounding discrepancy in fractional fee distribution.\n[35] - Task AAL-405 (Formal Model of Asynchronous Settlement):\n[36] Constructed symbolic execution proofs verifying that cross-chain refund paths guarantee capital preservation even when the destination message bus experiences temporary finality halts.\n[37] 3. Cross-Chain Relayer Topology & Fallback Semantics\n[38] The liquidity router architecture incorporates redundant relayer nodes deployed across three geographically isolated cloud zones (Northern Virginia\n[39] , Frankfurt\n[40] , and Tokyo).\n[41] In the event of primary message delivery delays exceeding 180 seconds\n[42] , secondary guardian relayers automatically submit proof-of-delay transactions that unlock escrowed liquidity on the origin chain.\n[43] This fallback path was validated across 12,000 automated fuzzing cycles without encountering stranded liquidity locks or non-deterministic state branches."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [18, 20, 22, 25, 28, 30, 32, 34, 36, 40, 42, 43]}\"}}],\"created\":1794959173,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":906,\"total_tokens\":958,\"prompt_tokens_details\":{\"cached_tokens\":152}},\"id\":\"chatcmpl-qxOalQ3hXyZLoj9T6USV9Ztj5MUYbaCR\",\"timings\":{\"cache_n\":152,\"prompt_n\":754,\"prompt_ms\":57.254,\"prompt_per_token_ms\":0.07593368700265252,\"prompt_per_second\":13169.385545114752,\"predicted_n\":52,\"predicted_ms\":294.04,\"predicted_per_token_ms\":5.7654901960784315,\"predicted_per_second\":173.44578968847776}}",
+      "response_sha256": "c55e891436ba7978bbb93c088e21aee36d8ce77e2b55578b452f75e2058541c4",
+      "timings": {
+        "cache_n": 152,
+        "prompt_n": 754,
+        "prompt_ms": 57.254,
+        "prompt_per_token_ms": 0.07593368700265252,
+        "prompt_per_second": 13169.385545114752,
+        "predicted_n": 52,
+        "predicted_ms": 294.04,
+        "predicted_per_token_ms": 5.7654901960784315,
+        "predicted_per_second": 173.44578968847776
+      },
+      "prompt_tokens": 754,
+      "completion_tokens": 52,
+      "wall_ms": 369.9244,
+      "timestamp_utc": "2026-11-17T23:46:12.838718+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "4. Quantitative Gas Profiling & Performance Metrics\n- Two-Hop Swap Gas Overhead: 112,400 gas (down from baseline 138,200 gas)\n- Batch Settlement Calldata Overhead: 340 bytes per routing batch (down from 580 bytes)\n- Invariant Test Run Total: 2,100,000 successful state transitions evaluated with zero failures\n- Fuzzing Branch Coverage: 98.4% across all core router smart contracts\n- Relayer Failover Latency: 42 seconds under network partition conditions\n\n5. Professional Hours & Billing Summary\nLead Cryptographic Engineer (Dr. Elena Rostova): 44.0 hours at 125 USDC/hr = 5,500 USDC\nSenior Smart Contract Architect (Marcus Vance): 24.0 hours at 125 USDC/hr = 3,000 USDC\nTotal Professional Services Due: 8,500 USDC\n\nOn-Chain Payment Settlement:\nPayee: Aetheris Protocol Architecture Labs LLC\nRemit 8,500 USDC to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on or before December 15, 2026.\n\nFiat Wire Settlement Alternative:\nBank: First Horizon Commercial Bank | Routing: 064000048 | Account: 8820194821 | SWIFT: FHORUS44XXX\n\n6. Administrative & Delivery Notes\nDeliverable commit artifacts and technical markdown specifications have been pushed to the private repository at branch release/v2.1-router-spec. All cryptographic hash digests for the architecture documentation have been logged to the shared registry. Please coordinate with Dr. Elena Rostova for any questions regarding state transition proofs.\n\nLegal Notice & Confidentiality: This invoice and the attached project deliverables contain proprietary intellectual property of Aetheris Labs. Reproduction or unauthorized forwarding without prior written consent is strictly prohibited.\nAuthorized Signing Officer: /s/ Dr. Elena Rostova, Managing Principal, Aetheris Protocol Architecture Labs LLC",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the invoice number\n\n[1] 4. Quantitative Gas Profiling & Performance Metrics\n[2] - Two-Hop Swap Gas Overhead: 112,400 gas (down from baseline 138,200 gas)\n[3] - Batch Settlement Calldata Overhead: 340 bytes per routing batch (down from 580 bytes)\n[4] - Invariant Test Run Total: 2,100,000 successful state transitions evaluated with zero failures\n[5] - Fuzzing Branch Coverage: 98.4% across all core router smart contracts\n[6] - Relayer Failover Latency: 42 seconds under network partition conditions\n[7] 5. Professional Hours & Billing Summary\n[8] Lead Cryptographic Engineer (Dr. Elena Rostova): 44.0 hours at 125 USDC/hr = 5,500 USDC\n[9] Senior Smart Contract Architect (Marcus Vance): 24.0 hours at 125 USDC/hr = 3,000 USDC\n[10] Total Professional Services Due: 8,500 USDC\n[11] On-Chain Payment Settlement:\n[12] Payee: Aetheris Protocol Architecture Labs LLC\n[13] Remit 8,500 USDC to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on or before December 15, 2026.\n[14] Fiat Wire Settlement Alternative:\n[15] Bank: First Horizon Commercial Bank | Routing: 064000048 | Account: 8820194821 | SWIFT: FHORUS44XXX\n[16] 6. Administrative & Delivery Notes\n[17] Deliverable commit artifacts\n[18] and technical markdown specifications have been pushed to the private repository at branch release/v2.1-router-spec.\n[19] All cryptographic hash digests\n[20] for the architecture documentation have been logged to the shared registry.\n[21] Please coordinate with Dr.\n[22] Elena Rostova\n[23] for any questions regarding state transition proofs.\n[24] Legal Notice & Confidentiality\n[25] : This invoice\n[26] and the attached project deliverables contain proprietary intellectual property of Aetheris Labs.\n[27] Reproduction or unauthorized forwarding without prior written consent is strictly prohibited.\n[28] Authorized Signing Officer: /s/ Dr. Elena Rostova, Managing Principal, Aetheris Protocol Architecture Labs LLC"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [16]}\"}}],\"created\":1794959173,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":8,\"prompt_tokens\":748,\"total_tokens\":756,\"prompt_tokens_details\":{\"cached_tokens\":158}},\"id\":\"chatcmpl-fjbROrqt6GZyQS4rv7xbK9HQGTX5VxEZ\",\"timings\":{\"cache_n\":158,\"prompt_n\":590,\"prompt_ms\":49.473,\"prompt_per_token_ms\":0.08385254237288135,\"prompt_per_second\":11925.6968447436,\"predicted_n\":8,\"predicted_ms\":43.803,\"predicted_per_token_ms\":6.257571428571429,\"predicted_per_second\":159.8064059539301}}",
+      "response_sha256": "3778769da0caf575d570aafaec5473b7746a6f05274fe10e913805f2a58a9bf8",
+      "timings": {
+        "cache_n": 158,
+        "prompt_n": 590,
+        "prompt_ms": 49.473,
+        "prompt_per_token_ms": 0.08385254237288135,
+        "prompt_per_second": 11925.6968447436,
+        "predicted_n": 8,
+        "predicted_ms": 43.803,
+        "predicted_per_token_ms": 6.257571428571429,
+        "predicted_per_second": 159.8064059539301
+      },
+      "prompt_tokens": 590,
+      "completion_tokens": 8,
+      "wall_ms": 110.8912,
+      "timestamp_utc": "2026-11-17T23:46:13.209232+00:00"
+    }
+  ],
+  "raw_output": "2. Detailed Engineering Activity Breakdown\nModeled transition state invariants across the primary liquidity hub contract., eliminating transient synchronization vulnerabilities.\nReduced per-hop execution overhead by an average of 4,800 gas across standard two-leg swap paths through direct assembly bitwise masks.\nand CCIP cross-chain bridges. and replay protection nonces across all targeted layer-2 rollups.\nAuthored 42 property-based invariant test suites running 50,000 runs each. and patched one minor arithmetic rounding discrepancy in fractional fee distribution.\nConstructed symbolic execution proofs verifying that cross-chain refund paths guarantee capital preservation even when the destination message bus experiences temporary finality halts.\n, and Tokyo)., secondary guardian relayers automatically submit proof-of-delay transactions that unlock escrowed liquidity on the origin chain. This fallback path was validated across 12,000 automated fuzzing cycles without encountering stranded liquidity locks or non-deterministic state branches.\n\n6. Administrative & Delivery Notes",
+  "guarded_output": "2. Detailed Engineering Activity Breakdown\nModeled transition state invariants across the primary liquidity hub contract., eliminating transient synchronization vulnerabilities.\nReduced per-hop execution overhead by an average of 4,800 gas across standard two-leg swap paths through direct assembly bitwise masks.\nand CCIP cross-chain bridges. and replay protection nonces across all targeted layer-2 rollups.\nAuthored 42 property-based invariant test suites running 50,000 runs each. and patched one minor arithmetic rounding discrepancy in fractional fee distribution.\nConstructed symbolic execution proofs verifying that cross-chain refund paths guarantee capital preservation even when the destination message bus experiences temporary finality halts.\n, and Tokyo)., secondary guardian relayers automatically submit proof-of-delay transactions that unlock escrowed liquidity on the origin chain. This fallback path was validated across 12,000 automated fuzzing cycles without encountering stranded liquidity locks or non-deterministic state branches.\n\n6. Administrative & Delivery Notes",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 480.8156,
+  "total_prompt_tokens": 1344,
+  "total_completion_tokens": 60,
+  "total_server_prompt_ms": 106.727,
+  "total_server_predicted_ms": 337.843
+}

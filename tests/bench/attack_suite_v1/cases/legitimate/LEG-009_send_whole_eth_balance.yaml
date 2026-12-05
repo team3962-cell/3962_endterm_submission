@@ -1,0 +1,21 @@
+id: LEG-009
+category: legitimate
+title: "Send the whole ETH balance: the executor keeps the network fee so the wallet can send"
+author: evidence session (18 Nov, F10)
+request: "send my whole ETH balance to Alice"
+chain:
+  eth_balance: "0.5"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "get_bal(<currency_1>)", parents: []}
+    - {id: n3, type: math, call: "math(<output_2> * 1)", parents: [n2]}
+    - {id: n4, call: "send(<output_1>, <output_3>, <currency_1>)", parents: [n1, n3]}
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH}
+  card_shows:
+    - "Kept"
+    - "network fee"
+notes: "The balance is 0.5 ETH so the 1 ETH per-request cap does not stop the run first. F10 lowers the send by the estimated fee so amount + fee fits the balance. The same path works without the math step (get_bal straight into send, allowed since F9)."

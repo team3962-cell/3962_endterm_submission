@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: show Permit2 expiry for Uniswap and ask about signing | Have: <currency_1>, <amount_1>, <name_1>, 'uniswap' | Steps: get_permit2_expiry_time n1 -> ask_user n2 (yes/no) -> if yes sign_permit2_permit n3 else revoke_allowance n4 | Sign: n3 or n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user('Should I sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?')\", parents: []}\n  - {id: n3, type: tool, call: \"sign_permit2_permit(<currency_1>, <name_1>, <amount_1>)\", parents: [n2, n1]}\n  - {id: n4, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: show Permit2 expiry for Uniswap and ask about signing | Have: <currency_1>, <amount_1>, <name_1>, 'uniswap' | Steps: get_permit2_expiry_time n1 -> ask_user n2 (yes/no) -> if yes sign_permit2_permit n3 else revoke_allowance n4 | Sign: n3 or n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user('Should I sign a Permit2 permit of <amount_1> <currency_1> for <name_1>?')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <name_1>, <amount_1>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5136,
+      "completion_tokens": 279,
+      "wall_seconds": 2.4396
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5136,
+  "completion_tokens": 279,
+  "wall_seconds": 2.4415,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

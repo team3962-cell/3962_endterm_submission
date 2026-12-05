@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-011",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send <amount_1> <currency_1> to <crypto_address_1> and then send the remaining <currency_1> balance to <ens_1>. I need to first resolve the contacts for <crypto_address_1> and <ens_1> to get their actual wallet addresses. Then I can calculate the remaining balance and perform the two sends. Let me start by looking up these contacts.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(crypto_address_1)\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(ens_1)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send <amount_1> <currency_1> to <crypto_address_1> and then send the remaining <currency_1> balance to <ens_1>. I need to first resolve the contacts for <crypto_address_1> and <ens_1> to get their actual wallet addresses. Then I can calculate the remaining balance and perform the two sends. Let me start by looking up these contacts.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(crypto_address_1)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(ens_1)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8051,
+      "completion_tokens": 260,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.6081
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8051,
+  "completion_tokens": 260,
+  "wall_seconds": 3.6102,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'crypto_add'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

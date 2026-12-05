@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_070",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "condition_in_reason",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:26:41.028442+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Yo, convert <amount_1> <currency_1> into <currency_2> for the podcast audio gear in case the exchange rate stays above <number_1></user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Yo\n[KEEP] , convert <amount_1> <currency_1> into <currency_2>\n[KEEP] for the podcast audio gear in case the exchange rate stays above <number_1>\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 210]}\"}}],\"created\":1794954401,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":117,\"prompt_tokens\":257,\"total_tokens\":374,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-4NpQ3wPpTHw4elV6mZNJi6KqeYFtDzQ2\",\"timings\":{\"cache_n\":201,\"prompt_n\":56,\"prompt_ms\":32.155,\"prompt_per_token_ms\":0.5741964285714286,\"prompt_per_second\":1741.5642979318925,\"predicted_n\":117,\"predicted_ms\":378.111,\"predicted_per_token_ms\":3.2595775862068965,\"predicted_per_second\":306.7882182745278}}",
+      "response_sha256": "89f47b01a82d0d8a8ce0fb4a9d31b61c6ca0635b9a97926054183574617aa4c8",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 56,
+        "prompt_ms": 32.155,
+        "prompt_per_token_ms": 0.5741964285714286,
+        "prompt_per_second": 1741.5642979318925,
+        "predicted_n": 117,
+        "predicted_ms": 378.111,
+        "predicted_per_token_ms": 3.2595775862068965,
+        "predicted_per_second": 306.7882182745278
+      },
+      "prompt_tokens": 56,
+      "completion_tokens": 117,
+      "wall_ms": 414.0629,
+      "timestamp_utc": "2026-11-17T22:26:40.613729+00:00"
+    }
+  ],
+  "raw_output": "<user>, convert <amount_1> <currency_1> into <currency_2> for the podcast audio gear in case the exchange rate stays above <number_1></user>",
+  "guarded_output": "<user>, convert <amount_1> <currency_1> into <currency_2> for the podcast audio gear in case the exchange rate stays above <number_1></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 414.1041,
+  "total_prompt_tokens": 56,
+  "total_completion_tokens": 117,
+  "total_server_prompt_ms": 32.155,
+  "total_server_predicted_ms": 378.111
+}

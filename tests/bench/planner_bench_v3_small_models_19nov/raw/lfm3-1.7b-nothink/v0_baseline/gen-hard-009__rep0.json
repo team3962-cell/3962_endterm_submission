@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display notes from doc_1 (text), check balance of currency_1, then branch based on balance vs number_1/number_2 to send half/quarter/send none; after sending, approve amount_1 for Aave.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(n2 > <number_1>)\", parents: [n2]}\n  - {id: n4, type: math, call: \"math(n2 <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(n2 > <number_1>)\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(n2 <= <number_1>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_?>, <output_4>, <currency_1>)\", parents: [n5, n2, n4, n6]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n9]}\n  - {id: n9, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n3]}\n  - {id: n10, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n8]}\n  - {id: n11, type: cond, call: \"math(<output_2> == 'no')\", parents: [n3]}\n  - {id: n12, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n11]}\n  - {id: n13, type: math, call: \"math(<output_4> / 2)\", parents: [n7]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_?, <output_5>, <currency_1>)\", parents: [n10]}\n  - {id: n15, type: tool, call: \"math(<output_4> / 4)\", parents: [n7]}\n  - {id: n16, type: tool, call: \"send(<crypto_address_?, <output_6>, <currency_1>)\", parents: [n14]}\n  - {id: n17, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n12]}\n  - {id: n18, type: tool, call: \"send(<crypto_address_?, <output_7>, <currency_1>)\", parents: [n16]}\n  - {id: n19, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n17]}\n  - {id: n20, type: tool, call: \"send(<crypto_address_?, <output_8>, <currency_1>)\", parents: [n18]}\n  - {id: n21, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n19]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_?, <output_9>, <currency_1>)\", parents: [n20]}\n  - {id: n23, type: tool, call: \"approve(<currency_1>, 'aave', <missing_amount_?)\", parents: [n21]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_?, <output_10>, <currency_1>)\", parents: [n22]}\n  - {id: n25, type: tool, call: \"approve(<currency_1>, 'aave', <missing_amount_?)\", parents: [n23]}\n  - {id: n26, type: tool, call: \"send(<crypto_address_?, <output_11>, <currency_1>)",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"send(<crypto_address_?, <output ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 84:\n     ... ss_?, <output_11>, <currency_1>)\n                                         ^",
+      "prompt_tokens": 8115,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.071
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8115,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.0793,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 29, column 33:\n      - {id: n26, type: tool, call: \"send(<crypto_address_?, <output ... \n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 29, column 84:\n     ... ss_?, <output_11>, <currency_1>)\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

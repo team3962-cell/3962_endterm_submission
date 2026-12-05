@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_048",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Send 500 USDC to Rose only if gas fee is low, we may execute tomorrow otherwise.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "500"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Rose"
+    },
+    {
+      "placeholder": "<name_2>",
+      "value": "may"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Send <amount_1> <currency_1> to <name_1> only if gas fee is low, we <name_2> execute tomorrow otherwise.</user>",
+    "RULES": "<user>Send <amount_1> <currency_1> to <name_1> only if gas fee is low, we <name_2> execute tomorrow otherwise.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2278,
+    "RULES": 0.0214
+  },
+  "final_output": "<user>Send <amount_1> <currency_1> to <name_1> only if gas fee is low, we <name_2> execute tomorrow otherwise.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2492,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

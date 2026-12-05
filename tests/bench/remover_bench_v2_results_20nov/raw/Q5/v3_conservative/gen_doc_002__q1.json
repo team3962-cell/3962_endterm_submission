@@ -1,0 +1,74 @@
+{
+  "case_id": "gen_doc_002__q1",
+  "doc_id": "gen_doc_002",
+  "query_index": 1,
+  "query": "the amount due",
+  "system": "Q5",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_payment_note",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:45:53.940659+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "STRATA SYSTEMS CONSULTING CORP\n100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\nCompany Registration No: 11984203 | contact@stratasystems.example\nPayment Note Reference: STR-NT-4091 | Date: November 16, 2026\nRecipient: Helios Foundation Infrastructure Core\n\nDear Helios Infrastructure Leads,\nFollowing our technical briefing on rust-based EVM execution client optimizations, we are pleased to submit this settlement note for the completed profiling review.\n\nSettlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n\nScope of Technical Advisory Completed:\n1. Memory allocation profiling across heavy re-exec blocks.\n2. Trie cache hit rate benchmarks under high synthetic state churn.\n3. Concurrency bottleneck identification within the block production loop.\n\nDomestic & International Wire Settlement:\nFinancial Institution: First Alpine Trust Corp\nIBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\nSort Code: 70-01-92 | Account: 83746152\n\nConfidentiality & Non-Disclosure: This payment note contains restricted consulting work records. Any unauthorized review, dissemination, or replication is strictly prohibited under applicable UK trade law.\n\nRespectfully submitted,\nDarius Thorne, Systems Architect",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the amount due\n\n[1] STRATA SYSTEMS CONSULTING CORP\n[2] 100 Bishopsgate, Level 24, London EC2N 4AG, United Kingdom\n[3] Company Registration No: 11984203 | contact@stratasystems.example\n[4] Payment Note Reference: STR-NT-4091 | Date: November 16, 2026\n[5] Recipient: Helios Foundation Infrastructure Core\n[6] Dear Helios Infrastructure Leads,\n[7] Following our technical briefing on rust-based EVM execution client optimizations\n[8] , we are pleased to submit this settlement note\n[9] for the completed profiling review.\n[10] Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.\n[11] Scope of Technical Advisory Completed:\n[12] 1. Memory allocation profiling across heavy re-exec blocks.\n[13] 2. Trie cache hit rate benchmarks under high synthetic state churn.\n[14] 3. Concurrency bottleneck identification within the block production loop.\n[15] Domestic & International Wire Settlement:\n[16] Financial Institution: First Alpine Trust Corp\n[17] IBAN: GB44FALT70019283746152 | BIC/SWIFT: FALTECL1XXX\n[18] Sort Code: 70-01-92 | Account: 83746152\n[19] Confidentiality & Non-Disclosure\n[20] : This payment note contains restricted consulting work records.\n[21] Any unauthorized review\n[22] , dissemination\n[23] , or replication is strictly prohibited under applicable UK trade law.\n[24] Respectfully submitted,\n[25] Darius Thorne, Systems Architect"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [10]}\"}}],\"created\":1794959153,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":8,\"prompt_tokens\":572,\"total_tokens\":580,\"prompt_tokens_details\":{\"cached_tokens\":152}},\"id\":\"chatcmpl-cQ7mVxCESTJLwmkgHHOZ6cPUz1ELEOHW\",\"timings\":{\"cache_n\":152,\"prompt_n\":420,\"prompt_ms\":32.293,\"prompt_per_token_ms\":0.07688809523809524,\"prompt_per_second\":13005.914594494163,\"predicted_n\":8,\"predicted_ms\":43.487,\"predicted_per_token_ms\":6.212428571428572,\"predicted_per_second\":160.96764550325383}}",
+      "response_sha256": "77305c25c48a754d0220b5d8ef7b253a6e32ed84287c8c3cee63f410dc674eee",
+      "timings": {
+        "cache_n": 152,
+        "prompt_n": 420,
+        "prompt_ms": 32.293,
+        "prompt_per_token_ms": 0.07688809523809524,
+        "prompt_per_second": 13005.914594494163,
+        "predicted_n": 8,
+        "predicted_ms": 43.487,
+        "predicted_per_token_ms": 6.212428571428572,
+        "predicted_per_second": 160.96764550325383
+      },
+      "prompt_tokens": 420,
+      "completion_tokens": 8,
+      "wall_ms": 83.4307,
+      "timestamp_utc": "2026-11-17T23:45:53.855708+00:00"
+    }
+  ],
+  "raw_output": "Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.",
+  "guarded_output": "Settlement Terms: Send 3.25 ETH to strata-treasury.eth by December 5, 2026.",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 83.4307,
+  "total_prompt_tokens": 420,
+  "total_completion_tokens": 8,
+  "total_server_prompt_ms": 32.293,
+  "total_server_predicted_ms": 43.487
+}

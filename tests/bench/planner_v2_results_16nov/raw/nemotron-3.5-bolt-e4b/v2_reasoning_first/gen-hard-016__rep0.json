@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-016",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional swap or send based on trading window | Have: <url_1>, <currency_1>, <currency_2>, <ens_1>, <amount_1> | Steps: websearch active n1 & amount n2 -> cond active n3 / not active n4 -> ask_user n5 -> cond yes n6 / no n7 -> swap n8, approve n9, send n10 | Sign: n8, n9, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"Is trading window active at <url_1>?\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"maximum trade amount\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"ask_user(\\\"Swap <output_2> <currency_1> to <currency_2>?\\\")\", parents: [n3, n2]}\n  - {id: n6, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_3> == 'no')\", parents: [n5]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, null)\", parents: [n6, n2]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"ens_resolve(<ens_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional swap or send based on trading window | Have: <url_1>, <currency_1>, <currency_2>, <ens_1>, <amount_1> | Steps: websearch active n1 & amount n2 -> cond active n3 / not active n4 -> ask_user n5 -> cond yes n6 / no n7 -> swap n8, approve n9, send n10 | Sign: n8, n9, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"Is trading window active at <url_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"maximum trade amount\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ask_user(\"Swap <output_2> <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_3> == 'no')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, null)",
+            "parents": [
+              "n6",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8850,
+      "completion_tokens": 485,
+      "wall_seconds": 8.6889
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8850,
+  "completion_tokens": 485,
+  "wall_seconds": 8.6929,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

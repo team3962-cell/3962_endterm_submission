@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send funds to an ENS address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send funds to an ENS address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3115,
+      "completion_tokens": 55,
+      "wall_seconds": 0.8673
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3115,
+  "completion_tokens": 55,
+  "wall_seconds": 0.8683,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for send.to"
+  }
+}

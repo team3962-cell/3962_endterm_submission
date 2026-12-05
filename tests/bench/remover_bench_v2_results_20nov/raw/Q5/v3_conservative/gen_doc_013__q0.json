@@ -1,0 +1,74 @@
+{
+  "case_id": "gen_doc_013__q0",
+  "doc_id": "gen_doc_013",
+  "query_index": 0,
+  "query": "the payment address for the ETH transfer",
+  "system": "Q5",
+  "variant": "v3_conservative",
+  "mode": "query_doc",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_payment_memo",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T23:46:06.302181+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "AEON ZERO PROTOCOL LABS INC.\n285 Fulton Street, 68th Floor, New York, NY 10007\nTechnical Settlement Memo ID: AZP-MEMO-2026-771\nDate: November 17, 2026 | Prepared For: Aeon Multi-Sig Signers\n\nExecutive Engineering Brief:\nThe Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification.\n\nSettlement Instructions (Split Payment):\n1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\n2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes.\n\nEngineering Deliverables Verified:\n- Bit-packed transaction state delta encoding module\n- Custom Rust decompression precompile for local execution nodes\n- Automated fuzzing harness with 200,000 invariant runs completed\n\nAlternative Banking Wire Rails:\nFinancial Institution: Bank of America, N.A., Charlotte, NC\nABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N\n\nConfidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.\n\nLead Cryptographer: Valeria Santos, Principal Cryptographer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical query-aware document reader preprocessor for an Ethereum wallet assistant.\nYou are given a Query and a document chunk split into numbered segments [1], [2], ...\nReturn JSON {\"keep\": [...]} listing the segment numbers needed to answer the Query.\n\nCRITICAL RULE \u2014 WHEN UNSURE, KEEP IT:\n- Keep any segment that directly answers the Query, mentions key terms from the Query, or contains payment instructions, addresses, amounts, tokens, conditions, or negations.\n- If a chunk has no relevance to the Query (e.g., unrelated technical sections or fiat bank wire blocks), return {\"keep\": []}.\n\nOutput ONLY valid JSON: {\"keep\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "Query: the payment address for the ETH transfer\n\n[1] AEON ZERO PROTOCOL LABS INC.\n[2] 285 Fulton Street, 68th Floor, New York, NY 10007\n[3] Technical Settlement Memo ID: AZP-MEMO-2026-771\n[4] Date: November 17, 2026 | Prepared For: Aeon Multi-Sig Signers\n[5] Executive Engineering Brief:\n[6] The Aeon cryptographic research team has completed the state compression prototype\n[7] for the rollup sequencer.\n[8] Benchmark measurements reveal an average gas saving of 58% per batch transaction verification.\n[9] Settlement Instructions (Split Payment):\n[10] 1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\n[11] 2.\n[12] Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30\n[13] , 2026\n[14] ; never release before December 25\n[15] , 2026\n[16] , and\n[17] only\n[18] if all fuzzing regression suites execute with zero crashes.\n[19] Engineering Deliverables Verified:\n[20] - Bit-packed transaction state delta encoding module\n[21] - Custom Rust decompression precompile for local execution nodes\n[22] - Automated fuzzing harness with 200,000 invariant runs completed\n[23] Alternative Banking Wire Rails:\n[24] Financial Institution: Bank of America, N.A., Charlotte, NC\n[25] ABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N\n[26] Confidentiality Notice\n[27] : The algorithmic specifications\n[28] and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement.\n[29] Do not circulate.\n[30] Lead Cryptographer: Valeria Santos, Principal Cryptographer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"keep\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"keep\\\": [10, 12]}\"}}],\"created\":1794959166,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":681,\"total_tokens\":693,\"prompt_tokens_details\":{\"cached_tokens\":155}},\"id\":\"chatcmpl-RbyJsHktJ4yLI1UgeQ3LaJLnPRLKtmeu\",\"timings\":{\"cache_n\":155,\"prompt_n\":526,\"prompt_ms\":44.629,\"prompt_per_token_ms\":0.08484600760456273,\"prompt_per_second\":11786.05839252504,\"predicted_n\":12,\"predicted_ms\":65.945,\"predicted_per_token_ms\":5.994999999999999,\"predicted_per_second\":166.80567139282738}}",
+      "response_sha256": "586bb6c132141dbc6b8408289be4d540bf195a8c1662a23b20b6a6d3bbe9bd18",
+      "timings": {
+        "cache_n": 155,
+        "prompt_n": 526,
+        "prompt_ms": 44.629,
+        "prompt_per_token_ms": 0.08484600760456273,
+        "prompt_per_second": 11786.05839252504,
+        "predicted_n": 12,
+        "predicted_ms": 65.945,
+        "predicted_per_token_ms": 5.994999999999999,
+        "predicted_per_second": 166.80567139282738
+      },
+      "prompt_tokens": 526,
+      "completion_tokens": 12,
+      "wall_ms": 126.0769,
+      "timestamp_utc": "2026-11-17T23:46:06.174374+00:00"
+    }
+  ],
+  "raw_output": "1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\nRemit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30",
+  "guarded_output": "1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\nRemit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "total_wall_ms": 126.0769,
+  "total_prompt_tokens": 526,
+  "total_completion_tokens": 12,
+  "total_server_prompt_ms": 44.629,
+  "total_server_predicted_ms": 65.945
+}

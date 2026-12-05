@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7936,
+      "completion_tokens": 19,
+      "wall_seconds": 3.5557
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<ens_1> is not a known contact and cannot be resolved as an address\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<ens_1> is not a known contact and cannot be resolved as an address"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7978,
+      "completion_tokens": 30,
+      "wall_seconds": 0.8975
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15914,
+  "completion_tokens": 49,
+  "wall_seconds": 4.4543,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

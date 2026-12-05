@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-009",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Execute a swap of the specified amount and currency to the target currency.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Execute a swap of the specified amount and currency to the target currency.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4671,
+      "completion_tokens": 62,
+      "wall_seconds": 1.126
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4671,
+  "completion_tokens": 62,
+  "wall_seconds": 1.1267,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

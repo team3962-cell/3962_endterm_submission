@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-038",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to revoke the allowance for <currency_1> given to Uniswap. I will use the revoke_allowance tool for this.\"\nnodes:\n  - {id: n1, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to revoke the allowance for <currency_1> given to Uniswap. I will use the revoke_allowance tool for this.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7802,
+      "completion_tokens": 74,
+      "wall_seconds": 1.3415
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7802,
+  "completion_tokens": 74,
+  "wall_seconds": 1.3422,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

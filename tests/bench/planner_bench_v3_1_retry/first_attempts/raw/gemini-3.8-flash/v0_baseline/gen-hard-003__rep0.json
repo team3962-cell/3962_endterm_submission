@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Search for gas commentary, check the exchange rate, branch conditionally to resolve ENS and swap and send or send, and append the common final send to both branches.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"websearch(<url_1>, 'text', \\\"gas commentary\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_exchange_Rate(<currency_1>, <currency_2>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": [\"n3\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n6\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_2>)\",\n      \"parents\": [\"n4\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_8>, <amount_2>, <currency_1>)\",\n      \"parents\": [\"n8\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <amount_3>, <currency_1>)\",\n      \"parents\": [\"n9\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search for gas commentary, check the exchange rate, branch conditionally to resolve ENS and swap and send or send, and append the common final send to both branches.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"gas commentary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_8>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8329,
+      "completion_tokens": 5373,
+      "finish_reason": "STOP",
+      "candidates_tokens": 589,
+      "thoughts_tokens": 4784,
+      "wall_seconds": 39.3926
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8329,
+  "completion_tokens": 5373,
+  "wall_seconds": 39.3944,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

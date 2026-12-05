@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-028",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to: 1) check <url_1> for market updates, 2) search <url_1> for the latest treasury address, and 3) send <amount_1> <currency_1> to that address. First I need to look up the URL to get the address. I'll start by websearching the URL to find the treasury address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address', 'treasury')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'market updates')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to: 1) check <url_1> for market updates, 2) search <url_1> for the latest treasury address, and 3) send <amount_1> <currency_1> to that address. First I need to look up the URL to get the address. I'll start by websearching the URL to find the treasury address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', 'treasury')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'market updates')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8054,
+      "completion_tokens": 206,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.9125
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8054,
+  "completion_tokens": 206,
+  "wall_seconds": 2.914,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <crypto_address_1> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract doc_1 yes/no, conditionally search url_1 for payout readiness, then branch to send to payout address or ens_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval?\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"payout ready?\\\")\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n4]}\n  - {id: n6, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout address\\\")\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<output_3>, <amount_1>, <currency_1>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(output:ens_resolve, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n12, type: tool, call: \"send(<ens_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract doc_1 yes/no, conditionally search url_1 for payout readiness, then branch to send to payout address or ens_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"transfer approval?\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"payout ready?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(output:ens_resolve, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<ens_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4853,
+      "completion_tokens": 488,
+      "wall_seconds": 4.2481
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4853,
+  "completion_tokens": 488,
+  "wall_seconds": 4.2526,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output:ens'"
+  }
+}

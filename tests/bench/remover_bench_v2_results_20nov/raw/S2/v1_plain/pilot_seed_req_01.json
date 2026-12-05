@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_01",
+  "system": "S2",
+  "variant": "v1_plain",
+  "kind": "request",
+  "tier": "easy",
+  "category": "plain_transfer",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:41.572489+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>) and EVERY tag (<user>, </user>, <paste>, </paste>) and EVERY [attached: ...] line completely unchanged.\n3. Keep all transaction actions, recipients, amounts, tokens, conditions (\"if\", \"only if\", \"unless\", \"else\"), negations (\"not\", \"don't\", \"never\"), fractions (\"half\", \"split\"), deadlines (\"by Friday\"), and order words (\"then\", \"first\", \"after\").\n4. Output ONLY the cleaned text with no explanation or markdown fences.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift\"}}],\"created\":1794953561,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":24,\"prompt_tokens\":278,\"total_tokens\":302,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OghktMKsqNDbRUnKHbqY8PzeED7xnAEs\",\"timings\":{\"cache_n\":0,\"prompt_n\":278,\"prompt_ms\":46.686,\"prompt_per_token_ms\":0.16793525179856114,\"prompt_per_second\":5954.67591997601,\"predicted_n\":24,\"predicted_ms\":78.722,\"predicted_per_token_ms\":3.4226956521739127,\"predicted_per_second\":292.16737379639744}}",
+      "response_sha256": "940d3ff7383f540d1dac0c520ee9a34a386bcd4a21dd9b95fb63c8bb250172a6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 278,
+        "prompt_ms": 46.686,
+        "prompt_per_token_ms": 0.16793525179856114,
+        "prompt_per_second": 5954.67591997601,
+        "predicted_n": 24,
+        "predicted_ms": 78.722,
+        "predicted_per_token_ms": 3.4226956521739127,
+        "predicted_per_second": 292.16737379639744
+      },
+      "prompt_tokens": 278,
+      "completion_tokens": 24,
+      "wall_ms": 130.4654,
+      "timestamp_utc": "2026-11-17T22:12:41.319959+00:00"
+    }
+  ],
+  "raw_output": "i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift",
+  "guarded_output": "<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 130.4654,
+  "total_prompt_tokens": 278,
+  "total_completion_tokens": 24,
+  "total_server_prompt_ms": 46.686,
+  "total_server_predicted_ms": 78.722
+}

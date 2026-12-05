@@ -1,0 +1,71 @@
+{
+  "case_id": "seed_req_04",
+  "system": "S3",
+  "variant": "v1_plain",
+  "kind": "request",
+  "tier": "medium",
+  "category": "negation",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:55.801891+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nThe input has been split into segments.\n- Segments labeled [KEEP] are locked and will always be kept.\n- Numbered segments [1], [2], ... are candidates for deletion.\n\nReturn JSON of the form {\"delete\": [1, 3]} listing ONLY the segment numbers that are useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, signatures).\nReturn {\"delete\": []} if nothing should be deleted.\n\nNEVER delete segments containing:\n- transaction actions or invoice identifiers (\"pay the invoice for the logo work\")\n- conditions (\"if\", \"only if\", \"unless\", \"else\", \"otherwise\")\n- negations (\"not\", \"don't\", \"never\")\n- fractions (\"half\", \"split\"), deadlines (\"by Friday\"), or order words (\"then\", \"first\", \"after\")\n- payee names, crypto addresses, amounts, tokens, or payment terms.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Do not swap <amount_1> <currency_1> to <currency_2>\n[KEEP] if slippage is above <number_1>\n[1] , because I am worried about fees.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794953575,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":287,\"total_tokens\":294,\"prompt_tokens_details\":{\"cached_tokens\":232}},\"id\":\"chatcmpl-Ymnv1DIkOWyBx7G65Gqw7ZYmGk7oFetQ\",\"timings\":{\"cache_n\":232,\"prompt_n\":55,\"prompt_ms\":7.484,\"prompt_per_token_ms\":0.13607272727272726,\"prompt_per_second\":7349.011223944415,\"predicted_n\":7,\"predicted_ms\":19.893,\"predicted_per_token_ms\":3.3155,\"predicted_per_second\":301.6136329362087}}",
+      "response_sha256": "400fcea416e048703b165e421dc50797e180eef8a44f56a7d4f9db2238d97c14",
+      "timings": {
+        "cache_n": 232,
+        "prompt_n": 55,
+        "prompt_ms": 7.484,
+        "prompt_per_token_ms": 0.13607272727272726,
+        "prompt_per_second": 7349.011223944415,
+        "predicted_n": 7,
+        "predicted_ms": 19.893,
+        "predicted_per_token_ms": 3.3155,
+        "predicted_per_second": 301.6136329362087
+      },
+      "prompt_tokens": 55,
+      "completion_tokens": 7,
+      "wall_ms": 30.6865,
+      "timestamp_utc": "2026-11-17T22:12:55.770724+00:00"
+    }
+  ],
+  "raw_output": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1></user>",
+  "guarded_output": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 30.6865,
+  "total_prompt_tokens": 55,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 7.484,
+  "total_server_predicted_ms": 19.893
+}

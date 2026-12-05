@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-016",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Fetch the balance of <currency_1>, calculate half of it, and send that amount to <crypto_address_1>.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_1> / 2)\",\n      \"parents\": [\"n1\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_2>, <currency_1>)\",\n      \"parents\": [\"n2\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch the balance of <currency_1>, calculate half of it, and send that amount to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8229,
+      "completion_tokens": 513,
+      "finish_reason": "STOP",
+      "candidates_tokens": 202,
+      "thoughts_tokens": 311,
+      "wall_seconds": 6.2258
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8229,
+  "completion_tokens": 513,
+  "wall_seconds": 6.2267,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

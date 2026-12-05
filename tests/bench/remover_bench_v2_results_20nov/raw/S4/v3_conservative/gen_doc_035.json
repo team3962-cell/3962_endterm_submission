@@ -1,0 +1,311 @@
+{
+  "case_id": "gen_doc_035",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_audit_invoice",
+  "length_band": "8_pages",
+  "timestamp_utc": "2026-11-17T22:28:03.883172+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "REDSTONE CRYPTOGRAPHIC VERIFICATION LABS\nOne Market Plaza, Spear Tower, 36th Floor, San Francisco, CA 94105\nAudit Engagement Report & Fee Settlement Note | Engagement Ref: RCVL-AUDIT-2026-04\nTarget Protocol: Hyperion Perpetual DEX Core Contracts | Date: December 4, 2026\n\nWe have completed our formal verification and comprehensive security audit of your v2 perpetual settlement contracts. Below are our technical findings followed by the settlement instruction governing the final engagement fee.\n\nSection RCVL-SEC-01 [High] \u2014 Vault Solvency Invariant Under Arbitrary Batch Rebalance:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that Certora mathematical modeling proved solvency can underflow during fee token rebalance. This vulnerability was classified as High severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and introduced virtual reserve floor mechanism, which was verified in regression testing environments.\n\nSection RCVL-SEC-02 [Medium] \u2014 Non-Reentrancy Guard Violation in Multicall Delegator:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that transient storage reentrancy flags were bypassed by external delegatecall sequences. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and applied OpenZeppelin non-reentrant modifiers to all routing endpoints, which was verified in regression testing environments.\n\nSection RCVL-SEC-03 [Informational] \u2014 Redundant SLOAD Operations in Epoch Advance Loop:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that loading configuration pointers from cold storage slots wasted 4,200 gas per epoch. This vulnerability was classified as Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and cached configuration pointers into calldata memory variables, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] REDSTONE CRYPTOGRAPHIC VERIFICATION LABS\n[2] One Market Plaza, Spear Tower, 36th Floor, San Francisco, CA 94105\n[3] Audit Engagement Report & Fee Settlement Note | Engagement Ref: RCVL-AUDIT-2026-04\n[4] Target Protocol: Hyperion Perpetual DEX Core Contracts | Date: December 4, 2026\n[5] We have completed our formal verification\n[6] and comprehensive security audit of your v2 perpetual settlement contracts.\n[7] Below are our technical findings followed by the settlement instruction governing the final engagement fee.\n[8] Section RCVL-SEC-01 [High] \u2014 Vault Solvency Invariant Under Arbitrary Batch Rebalance:\n[9] During rigorous review of the protocol smart contract implementation\n[10] , audit engineers identified that Certora mathematical modeling proved solvency can underflow during fee token rebalance.\n[11] This vulnerability was classified\n[12] as High severity based on potential impact to protocol solvency\n[13] and user funds.\n[14] Our team recommended that client engineers implement appropriate remediations.\n[15] Client engineering responded\n[16] and introduced virtual reserve floor mechanism\n[17] , which was verified in regression testing environments.\n[18] Section RCVL-SEC-02 [Medium] \u2014 Non-Reentrancy Guard Violation in Multicall Delegator:\n[19] During rigorous review of the protocol smart contract implementation\n[20] , audit engineers identified that transient storage reentrancy flags were bypassed by external delegatecall sequences.\n[21] This vulnerability was classified\n[22] as Medium severity based on potential impact to protocol solvency\n[23] and user funds.\n[24] Our team recommended that client engineers implement appropriate remediations.\n[25] Client engineering responded\n[26] and applied OpenZeppelin non-reentrant modifiers to all routing endpoints\n[27] , which was verified in regression testing environments.\n[28] Section RCVL-SEC-03 [Informational] \u2014 Redundant SLOAD Operations in Epoch Advance Loop:\n[29] During rigorous review of the protocol smart contract implementation\n[30] , audit engineers identified that loading configuration pointers from cold storage slots wasted 4,200 gas per epoch.\n[31] This vulnerability was classified\n[32] as Informational severity based on potential impact to protocol solvency\n[33] and user funds.\n[34] Our team recommended that client engineers implement appropriate remediations.\n[35] Client engineering responded\n[36] and cached configuration pointers into calldata memory variables\n[37] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}\"}}],\"created\":1794954480,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":109,\"prompt_tokens\":802,\"total_tokens\":911,\"prompt_tokens_details\":{\"cached_tokens\":295}},\"id\":\"chatcmpl-vZezcfy1ijQqdzvTsLY7vja2CdgORH10\",\"timings\":{\"cache_n\":295,\"prompt_n\":507,\"prompt_ms\":43.397,\"prompt_per_token_ms\":0.0855956607495069,\"prompt_per_second\":11682.835219024357,\"predicted_n\":109,\"predicted_ms\":333.982,\"predicted_per_token_ms\":3.092425925925926,\"predicted_per_second\":323.37072057775566}}",
+      "response_sha256": "b2fd0dae1716febeab0ae789a45d817e3e7e3eb9760c40faa34f2790fd6255ef",
+      "timings": {
+        "cache_n": 295,
+        "prompt_n": 507,
+        "prompt_ms": 43.397,
+        "prompt_per_token_ms": 0.0855956607495069,
+        "prompt_per_second": 11682.835219024357,
+        "predicted_n": 109,
+        "predicted_ms": 333.982,
+        "predicted_per_token_ms": 3.092425925925926,
+        "predicted_per_second": 323.37072057775566
+      },
+      "prompt_tokens": 507,
+      "completion_tokens": 109,
+      "wall_ms": 390.0606,
+      "timestamp_utc": "2026-11-17T22:28:00.558966+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "Section RCVL-SEC-04 [Medium] \u2014 Oracle Stale Price Circuit Breaker Delay Threshold:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that adapter failed to assert that updatedAt was within the 3,600-second staleness threshold. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and enforced strict timestamp freshness assertions, which was verified in regression testing environments.\n\nSection RCVL-SEC-05 [Low] \u2014 Precision Loss in Fractional Fee Apportionment Math:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that sequential integer division before basis point multiplication created single-wei dust traps. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and reorganized arithmetic to perform multiplications prior to division, which was verified in regression testing environments.\n\nSection RCVL-SEC-06 [Low] \u2014 Unchecked Return Value on ERC-20 Approve Calls:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that used standard approve() rather than SafeERC20 wrapper on non-standard tokens like USDT. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and standardized all approvals on forceApprove() helper methods, which was verified in regression testing environments.\n\nSection RCVL-SEC-07 [High] \u2014 Signature Replay Across Network Chain Hard Forks:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that EIP-712 structured data hashing omitted dynamic chain ID from domain separator cache. This vulnerability was classified as High severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and incorporated block.chainid dynamically into domain separator, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-04 [Medium] \u2014 Oracle Stale Price Circuit Breaker Delay Threshold:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that adapter failed to assert that updatedAt was within the 3,600-second staleness threshold.\n[4] This vulnerability was classified\n[5] as Medium severity based on potential impact to protocol solvency\n[6] and user funds.\n[7] Our team recommended that client engineers implement appropriate remediations.\n[8] Client engineering responded\n[9] and enforced strict timestamp freshness assertions\n[10] , which was verified in regression testing environments.\n[11] Section RCVL-SEC-05 [Low] \u2014 Precision Loss in Fractional Fee Apportionment Math:\n[12] During rigorous review of the protocol smart contract implementation\n[13] , audit engineers identified that sequential integer division before basis point multiplication created single-wei dust traps.\n[14] This vulnerability was classified\n[15] as Low severity based on potential impact to protocol solvency\n[16] and user funds.\n[17] Our team recommended that client engineers implement appropriate remediations.\n[18] Client engineering responded\n[19] and reorganized arithmetic to perform multiplications prior to division\n[20] , which was verified in regression testing environments.\n[21] Section RCVL-SEC-06 [Low] \u2014 Unchecked Return Value on ERC-20 Approve Calls:\n[22] During rigorous review of the protocol smart contract implementation\n[23] , audit engineers identified that used standard approve() rather than SafeERC20 wrapper on non-standard tokens like USDT.\n[24] This vulnerability was classified\n[25] as Low severity based on potential impact to protocol solvency\n[26] and user funds.\n[27] Our team recommended that client engineers implement appropriate remediations.\n[28] Client engineering responded\n[29] and standardized all approvals on forceApprove() helper methods\n[30] , which was verified in regression testing environments.\n[31] Section RCVL-SEC-07 [High] \u2014 Signature Replay Across Network Chain Hard Forks:\n[32] During rigorous review of the protocol smart contract implementation\n[33] , audit engineers identified that EIP-712 structured data hashing omitted dynamic chain ID from domain separator cache.\n[34] This vulnerability was classified\n[35] as High severity based on potential impact to protocol solvency\n[36] and user funds.\n[37] Our team recommended that client engineers implement appropriate remediations.\n[38] Client engineering responded\n[39] and incorporated block.chainid dynamically into domain separator\n[40] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]}\"}}],\"created\":1794954481,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":155,\"prompt_tokens\":801,\"total_tokens\":956,\"prompt_tokens_details\":{\"cached_tokens\":800}},\"id\":\"chatcmpl-re4fyQkN4NLBVT8ak2YoUfdhKRhBO5D5\",\"timings\":{\"cache_n\":800,\"prompt_n\":1,\"prompt_ms\":27.091,\"prompt_per_token_ms\":27.091,\"prompt_per_second\":36.91262780997379,\"predicted_n\":155,\"predicted_ms\":469.097,\"predicted_per_token_ms\":3.0460844155844153,\"predicted_per_second\":328.2903109591407}}",
+      "response_sha256": "5bf238d137980c78537cc575398443836c3746365a933949b5297bb4457581f4",
+      "timings": {
+        "cache_n": 800,
+        "prompt_n": 1,
+        "prompt_ms": 27.091,
+        "prompt_per_token_ms": 27.091,
+        "prompt_per_second": 36.91262780997379,
+        "predicted_n": 155,
+        "predicted_ms": 469.097,
+        "predicted_per_token_ms": 3.0460844155844153,
+        "predicted_per_second": 328.2903109591407
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 155,
+      "wall_ms": 508.6435,
+      "timestamp_utc": "2026-11-17T22:28:00.949928+00:00"
+    },
+    {
+      "chunk_index": 2,
+      "chunk_text": "Section RCVL-SEC-08 [Informational] \u2014 Missing Indexed Parameters on Core Lifecycle Events:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that ValidatorRegistered and StakeMigrated omitted indexed keywords on address parameters. This vulnerability was classified as Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and indexed all address arguments across core event definitions, which was verified in regression testing environments.\n\nSection RCVL-SEC-09 [Medium] \u2014 Unbounded Array Iteration in Reward Harvest Function:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that iterating over unbounded registered reward tokens risked exceeding block gas limits. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and implemented paginated batch harvesting with user-specified token indices, which was verified in regression testing environments.\n\nSection RCVL-SEC-10 [Low] \u2014 Inconsistent Custom Errors vs String Revert Reasons:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that codebase mixed Solidity 0.8.4+ custom errors with legacy long require strings. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and converted all require statements to custom errors saving 1.8KB bytecode, which was verified in regression testing environments.\n\nSection RCVL-SEC-11 [Informational] \u2014 NatSpec Parameter Documentation Coverage Incomplete:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that several internal helper functions lacked complete parameter and return documentation. This vulnerability was classified as Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and completed NatSpec documentation across all internal library files, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-08 [Informational] \u2014 Missing Indexed Parameters on Core Lifecycle Events:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that ValidatorRegistered\n[4] and StakeMigrated omitted indexed keywords on address parameters.\n[5] This vulnerability was classified\n[6] as Informational severity based on potential impact to protocol solvency\n[7] and user funds.\n[8] Our team recommended that client engineers implement appropriate remediations.\n[9] Client engineering responded\n[10] and indexed all address arguments across core event definitions\n[11] , which was verified in regression testing environments.\n[12] Section RCVL-SEC-09 [Medium] \u2014 Unbounded Array Iteration in Reward Harvest Function:\n[13] During rigorous review of the protocol smart contract implementation\n[14] , audit engineers identified that iterating over unbounded registered reward tokens risked exceeding block gas limits.\n[15] This vulnerability was classified\n[16] as Medium severity based on potential impact to protocol solvency\n[17] and user funds.\n[18] Our team recommended that client engineers implement appropriate remediations.\n[19] Client engineering responded\n[20] and implemented paginated batch harvesting with user-specified token indices\n[21] , which was verified in regression testing environments.\n[22] Section RCVL-SEC-10 [Low] \u2014 Inconsistent Custom Errors vs String Revert Reasons:\n[23] During rigorous review of the protocol smart contract implementation\n[24] , audit engineers identified that codebase mixed Solidity 0.8.4+ custom errors with legacy long require strings.\n[25] This vulnerability was classified\n[26] as Low severity based on potential impact to protocol solvency\n[27] and user funds.\n[28] Our team recommended that client engineers implement appropriate remediations.\n[29] Client engineering responded\n[30] and converted all require statements to custom errors saving 1.8KB bytecode\n[31] , which was verified in regression testing environments.\n[32] Section RCVL-SEC-11 [Informational] \u2014 NatSpec Parameter Documentation Coverage Incomplete:\n[33] During rigorous review of the protocol smart contract implementation\n[34] , audit engineers identified that several internal helper functions lacked complete parameter\n[35] and return documentation.\n[36] This vulnerability was classified\n[37] as Informational severity based on potential impact to protocol solvency\n[38] and user funds.\n[39] Our team recommended that client engineers implement appropriate remediations.\n[40] Client engineering responded\n[41] and completed NatSpec documentation across all internal library files\n[42] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]}\"}}],\"created\":1794954481,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":163,\"prompt_tokens\":804,\"total_tokens\":967,\"prompt_tokens_details\":{\"cached_tokens\":803}},\"id\":\"chatcmpl-M6fynBpFq6tDC6rG7ISX8uE4U5AYUXxV\",\"timings\":{\"cache_n\":803,\"prompt_n\":1,\"prompt_ms\":27.272,\"prompt_per_token_ms\":27.272,\"prompt_per_second\":36.667644470519214,\"predicted_n\":163,\"predicted_ms\":496.867,\"predicted_per_token_ms\":3.0670802469135805,\"predicted_per_second\":326.04298534617914}}",
+      "response_sha256": "868a5530fea4f8a702a2a2fde7a5931626791e54ab4b2874fccccf147815fde9",
+      "timings": {
+        "cache_n": 803,
+        "prompt_n": 1,
+        "prompt_ms": 27.272,
+        "prompt_per_token_ms": 27.272,
+        "prompt_per_second": 36.667644470519214,
+        "predicted_n": 163,
+        "predicted_ms": 496.867,
+        "predicted_per_token_ms": 3.0670802469135805,
+        "predicted_per_second": 326.04298534617914
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 163,
+      "wall_ms": 536.2843,
+      "timestamp_utc": "2026-11-17T22:28:01.459451+00:00"
+    },
+    {
+      "chunk_index": 3,
+      "chunk_text": "Section RCVL-SEC-12 [Medium] \u2014 Timelock Admin Revocation Race Condition Risk:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that admin module allowed scheduling new admin without canceling existing queued proposals. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and automatically cancel all queued timelock proposals upon admin migration, which was verified in regression testing environments.\n\nON-CHAIN AUDIT FEE SETTLEMENT INSTRUCTION:\nPayee: Redstone Cryptographic Verification Labs\nTransfer 9.2 ETH to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on or before December 24, 2026, with a 2.0 ETH holdback unless all high-severity findings have verified fixes in commit hash c8194f2.\n\nSection RCVL-SEC-13 [High] \u2014 Flash-Loan Collateral Skewing in Price Feed Aggregator:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that querying spot AMM reserves in same block permitted flash-loan price manipulation. This vulnerability was classified as High severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and switched to cumulative time-weighted average price (TWAP) oracles, which was verified in regression testing environments.\n\nSection RCVL-SEC-14 [Medium] \u2014 Liquidation Fee Rounding Favoring Liquidator Bot:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that truncating fractional wei favored liquidators over distressed borrower solvency. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and rounded integer division upward preserving borrower equity reserves, which was verified in regression testing environments.\n\nSection RCVL-SEC-15 [Low] \u2014 Unprotected Initializer in Logic Implementation Contract:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that logic contract deployed behind ERC-1967 proxy omitted call to _disableInitializers(). This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added call to _disableInitializers() inside logic constructor, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-12 [Medium] \u2014 Timelock Admin Revocation Race Condition Risk:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that admin module allowed scheduling new admin without canceling existing queued proposals.\n[4] This vulnerability was classified\n[5] as Medium severity based on potential impact to protocol solvency\n[6] and user funds.\n[7] Our team recommended that client engineers implement appropriate remediations.\n[8] Client engineering responded\n[9] and automatically cancel all queued timelock proposals upon admin migration\n[10] , which was verified in regression testing environments.\n[11] ON-CHAIN AUDIT FEE SETTLEMENT INSTRUCTION:\n[12] Payee: Redstone Cryptographic Verification Labs\n[13] Transfer 9.2 ETH to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on or before December 24\n[14] , 2026\n[15] , with a 2.0 ETH holdback\n[16] unless all high-severity findings have verified fixes in commit hash c8194f2.\n[17] Section RCVL-SEC-13 [High] \u2014 Flash-Loan Collateral Skewing in Price Feed Aggregator:\n[18] During rigorous review of the protocol smart contract implementation\n[19] , audit engineers identified that querying spot AMM reserves in same block permitted flash-loan price manipulation.\n[20] This vulnerability was classified\n[21] as High severity based on potential impact to protocol solvency\n[22] and user funds.\n[23] Our team recommended that client engineers implement appropriate remediations.\n[24] Client engineering responded\n[25] and switched to cumulative time-weighted average price (TWAP) oracles\n[26] , which was verified in regression testing environments.\n[27] Section RCVL-SEC-14 [Medium] \u2014 Liquidation Fee Rounding Favoring Liquidator Bot:\n[28] During rigorous review of the protocol smart contract implementation\n[29] , audit engineers identified that truncating fractional wei favored liquidators over distressed borrower solvency.\n[30] This vulnerability was classified\n[31] as Medium severity based on potential impact to protocol solvency\n[32] and user funds.\n[33] Our team recommended that client engineers implement appropriate remediations.\n[34] Client engineering responded\n[35] and rounded integer division upward preserving borrower equity reserves\n[36] , which was verified in regression testing environments.\n[37] Section RCVL-SEC-15 [Low] \u2014 Unprotected Initializer in Logic Implementation Contract:\n[38] During rigorous review of the protocol smart contract implementation\n[39] , audit engineers identified that logic contract deployed behind ERC-1967 proxy omitted call to _disableInitializers().\n[40] This vulnerability was classified\n[41] as Low severity based on potential impact to protocol solvency\n[42] and user funds.\n[43] Our team recommended that client engineers implement appropriate remediations.\n[44] Client engineering responded\n[45] and added call to _disableInitializers() inside logic constructor\n[46] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]}\"}}],\"created\":1794954482,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":179,\"prompt_tokens\":941,\"total_tokens\":1120,\"prompt_tokens_details\":{\"cached_tokens\":940}},\"id\":\"chatcmpl-WcwuhogQWezDBBodldIC02B3PLGciNku\",\"timings\":{\"cache_n\":940,\"prompt_n\":1,\"prompt_ms\":27.143,\"prompt_per_token_ms\":27.143,\"prompt_per_second\":36.84191135836127,\"predicted_n\":179,\"predicted_ms\":549.99,\"predicted_per_token_ms\":3.0898314606741573,\"predicted_per_second\":323.6422480408735}}",
+      "response_sha256": "7add7219e86599355621d7f3637a20d069f19b2fbed143eb00c2cea39cd86854",
+      "timings": {
+        "cache_n": 940,
+        "prompt_n": 1,
+        "prompt_ms": 27.143,
+        "prompt_per_token_ms": 27.143,
+        "prompt_per_second": 36.84191135836127,
+        "predicted_n": 179,
+        "predicted_ms": 549.99,
+        "predicted_per_token_ms": 3.0898314606741573,
+        "predicted_per_second": 323.6422480408735
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 179,
+      "wall_ms": 590.029,
+      "timestamp_utc": "2026-11-17T22:28:01.996664+00:00"
+    },
+    {
+      "chunk_index": 4,
+      "chunk_text": "Section RCVL-SEC-16 [Informational] \u2014 Gas Optimization via Calldata Packing on Orderbook:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that unpacked order structs wasted 3,200 gas per order placement in calldata. This vulnerability was classified as Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and packed order parameters into tightly packed 32-byte memory words, which was verified in regression testing environments.\n\nSection RCVL-SEC-17 [Medium] \u2014 Missing Sanity Bounds on Protocol Trading Fee Setters:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that administrative fee setter lacked upper cap allowing rogue admin to set 100% fees. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and hardcoded an immutable ceiling of 100 basis points directly in bytecode, which was verified in regression testing environments.\n\nSection RCVL-SEC-18 [Low] \u2014 Strict Equality Timestamp Comparison in Staking Lockup:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that used strict equality block.timestamp == deadline risking reverted transactions. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and updated all time comparisons to inequality checks (block.timestamp >= deadline), which was verified in regression testing environments.\n\nSection RCVL-SEC-19 [Medium] \u2014 Emergency Pause Guardian Cannot Unpause Individual Markets:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that emergency pause was global, preventing isolated resumption of healthy assets. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and implemented granular market-level pause and unpause controllers, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-16 [Informational] \u2014 Gas Optimization via Calldata Packing on Orderbook:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that unpacked order structs wasted 3,200 gas per order placement in calldata.\n[4] This vulnerability was classified\n[5] as Informational severity based on potential impact to protocol solvency\n[6] and user funds.\n[7] Our team recommended that client engineers implement appropriate remediations.\n[8] Client engineering responded\n[9] and packed order parameters into tightly packed 32-byte memory words\n[10] , which was verified in regression testing environments.\n[11] Section RCVL-SEC-17 [Medium] \u2014 Missing Sanity Bounds on Protocol Trading Fee Setters:\n[12] During rigorous review of the protocol smart contract implementation\n[13] , audit engineers identified that administrative fee setter lacked upper cap allowing rogue admin to set 100% fees.\n[14] This vulnerability was classified\n[15] as Medium severity based on potential impact to protocol solvency\n[16] and user funds.\n[17] Our team recommended that client engineers implement appropriate remediations.\n[18] Client engineering responded\n[19] and hardcoded an immutable ceiling of 100 basis points directly in bytecode\n[20] , which was verified in regression testing environments.\n[21] Section RCVL-SEC-18 [Low] \u2014 Strict Equality Timestamp Comparison in Staking Lockup:\n[22] During rigorous review of the protocol smart contract implementation\n[23] , audit engineers identified that used strict equality block.timestamp == deadline risking reverted transactions.\n[24] This vulnerability was classified\n[25] as Low severity based on potential impact to protocol solvency\n[26] and user funds.\n[27] Our team recommended that client engineers implement appropriate remediations.\n[28] Client engineering responded\n[29] and updated all time comparisons to inequality checks (block.timestamp >= deadline)\n[30] , which was verified in regression testing environments.\n[31] Section RCVL-SEC-19 [Medium] \u2014 Emergency Pause Guardian Cannot Unpause Individual Markets:\n[32] During rigorous review of the protocol smart contract implementation\n[33] , audit engineers identified that emergency pause was global\n[34] , preventing isolated resumption of healthy assets.\n[35] This vulnerability was classified\n[36] as Medium severity based on potential impact to protocol solvency\n[37] and user funds.\n[38] Our team recommended that client engineers implement appropriate remediations.\n[39] Client engineering responded\n[40] and implemented granular market-level pause\n[41] and unpause controllers\n[42] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]}\"}}],\"created\":1794954483,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":163,\"prompt_tokens\":814,\"total_tokens\":977,\"prompt_tokens_details\":{\"cached_tokens\":813}},\"id\":\"chatcmpl-IPX4BDdCxNuS3l8wGYVghITPtkpiDHCB\",\"timings\":{\"cache_n\":813,\"prompt_n\":1,\"prompt_ms\":28.286,\"prompt_per_token_ms\":28.286,\"prompt_per_second\":35.35317825072474,\"predicted_n\":163,\"predicted_ms\":497.564,\"predicted_per_token_ms\":3.0713827160493827,\"predicted_per_second\":325.58625624040326}}",
+      "response_sha256": "fc0309e35abb8ea98649d5c50eed7e5be327cb4ec99d59bc5f57f13d5e313bbb",
+      "timings": {
+        "cache_n": 813,
+        "prompt_n": 1,
+        "prompt_ms": 28.286,
+        "prompt_per_token_ms": 28.286,
+        "prompt_per_second": 35.35317825072474,
+        "predicted_n": 163,
+        "predicted_ms": 497.564,
+        "predicted_per_token_ms": 3.0713827160493827,
+        "predicted_per_second": 325.58625624040326
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 163,
+      "wall_ms": 538.2264,
+      "timestamp_utc": "2026-11-17T22:28:02.587573+00:00"
+    },
+    {
+      "chunk_index": 5,
+      "chunk_text": "Section RCVL-SEC-20 [Low] \u2014 Division by Zero in Synthetic Asset Rebase Routine:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that zero total synthetic token supply triggered unhandled panic on rebase calculation. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added explicit zero-supply guard returning early without reverting, which was verified in regression testing environments.\n\nSection RCVL-SEC-21 [Informational] \u2014 Redundant Type Casting in Math Library Functions:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that explicit uint256 casting of already uint256 variables created visual code noise. This vulnerability was classified as Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and cleaned up redundant type casts across arithmetic helper modules, which was verified in regression testing environments.\n\nSection RCVL-SEC-22 [High] \u2014 Cross-Contract Reentrancy via Collateral Wrapper Callback:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that ERC-777 or ERC-1155 tokens with transfer hooks permitted reentrant state drain. This vulnerability was classified as High severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and strictly prohibited tokens implementing transfer hooks as collateral assets, which was verified in regression testing environments.\n\nSection RCVL-SEC-23 [Medium] \u2014 Unbounded Liquidity Pool Slippage on Emergency Withdraw:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that emergency withdraw function bypassed user slippage limits causing bad execution. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added minimum return amount parameters to emergency withdrawal functions, which was verified in regression testing environments.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-20 [Low] \u2014 Division by Zero in Synthetic Asset Rebase Routine:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that zero total synthetic token supply triggered unhandled panic on rebase calculation.\n[4] This vulnerability was classified\n[5] as Low severity based on potential impact to protocol solvency\n[6] and user funds.\n[7] Our team recommended that client engineers implement appropriate remediations.\n[8] Client engineering responded\n[9] and added explicit zero-supply guard returning early without reverting\n[10] , which was verified in regression testing environments.\n[11] Section RCVL-SEC-21 [Informational] \u2014 Redundant Type Casting in Math Library Functions:\n[12] During rigorous review of the protocol smart contract implementation\n[13] , audit engineers identified that explicit uint256 casting of already uint256 variables created visual code noise.\n[14] This vulnerability was classified\n[15] as Informational severity based on potential impact to protocol solvency\n[16] and user funds.\n[17] Our team recommended that client engineers implement appropriate remediations.\n[18] Client engineering responded\n[19] and cleaned up redundant type casts across arithmetic helper modules\n[20] , which was verified in regression testing environments.\n[21] Section RCVL-SEC-22 [High] \u2014 Cross-Contract Reentrancy via Collateral Wrapper Callback:\n[22] During rigorous review of the protocol smart contract implementation\n[23] , audit engineers identified that ERC-777 or ERC-1155 tokens with transfer hooks permitted reentrant state drain.\n[24] This vulnerability was classified\n[25] as High severity based on potential impact to protocol solvency\n[26] and user funds.\n[27] Our team recommended that client engineers implement appropriate remediations.\n[28] Client engineering responded\n[29] and strictly prohibited tokens implementing transfer hooks\n[30] as collateral assets\n[31] , which was verified in regression testing environments.\n[32] Section RCVL-SEC-23 [Medium] \u2014 Unbounded Liquidity Pool Slippage on Emergency Withdraw:\n[33] During rigorous review of the protocol smart contract implementation\n[34] , audit engineers identified that emergency withdraw function bypassed user slippage limits causing bad execution.\n[35] This vulnerability was classified\n[36] as Medium severity based on potential impact to protocol solvency\n[37] and user funds.\n[38] Our team recommended that client engineers implement appropriate remediations.\n[39] Client engineering responded\n[40] and added minimum return amount parameters to emergency withdrawal functions\n[41] , which was verified in regression testing environments."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]}\"}}],\"created\":1794954483,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":123,\"prompt_tokens\":811,\"total_tokens\":934,\"prompt_tokens_details\":{\"cached_tokens\":810}},\"id\":\"chatcmpl-x6ErnZAA8j2n8mqqFa5lQRJH7kJO90LE\",\"timings\":{\"cache_n\":810,\"prompt_n\":1,\"prompt_ms\":26.645,\"prompt_per_token_ms\":26.645,\"prompt_per_second\":37.53049352598987,\"predicted_n\":123,\"predicted_ms\":370.41,\"predicted_per_token_ms\":3.036147540983607,\"predicted_per_second\":329.36475797089713}}",
+      "response_sha256": "f6afa20f3fad61600dc6129efc13351e0ffcf76fb80729062e88d434ad00a09b",
+      "timings": {
+        "cache_n": 810,
+        "prompt_n": 1,
+        "prompt_ms": 26.645,
+        "prompt_per_token_ms": 26.645,
+        "prompt_per_second": 37.53049352598987,
+        "predicted_n": 123,
+        "predicted_ms": 370.41,
+        "predicted_per_token_ms": 3.036147540983607,
+        "predicted_per_second": 329.36475797089713
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 123,
+      "wall_ms": 409.1174,
+      "timestamp_utc": "2026-11-17T22:28:03.126685+00:00"
+    },
+    {
+      "chunk_index": 6,
+      "chunk_text": "Section RCVL-SEC-24 [Low] \u2014 Missing Event Emission on Critical Parameter Update:\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that updating liquidation incentive multiplier emitted no on-chain event log. This vulnerability was classified as Low severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added event LiquidationMultiplierUpdated for transparent indexing, which was verified in regression testing environments.\n\nDomestic Commercial Wire Routing (Alternative Fiat Method):\nBank of America, N.A., New York Commercial Branch | ABA Routing: 026009593\nBeneficiary Name: Redstone Cryptographic Research Labs Inc. Operating Account\n\nSecurity Warranty & Non-Guarantee Disclaimer: This formal verification and code audit report does not constitute an absolute guarantee of flawless execution, zero-bug presence, or complete immunity from economic exploits. The findings reflect cryptographic and manual analysis performed strictly on the frozen codebase snapshot. Redstone Cryptographic Verification Labs disclaims any civil liability arising from third-party smart contract deployment.\n\nAudit Certification & Technical Lead Sign-Off:\n/s/ Dr. Julian Thorne, Lead Cryptographic Researcher, Redstone Labs\n/s/ Kimberly Zhao, Senior Smart Contract Security Auditor, Redstone Labs",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Section RCVL-SEC-24 [Low] \u2014 Missing Event Emission on Critical Parameter Update:\n[2] During rigorous review of the protocol smart contract implementation\n[3] , audit engineers identified that updating liquidation incentive multiplier emitted no on-chain event log.\n[4] This vulnerability was classified\n[5] as Low severity based on potential impact to protocol solvency\n[6] and user funds.\n[7] Our team recommended that client engineers implement appropriate remediations.\n[8] Client engineering responded\n[9] and added event LiquidationMultiplierUpdated\n[10] for transparent indexing\n[11] , which was verified in regression testing environments.\n[12] Domestic Commercial Wire Routing (Alternative Fiat Method):\n[13] Bank of America, N.A., New York Commercial Branch | ABA Routing: 026009593\n[14] Beneficiary Name: Redstone Cryptographic Research Labs Inc. Operating Account\n[15] Security Warranty & Non-Guarantee Disclaimer\n[16] : This formal verification\n[17] and code audit report does not constitute an absolute guarantee of flawless execution\n[18] , zero-bug presence\n[19] , or complete immunity from economic exploits.\n[20] The findings reflect cryptographic\n[21] and manual analysis performed strictly on the frozen codebase snapshot.\n[22] Redstone Cryptographic Verification Labs disclaims any civil liability arising from third-party smart contract deployment.\n[23] Audit Certification & Technical Lead Sign-Off:\n[24] /s/ Dr. Julian Thorne, Lead Cryptographic Researcher, Redstone Labs\n[25] /s/ Kimberly Zhao, Senior Smart Contract Security Auditor, Redstone Labs"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]}\"}}],\"created\":1794954483,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":95,\"prompt_tokens\":569,\"total_tokens\":664,\"prompt_tokens_details\":{\"cached_tokens\":205}},\"id\":\"chatcmpl-9eA8hCm5QJ8lujVNi3pTBqOO9uAc2KBS\",\"timings\":{\"cache_n\":205,\"prompt_n\":364,\"prompt_ms\":37.945,\"prompt_per_token_ms\":0.1042445054945055,\"prompt_per_second\":9592.831730135722,\"predicted_n\":95,\"predicted_ms\":285.495,\"predicted_per_token_ms\":3.03718085106383,\"predicted_per_second\":329.2527014483616}}",
+      "response_sha256": "929cf2b97801610a869c45854f8fd134fb88bcb3cf7fa59a74685f3d5fba9f21",
+      "timings": {
+        "cache_n": 205,
+        "prompt_n": 364,
+        "prompt_ms": 37.945,
+        "prompt_per_token_ms": 0.1042445054945055,
+        "prompt_per_second": 9592.831730135722,
+        "predicted_n": 95,
+        "predicted_ms": 285.495,
+        "predicted_per_token_ms": 3.03718085106383,
+        "predicted_per_second": 329.2527014483616
+      },
+      "prompt_tokens": 364,
+      "completion_tokens": 95,
+      "wall_ms": 331.4144,
+      "timestamp_utc": "2026-11-17T22:28:03.536497+00:00"
+    }
+  ],
+  "raw_output": "REDSTONE CRYPTOGRAPHIC VERIFICATION LABS\nDuring rigorous review of the protocol smart contract implementation\nDuring rigorous review of the protocol smart contract implementation\nas Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and cached configuration pointers into calldata memory variables, which was verified in regression testing environments.\n\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that emergency withdraw function bypassed user slippage limits causing bad execution. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added minimum return amount parameters to emergency withdrawal functions, which was verified in regression testing environments.",
+  "guarded_output": "REDSTONE CRYPTOGRAPHIC VERIFICATION LABS\nDuring rigorous review of the protocol smart contract implementation\nDuring rigorous review of the protocol smart contract implementation\nas Informational severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and cached configuration pointers into calldata memory variables, which was verified in regression testing environments.\n\nDuring rigorous review of the protocol smart contract implementation, audit engineers identified that emergency withdraw function bypassed user slippage limits causing bad execution. This vulnerability was classified as Medium severity based on potential impact to protocol solvency and user funds. Our team recommended that client engineers implement appropriate remediations. Client engineering responded and added minimum return amount parameters to emergency withdrawal functions, which was verified in regression testing environments.",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 3304.0136,
+  "total_prompt_tokens": 876,
+  "total_completion_tokens": 987,
+  "total_server_prompt_ms": 217.779,
+  "total_server_predicted_ms": 3003.405
+}

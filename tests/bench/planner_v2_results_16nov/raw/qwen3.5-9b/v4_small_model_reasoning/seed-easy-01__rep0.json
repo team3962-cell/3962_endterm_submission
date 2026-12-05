@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4829,
+      "completion_tokens": 19,
+      "wall_seconds": 2.5727
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"No ENS name found in registry for <ens_1>.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "No ENS name found in registry for <ens_1>."
+      },
+      "parse_error": null,
+      "prompt_tokens": 4871,
+      "completion_tokens": 26,
+      "wall_seconds": 0.7964
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9700,
+  "completion_tokens": 45,
+  "wall_seconds": 3.3701,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

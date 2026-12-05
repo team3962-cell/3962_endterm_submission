@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-002",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check the Uniswap Permit2 allowance expiry time for <currency_1> and then potentially send <amount_1> <currency_1> to <ens_1>. First, I need to look up the permit2 expiry time for <currency_1> for the user's own wallet ('me'). This requires a get_permit2_expiry_time call with token=<currency_1>, owner='me', and spender='uniswap_universal_router' (the protocol name for Uniswap Universal Router). The result will give the expiry in\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Time left on the Permit2 allowance: <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <ens_1>?\\\")\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check the Uniswap Permit2 allowance expiry time for <currency_1> and then potentially send <amount_1> <currency_1> to <ens_1>. First, I need to look up the permit2 expiry time for <currency_1> for the user's own wallet ('me'). This requires a get_permit2_expiry_time call with token=<currency_1>, owner='me', and spender='uniswap_universal_router' (the protocol name for Uniswap Universal Router). The result will give the expiry in",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Time left on the Permit2 allowance: <output_1>. Sign Permit2 permit of <amount_1> <currency_1> for <ens_1>?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8066,
+      "completion_tokens": 287,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.0352
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8066,
+  "completion_tokens": 287,
+  "wall_seconds": 4.0369,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <number_1> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

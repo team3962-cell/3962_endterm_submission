@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: compliance check then conditional Permit2 action | Have: <doc_1> with yes_no | Steps: doc_search n1 -> cond yes n2 / no n3 -> if yes: get_permit2_expiry_time n4 -> cond <=0 n5 / >0 n6 -> sign_permit2_permit n7 | if no: none | Sign: n7\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', 'compliance signoff')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_4> <= 0)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> > 0)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, 'aave', <amount_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: compliance check then conditional Permit2 action | Have: <doc_1> with yes_no | Steps: doc_search n1 -> cond yes n2 / no n3 -> if yes: get_permit2_expiry_time n4 -> cond <=0 n5 / >0 n6 -> sign_permit2_permit n7 | if no: none | Sign: n7",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', 'compliance signoff')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> <= 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> > 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8529,
+      "completion_tokens": 343,
+      "wall_seconds": 8.7677
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8529,
+  "completion_tokens": 343,
+  "wall_seconds": 8.7705,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (7 nodes) did not match reference (8 nodes)."
+  }
+}

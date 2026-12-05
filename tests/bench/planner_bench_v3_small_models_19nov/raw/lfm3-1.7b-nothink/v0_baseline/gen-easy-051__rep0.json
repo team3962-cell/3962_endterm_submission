@@ -1,0 +1,191 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-051",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8035,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.4518
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Who is <name_1>?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which contact do you mean?\"\n    options: [<option_1>, <option_2>]\n  - question: \"I need one more detail: what is the address for <name_1>?\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Who is <name_1>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which contact do you mean?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "I need one more detail: what is the address for <name_1>?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8080,
+      "completion_tokens": 104,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.3068
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which contact do you mean? <name_1>: {crypto_address_1} / {crypto_address_2}\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which contact do you mean? <name_1>: {crypto_address_1} / {crypto_address_2}",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8194,
+      "completion_tokens": 57,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.2301
+    },
+    {
+      "turn": 4,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which contact do you mean? <name_1>: {crypto_address_1} or {crypto_address_2}?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Please specify the address for <name_1>.\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which contact do you mean? <name_1>: {crypto_address_1} or {crypto_address_2}?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Please specify the address for <name_1>.",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8265,
+      "completion_tokens": 86,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.6916
+    },
+    {
+      "turn": 5,
+      "raw_text": "action: ask_user\nquestions:\n  - question: \"Which contact do you mean? <name_1>: {crypto_address_1}?\"\n    options: [<option_1>, <option_2>]\n  - question: \"Which contact do you mean? <name_1>: {crypto_address_2}?\"\n    options: [<option_1>, <option_2>]",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "ask_user",
+        "questions": [
+          {
+            "question": "Which contact do you mean? <name_1>: {crypto_address_1}?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          },
+          {
+            "question": "Which contact do you mean? <name_1>: {crypto_address_2}?",
+            "options": [
+              "<option_1>",
+              "<option_2>"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8367,
+      "completion_tokens": 85,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.6398
+    },
+    {
+      "turn": 6,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"Which contact for <name_1>?\"\n",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "Which contact for <name_1>?"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8469,
+      "completion_tokens": 25,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.6123
+    }
+  ],
+  "turn_count": 6,
+  "prompt_tokens": 49410,
+  "completion_tokens": 378,
+  "wall_seconds": 7.9366,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_error_code",
+    "failure_detail": "Got error 'ambiguous_prompt', expected ['unknown_contact'].",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

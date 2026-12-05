@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3262,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2492
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check balance, branch with complementary conds, permit whole amount in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n1]}\n  - {id: n6, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_2>, <amount_1>, <currency_1>)\", parents: [n2, n6]}\n  - {id: n8, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_2>, <crypto_address_1>, <slippage_default>)\", parents: [n4, n6]}\n  - {id: n9, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n5, n1, n3]}\n  - {id: n10, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n1, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check balance, branch with complementary conds, permit whole amount in every case.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_2>, <crypto_address_1>, <slippage_default>)",
+            "parents": [
+              "n4",
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'aave', <amount_3>)",
+            "parents": [
+              "n5",
+              "n1",
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'aave', <amount_3>)",
+            "parents": [
+              "n1",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3313,
+      "completion_tokens": 414,
+      "wall_seconds": 3.4861
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6575,
+  "completion_tokens": 434,
+  "wall_seconds": 3.7396,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'slippage_d'"
+  }
+}

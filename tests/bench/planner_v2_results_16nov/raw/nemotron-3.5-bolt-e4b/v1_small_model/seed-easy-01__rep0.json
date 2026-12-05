@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4667,
+      "completion_tokens": 20,
+      "wall_seconds": 1.2602
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"unknown_contact\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "unknown_contact"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4710,
+      "completion_tokens": 18,
+      "wall_seconds": 0.3889
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9377,
+  "completion_tokens": 38,
+  "wall_seconds": 1.6502,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

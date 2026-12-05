@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send the specified amount of currency to the provided ENS address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send the specified amount of currency to the provided ENS address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4366,
+      "completion_tokens": 60,
+      "wall_seconds": 1.4704
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4366,
+  "completion_tokens": 60,
+  "wall_seconds": 1.4711,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <crypto_address_1> not in Dict"
+  }
+}

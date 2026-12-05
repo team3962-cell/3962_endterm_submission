@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-028",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform three actions: a web search for market updates, a web search for a treasury address, and then send an amount to that address. I need to plan the lookups and the final send action.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"market updates\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'address', \\\"latest treasury address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_2>, <amount_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform three actions: a web search for market updates, a web search for a treasury address, and then send an amount to that address. I need to plan the lookups and the final send action.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market updates\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"latest treasury address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7823,
+      "completion_tokens": 166,
+      "wall_seconds": 1.6362
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7823,
+  "completion_tokens": 166,
+  "wall_seconds": 1.6377,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

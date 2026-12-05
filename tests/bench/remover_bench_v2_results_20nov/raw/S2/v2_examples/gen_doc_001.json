@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_001",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:00.832455+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "ZENITH FOUNDRY STUDIOS LLC\n520 Pike Street, Suite 1400, Seattle, WA 98101\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\nBilled To: Apex Yield Protocol Development Fund\n\nDear Apex Yield Governance Committee,\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\n\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n\nSummary of Completed Deliverables:\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\n\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\nBeneficiary Bank: Silverline Commercial Bank, N.A.\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\n\nAuthorized by: Seraphina Vance, Principal Product Designer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "ZENITH FOUNDRY STUDIOS LLC\n520 Pike Street, Suite 1400, Seattle, WA 98101\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\nBilled To: Apex Yield Protocol Development Fund\n\nDear Apex Yield Governance Committee,\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\n\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n\nSummary of Completed Deliverables:\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\n\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\nBeneficiary Bank: Silverline Commercial Bank, N.A.\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\n\nAuthorized by: Seraphina Vance, Principal Product Designer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"ZENITH FOUNDRY STUDIOS LLC\\n520 Pike Street, Suite 1400, Seattle, WA 98101\\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\\nBilled To: Apex Yield Protocol Development Fund\\n\\nDear Apex Yield Governance Committee,\\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\\n\\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\\n\\nSummary of Completed Deliverables:\\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\\n\\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\\nBeneficiary Bank: Silverline Commercial Bank, N.A.\\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\\n\\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\\n\\nAuthorized by: Seraphina Vance, Principal Product Designer\"}}],\"created\":1794953640,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":413,\"prompt_tokens\":941,\"total_tokens\":1354,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-2WTiuiWOxtSdjIFxLT9kv8iyz0HOG7Mw\",\"timings\":{\"cache_n\":524,\"prompt_n\":417,\"prompt_ms\":17.056,\"prompt_per_token_ms\":0.04090167865707434,\"prompt_per_second\":24448.87429643527,\"predicted_n\":413,\"predicted_ms\":1256.871,\"predicted_per_token_ms\":3.0506577669902915,\"predicted_per_second\":327.79815907917356}}",
+      "response_sha256": "cff8254ea998eb7cf72d35fe738e5e0843378264cc4ebd6ef1ba860397595b7f",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 417,
+        "prompt_ms": 17.056,
+        "prompt_per_token_ms": 0.04090167865707434,
+        "prompt_per_second": 24448.87429643527,
+        "predicted_n": 413,
+        "predicted_ms": 1256.871,
+        "predicted_per_token_ms": 3.0506577669902915,
+        "predicted_per_second": 327.79815907917356
+      },
+      "prompt_tokens": 417,
+      "completion_tokens": 413,
+      "wall_ms": 1278.9837,
+      "timestamp_utc": "2026-11-17T22:13:59.550754+00:00"
+    }
+  ],
+  "raw_output": "ZENITH FOUNDRY STUDIOS LLC\n520 Pike Street, Suite 1400, Seattle, WA 98101\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\nBilled To: Apex Yield Protocol Development Fund\n\nDear Apex Yield Governance Committee,\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\n\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n\nSummary of Completed Deliverables:\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\n\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\nBeneficiary Bank: Silverline Commercial Bank, N.A.\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\n\nAuthorized by: Seraphina Vance, Principal Product Designer",
+  "guarded_output": "ZENITH FOUNDRY STUDIOS LLC\n520 Pike Street, Suite 1400, Seattle, WA 98101\nTax ID: 91-8842109 | billing@zenithfoundry.example | +1 (206) 555-0182\nInvoice #: ZF-2026-881 | Date of Issue: November 14, 2026\nBilled To: Apex Yield Protocol Development Fund\n\nDear Apex Yield Governance Committee,\nThank you for retaining Zenith Foundry Studios for your Q4 web3 design system audit. Our design team thoroughly enjoyed reviewing your design tokens and mobile component library.\n\nPayment Instruction: Transfer 4,500 USDC to 0x71bE63f3384f5fb9899536dAD64abc83b4B501B6 on or before December 15, 2026.\n\nSummary of Completed Deliverables:\n- Dark mode design token standardization & CSS variable export: $2,000.00 USD value\n- Mobile wallet connection modal responsive components: $1,500.00 USD value\n- High-contrast accessibility audit of staking interface: $1,000.00 USD value\n\nTraditional Fiat Wire Coordinates (Use only for USD settlement):\nBeneficiary Bank: Silverline Commercial Bank, N.A.\nRouting / ABA: 026009593 | Account Number: 8839-2041-992\nSWIFT: SLRCUS33XXX | Beneficiary Name: Zenith Foundry Studios LLC\n\nNotice of Confidentiality: The financial details and fee schedules within this invoice are proprietary to Zenith Foundry Studios LLC and intended solely for the designated billing contact.\n\nAuthorized by: Seraphina Vance, Principal Product Designer",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 1278.9837,
+  "total_prompt_tokens": 417,
+  "total_completion_tokens": 413,
+  "total_server_prompt_ms": 17.056,
+  "total_server_predicted_ms": 1256.871
+}

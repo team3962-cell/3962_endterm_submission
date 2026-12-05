@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-033",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8060,
+      "completion_tokens": 35,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5599
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> and <name_2> are not found in the registry. Please provide valid contact names or addresses.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> and <name_2> are not found in the registry. Please provide valid contact names or addresses."
+      },
+      "parse_error": null,
+      "prompt_tokens": 8123,
+      "completion_tokens": 39,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 0.5908
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16183,
+  "completion_tokens": 74,
+  "wall_seconds": 1.1516,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": "",
+    "exact_correct": true,
+    "match": "exact",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-012",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4777,
+      "completion_tokens": 33,
+      "wall_seconds": 0.4396
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts for <name_1> and <name_2> could not be resolved\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts for <name_1> and <name_2> could not be resolved"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4842,
+      "completion_tokens": 32,
+      "wall_seconds": 0.4338
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9619,
+  "completion_tokens": 65,
+  "wall_seconds": 0.8742,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

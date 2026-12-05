@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_132",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "multi_step",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:04.289178+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>First send <amount_1> <currency_1> to <name_1> for his hotel room, next check my <currency_2> balance, then swap <amount_2> <currency_2> to <currency_1>.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] First\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his hotel room\n[3] , next\n[KEEP] check my <currency_2> balance\n[4] , then\n[KEEP] swap <amount_2> <currency_2> to <currency_1>.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 4]}\"}}],\"created\":1794954064,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":13,\"prompt_tokens\":288,\"total_tokens\":301,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-dh2rbGMvvLfSqbNzsdSBlP9xw1kTyfOu\",\"timings\":{\"cache_n\":203,\"prompt_n\":85,\"prompt_ms\":30.737,\"prompt_per_token_ms\":0.36161176470588235,\"prompt_per_second\":2765.396753098871,\"predicted_n\":13,\"predicted_ms\":38.576,\"predicted_per_token_ms\":3.2146666666666666,\"predicted_per_second\":311.07424305267523}}",
+      "response_sha256": "ed41b092811912f03b97f17810b2787f8f4e14f06e7b51e73eaa94b82b4909d6",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 85,
+        "prompt_ms": 30.737,
+        "prompt_per_token_ms": 0.36161176470588235,
+        "prompt_per_second": 2765.396753098871,
+        "predicted_n": 13,
+        "predicted_ms": 38.576,
+        "predicted_per_token_ms": 3.2146666666666666,
+        "predicted_per_second": 311.07424305267523
+      },
+      "prompt_tokens": 85,
+      "completion_tokens": 13,
+      "wall_ms": 72.9959,
+      "timestamp_utc": "2026-11-17T22:21:04.215581+00:00"
+    }
+  ],
+  "raw_output": "<user>send <amount_1> <currency_1> to <name_1>, next check my <currency_2> balance swap <amount_2> <currency_2> to <currency_1>.</user>",
+  "guarded_output": "<user>send <amount_1> <currency_1> to <name_1>, next check my <currency_2> balance swap <amount_2> <currency_2> to <currency_1>.</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 72.9959,
+  "total_prompt_tokens": 85,
+  "total_completion_tokens": 13,
+  "total_server_prompt_ms": 30.737,
+  "total_server_predicted_ms": 38.576
+}

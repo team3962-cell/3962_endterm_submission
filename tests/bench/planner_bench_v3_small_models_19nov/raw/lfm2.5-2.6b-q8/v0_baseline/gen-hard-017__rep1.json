@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-017",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to display notes from doc_1 and then conditionally send funds based on balance, plus approve Uniswap. First, I need to read doc_1 to get the actual values (address, amount, currency, etc.) since the placeholders are not resolved yet. The attachment doc_1 contains 1 text, so I should search it to extract the needed information.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total due')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'name_1', 'payee name')\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'name_2', 'second payee name')\", parents: []}\n  - {id: n6, type: tool, call: \"doc_search(<doc_1>, 'amount_1', 'first payment amount')\", parents: []}\n  - {id: n7, type: tool, call: \"doc_search(<doc_1>, 'amount_2', 'second payment amount')\", parents: []}\n  - {id: n8, type: tool, call: \"doc_search(<doc_1>, 'currency_1', 'invoice currency')\", parents: []}\n  - {id: n9, type: tool, call: \"doc_search(<doc_1>, 'number_1', 'threshold amount')\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3, n4, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to display notes from doc_1 and then conditionally send funds based on balance, plus approve Uniswap. First, I need to read doc_1 to get the actual values (address, amount, currency, etc.) since the placeholders are not resolved yet. The attachment doc_1 contains 1 text, so I should search it to extract the needed information.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total due')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'name_1', 'payee name')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'name_2', 'second payee name')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount_1', 'first payment amount')",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount_2', 'second payment amount')",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency_1', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'number_1', 'threshold amount')",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8112,
+      "completion_tokens": 471,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 6.4225
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8112,
+  "completion_tokens": 471,
+  "wall_seconds": 6.4263,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>', '<name_2>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

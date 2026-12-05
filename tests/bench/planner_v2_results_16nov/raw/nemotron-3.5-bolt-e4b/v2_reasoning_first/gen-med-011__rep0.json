@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-011",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send initial amount then send remaining balance | Have: <crypto_address_1>, <ens_1>, <amount_1>, <currency_1> | Steps: send n1 -> ens_resolve n2 -> get_bal n3 -> math remaining n4 -> send n5 | Sign: n1, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n4, type: math, call: \"math(<output_3> - <amount_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n4, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send initial amount then send remaining balance | Have: <crypto_address_1>, <ens_1>, <amount_1>, <currency_1> | Steps: send n1 -> ens_resolve n2 -> get_bal n3 -> math remaining n4 -> send n5 | Sign: n1, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3> - <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_4>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8798,
+      "completion_tokens": 257,
+      "wall_seconds": 4.6329
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8798,
+  "completion_tokens": 257,
+  "wall_seconds": 4.635,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (5 nodes)."
+  }
+}

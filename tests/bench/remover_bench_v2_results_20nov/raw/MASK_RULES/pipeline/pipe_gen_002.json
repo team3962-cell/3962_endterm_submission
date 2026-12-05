@@ -1,0 +1,40 @@
+{
+  "case_id": "pipe_gen_002",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Please transfer 0.45 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, that is my share of the Airbnb booking.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "0.45"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Please transfer <amount_1> <currency_1> to <crypto_address_1>, that is my share of the Airbnb booking.</user>",
+    "RULES": "<user>transfer <amount_1> <currency_1> to <crypto_address_1>, that is my share of the Airbnb booking.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2388,
+    "RULES": 0.0271
+  },
+  "final_output": "<user>transfer <amount_1> <currency_1> to <crypto_address_1>, that is my share of the Airbnb booking.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2659,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

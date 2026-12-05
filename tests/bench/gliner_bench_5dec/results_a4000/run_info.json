@@ -1,0 +1,62 @@
+{
+ "versions": {
+  "presidio-analyzer": "2.2.366",
+  "spacy": "3.8.18",
+  "gliner": "0.2.30",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.2"
+ },
+ "python": "3.13.18",
+ "model": "nvidia/gliner-pii",
+ "gl_map": {
+  "person": "GL_PERSON",
+  "first_name": "GL_PERSON",
+  "last_name": "GL_PERSON",
+  "location": "GL_LOCATION",
+  "city": "GL_LOCATION",
+  "country": "GL_LOCATION",
+  "state": "GL_LOCATION",
+  "street_address": "GL_LOCATION",
+  "organization": "GL_ORGANIZATION",
+  "company_name": "GL_ORGANIZATION",
+  "nationality": "GL_NRP",
+  "religious_belief": "GL_NRP",
+  "political_view": "GL_NRP"
+ },
+ "gpu": "NVIDIA RTX A4000",
+ "cpu_threads": 16,
+ "machine": "x86_64, 16 logical CPUs",
+ "systems": [
+  "regex_only",
+  "spacy_presidio",
+  "gliner_fp32gpu_035",
+  "gliner_fp32gpu_050",
+  "gliner_fp32gpu_fixed_035",
+  "gliner_fp32gpu_fixed_050",
+  "gliner_int8cpu_fixed_035",
+  "gliner_int8cpu_fixed_050",
+  "gliner_int8cpu_035",
+  "gliner_int8cpu_050"
+ ],
+ "fix_rules": [
+  "function_words",
+  "wallet_slot",
+  "clarification",
+  "merge"
+ ],
+ "int8": "CPU, GLiNER model.quantize(\"int8\") on the recognizer's model after loading on CPU",
+ "load_s": {
+  "fp32gpu": 4.0,
+  "int8cpu": 5.1
+ },
+ "bench_minutes": 8.8,
+ "source_commit": "feceee121ff35f8488c49224c26b64461d0b8e96",
+ "bundle": "bundle_5dec_final.tgz; bundle/source/src identical (per-file sha256) to the local source/src tree at that commit",
+ "sha256": {
+  "gliner_fixed.py": "160b2e7c974416f57796bccc78b6e570c8f2f7a74f6144611bb5eb4c80aa589b",
+  "run_a4000.py": "b660fca68b064e8553e8a75497e086d5eef8e14c0eab90773737bd2c1dc07f6d",
+  "speed_a4000.py": "9f1577f3adbb5d1a190d19bc3eb8fc66cc7f0a59340d59f33ac2c97c07b7ed07",
+  "run.py": "79ebc9422f28ffeeeae994878645455f826dd8b04121c02e710517c3219b8890"
+ },
+ "ner_masking": "KIBO_NER_MASKING=1 set by run_final.sh and run_a4000.py; ner.ENABLED forced True"
+}

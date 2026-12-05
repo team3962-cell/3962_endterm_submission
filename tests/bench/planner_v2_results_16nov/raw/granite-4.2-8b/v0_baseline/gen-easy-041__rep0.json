@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7870,
+      "completion_tokens": 21,
+      "wall_seconds": 0.2559
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"which contact name refers to Aave (the spender) for Permit2 allowance check\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "which contact name refers to Aave (the spender) for Permit2 allowance check"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7915,
+      "completion_tokens": 31,
+      "wall_seconds": 0.3348
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15785,
+  "completion_tokens": 52,
+  "wall_seconds": 0.5916,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

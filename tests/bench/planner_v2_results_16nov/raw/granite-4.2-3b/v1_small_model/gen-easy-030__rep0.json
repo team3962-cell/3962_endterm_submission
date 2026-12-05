@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-easy-030",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4770,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2951
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Approve <amount_1> <currency_1> for <name_1> (resolved address <crypto_address_1>). Need to check if the user is the owner or has sufficient allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"approve(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Approve <amount_1> <currency_1> for <name_1> (resolved address <crypto_address_1>). Need to check if the user is the owner or has sufficient allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "approve(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4821,
+      "completion_tokens": 152,
+      "wall_seconds": 1.9561
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9591,
+  "completion_tokens": 172,
+  "wall_seconds": 2.253,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: crypto_address not accepted for approve.token"
+  }
+}

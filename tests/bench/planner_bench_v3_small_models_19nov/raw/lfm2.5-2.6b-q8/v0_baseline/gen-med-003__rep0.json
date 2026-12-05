@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-003",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send <amount_1> <currency_1> to <ens_1>, then send the remaining <currency_1> to <crypto_address_1>. I need to resolve <ens_1> and <crypto_address_1> first using check_registry, then perform the two sends in sequence. Since these are independent lookups, I'll start with both registry checks.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(<crypto_address_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_of_n1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"send(<output_of_n4>, <amount_1>, <currency_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send <amount_1> <currency_1> to <ens_1>, then send the remaining <currency_1> to <crypto_address_1>. I need to resolve <ens_1> and <crypto_address_1> first using check_registry, then perform the two sends in sequence. Since these are independent lookups, I'll start with both registry checks.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(<crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_of_n1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_of_n4>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8050,
+      "completion_tokens": 274,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.7762
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8050,
+  "completion_tokens": 274,
+  "wall_seconds": 3.7783,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output_of_'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

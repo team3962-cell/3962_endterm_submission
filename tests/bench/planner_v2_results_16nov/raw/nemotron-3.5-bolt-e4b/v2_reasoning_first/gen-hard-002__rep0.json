@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional send based on doc_1 and url_1 | Have: <doc_1>, <url_1>, <amount_1>, <currency_1>, <ens_1> | Steps: doc_search n1 -> cond yes n2 / no n3; websearch n4 -> cond yes n5 / no n6; doc_search n7 -> send n8 | Sign: n8\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"payout is ready\\\")\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'no')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"doc_search(<url_1>, 'address', \\\"payout address\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional send based on doc_1 and url_1 | Have: <doc_1>, <url_1>, <amount_1>, <currency_1>, <ens_1> | Steps: doc_search n1 -> cond yes n2 / no n3; websearch n4 -> cond yes n5 / no n6; doc_search n7 -> send n8 | Sign: n8",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"transfer approval\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"payout is ready\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "doc_search(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8864,
+      "completion_tokens": 384,
+      "wall_seconds": 6.8942
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8864,
+  "completion_tokens": 384,
+  "wall_seconds": 6.8973,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: url not accepted for doc_search.source"
+  }
+}

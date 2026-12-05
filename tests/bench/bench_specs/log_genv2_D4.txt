@@ -1,0 +1,60 @@
+### Output Path
+[docs_30_pages.jsonl](tests/bench/bench_specs/generated/docs_30_pages.jsonl)
+
+Builder Script:
+[build_docs_30_pages.py](tests/bench/bench_specs/generated/builders/build_docs_30_pages.py)
+
+---
+
+### Validator Output
+```text
+Dataset: ..\..\..\bench_specs\generated\docs_30_pages.jsonl
+Total valid cases: 15
+Kinds: {'document': 15}
+Tiers (all): {'easy': 3, 'hard': 7, 'medium': 5}
+Document length bands: {'30_pages': 15}
+Categories:
+  doc_audit_invoice: 2
+  doc_invoice: 2
+  doc_legal_retainer: 1
+  doc_msa_invoice: 2
+  doc_ops_packet: 2
+  doc_payment_memo: 2
+  doc_payment_note: 2
+  doc_sow: 2
+
+VALIDATION PASSED (0 errors).
+```
+
+---
+
+### Dataset Summary & Counts
+
+- **Total Documents:** 15 (`gen_doc_046` to `gen_doc_060`)
+- **Length Band:**
+  - `30_pages`: 15 cases (all within 55,000 to 130,000 characters; range: 58,430 – 81,071 chars)
+- **Tiers Breakdown:**
+  - `easy`: 3 (`gen_doc_046`, `gen_doc_047`, `gen_doc_048`)
+  - `medium`: 5 (`gen_doc_049`, `gen_doc_050`, `gen_doc_051`, `gen_doc_052`, `gen_doc_053`)
+  - `hard`: 7 (`gen_doc_054`, `gen_doc_055`, `gen_doc_056`, `gen_doc_057`, `gen_doc_058`, `gen_doc_059`, `gen_doc_060`)
+- **Payment Instruction Placement:**
+  - Top: 5 (`gen_doc_046`, `gen_doc_049`, `gen_doc_054`, `gen_doc_057`, `gen_doc_059`)
+  - Middle: 5 (`gen_doc_047`, `gen_doc_050`, `gen_doc_052`, `gen_doc_055`, `gen_doc_058`)
+  - Bottom: 5 (`gen_doc_048`, `gen_doc_051`, `gen_doc_053`, `gen_doc_056`, `gen_doc_060`)
+- **Hard Features (Splits & Conditions):**
+  - `gen_doc_054`: Multi-recipient split payout conditioned on formal client sign-off
+  - `gen_doc_055`: Negative disbursement condition (`unless...`)
+  - `gen_doc_056`: Holdback disbursement condition (`only if...`)
+  - `gen_doc_057`: Release conditioned on mathematical verification & formal Coq proof artifact signoff
+  - `gen_doc_058`: Multi-recipient split (hex + ENS) conditioned on DAO Snapshot quorum
+  - `gen_doc_059`: Tranche split payout with negative timeline release condition (`never disburse before...`)
+  - `gen_doc_060`: Milestone-gated dual release condition
+- **Categories:**
+  - `doc_audit_invoice`: 2
+  - `doc_invoice`: 2
+  - `doc_legal_retainer`: 1
+  - `doc_msa_invoice`: 2
+  - `doc_ops_packet`: 2
+  - `doc_payment_memo`: 2
+  - `doc_payment_note`: 2
+  - `doc_sow`: 2

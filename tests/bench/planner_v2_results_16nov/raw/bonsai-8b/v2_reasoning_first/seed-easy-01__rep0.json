@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send to ENS | Have: <amount_1>, <currency_1>, <ens_1> | Steps: send n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<amount_1>, <currency_1>, <ens_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send to ENS | Have: <amount_1>, <currency_1>, <ens_1> | Steps: send n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<amount_1>, <currency_1>, <ens_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8250,
+      "completion_tokens": 82,
+      "wall_seconds": 5.9826
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8250,
+  "completion_tokens": 82,
+  "wall_seconds": 5.9836,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: amount not accepted for send.to"
+  }
+}

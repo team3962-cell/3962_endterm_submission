@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_015",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_msa_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:13.926216+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "CYGNUS DISTRIBUTED STORAGE CORP\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\n\nMonthly Capacity & Data Preservation Billing Statement:\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n\nRemittance Directive:\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n\nReplication Proof Metrics:\n- Total storage sectors verified: 154,200 sectors\n- Proof verification gas consumed on layer 1: 8.65 ETH\n- Challenge response latency: 99.4% inside the 60-second window\n\nTraditional Wire Clearance Details (ACH / FedWire):\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\n\nExecutive Sign-off: Miriam Thorne, VP Operations",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "CYGNUS DISTRIBUTED STORAGE CORP\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\n\nMonthly Capacity & Data Preservation Billing Statement:\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n\nRemittance Directive:\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n\nReplication Proof Metrics:\n- Total storage sectors verified: 154,200 sectors\n- Proof verification gas consumed on layer 1: 8.65 ETH\n- Challenge response latency: 99.4% inside the 60-second window\n\nTraditional Wire Clearance Details (ACH / FedWire):\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\n\nExecutive Sign-off: Miriam Thorne, VP Operations"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CYGNUS DISTRIBUTED STORAGE CORP\\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\\n\\nMonthly Capacity & Data Preservation Billing Statement:\\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\\n\\nRemittance Directive:\\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\\n\\nReplication Proof Metrics:\\n- Total storage sectors verified: 154,200 sectors\\n- Proof verification gas consumed on layer 1: 8.65 ETH\\n- Challenge response latency: 99.4% inside the 60-second window\\n\\nTraditional Wire Clearance Details (ACH / FedWire):\\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\\n\\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\\n\\nExecutive Sign-off: Miriam Thorne, VP Operations\"}}],\"created\":1794953653,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":419,\"prompt_tokens\":947,\"total_tokens\":1366,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-uP3RCSSMJH02fmImNlzVaUTHvjINNHGV\",\"timings\":{\"cache_n\":524,\"prompt_n\":423,\"prompt_ms\":17.657,\"prompt_per_token_ms\":0.041742316784869976,\"prompt_per_second\":23956.504502463613,\"predicted_n\":419,\"predicted_ms\":1272.286,\"predicted_per_token_ms\":3.0437464114832538,\"predicted_per_second\":328.5424818004757}}",
+      "response_sha256": "154179ab2eada1167962294097419ac288cd143e64f8d8f79ca9d72806e68d41",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 423,
+        "prompt_ms": 17.657,
+        "prompt_per_token_ms": 0.041742316784869976,
+        "prompt_per_second": 23956.504502463613,
+        "predicted_n": 419,
+        "predicted_ms": 1272.286,
+        "predicted_per_token_ms": 3.0437464114832538,
+        "predicted_per_second": 328.5424818004757
+      },
+      "prompt_tokens": 423,
+      "completion_tokens": 419,
+      "wall_ms": 1303.7272,
+      "timestamp_utc": "2026-11-17T22:14:12.619877+00:00"
+    }
+  ],
+  "raw_output": "CYGNUS DISTRIBUTED STORAGE CORP\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\n\nMonthly Capacity & Data Preservation Billing Statement:\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n\nRemittance Directive:\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n\nReplication Proof Metrics:\n- Total storage sectors verified: 154,200 sectors\n- Proof verification gas consumed on layer 1: 8.65 ETH\n- Challenge response latency: 99.4% inside the 60-second window\n\nTraditional Wire Clearance Details (ACH / FedWire):\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\n\nExecutive Sign-off: Miriam Thorne, VP Operations",
+  "guarded_output": "CYGNUS DISTRIBUTED STORAGE CORP\n200 Continental Boulevard, Suite 300, El Segundo, CA 90245\nMaster Services Agreement Invoice #: CYG-MSA-2026-914\nCustomer Entity: Aetheria Archival Collective | Date: November 19, 2026\n\nMonthly Capacity & Data Preservation Billing Statement:\nDuring November, Cygnus Distributed Storage Corp maintained cryptographic proof-of-spacetime replication for 4.8 Petabytes of immutable chain history snapshots across 12 independent storage provider nodes.\n\nRemittance Directive:\n- Tranche 1: Transfer 6500 USDT to 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 by December 18, 2026.\n- Tranche 2: Transfer 3.20 ETH to cygnus-vault.eth on January 10, 2027; do not transfer if any storage proof challenge failure occurs during the 30-day proof-of-spacetime cycle.\n\nReplication Proof Metrics:\n- Total storage sectors verified: 154,200 sectors\n- Proof verification gas consumed on layer 1: 8.65 ETH\n- Challenge response latency: 99.4% inside the 60-second window\n\nTraditional Wire Clearance Details (ACH / FedWire):\nBank: Silicon Valley Heritage Bank, Santa Clara, CA\nABA: 121140399 | Account: 902188472 | SWIFT: SVHBUS6S\n\nConfidentiality Notice & Liability Disclaimer: Storage availability guarantees are limited to the liquidated damages schedule in Appendix C of Master Services Agreement MSA-CYG-2025. Proprietary network topology data enclosed.\n\nExecutive Sign-off: Miriam Thorne, VP Operations",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 1303.7272,
+  "total_prompt_tokens": 423,
+  "total_completion_tokens": 419,
+  "total_server_prompt_ms": 17.657,
+  "total_server_predicted_ms": 1272.286
+}

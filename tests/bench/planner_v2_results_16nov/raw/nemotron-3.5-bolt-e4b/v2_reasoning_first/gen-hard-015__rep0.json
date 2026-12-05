@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-015",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional transfer/approve/revoke then send | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1>, <ens_1> | Steps: allowance n1 -> cond >= n2 / < n3; nested n6/n7 on [n3,n1]; transfer n4, approve n5, revoke n8; ens_resolve n9 -> send n10, n11, n12 | Sign: n4, n5, n8, n10, n11, n12\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'aave', <amount_2>)\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(<output_1> >= <number_2>)\", parents: [n3, n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> < <number_2>)\", parents: [n3, n1]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n7]}\n  - {id: n9, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_9>, <amount_3>, <currency_1>)\", parents: [n4, n9]}\n  - {id: n11, type: tool, call: \"send(<output_9>, <amount_3>, <currency_1>)\", parents: [n5, n9]}\n  - {id: n12, type: tool, call: \"send(<output_9>, <amount_3>, <currency_1>)\", parents: [n8, n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional transfer/approve/revoke then send | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1>, <ens_1> | Steps: allowance n1 -> cond >= n2 / < n3; nested n6/n7 on [n3,n1]; transfer n4, approve n5, revoke n8; ens_resolve n9 -> send n10, n11, n12 | Sign: n4, n5, n8, n10, n11, n12",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> < <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_9>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_9>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "send(<output_9>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8861,
+      "completion_tokens": 606,
+      "wall_seconds": 10.8387
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8861,
+  "completion_tokens": 606,
+  "wall_seconds": 10.8433,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (12 nodes) did not match reference (14 nodes)."
+  }
+}

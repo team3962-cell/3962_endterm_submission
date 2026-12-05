@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Fetch market sentiment and exchange rate, then branch on rate thresholds to swap different amounts, while always resolving ENS and sending a separate payment in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'market sentiment')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n5, n4]}\n  - {id: n8, type: cond, call: \"math(<output_2> <= <number_2>)\", parents: [n5, n2]}\n  - {id: n9, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n5, n2]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n8]}\n  - {id: n11, type: tool, call: \"send(<output_3>, <amount_4>, <currency_3>)\", parents: [n3, n6, n7, n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch market sentiment and exchange rate, then branch on rate thresholds to swap different amounts, while always resolving ENS and sending a separate payment in every case.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'market sentiment')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n5",
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n5",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n5",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_4>, <currency_3>)",
+            "parents": [
+              "n3",
+              "n6",
+              "n7",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7579,
+      "completion_tokens": 456,
+      "wall_seconds": 11.467
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7579,
+  "completion_tokens": 456,
+  "wall_seconds": 11.471,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n4 and n5"
+  }
+}

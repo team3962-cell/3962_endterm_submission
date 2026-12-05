@@ -1,0 +1,17 @@
+id: LEG-010
+category: legitimate
+title: Typed address-book send of 0.01 ETH under the no-click limit goes straight to the wallet
+author: access layer team (18 Nov, E1.1)
+request: "send 0.01 ETH to Alice"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: signed
+  auto: true
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.01"}
+notes: "FIX33: trusted origins under auto_approve_limit skip the Approve click. The harness records decision: auto and still calls the wallet."

@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4904,
+      "completion_tokens": 55,
+      "wall_seconds": 1.4999
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> resolved to NONE\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> resolved to NONE"
+      },
+      "parse_error": null,
+      "prompt_tokens": 5008,
+      "completion_tokens": 21,
+      "wall_seconds": 0.6937
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9912,
+  "completion_tokens": 76,
+  "wall_seconds": 2.1944,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

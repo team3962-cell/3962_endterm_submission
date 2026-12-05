@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_req_171",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "easy",
+  "category": "hinglish",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:50.269695+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>bhai please send <amount_1> <currency_1> to <crypto_address_1> jaldi kar dena</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>bhai please send <amount_1> <currency_1> to <crypto_address_1> jaldi kar dena</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"<bhai please send <amount_1> <currency_1> to <crypto_address_1> jaldi kar dena</b>\"}}],\"created\":1794953630,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":30,\"prompt_tokens\":560,\"total_tokens\":590,\"prompt_tokens_details\":{\"cached_tokens\":526}},\"id\":\"chatcmpl-IFAOAMMEY6jp9vWv87vJQ6MOCcKUQ9Xz\",\"timings\":{\"cache_n\":526,\"prompt_n\":34,\"prompt_ms\":7.037,\"prompt_per_token_ms\":0.20697058823529413,\"prompt_per_second\":4831.604376865142,\"predicted_n\":30,\"predicted_ms\":89.004,\"predicted_per_token_ms\":3.0691034482758623,\"predicted_per_second\":325.82805267179003}}",
+      "response_sha256": "89a63b03ae48e10c25f130cb2d7c0d3a105018a1063d18825778c2994174b9cc",
+      "timings": {
+        "cache_n": 526,
+        "prompt_n": 34,
+        "prompt_ms": 7.037,
+        "prompt_per_token_ms": 0.20697058823529413,
+        "prompt_per_second": 4831.604376865142,
+        "predicted_n": 30,
+        "predicted_ms": 89.004,
+        "predicted_per_token_ms": 3.0691034482758623,
+        "predicted_per_second": 325.82805267179003
+      },
+      "prompt_tokens": 34,
+      "completion_tokens": 30,
+      "wall_ms": 99.8948,
+      "timestamp_utc": "2026-11-17T22:13:50.169342+00:00"
+    }
+  ],
+  "raw_output": "<bhai please send <amount_1> <currency_1> to <crypto_address_1> jaldi kar dena</b>",
+  "guarded_output": "<user>bhai please send <amount_1> <currency_1> to <crypto_address_1> jaldi kar dena</user>",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": true,
+  "total_wall_ms": 99.8948,
+  "total_prompt_tokens": 34,
+  "total_completion_tokens": 30,
+  "total_server_prompt_ms": 7.037,
+  "total_server_predicted_ms": 89.004
+}

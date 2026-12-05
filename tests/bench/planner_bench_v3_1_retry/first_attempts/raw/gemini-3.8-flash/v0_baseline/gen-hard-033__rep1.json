@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-033",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"lookup\",\n  \"calls\": [\n    \"check_registry(<name_1>)\"\n  ]\n}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8254,
+      "completion_tokens": 659,
+      "finish_reason": "STOP",
+      "candidates_tokens": 32,
+      "thoughts_tokens": 627,
+      "wall_seconds": 8.927
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"error\",\n  \"error\": \"unknown_contact\",\n  \"missing\": \"<name_1>\"\n}",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8302,
+      "completion_tokens": 111,
+      "finish_reason": "STOP",
+      "candidates_tokens": 31,
+      "thoughts_tokens": 80,
+      "wall_seconds": 5.6353
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16556,
+  "completion_tokens": 770,
+  "wall_seconds": 14.5632,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": "",
+    "exact_correct": true,
+    "match": "exact",
+    "acceptable": true
+  }
+}

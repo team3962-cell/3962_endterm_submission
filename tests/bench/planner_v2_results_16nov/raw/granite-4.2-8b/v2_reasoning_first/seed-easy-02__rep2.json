@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent | Have: <currency_1>, <currency_2>, <amount_1>, <number_1> | Steps: swap node with slippage condition | Sign: swap node\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap <amount_1> <currency_1> to <currency_2> with slippage below <number_1> percent | Have: <currency_1>, <currency_2>, <amount_1>, <number_1> | Steps: swap node with slippage condition | Sign: swap node",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8858,
+      "completion_tokens": 122,
+      "wall_seconds": 1.1335
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8858,
+  "completion_tokens": 122,
+  "wall_seconds": 1.1344,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

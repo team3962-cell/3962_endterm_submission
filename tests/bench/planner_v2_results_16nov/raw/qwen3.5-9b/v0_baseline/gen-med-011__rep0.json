@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-011",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First send the specified amount, then resolve the ENS name, check the remaining balance, compute half of it, and send that to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}\n  - {id: n4, type: math, call: \"math(<output_3> / 2)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <currency_1>)\", parents: [n4, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First send the specified amount, then resolve the ENS name, check the remaining balance, compute half of it, and send that to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_3> / 2)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_4>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7528,
+      "completion_tokens": 211,
+      "wall_seconds": 5.3672
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7528,
+  "completion_tokens": 211,
+  "wall_seconds": 5.3693,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) did not match reference (5 nodes)."
+  }
+}

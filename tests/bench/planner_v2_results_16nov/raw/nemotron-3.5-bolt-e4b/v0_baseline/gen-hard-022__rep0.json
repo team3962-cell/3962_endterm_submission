@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, extract the donation cap from the attached document. Then, check if the charity drive is active via websearch. Based on the search result, either search the URL for the donation address and send the cap, or send a fixed amount to the ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"donation cap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'text', \\\"is charity drive active\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'address', \\\"donation address\\\")\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send(<output_5>, <output_1>, <currency_1>)\", parents: [n5, n1]}\n  - {id: n7, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n8, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n4, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, extract the donation cap from the attached document. Then, check if the charity drive is active via websearch. Based on the search result, either search the URL for the donation address and send the cap, or send a fixed amount to the ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"donation cap\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"is charity drive active\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"donation address\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<output_5>, <output_1>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7867,
+      "completion_tokens": 351,
+      "wall_seconds": 6.2702
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7867,
+  "completion_tokens": 351,
+  "wall_seconds": 6.2734,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n2 cannot have children"
+  }
+}

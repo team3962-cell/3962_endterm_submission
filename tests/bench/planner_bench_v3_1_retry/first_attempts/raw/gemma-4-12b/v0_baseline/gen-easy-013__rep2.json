@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-013",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform a swap_and_send operation. All required parameters (amount, currencies, recipient address, and slippage) are provided as placeholders.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform a swap_and_send operation. All required parameters (amount, currencies, recipient address, and slippage) are provided as placeholders.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8263,
+      "completion_tokens": 97,
+      "wall_seconds": 3.5382
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8263,
+  "completion_tokens": 97,
+  "wall_seconds": 3.5389,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

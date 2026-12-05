@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-03",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8532,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6163
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditional Permit2 expiry check then allowance check/transfer or approve/permit | Have: <currency_1>, <crypto_address_1>, <amount_1>, <crypto_address_2>, 'me', 'uniswap_universal_router', 'aave' | Steps: expiry n1 -> cond <=0 / >0 -> transferfrom n3 or approve n4+permit n5 | Sign: n3, n4, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: [n3]}\n  - {id: n5, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n4, n3]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"permit(<currency_1>, 'uniswap_universal_router', <amount_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional Permit2 expiry check then allowance check/transfer or approve/permit | Have: <currency_1>, <crypto_address_1>, <amount_1>, <crypto_address_2>, 'me', 'uniswap_universal_router', 'aave' | Steps: expiry n1 -> cond <=0 / >0 -> transferfrom n3 or approve n4+permit n5 | Sign: n3, n4, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap_universal_router', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8579,
+      "completion_tokens": 378,
+      "wall_seconds": 9.7114
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17111,
+  "completion_tokens": 397,
+  "wall_seconds": 10.331,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (7 nodes) did not match reference (7 nodes)."
+  }
+}

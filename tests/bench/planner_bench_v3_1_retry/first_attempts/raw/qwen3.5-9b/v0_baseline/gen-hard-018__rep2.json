@@ -1,0 +1,115 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-018",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7986,
+      "completion_tokens": 43,
+      "wall_seconds": 1.1268
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve the two sends to <name_1> and <name_2>/<name_3> via lookup, then check balance, compare with threshold, and conditionally send to <name_2> or <name_3>. The final balance check happens after both sends.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_3>, <amount_2>, <currency_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: cond, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> <= <number_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_2>, <amount_2>, <currency_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_3>, <amount_2>, <currency_1>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the two sends to <name_1> and <name_2>/<name_3> via lookup, then check balance, compare with threshold, and conditionally send to <name_2> or <name_3>. The final balance check happens after both sends.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <amount_2>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> <= <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8081,
+      "completion_tokens": 367,
+      "wall_seconds": 9.2161
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16067,
+  "completion_tokens": 410,
+  "wall_seconds": 10.3464,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (8 nodes) does not behave like the reference (6 nodes): actions differ (missing [], extra ['send(<crypto_address_2>, <amount_2>, <currency_1>)', 'send(<crypto_address_3>, <amount_2>, <currency_1>)'])",
+    "acceptable": false
+  }
+}

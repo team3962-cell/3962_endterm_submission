@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-026",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8838,
+      "completion_tokens": 20,
+      "wall_seconds": 0.4305
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditional transferFrom and approve | Have: <crypto_address_1>, <crypto_address_2>, <currency_1>, <number_1>, <amount_1> | Steps: allowance n1 -> cond >= n2 / < n3 -> transferFrom n4, approve n5 | Sign: n4, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_2>, <output_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional transferFrom and approve | Have: <crypto_address_1>, <crypto_address_2>, <currency_1>, <number_1>, <amount_1> | Steps: allowance n1 -> cond >= n2 / < n3 -> transferFrom n4, approve n5 | Sign: n4, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_2>, <output_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8887,
+      "completion_tokens": 322,
+      "wall_seconds": 5.7969
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17725,
+  "completion_tokens": 342,
+  "wall_seconds": 6.2303,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

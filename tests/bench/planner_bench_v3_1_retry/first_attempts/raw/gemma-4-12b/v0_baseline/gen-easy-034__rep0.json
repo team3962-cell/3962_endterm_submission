@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to read and display a specific section from an attached document. I will use doc_search to retrieve the summary.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"agreement terms summary\\\")\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to read and display a specific section from an attached document. I will use doc_search to retrieve the summary.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"agreement terms summary\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8259,
+      "completion_tokens": 74,
+      "wall_seconds": 2.9938
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8259,
+  "completion_tokens": 74,
+  "wall_seconds": 2.9945,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

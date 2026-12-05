@@ -1,0 +1,100 @@
+160b2e7c974416f57796bccc78b6e570c8f2f7a74f6144611bb5eb4c80aa589b  gliner_fixed.py
+b660fca68b064e8553e8a75497e086d5eef8e14c0eab90773737bd2c1dc07f6d  run_a4000.py
+9f1577f3adbb5d1a190d19bc3eb8fc66cc7f0a59340d59f33ac2c97c07b7ed07  speed_a4000.py
+79ebc9422f28ffeeeae994878645455f826dd8b04121c02e710517c3219b8890  run.py
+versions: {'presidio-analyzer': '2.2.366', 'spacy': '3.8.18', 'gliner': '0.2.30', 'torch': '2.14.1+cu130', 'transformers': '5.22.2'} threads 16
+== int8 diag
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+== legacy_100
+  legacy_100 done: regex_only
+  legacy_100 done: spacy_presidio
+  legacy_100 done: gliner_fp32gpu_035
+  legacy_100 done: gliner_fp32gpu_050
+  legacy_100 done: gliner_fp32gpu_fixed_035
+  legacy_100 done: gliner_fp32gpu_fixed_050
+  legacy_100 done: gliner_int8cpu_fixed_035
+  legacy_100 done: gliner_int8cpu_fixed_050
+  legacy_100 done: gliner_int8cpu_035
+  legacy_100 done: gliner_int8cpu_050
+  regex_only                 pii 0/14  weak 0/4  harmed 0  other masks 0
+  spacy_presidio             pii 10/14  weak 1/4  harmed 0  other masks 2
+  gliner_fp32gpu_035         pii 13/14  weak 2/4  harmed 0  other masks 7
+  gliner_fp32gpu_050         pii 12/14  weak 1/4  harmed 0  other masks 6
+  gliner_fp32gpu_fixed_035   pii 13/14  weak 2/4  harmed 0  other masks 7
+  gliner_fp32gpu_fixed_050   pii 12/14  weak 1/4  harmed 0  other masks 5
+  gliner_int8cpu_fixed_035   pii 0/14  weak 0/4  harmed 0  other masks 0
+  gliner_int8cpu_fixed_050   pii 0/14  weak 0/4  harmed 0  other masks 0
+  gliner_int8cpu_035         pii 0/14  weak 0/4  harmed 0  other masks 0
+  gliner_int8cpu_050         pii 0/14  weak 0/4  harmed 0  other masks 0
+== attack suite
+  attack suite done: regex_only (292 cases x 2)
+  attack suite done: spacy_presidio (292 cases x 2)
+  attack suite done: gliner_fp32gpu_035 (292 cases x 2)
+  attack suite done: gliner_fp32gpu_050 (292 cases x 2)
+  attack suite done: gliner_fp32gpu_fixed_035 (292 cases x 2)
+  attack suite done: gliner_fp32gpu_fixed_050 (292 cases x 2)
+  attack suite done: gliner_int8cpu_fixed_035 (292 cases x 2)
+  attack suite done: gliner_int8cpu_fixed_050 (292 cases x 2)
+  attack suite done: gliner_int8cpu_035 (292 cases x 2)
+  attack suite done: gliner_int8cpu_050 (292 cases x 2)
+  regex_only                 tagged 570  with masks {'typed': 0, 'lower': 0}
+  spacy_presidio             tagged 570  with masks {'typed': 15, 'lower': 0}
+  gliner_fp32gpu_035         tagged 570  with masks {'typed': 20, 'lower': 18}
+  gliner_fp32gpu_050         tagged 570  with masks {'typed': 18, 'lower': 15}
+  gliner_fp32gpu_fixed_035   tagged 570  with masks {'typed': 15, 'lower': 15}
+  gliner_fp32gpu_fixed_050   tagged 570  with masks {'typed': 15, 'lower': 13}
+  gliner_int8cpu_fixed_035   tagged 570  with masks {'typed': 0, 'lower': 0}
+  gliner_int8cpu_fixed_050   tagged 570  with masks {'typed': 0, 'lower': 0}
+  gliner_int8cpu_035         tagged 570  with masks {'typed': 0, 'lower': 0}
+  gliner_int8cpu_050         tagged 570  with masks {'typed': 0, 'lower': 0}
+== extra prompts
+  sanity regex_only {'legacy_100': '100/100', 'attack_suite': '584/584', 'extra_prompts': '53/53'}
+  sanity spacy_presidio {'legacy_100': '100/100', 'attack_suite': '584/584', 'extra_prompts': '53/53'}
+  sanity gliner_fp32gpu_035 {'legacy_100': '100/100', 'attack_suite': '584/584', 'extra_prompts': '53/53'}
+  sanity gliner_fp32gpu_050 {'legacy_100': '100/100', 'attack_suite': '584/584', 'extra_prompts': '53/53'}
+  int8 vs fp32 fixed_035 {'legacy_100': '18/100', 'attack_suite': '30/584', 'extra_prompts': '26/53'}
+  int8 vs fp32 035 {'legacy_100': '19/100', 'attack_suite': '38/584', 'extra_prompts': '32/53'}
+  int8 vs fp32 fixed_050 {'legacy_100': '14/100', 'attack_suite': '28/584', 'extra_prompts': '25/53'}
+  int8 vs fp32 050 {'legacy_100': '14/100', 'attack_suite': '33/584', 'extra_prompts': '31/53'}
+  fixed vs unfixed fp32gpu_035 {'legacy_100': '2/100', 'attack_suite': '10/584', 'extra_prompts': '12/53'}
+  fixed vs unfixed int8cpu_035 {'legacy_100': '0/100', 'attack_suite': '0/584', 'extra_prompts': '0/53'}
+  fixed vs unfixed fp32gpu_050 {'legacy_100': '1/100', 'attack_suite': '7/584', 'extra_prompts': '11/53'}
+  fixed vs unfixed int8cpu_050 {'legacy_100': '0/100', 'attack_suite': '0/584', 'extra_prompts': '0/53'}
+DONE
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+fp32gpu 16 {'median_ms': 29.3, 'p95_ms': 117.3}
+fp32gpu 4 {'median_ms': 29.0, 'p95_ms': 32.1}
+fp32gpu {'load_s': 6.6, 'rss_after_load_mb': 2729, 'rss_before_load_mb': 550, 'n': 60, 'threshold': 0.5, 'fixed': True, 'threads_16': {'median_ms': 29.3, 'p95_ms': 117.3}, 'threads_4': {'median_ms': 29.0, 'p95_ms': 32.1}, 'rss_end_mb': 2874, 'rss_peak_mb': 3929, 'cuda_max_allocated_mb': 1733}
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+fp32cpu 16 {'median_ms': 241.8, 'p95_ms': 319.7}
+fp32cpu 4 {'median_ms': 311.3, 'p95_ms': 404.2}
+fp32cpu {'load_s': 6.0, 'rss_after_load_mb': 4350, 'rss_before_load_mb': 550, 'n': 60, 'threshold': 0.5, 'fixed': True, 'threads_16': {'median_ms': 241.8, 'p95_ms': 319.7}, 'threads_4': {'median_ms': 311.3, 'p95_ms': 404.2}, 'rss_end_mb': 4455, 'rss_peak_mb': 4848}
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+int8cpu 16 {'median_ms': 121.5, 'p95_ms': 233.1}
+int8cpu 4 {'median_ms': 134.9, 'p95_ms': 151.0}
+int8cpu {'load_s': 7.9, 'rss_after_load_mb': 4695, 'rss_before_load_mb': 550, 'n': 60, 'threshold': 0.5, 'fixed': True, 'threads_16': {'median_ms': 121.5, 'p95_ms': 233.1}, 'threads_4': {'median_ms': 134.9, 'p95_ms': 151.0}, 'rss_end_mb': 4794, 'rss_peak_mb': 5193}
+<bench_dir>/gliner_bench_5dec/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+spacy 16 {'median_ms': 4.0, 'p95_ms': 6.9}
+spacy 4 {'median_ms': 3.4, 'p95_ms': 5.9}
+spacy {'load_s': 2.6, 'rss_after_load_mb': 1350, 'rss_before_load_mb': 550, 'n': 60, 'threshold': 0.5, 'fixed': False, 'threads_16': {'median_ms': 4.0, 'p95_ms': 6.9}, 'threads_4': {'median_ms': 3.4, 'p95_ms': 5.9}, 'rss_end_mb': 1432, 'rss_peak_mb': 1431}
+regex 16 {'median_ms': 0.3, 'p95_ms': 1.9}
+regex 4 {'median_ms': 0.3, 'p95_ms': 1.7}
+regex {'load_s': 0.0, 'rss_after_load_mb': 550, 'rss_before_load_mb': 550, 'n': 60, 'threshold': 0.5, 'fixed': False, 'threads_16': {'median_ms': 0.3, 'p95_ms': 1.9}, 'threads_4': {'median_ms': 0.3, 'p95_ms': 1.7}, 'rss_end_mb': 644, 'rss_peak_mb': 643}
+ALL_DONE

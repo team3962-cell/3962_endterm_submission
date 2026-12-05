@@ -1,0 +1,40 @@
+# SearXNG settings for the access layer's "SearXNG (local)" web search option.
+# Starts from SearXNG's own defaults and changes only what the app needs.
+# Used by source/examples/searxng/searxng_local.py run.
+use_default_settings: true
+
+server:
+  # The secret comes from the SEARXNG_SECRET environment variable (searxng_local.py sets one).
+  bind_address: "127.0.0.1"   # this computer only, never the local network
+  port: 8888                  # matches "url" of searxng-local in examples/app_settings*.json
+  limiter: false              # one local user: no rate limiter (it would need Valkey)
+  image_proxy: true           # if you open SearXNG's own page, images come through SearXNG (and Tor)
+  public_instance: false
+
+search:
+  safe_search: 0
+  autocomplete: ""            # SearXNG's own page sends no keystrokes to a suggestion service
+  # The app reads results as JSON; without "json" SearXNG answers 403.
+  formats:
+    - html
+    - json
+
+valkey:
+  url: false                  # no Valkey/Redis server needed
+
+# --- tor begin --- (searxng_local.py run --no-tor leaves out everything up to "tor end")
+# Every request SearXNG sends to a search engine goes through Tor, like the app's own requests.
+# socks5h: Tor resolves the engine's hostname, never this computer's DNS server.
+outgoing:
+  proxies:
+    all://:
+      - socks5h://127.0.0.1:9050
+  using_tor_proxy: true
+  request_timeout: 10.0       # Tor adds latency; SearXNG's default (3 s) drops most engines
+  max_request_timeout: 15.0
+# --- tor end ---
+
+engines:
+  # Its set-up looks up its servers with this computer's DNS when SearXNG starts. Not needed here.
+  - name: radio browser
+    inactive: true

@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check payout approval and conditionally send or split balance | Have: <url_1>, <doc_1> with amount/currency | Steps: doc_search for amount/currency n1, check url n2 -> cond == 'yes' n3 -> doc_search for address n4 -> send n5 | else split balance n6 -> get_bal n7 -> math /2 n8 -> two sends n9, n10 | Sign: n5, n9, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'text', \\\"payout approved\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', \\\"destination address\\\")\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<output_4>, <output_1>, <output_2>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n7, type: math, call: \"math(<output_6> / 2)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <output_7>, <currency_1>)\", parents: [n3]}\n  - {id: n9, type: tool, call: \"send(<ens_1>, <output_7>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check payout approval and conditionally send or split balance | Have: <url_1>, <doc_1> with amount/currency | Steps: doc_search for amount/currency n1, check url n2 -> cond == 'yes' n3 -> doc_search for address n4 -> send n5 | else split balance n6 -> get_bal n7 -> math /2 n8 -> two sends n9, n10 | Sign: n5, n9, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"payout approved\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_4>, <output_1>, <output_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_6> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_7>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<ens_1>, <output_7>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8861,
+      "completion_tokens": 445,
+      "wall_seconds": 4.358
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8861,
+  "completion_tokens": 445,
+  "wall_seconds": 4.3615,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

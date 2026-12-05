@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-026",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to extract swap amount and target token from doc_1 and perform a swap. First, I need to read the document to get these values. The document contains 1 amount, 1 currency, and presumably an ENS name (target token). I'll search the document for these details.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'payee address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', 'payee address')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'token', 'invoice currency')\", parents: []}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <target_token>, <amount_1>)\", parents: [n1, n2, n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to extract swap amount and target token from doc_1 and perform a swap. First, I need to read the document to get these values. The document contains 1 amount, 1 currency, and presumably an ENS name (target token). I'll search the document for these details.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'payee address')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'token', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <target_token>, <amount_1>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8064,
+      "completion_tokens": 260,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.6293
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8064,
+  "completion_tokens": 260,
+  "wall_seconds": 3.6315,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'target_tok'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

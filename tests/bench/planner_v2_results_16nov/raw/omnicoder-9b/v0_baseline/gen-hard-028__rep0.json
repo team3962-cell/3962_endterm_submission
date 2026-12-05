@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-028",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check the Permit2 allowance for Aave on currency_1, then branch: if > number_1 sign a permit for Uniswap, else if > number_2 approve for Uniswap, else revoke Aave allowance. The permit/approve actions use the allowance value as their amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <output_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <output_1>)\", parents: [n3]}\n  - {id: n6, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n3, n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> <= <number_2>)\", parents: [n3, n1]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <output_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the Permit2 allowance for Aave on currency_1, then branch: if > number_1 sign a permit for Uniswap, else if > number_2 approve for Uniswap, else revoke Aave allowance. The permit/approve actions use the allowance value as their amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <output_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <output_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_2>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <output_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7565,
+      "completion_tokens": 411,
+      "wall_seconds": 10.4259
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7565,
+  "completion_tokens": 411,
+  "wall_seconds": 10.4294,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

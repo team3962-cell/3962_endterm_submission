@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-04",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7820,
+      "completion_tokens": 20,
+      "wall_seconds": 0.4184
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check the allowance of <currency_1> from <crypto_address_1> to 'me' and then use the output to transfer the entire allowance to 'me'.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, <crypto_address_1>, 'me')\", parents: []}\n  - {id: n2, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance of <currency_1> from <crypto_address_1> to 'me' and then use the output to transfer the entire allowance to 'me'.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_1>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7869,
+      "completion_tokens": 128,
+      "wall_seconds": 2.3094
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15689,
+  "completion_tokens": 148,
+  "wall_seconds": 2.7292,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

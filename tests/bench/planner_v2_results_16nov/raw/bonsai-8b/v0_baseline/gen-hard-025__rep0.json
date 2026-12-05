@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-025",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"A conditional task based on the time left on a Permit2 allowance. The task includes resolving the ENS and sending the amount to the address.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_2>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <amount_3>, <currency_1>)\", parents: [n1, n4, n5, n6, n7]}\n  - {id: n9, type: tool, call: \"send(<output_1>, <amount_3>, <currency_1>)\", parents: [n1, n6, n7]}\n  - {id: n10, type: tool, call: \"send(<output_1>, <amount_3>, <currency_1>)\", parents: [n1, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "A conditional task based on the time left on a Permit2 allowance. The task includes resolving the ENS and sending the amount to the address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n4",
+              "n5",
+              "n6",
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n6",
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7403,
+      "completion_tokens": 443,
+      "wall_seconds": 11.7012
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7403,
+  "completion_tokens": 443,
+  "wall_seconds": 11.7051,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:get_permit2_expiry_time not accepted for send.to"
+  }
+}

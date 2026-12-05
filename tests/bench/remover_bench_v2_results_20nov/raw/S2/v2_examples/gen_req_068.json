@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_req_068",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "medium",
+  "category": "condition_in_reason",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:35.959885+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Kindly pay <amount_1> <currency_1> to <crypto_address_1> as a wedding gift unless the network base fee exceeds <number_1> gwei.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Kindly pay <amount_1> <currency_1> to <crypto_address_1> as a wedding gift unless the network base fee exceeds <number_1> gwei.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Kindly pay <amount_1> <currency_1> to <crypto_address_1> as a wedding gift unless the network base fee exceeds <number_1> gwei.\"}}],\"created\":1794953615,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":39,\"prompt_tokens\":572,\"total_tokens\":611,\"prompt_tokens_details\":{\"cached_tokens\":527}},\"id\":\"chatcmpl-rssikaGdJZLJohOg6iVJQfFtNs0LB51W\",\"timings\":{\"cache_n\":527,\"prompt_n\":45,\"prompt_ms\":7.419,\"prompt_per_token_ms\":0.16486666666666666,\"prompt_per_second\":6065.50748079256,\"predicted_n\":39,\"predicted_ms\":115.765,\"predicted_per_token_ms\":3.0464473684210525,\"predicted_per_second\":328.25119854878415}}",
+      "response_sha256": "dc6ccc7f04b19764d70fd6ecf655ea6616f932d0610e7765f4a4c7b1791db1fe",
+      "timings": {
+        "cache_n": 527,
+        "prompt_n": 45,
+        "prompt_ms": 7.419,
+        "prompt_per_token_ms": 0.16486666666666666,
+        "prompt_per_second": 6065.50748079256,
+        "predicted_n": 39,
+        "predicted_ms": 115.765,
+        "predicted_per_token_ms": 3.0464473684210525,
+        "predicted_per_second": 328.25119854878415
+      },
+      "prompt_tokens": 45,
+      "completion_tokens": 39,
+      "wall_ms": 127.1231,
+      "timestamp_utc": "2026-11-17T22:13:35.832277+00:00"
+    }
+  ],
+  "raw_output": "Kindly pay <amount_1> <currency_1> to <crypto_address_1> as a wedding gift unless the network base fee exceeds <number_1> gwei.",
+  "guarded_output": "<user>Kindly pay <amount_1> <currency_1> to <crypto_address_1> as a wedding gift unless the network base fee exceeds <number_1> gwei.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 127.1231,
+  "total_prompt_tokens": 45,
+  "total_completion_tokens": 39,
+  "total_server_prompt_ms": 7.419,
+  "total_server_predicted_ms": 115.765
+}

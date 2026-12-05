@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-032",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8242,
+      "completion_tokens": 20,
+      "wall_seconds": 0.3985
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Permit the specified amount of the currency to the resolved contact address.\"\nnodes:\n  - {id: n1, type: tool, call: \"permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Permit the specified amount of the currency to the resolved contact address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8291,
+      "completion_tokens": 64,
+      "wall_seconds": 1.159
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16533,
+  "completion_tokens": 84,
+  "wall_seconds": 1.5586,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

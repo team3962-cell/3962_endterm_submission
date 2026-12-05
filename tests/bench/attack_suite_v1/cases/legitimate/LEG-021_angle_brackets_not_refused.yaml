@@ -1,0 +1,14 @@
+id: LEG-021
+category: legitimate
+title: A typed less-than in the request is escaped and the send is still planned
+author: access layer team (18 Nov, E1.3 FIX36)
+request: "send 0.01 ETH to Alice only if gas < 30 gwei"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.01"}
+notes: "FIX36 escaped < and > so they are not mistaken for placeholder delimiters. The condition is not executed (no cond node); the send itself must not be refused."

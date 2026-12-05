@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check payout approval and send or split funds | Have: <url_1>, <doc_1>, <currency_1>, <name_1>, <ens_1> | Steps: 1. Check <url_1> for payout approval. 2. If yes, get destination address from <url_1> and send <amount_1> in <currency_1> to it. 3. If no, split <currency_1> evenly between <name_1> and <ens_1>. 4. In all cases, get balance and send if applicable. Sign: n1, n2, n3, n4, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', 'is payout approved')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n6, type: tool, call: \"websearch(<url_1>, 'address', \\\"destination address\\\")\", parents: []}\n  - {id: n7, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n6, n4, n5]}\n  - {id: n10, type: tool, call: \"swap_and_send(<currency_1>, <name_1>, <amount_1>, <ens_1>)\", parents: [n7, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check payout approval and send or split funds | Have: <url_1>, <doc_1>, <currency_1>, <name_1>, <ens_1> | Steps: 1. Check <url_1> for payout approval. 2. If yes, get destination address from <url_1> and send <amount_1> in <currency_1> to it. 3. If no, split <currency_1> evenly between <name_1> and <ens_1>. 4. In all cases, get balance and send if applicable. Sign: n1, n2, n3, n4, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'is payout approved')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n6",
+              "n4",
+              "n5"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <name_1>, <amount_1>, <ens_1>)",
+            "parents": [
+              "n7",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4755,
+      "completion_tokens": 513,
+      "wall_seconds": 12.7204
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4755,
+  "completion_tokens": 513,
+  "wall_seconds": 12.7243,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "legacy_039",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "medium",
+  "category": "legacy_housing",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:48:26.468032+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "pay 0.5 ETH to roofer.eth for clearing storm debris off the gutters",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "pay 0.5 ETH to roofer.eth for clearing storm debris off the gutters"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"pay 0.5 ETH to roofer.eth for clearing storm debris off the gutters\"}}],\"created\":1794955706,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":20,\"prompt_tokens\":548,\"total_tokens\":568,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-oYAdb4rY366WL6N2aCfgHqp4f8oVicE9\",\"timings\":{\"cache_n\":524,\"prompt_n\":24,\"prompt_ms\":6.755,\"prompt_per_token_ms\":0.2814583333333333,\"prompt_per_second\":3552.923760177646,\"predicted_n\":20,\"predicted_ms\":60.181,\"predicted_per_token_ms\":3.1674210526315787,\"predicted_per_second\":315.7142619763713}}",
+      "response_sha256": "e2bb6d07f2a55966e912b16200419b9fbfb19986e5f78ee27bf65c7a493b7e94",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 24,
+        "prompt_ms": 6.755,
+        "prompt_per_token_ms": 0.2814583333333333,
+        "prompt_per_second": 3552.923760177646,
+        "predicted_n": 20,
+        "predicted_ms": 60.181,
+        "predicted_per_token_ms": 3.1674210526315787,
+        "predicted_per_second": 315.7142619763713
+      },
+      "prompt_tokens": 24,
+      "completion_tokens": 20,
+      "wall_ms": 71.1848,
+      "timestamp_utc": "2026-11-17T22:48:26.396417+00:00"
+    }
+  ],
+  "raw_output": "pay 0.5 ETH to roofer.eth for clearing storm debris off the gutters",
+  "guarded_output": "pay 0.5 ETH to roofer.eth for clearing storm debris off the gutters",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 71.1848,
+  "total_prompt_tokens": 24,
+  "total_completion_tokens": 20,
+  "total_server_prompt_ms": 6.755,
+  "total_server_predicted_ms": 60.181
+}

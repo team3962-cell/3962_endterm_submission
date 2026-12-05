@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display market sentiment from a URL (websearch), get exchange rate currency1->currency2, decide which amount to swap based on rate thresholds, resolve ENS name for destination, then send that amount to the resolved address. If no amount given for swapping, need to infer? The user says 'swap <amount_1>', 'swap <amount_2>', 'swap <amount_3>'. Amounts not provided. Need to ask? Let's parse: 'If rate > number_1, swap amount_1; else if rate > number_2\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'sentiment')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n4, type: math, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"cond(<output_4>, 'true')\", parents: [n4, n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_?>, <number_?>)\", parents: []}\n  - {id: n7, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n8, type: tool, call: \"send(<output_5>, <output_6>, <currency_3>?)...\", parents: [n7]}\n  - {id: n9, type: math, call: \"math(<output_4> > <number_2>)\", parents: [n3]}\n  - {id: n10, type: cond, call: \"cond(<output_5>, 'true')\", parents: [n5, n7]}\n  - {id: n11, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_?>, <number_?>)\", parents: [n6]}\n  - {id: n12, type: cond, call: \"cond(<output_5>, 'false')\", parents: [n10, n7]}\n  - {id: n13, type: tool, call: \"send(<output_8>, <output_9>, <currency_3>?)...\", parents: [n12]}\n  - {id: n14, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n15, type: tool, call: \"send(<output_10>, <output_11>, <currency_3>?)...\", parents: [n13]}\n  - {id: n16, type: math, call: \"math(<output_4> > <number_2>)\", parents: [n3]}\n  - {id: n17, type: cond, call: \"cond(<output_6>, 'true')\", parents: [n5, n7, n14]}\n  - {id: n18, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_?>, <number_?>)\", parents: [n17]}\n  - {id: n19, type: cond, call: \"cond(<output_6>, 'false')\", parents: [n10, n7, n14]}\n  - {id: n20, type: tool, call: \"send(<output_12>, <output_13>, <currency_3>?)...\", parents: [n19]}\n  - {id: n21, type: tool, call: \"math(<output_4> / <number_1>)\", parents: [n3, n4]}\n  - {id: n22, type: math, call: \"math(<output_5> > <number_2>)\", parents: [n3, n9]}\n  - {id: n23, type: tool, call: \"send(<output_12>, <output_13>, <currency_3>?)...\", parents: [n20]}\n  - {id: n24, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n25, type: tool, call:",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 28, column 32:\n      - {id: n25, type: tool, call:\n                                   ^",
+      "prompt_tokens": 8104,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.1363
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8104,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.1446,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 28, column 32:\n      - {id: n25, type: tool, call:\n                                   ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

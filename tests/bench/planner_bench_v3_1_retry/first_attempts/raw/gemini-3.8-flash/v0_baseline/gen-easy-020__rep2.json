@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-020",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Multiply the specified amount by 3 and send the result to the destination address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"math\",\n      \"call\": \"math(<amount_1> * 3)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_1>, <currency_1>)\",\n      \"parents\": [\"n1\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Multiply the specified amount by 3 and send the result to the destination address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "math",
+            "call": "math(<amount_1> * 3)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8233,
+      "completion_tokens": 997,
+      "finish_reason": "STOP",
+      "candidates_tokens": 144,
+      "thoughts_tokens": 853,
+      "wall_seconds": 10.186
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8233,
+  "completion_tokens": 997,
+  "wall_seconds": 10.1866,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

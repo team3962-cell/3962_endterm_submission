@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to extract the donation cap from the attached document, then check if the charity drive is active by searching the URL, and based on the result, either send the cap to a found address or send a fixed amount to an ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"donation cap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'text', \\\"charity drive is active\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"doc_search(<url_1>, 'address', \\\"donation address\\\")\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_3>, <currency_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"send(<amount_1>, <output_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to extract the donation cap from the attached document, then check if the charity drive is active by searching the URL, and based on the result, either send the cap to a found address or send a fixed amount to an ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"donation cap\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"charity drive is active\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<url_1>, 'address', \"donation address\")",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_3>, <currency_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<amount_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7867,
+      "completion_tokens": 284,
+      "wall_seconds": 2.7829
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7867,
+  "completion_tokens": 284,
+  "wall_seconds": 2.7854,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Two independent approval calls for Aave and Permit2.\"\nnodes:\n  - {id: n1, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_2>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Two independent approval calls for Aave and Permit2.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_2>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7817,
+      "completion_tokens": 94,
+      "wall_seconds": 1.6878
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7817,
+  "completion_tokens": 94,
+  "wall_seconds": 1.6889,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (2 nodes) did not match reference (2 nodes)."
+  }
+}

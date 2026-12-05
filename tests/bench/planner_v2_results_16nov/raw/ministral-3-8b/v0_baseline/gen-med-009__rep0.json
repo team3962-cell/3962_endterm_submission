@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-009",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7510,
+      "completion_tokens": 44,
+      "wall_seconds": 0.4735
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"recipients for the swaps (no names were found)\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "recipients for the swaps (no names were found)"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7586,
+      "completion_tokens": 26,
+      "wall_seconds": 0.287
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15096,
+  "completion_tokens": 70,
+  "wall_seconds": 0.7613,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

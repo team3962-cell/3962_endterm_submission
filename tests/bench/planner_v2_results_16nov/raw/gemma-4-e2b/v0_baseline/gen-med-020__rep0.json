@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-020",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request involves a conditional transfer based on a balance check, followed by a universal action to revoke an allowance. I need to plan for the balance check, the two possible sends, and the final revocation step.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send(<amount_2>, <currency_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request involves a conditional transfer based on a balance check, followed by a universal action to revoke an allowance. I need to plan for the balance check, the two possible sends, and the final revocation step.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<amount_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7854,
+      "completion_tokens": 225,
+      "wall_seconds": 2.2081
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7854,
+  "completion_tokens": 225,
+  "wall_seconds": 2.2105,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

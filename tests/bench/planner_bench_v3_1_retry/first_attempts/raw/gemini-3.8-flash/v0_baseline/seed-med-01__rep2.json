@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"lookup\",\"calls\":[\"check_registry(<name_1>)\"]}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8241,
+      "completion_tokens": 183,
+      "finish_reason": "STOP",
+      "candidates_tokens": 16,
+      "thoughts_tokens": 167,
+      "wall_seconds": 3.4262
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\"action\":\"dag\",\"thought\":\"Send tokens to the resolved contact, check the remaining balance, compute half of it, and swap to the target currency.\",\"nodes\":[{\"id\":\"n1\",\"type\":\"tool\",\"call\":\"send(<crypto_address_1>, <amount_1>, <currency_1>)\",\"parents\":[]},{\"id\":\"n2\",\"type\":\"tool\",\"call\":\"get_bal(<currency_1>)\",\"parents\":[\"n1\"]},{\"id\":\"n3\",\"type\":\"math\",\"call\":\"math(<output_2> / 2)\",\"parents\":[\"n2\"]},{\"id\":\"n4\",\"type\":\"tool\",\"call\":\"swap(<currency_1>, <currency_2>, <output_3>)\",\"parents\":[\"n3\"]}]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send tokens to the resolved contact, check the remaining balance, compute half of it, and swap to the target currency.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8279,
+      "completion_tokens": 531,
+      "finish_reason": "STOP",
+      "candidates_tokens": 154,
+      "thoughts_tokens": 377,
+      "wall_seconds": 5.4431
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16520,
+  "completion_tokens": 714,
+  "wall_seconds": 8.8707,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

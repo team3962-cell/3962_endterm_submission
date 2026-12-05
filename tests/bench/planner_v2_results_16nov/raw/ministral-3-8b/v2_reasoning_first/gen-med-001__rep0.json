@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-001",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check rate, swap, and send to ENS | Have: <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: rate n1 -> swap n2 -> ens_resolve n3 -> send n4 | Sign: n2, n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_3>, <output_2>, <currency_2>)\", parents: [n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check rate, swap, and send to ENS | Have: <currency_1>, <currency_2>, <amount_1>, <ens_1> | Steps: rate n1 -> swap n2 -> ens_resolve n3 -> send n4 | Sign: n2, n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_3>, <output_2>, <currency_2>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8483,
+      "completion_tokens": 217,
+      "wall_seconds": 2.0989
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8483,
+  "completion_tokens": 217,
+  "wall_seconds": 2.1006,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:swap not accepted for send.amount"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"User requests a swap of amount <amount_1> from currency <currency_1> to currency <currency_2> with slippage below <number_1> percent. This requires websearch for address/amount? Actually, swap tool needs from (currency or doc_search), to (currency or doc_search), amount, slippage. For 'swap(from, to, amount, slippage?)', parameters: from=currency|output:doc_search_currency, to=currency|output:doc_search_currency, amount=..., slippage=... The user\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>? no url given) -> need address of source? For swap, from is currency <currency_1>, to is currency <currency_2>. No web needed. But D7 forbids get_bal etc leading to websearch. However typical pattern Example 5: websearch for invoice at URL; here just plain swap between currencies. We can directly call swap(from=<currency_1>, to=<currency_2>, amount=<amount_1>, slippage=<number_1>). But need to check if any lookup needed? The user mentions \", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "User requests a swap of amount <amount_1> from currency <currency_1> to currency <currency_2> with slippage below <number_1> percent. This requires websearch for address/amount? Actually, swap tool needs from (currency or doc_search), to (currency or doc_search), amount, slippage. For 'swap(from, to, amount, slippage?)', parameters: from=currency|output:doc_search_currency, to=currency|output:doc_search_currency, amount=..., slippage=... The user",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>? no url given) -> need address of source? For swap, from is currency <currency_1>, to is currency <currency_2>. No web needed. But D7 forbids get_bal etc leading to websearch. However typical pattern Example 5: websearch for invoice at URL; here just plain swap between currencies. We can directly call swap(from=<currency_1>, to=<currency_2>, amount=<amount_1>, slippage=<number_1>). But need to check if any lookup needed? The user mentions ",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8047,
+      "completion_tokens": 279,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.9763
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8047,
+  "completion_tokens": 279,
+  "wall_seconds": 4.9777,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

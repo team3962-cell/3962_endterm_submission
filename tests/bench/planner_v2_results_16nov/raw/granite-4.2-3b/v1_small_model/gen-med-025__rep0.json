@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4785,
+      "completion_tokens": 33,
+      "wall_seconds": 0.47
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_1>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4862,
+      "completion_tokens": 34,
+      "wall_seconds": 0.4754
+    },
+    {
+      "turn": 3,
+      "raw_text": "action: dag\nthought: \"Check allowance for <currency_1> to <crypto_address_2>, then transfer all allowed balance from <crypto_address_2> to <crypto_address_1>.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"transferFrom(<crypto_address_2>, <crypto_address_1>, <output_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance for <currency_1> to <crypto_address_2>, then transfer all allowed balance from <crypto_address_2> to <crypto_address_1>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "transferFrom(<crypto_address_2>, <crypto_address_1>, <output_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4939,
+      "completion_tokens": 194,
+      "wall_seconds": 2.4845
+    }
+  ],
+  "turn_count": 3,
+  "prompt_tokens": 14586,
+  "completion_tokens": 261,
+  "wall_seconds": 3.4324,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_tool",
+    "failure_detail": "[dag.static_checks] unknown_tool: no tool 'transferFrom'"
+  }
+}

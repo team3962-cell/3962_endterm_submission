@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-021",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8543,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5275
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: display commentary, extract values from docs, send, then conditional swap | Have: <url_1>, <doc_1> (addr, currency), <doc_2> (amount), <currency_1>, <currency_2>, <number_1> | Steps: websearch n1 (text) -> doc_search n2,3,4 -> send n5 -> get_bal n6 -> math /2 n7 -> cond > n8 / <= n9 -> swap n10 | Sign: n5, n10\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'market commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'address', 'recipient address')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'payment currency')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_2>, 'amount', 'payment amount')\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <output_3>)\", parents: [n2, n3, n4]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: [n5]}\n  - {id: n7, type: math, call: \"math(<output_6> / 2)\", parents: [n6]}\n  - {id: n8, type: cond, call: \"math(<output_6> > <number_1>)\", parents: [n6]}\n  - {id: n9, type: cond, call: \"math(<output_6> <= <number_1>)\", parents: [n6]}\n  - {id: n10, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_7>, <number_1>)\", parents: [n8, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: display commentary, extract values from docs, send, then conditional swap | Have: <url_1>, <doc_1> (addr, currency), <doc_2> (amount), <currency_1>, <currency_2>, <number_1> | Steps: websearch n1 (text) -> doc_search n2,3,4 -> send n5 -> get_bal n6 -> math /2 n7 -> cond > n8 / <= n9 -> swap n10 | Sign: n5, n10",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'market commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'recipient address')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'payment currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_2>, 'amount', 'payment amount')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_4>, <output_3>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_6> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_6> > <number_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_6> <= <number_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_7>, <number_1>)",
+            "parents": [
+              "n8",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8619,
+      "completion_tokens": 483,
+      "wall_seconds": 4.5978
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17162,
+  "completion_tokens": 527,
+  "wall_seconds": 5.1297,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (10 nodes) did not match reference (10 nodes)."
+  }
+}

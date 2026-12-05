@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-03",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Three tasks: (1) process invoice from attached doc1.pdf (need address, amount, currency via doc_search), (2) check Permit2 allowance for <currency_1> to Aave (spender 'aave'), (3) revoke <currency_1> approval for Aave. Need to resolve names and lookups first.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"invoice address\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total due\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"check_registry('Aave')\", parents: []}\n  - {id: n5, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: []}\n  - {id: n7, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: []}\n  - {id: n8, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n9, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n5]}\n  - {id: n10, type: cond, call: \"math(<output_4> == 'no')\", parents: [n5]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n9, n10]}\n  - {id: n12, type: cond, call: \"math(<output_3> == 'aave')\", parents: [n6]}\n  - {id: n13, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_3>)\", parents: [n12]}\n  - {id: n14, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n7]}\n  - {id: n15, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n14]}\n  - {id: n16, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n17, type: math, call: \"math(<output_3> / 2)\", parents: [n4]}\n  - {id: n18, type: tool, call: \"send(<crypto_address_1>, <output_4>, <currency_1>)\", parents: [n16, n17]}\n  - {id: n19, type: tool, call: \"transferfrom(<currency_1>, 'me', <output_2>, <output_3>)\", parents: [n18]}\n  - {id: n20, type: tool, call: \"approve(<currency_1>, 'aave', <amount_?>)\", parents: [n5, n7, n14]}\n  - {id: n21, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n22, type: cond, call: \"math(<output_6> == 'yes')\", parents: [n21]}\n  - {id: n23, type: cond, call: \"math(<output_6> == 'no')\", parents: [n21]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_1>, <amount_?, currency_?)\", parents: [n22]}\n  - {id: n25, type: math, call: \"math(<output_6> > 0),\", parents: [n21]}\n  - {id:",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 29, column 9:\n      - {id:\n            ^",
+      "prompt_tokens": 8079,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 17.9244
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8079,
+  "completion_tokens": 1024,
+  "wall_seconds": 17.9327,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 29, column 9:\n      - {id:\n            ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

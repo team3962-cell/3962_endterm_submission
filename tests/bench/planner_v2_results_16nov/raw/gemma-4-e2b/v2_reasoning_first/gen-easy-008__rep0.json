@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-008",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send funds to a donation address | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch address n1 -> send n2 | Sign: n2\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send funds to a donation address | Have: <url_1>, <amount_1>, <currency_1> | Steps: websearch address n1 -> send n2 | Sign: n2",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8785,
+      "completion_tokens": 124,
+      "wall_seconds": 1.2835
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8785,
+  "completion_tokens": 124,
+  "wall_seconds": 1.2846,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

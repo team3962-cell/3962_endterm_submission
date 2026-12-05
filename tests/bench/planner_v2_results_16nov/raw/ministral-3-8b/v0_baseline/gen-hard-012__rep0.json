@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-012",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7560,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5285
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: ambiguous_prompt\nmissing: \"recipient addresses for <name_1>, <name_2>, and <name_3>\"",
+      "parsed": {
+        "action": "error",
+        "error": "ambiguous_prompt",
+        "missing": "recipient addresses for <name_1>, <name_2>, and <name_3>"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7636,
+      "completion_tokens": 34,
+      "wall_seconds": 0.3597
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15196,
+  "completion_tokens": 78,
+  "wall_seconds": 0.889,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'ambiguous_prompt' when a DAG was expected."
+  }
+}

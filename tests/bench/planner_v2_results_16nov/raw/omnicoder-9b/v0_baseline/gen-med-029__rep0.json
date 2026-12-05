@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-029",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search the URL for the collateral amount, then approve that amount of the token for Aave.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount', \\\"required collateral deposit amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'aave', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search the URL for the collateral amount, then approve that amount of the token for Aave.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"required collateral deposit amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7519,
+      "completion_tokens": 105,
+      "wall_seconds": 2.7523
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7519,
+  "completion_tokens": 105,
+  "wall_seconds": 2.7533,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

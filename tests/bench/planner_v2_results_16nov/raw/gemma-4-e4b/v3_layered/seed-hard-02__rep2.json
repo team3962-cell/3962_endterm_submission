@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3163,
+      "completion_tokens": 20,
+      "wall_seconds": 0.385
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry time, ask user for decision, branch based on user input, sign permit or revoke allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', <crypto_address_1>, 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"permit(<currency_1>, 'permit2', <amount_1>)\", parents: [n3, n1]}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'permit2')\", parents: [n4, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry time, ask user for decision, branch based on user input, sign permit or revoke allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', <crypto_address_1>, 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'permit2')",
+            "parents": [
+              "n4",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3212,
+      "completion_tokens": 278,
+      "wall_seconds": 4.6837
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6375,
+  "completion_tokens": 298,
+  "wall_seconds": 5.0715,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (6 nodes)."
+  }
+}

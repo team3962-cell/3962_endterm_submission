@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-004",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional swap based on exchange rate then permit | Have: <currency_1>, <currency_2>, <number_1>, <number_2>, <amount_1>, <amount_2>, <number_3>, <number_4> | Steps: get_exchange_Rate n1 -> cond > n2 / > n4 -> swap n3 / swap n5 | Sign: n6, n7, n8, n9 | Note: The permit action must happen in every case, so it needs to be attached to all paths.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > <number_2>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n4]}\n  - {id: n9, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_3>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional swap based on exchange rate then permit | Have: <currency_1>, <currency_2>, <number_1>, <number_2>, <amount_1>, <amount_2>, <number_3>, <number_4> | Steps: get_exchange_Rate n1 -> cond > n2 / > n4 -> swap n3 / swap n5 | Sign: n6, n7, n8, n9 | Note: The permit action must happen in every case, so it needs to be attached to all paths.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <number_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>, <number_4>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_3>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8847,
+      "completion_tokens": 473,
+      "wall_seconds": 4.6587
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8847,
+  "completion_tokens": 473,
+  "wall_seconds": 4.6622,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

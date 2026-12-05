@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-031",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The request involves checking the expiration time of a Permit2 allowance and asking for approval. The DAG will include the check and the approval step, with the approval conditional on the user's response.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Time left on the Permit2 allowance for <currency_1>: <output_1>. Approve <amount_1> <currency_1> for Permit2?\\\")\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n4]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The request involves checking the expiration time of a Permit2 allowance and asking for approval. The DAG will include the check and the approval step, with the approval conditional on the user's response.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Time left on the Permit2 allowance for <currency_1>: <output_1>. Approve <amount_1> <currency_1> for Permit2?\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7333,
+      "completion_tokens": 282,
+      "wall_seconds": 7.4269
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7333,
+  "completion_tokens": 282,
+  "wall_seconds": 7.4294,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

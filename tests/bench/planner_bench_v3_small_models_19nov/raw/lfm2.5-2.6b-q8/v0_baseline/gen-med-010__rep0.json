@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check Uniswap's Permit2 allowance for currency_1, extract a target token from document1.pdf, resolve ens_1, and then swap_and_send amount_1 from currency_1 to that token for ens_1. First I need to resolve the contacts and get the document values. The document contains 1 currency, so I'll need to look up the registry for the relevant names and extract the target token from the document. Let me start by checking the registry to\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'target token')\", parents: []}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <amount_1>, <target_token>, <ens_1>, <number_1>)\", parents: [n5, n4]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check Uniswap's Permit2 allowance for currency_1, extract a target token from document1.pdf, resolve ens_1, and then swap_and_send amount_1 from currency_1 to that token for ens_1. First I need to resolve the contacts and get the document values. The document contains 1 currency, so I'll need to look up the registry for the relevant names and extract the target token from the document. Let me start by checking the registry to",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'target token')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <amount_1>, <target_token>, <ens_1>, <number_1>)",
+            "parents": [
+              "n5",
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8090,
+      "completion_tokens": 375,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 5.2334
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8090,
+  "completion_tokens": 375,
+  "wall_seconds": 5.2364,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'target_tok'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

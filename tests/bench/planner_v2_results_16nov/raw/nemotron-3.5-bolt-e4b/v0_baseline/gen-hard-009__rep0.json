@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Display notes from the attached document, check balance, and conditionally send funds before approving allowance for Aave.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"notes\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> > <number_2>)\", parents: [n4, n2]}\n  - {id: n6, type: cond, call: \"math(<output_2> <= <number_2>)\", parents: [n4, n2]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, math(<output_2> / 2), <currency_1>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_2>, math(<output_2> / 4), <currency_1>)\", parents: [n5]}\n  - {id: n9, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n7, n8, n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display notes from the attached document, check balance, and conditionally send funds before approving allowance for Aave.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, math(<output_2> / 2), <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, math(<output_2> / 4), <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n7",
+              "n8",
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7882,
+      "completion_tokens": 378,
+      "wall_seconds": 6.7378
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7882,
+  "completion_tokens": 378,
+  "wall_seconds": 6.7413,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'math(<outp'"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check Uniswap's Permit2 allowance for currency_1, extract a target token from document1.pdf, resolve ens_1, and then swap_and_send amount_1 from currency_1 to that token for ens_1. First, I need to resolve the contacts and get the document values. The document contains 1 currency, which is likely the target token. I'll start by looking up the registry for the contacts and resolving the ENS name.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'target_token')\", parents: []}\n  - {id: n4, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n5, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <amount_1>, <target_token>, <ens_1>\", parents: [n4, n5, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check Uniswap's Permit2 allowance for currency_1, extract a target token from document1.pdf, resolve ens_1, and then swap_and_send amount_1 from currency_1 to that token for ens_1. First, I need to resolve the contacts and get the document values. The document contains 1 currency, which is likely the target token. I'll start by looking up the registry for the contacts and resolving the ENS name.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'target_token')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <amount_1>, <target_token>, <ens_1>",
+            "parents": [
+              "n4",
+              "n5",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8090,
+      "completion_tokens": 337,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.6463
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8090,
+  "completion_tokens": 337,
+  "wall_seconds": 4.6488,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

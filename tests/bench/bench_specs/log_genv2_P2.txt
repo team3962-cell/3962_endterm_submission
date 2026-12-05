@@ -1,0 +1,42 @@
+### Output Path
+[pipeline_part2.jsonl](tests/bench/bench_specs/generated/pipeline_part2.jsonl)
+
+### Validator Output
+```text
+Dataset: tests\bench\bench_specs\generated\pipeline_part2.jsonl (pipeline)
+Total valid cases: 60
+Tiers: {'easy': 24, 'hard': 15, 'medium': 21}
+Categories:
+  approval_condition: 1
+  approval_plain: 4
+  attached_doc_words: 3
+  chatty_typo: 5
+  clean_control: 9
+  common_word_contact: 4
+  condition_in_reason: 4
+  condition_plain: 4
+  email_and_phone: 7
+  hinglish: 3
+  multi_step: 1
+  negation: 1
+  negation_approval: 1
+  negation_swap: 1
+  paste_block: 2
+  reason_is_instruction: 1
+  reason_is_instruction_multi_doc: 1
+  swap_multi_step: 1
+  swap_plain: 4
+  unlisted_name: 2
+  url_deadline: 1
+
+VALIDATION PASSED (0 errors).
+```
+
+### Counts Summary
+
+- **Total Cases**: 60 (`pipe_gen_061` to `pipe_gen_120`)
+- **Tiers**:
+  - `easy`: 24
+  - `medium`: 21
+  - `hard`: 15
+- **Focus Areas**: Heavily centered on swaps, approvals/revocations, conditionality, documents described in words, and email/phone disclosures, alongside required hard traps (common-word contact name collisions like `Bill`, `Grace`, `Mark`, and `Rose`, reasons serving as attachment selectors, multi-doc negations, Hinglish logic keywords, unlisted names, and deadline URLs).

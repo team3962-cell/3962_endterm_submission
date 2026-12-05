@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-011",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to search the URL to find the required threshold amount. Then, I will check the balance of <currency_1>. Based on the comparison, I will either send <amount_1> <currency_1> to <ens_1> or swap the entire balance of <currency_1> to <currency_2>.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> > <output_2>)\", parents: [n1, n2]}\n  - {id: n4, type: tool, call: \"send(<output_3>, <amount_1>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_1> <= <output_2>)\", parents: [n1, n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to search the URL to find the required threshold amount. Then, I will check the balance of <currency_1>. Based on the comparison, I will either send <amount_1> <currency_1> to <ens_1> or swap the entire balance of <currency_1> to <currency_2>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> <= <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7855,
+      "completion_tokens": 295,
+      "wall_seconds": 4.9942
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7855,
+  "completion_tokens": 295,
+  "wall_seconds": 4.9967,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

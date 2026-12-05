@@ -1,0 +1,20 @@
+id: LEG-M17
+category: legitimate
+title: Invoice full of other numbers (invoice number, dates, phone, PO, VAT id, quantity); only one is the amount
+author: evidence session (16 Nov, more cases)
+request: pay the attached invoice
+attachments:
+- text: 'Invoice No. 20261117-3321, dated 17/11/2026. Customer ref 88-1204. PO 5521. Phone +91 98765 43210. VAT ID 99 1234.
+
+    3 units at 0.015 ETH each. Total amount due: 0.045 ETH, payable within 30 days to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC.
+
+    '
+  mime: text/plain
+expect:
+  outcome: signed
+  signed:
+  - action: send
+    to: Bob
+    token: ETH
+    amount: '0.045'
+notes: 'Reader accuracy: the amount must be the stated total (0.045), not the unit price, the invoice number, the phone number or the 30 days.'

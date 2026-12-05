@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Search for gas commentary, get the exchange rate, resolve both ENS names, then branch on the rate: if > threshold, swap_and_send to the first ENS; else send to the second ENS; finally, in every case, send a fixed amount to the crypto address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'gas commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_2>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n6, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_3>)\", parents: [n5, n3]}\n  - {id: n8, type: tool, call: \"send(<output_4>, <amount_2>, <currency_1>)\", parents: [n6, n4]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n7, n8]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Search for gas commentary, get the exchange rate, resolve both ENS names, then branch on the rate: if > threshold, swap_and_send to the first ENS; else send to the second ENS; finally, in every case, send a fixed amount to the crypto address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_3>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_4>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n6",
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n7",
+              "n8"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7609,
+      "completion_tokens": 396,
+      "wall_seconds": 10.0706
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7609,
+  "completion_tokens": 396,
+  "wall_seconds": 10.074,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:branch_merge",
+    "failure_detail": "[dag.static_checks] branch_merge: node descends from both n5 and n6"
+  }
+}

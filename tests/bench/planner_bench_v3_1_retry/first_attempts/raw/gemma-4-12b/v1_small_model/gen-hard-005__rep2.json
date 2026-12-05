@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-005",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Perform web searches and rate check, then branch based on user confirmation to either swap/send to ENS or swap to currency3.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"is market favorable\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'amount', \\\"recommended trade amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Should I swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\\\")\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n7, type: cond, call: \"math(<output_4> == 'no')\", parents: [n4]}\n  - {id: n8, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_5>, <number_1>)\", parents: [n6, n2, n5]}\n  - {id: n9, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Perform web searches and rate check, then branch based on user confirmation to either swap/send to ENS or swap to currency3.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"is market favorable\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount', \"recommended trade amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Should I swap <output_2> <currency_1> to <currency_2> and send to <ens_1>?\")",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_2>, <output_5>, <number_1>)",
+            "parents": [
+              "n6",
+              "n2",
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5208,
+      "completion_tokens": 404,
+      "wall_seconds": 14.1215
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5208,
+  "completion_tokens": 404,
+  "wall_seconds": 14.125,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:text_output_used",
+    "failure_detail": "[dag.static_checks] text_output_used: display-only node n1 cannot have children",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

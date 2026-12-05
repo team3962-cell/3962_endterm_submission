@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-026",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract the amount and currency from the attached document and perform a swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'currency')\", parents: []}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, 0.01)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract the amount and currency from the attached document and perform a swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, 0.01)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7899,
+      "completion_tokens": 141,
+      "wall_seconds": 1.9633
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7899,
+  "completion_tokens": 141,
+  "wall_seconds": 1.9647,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <currency_2> not in Dict"
+  }
+}

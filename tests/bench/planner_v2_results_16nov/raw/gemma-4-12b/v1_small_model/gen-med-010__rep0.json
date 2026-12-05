@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry, extract token from doc, resolve ENS, and execute swap_and_send.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"target token\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n6, type: tool, call: \"swap_and_send(<currency_1>, <ens_1>, <amount_1>, <output_2>, <number_1>)\", parents: [n4, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry, extract token from doc, resolve ENS, and execute swap_and_send.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"target token\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <ens_1>, <amount_1>, <output_2>, <number_1>)",
+            "parents": [
+              "n4",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4731,
+      "completion_tokens": 263,
+      "wall_seconds": 3.6002
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4731,
+  "completion_tokens": 263,
+  "wall_seconds": 3.6026,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <number_1> not in Dict"
+  }
+}

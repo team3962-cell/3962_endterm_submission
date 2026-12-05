@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-044",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: swap for every token pair listed in doc1 | Have: <doc_1> with 3 currencies, <amount_1>, <currency_1> | Steps: 3 doc_search for currencies n1..n3 -> 3 swaps n4..n6 | Sign: n4, n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"token pair\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"token pair\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"token pair\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)\", parents: [n2]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_4>, <amount_1>, <number_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: swap for every token pair listed in doc1 | Have: <doc_1> with 3 currencies, <amount_1>, <currency_1> | Steps: 3 doc_search for currencies n1..n3 -> 3 swaps n4..n6 | Sign: n4, n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"token pair\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"token pair\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"token pair\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_3>, <amount_1>, <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_4>, <amount_1>, <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8803,
+      "completion_tokens": 321,
+      "wall_seconds": 3.1896
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8803,
+  "completion_tokens": 321,
+  "wall_seconds": 3.1921,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <currency_2> not in Dict"
+  }
+}

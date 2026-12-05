@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to resolve <name_1> to address via check_registry; get allowance for token <currency_1>, owner 'me', spender <crypto_address_1>? Actually transferFrom from user's wallet (from check_registry) to <crypto_address_1>. Steps: lookup name, get allowance, then transfer_from. Also need balance of <currency_1> maybe not needed for transferall? TransferFrom tool requires token, from, to, amount. Amount = total allowed? 'transferFrom' accepts token, (\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_allowance(<currency_1>, 'me', '<crypto_address_1>')\", parents: []}\n  - {id: n3, type: tool, call: \"transferfrom(<currency_1>, <output_of_n1>, <crypto_address_1>, <math(<output_of_n2>)>)\", parents: [n2, n1]}\n  - {id: n4, type: math, call: \"math(<output_of_n2>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_of_n4>, <currency_1>)\", parents: [n3, n5]}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Need to resolve <name_1> to address via check_registry; get allowance for token <currency_1>, owner 'me', spender <crypto_address_1>? Actually transferFrom from user's wallet (from check_registry) to <crypto_address_1>. Steps: lookup name, get allowance, then transfer_from. Also need balance of <currency_1> maybe not needed for transferall? TransferFrom tool requires token, from, to, amount. Amount = total allowed? 'transferFrom' accepts token, (",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_allowance(<currency_1>, 'me', '<crypto_address_1>')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <output_of_n1>, <crypto_address_1>, <math(<output_of_n2>)>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "math",
+            "call": "math(<output_of_n2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_of_n4>, <currency_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8051,
+      "completion_tokens": 330,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 6.1305
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8051,
+  "completion_tokens": 330,
+  "wall_seconds": 6.1329,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

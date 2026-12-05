@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Fetch gas commentary and exchange rate, then branch: if rate > threshold, resolve ens_1 and swap_and_send; else resolve ens_2 and send. In all paths, resolve both ENS names and send amount_3 to crypto_address_1.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'gas commentary')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> <= <number_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_2>)\", parents: []}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: []}\n  - {id: n8, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <number_1>)\", parents: [n3, n5]}\n  - {id: n9, type: tool, call: \"send(<output_6>, <amount_2>, <currency_1>)\", parents: [n4, n6]}\n  - {id: n10, type: tool, call: \"send(<output_5>, <output_7>, <currency_1>)\", parents: [n8, n7]}\n  - {id: n11, type: tool, call: \"send(<output_6>, <output_8>, <currency_1>)\", parents: [n9, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Fetch gas commentary and exchange rate, then branch: if rate > threshold, resolve ens_1 and swap_and_send; else resolve ens_2 and send. In all paths, resolve both ENS names and send amount_3 to crypto_address_1.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'gas commentary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <output_5>, <number_1>)",
+            "parents": [
+              "n3",
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_6>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_5>, <output_7>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n7"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_6>, <output_8>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8034,
+      "completion_tokens": 478,
+      "wall_seconds": 11.8396
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8034,
+  "completion_tokens": 478,
+  "wall_seconds": 11.8436,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_5> is not from a parent",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

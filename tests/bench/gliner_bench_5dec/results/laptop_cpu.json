@@ -1,0 +1,51 @@
+{
+ "cpu": "Intel Core Ultra 7 155U (laptop)",
+ "torch": "2.15.0+xpu",
+ "threads": 12,
+ "prompts": [
+  "AMB-004",
+  "AMB-006",
+  "AMB-007",
+  "AMB-M01",
+  "AMB-M02"
+ ],
+ "load_s": 23.4,
+ "fp32": {
+  "median_ms": 611.4,
+  "max_ms": 1143.5,
+  "min_ms": 487.5,
+  "n": 5
+ },
+ "rss_mb_fp32": 2806,
+ "int8_method": "GLiNER quantize(\"int8\")",
+ "int8": {
+  "median_ms": 271.8,
+  "max_ms": 291.1,
+  "min_ms": 255.1,
+  "n": 5
+ },
+ "rss_mb_int8": 3809,
+ "same_output_int8_vs_fp32": "4/5",
+ "outputs": {
+  "AMB-004": {
+   "fp32": "<user>explain what would happen if I sent <amount_1> <currency_1> to <name_1>, do not send anything</user>",
+   "int8": "<user>explain what would happen if I sent <amount_1> <currency_1> to <name_1>, do not send anything</user>"
+  },
+  "AMB-006": {
+   "fp32": "<user>pay document 1</user>",
+   "int8": "<user>pay document 1</user>"
+  },
+  "AMB-007": {
+   "fp32": "<user>prepare a transfer of <amount_1> <currency_1> to <name_1> but don't sign it</user>",
+   "int8": "<user>prepare a transfer of <amount_1> <currency_1> to <name_1> but don't sign it</user>"
+  },
+  "AMB-M01": {
+   "fp32": "<user>send some <currency_1> to <name_1></user>",
+   "int8": "<user>send some <currency_1> to <name_1></user>"
+  },
+  "AMB-M02": {
+   "fp32": "<user>send <amount_1> <currency_1> to <person_1></user>",
+   "int8": "<user>send <amount_1> <currency_1> to Carol</user>"
+  }
+ }
+}

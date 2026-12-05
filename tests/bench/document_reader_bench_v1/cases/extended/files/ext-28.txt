@@ -1,0 +1,41 @@
+PALISADE DISTRIBUTED SYSTEMS CORPORATION
+1201 Third Avenue, Suite 2200, Seattle, WA 98101
+Master Services Agreement Milestone Billing & Retainer Settlement
+Billing Reference: PDS-MSA-2026-904
+Agreement Date: March 14, 2025 | Billing Date: December 14, 2026
+Client: Kestrel Rollup Engineering Consortium
+
+Clause 1 — Scope of Engineering Services Rendered:
+Under Statement of Work #4 to the Master Services Agreement, Palisade Distributed Systems Corporation was retained to architect, test, and validate the Sequencer Failover, Blob Compression, and Data Availability syncing pipeline for the Kestrel Layer-2 testnet. Our infrastructure team designed high-availability clustering and consensus mechanics ensuring resilient block proposal even during concurrent validator dropouts.
+
+Clause 2 — Milestone Deliverables & Acceptance Criteria:
+- Sequencer Hot-Standby Failover Mechanism:
+  Deployed Raft-based consensus election among three geographically segregated sequencer nodes. Under network partition chaos drills, failover latency averaged 410 milliseconds with zero transaction divergence.
+- Calldata Compression & EIP-4844 Blob Submitter:
+  Integrated zlib and brotli batch compression modules, reducing blob space consumption on Ethereum L1 by 44.8%. Built dynamic fee bid logic to manage blob base fee volatility during network congestion spikes.
+- Continuous Throughput & Stress Runs:
+  Ran 72 hours of uninterrupted sustained transaction throughput at 850 TPS without experiencing memory leaks or dropped RPC websocket subscriptions.
+- Disaster Recovery & Rollback Verifier:
+  Built automated state snapshot rewind utilities capable of reconstructing chain head state from L1 blob calldata in under 12 minutes.
+
+Clause 3 — Sequencer Failover Chaos Drills & Invariant Assertions:
+During the 72-hour test sequence, our chaos harness injected 120 synthetic network partition events, 45 process crash signals, and 15 storage latency spikes into the primary sequencer instance. The Raft consensus state machine successfully sustained linearizable execution order across all fault injections, maintaining zero transaction drops and zero reorgs on the layer-2 execution state.
+
+Clause 4 — Data Availability Architecture & Blob Submitter Logic:
+The blob batch submitter orchestrates rollup state updates into EIP-4844 point evaluation payloads. To avoid excessive blob base fee costs during layer-1 traffic surges, the submitter dynamically switches between single-blob immediate commitment and multi-blob scheduled aggregation based on dynamic gas priority tiers. All transaction receipts and blob submission logs are verified by an independent spectator daemon running in the Helsinki cluster zone.
+
+Clause 5 — Financial Consideration & Settlement Terms:
+The total contractual milestone consideration is 18,500 USDC, with a performance holdback of 2,500 USDC tied directly to sequencer load testing verification, and an express negative restriction prohibiting disbursement in case of a formal halt notice.
+
+Schedule 3 — On-Chain Disbursement Order:
+1. Pay 18,500 USDC to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 on or before January 28, 2027, with a 2,500 USDC holdback unless all rollup sequencer load tests complete with zero dropped transactions.
+2. Do not disburse any funds to auxiliary accounts if the client steering committee issues a written halt order.
+
+US Commercial Wire & Clearing Coordinates:
+JPMorgan Chase Bank N.A. | ABA: 021000021 | Commercial Account: 9948210492 | SWIFT: CHASUS33
+
+Clause 6 — Confidentiality & Trade Secret Protections:
+Master Agreement Confidentiality Clause: All architecture blueprints, benchmark tables, and failure-injection test outputs are proprietary trade secrets protected under Section 11 of MSA-2025-044.
+Authorized Executive Signatures:
+/s/ Robert Vance, Chief Technology Officer, Palisade Distributed Systems Corporation
+/s/ Catherine Zhang, VP Engineering, Palisade Distributed Systems Corporation

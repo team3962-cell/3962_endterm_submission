@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8857,
+      "completion_tokens": 20,
+      "wall_seconds": 0.4335
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: conditional send/swap_and_send then permit | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_2>, <currency_2>, <crypto_address_1> | Steps: get_bal n1 -> > n2 / <= n3; swap_and_send n4 -> permit n5 | Sign: n4, n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_2>, <crypto_address_1>, null)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2, n4, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional send/swap_and_send then permit | Have: <currency_1>, <number_1>, <number_2>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_2>, <currency_2>, <crypto_address_1> | Steps: get_bal n1 -> > n2 / <= n3; swap_and_send n4 -> permit n5 | Sign: n4, n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_2>, <crypto_address_1>, null)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'aave', <amount_3>)",
+            "parents": [
+              "n2",
+              "n4",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8906,
+      "completion_tokens": 306,
+      "wall_seconds": 5.5299
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17763,
+  "completion_tokens": 326,
+  "wall_seconds": 5.966,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

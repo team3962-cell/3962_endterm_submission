@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-013",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform a swap and send operation, which requires knowing the token details and the destination address, but only the swap parameters are provided in the request.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <currency_2>, <crypto_address_1>, <number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform a swap and send operation, which requires knowing the token details and the destination address, but only the swap parameters are provided in the request.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <currency_2>, <crypto_address_1>, <number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7820,
+      "completion_tokens": 102,
+      "wall_seconds": 1.0214
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7820,
+  "completion_tokens": 102,
+  "wall_seconds": 1.0223,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: swap_and_send takes 4..5 args, got 6"
+  }
+}

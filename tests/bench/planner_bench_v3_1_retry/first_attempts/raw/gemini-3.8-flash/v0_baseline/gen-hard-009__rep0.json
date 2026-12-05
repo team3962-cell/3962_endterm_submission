@@ -1,0 +1,146 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-009",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Display document notes, check balance, branch on thresholds to send half or one-quarter, and approve Aave on every leaf path.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"doc_search(<doc_1>, 'text', \\\"notes\\\")\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"get_bal(<currency_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n3\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <number_1>)\",\n      \"parents\": [\"n2\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_2> / 2)\",\n      \"parents\": [\"n3\", \"n2\"]\n    },\n    {\n      \"id\": \"n6\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_1>, <output_5>, <currency_1>)\",\n      \"parents\": [\"n5\"]\n    },\n    {\n      \"id\": \"n7\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'aave', <amount_1>)\",\n      \"parents\": [\"n6\"]\n    },\n    {\n      \"id\": \"n8\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> > <number_2>)\",\n      \"parents\": [\"n4\", \"n2\"]\n    },\n    {\n      \"id\": \"n9\",\n      \"type\": \"cond\",\n      \"call\": \"math(<output_2> <= <number_2>)\",\n      \"parents\": [\"n4\", \"n2\"]\n    },\n    {\n      \"id\": \"n10\",\n      \"type\": \"math\",\n      \"call\": \"math(<output_2> / 4)\",\n      \"parents\": [\"n8\", \"n2\"]\n    },\n    {\n      \"id\": \"n11\",\n      \"type\": \"tool\",\n      \"call\": \"send(<crypto_address_2>, <output_10>, <currency_1>)\",\n      \"parents\": [\"n10\"]\n    },\n    {\n      \"id\": \"n12\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'aave', <amount_1>)\",\n      \"parents\": [\"n11\"]\n    },\n    {\n      \"id\": \"n13\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'aave', <amount_1>)\",\n      \"parents\": [\"n9\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Display document notes, check balance, branch on thresholds to send half or one-quarter, and approve Aave on every leaf path.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"notes\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_2> / 2)",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_5>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_2> > <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_2> <= <number_2>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "math",
+            "call": "math(<output_2> / 4)",
+            "parents": [
+              "n8",
+              "n2"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_10>, <currency_1>)",
+            "parents": [
+              "n10"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <amount_1>)",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8308,
+      "completion_tokens": 2726,
+      "finish_reason": "STOP",
+      "candidates_tokens": 747,
+      "thoughts_tokens": 1979,
+      "wall_seconds": 20.2261
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8308,
+  "completion_tokens": 2726,
+  "wall_seconds": 20.2287,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_088",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Never approve more than 1000 USDC for 0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45 unless my balance exceeds 5000, safety first always.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "1000"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "5000"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Never approve more than <amount_1> <currency_1> for <crypto_address_1> unless my balance exceeds <number_1>, safety first always.</user>",
+    "RULES": "<user>Never approve more than <amount_1> <currency_1> for <crypto_address_1> unless my balance exceeds <number_1>, safety first always.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2608,
+    "RULES": 0.023
+  },
+  "final_output": "<user>Never approve more than <amount_1> <currency_1> for <crypto_address_1> unless my balance exceeds <number_1>, safety first always.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2838,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

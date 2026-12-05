@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "mellum-2-12b-a2.5b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-032",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7891,
+      "completion_tokens": 21,
+      "wall_seconds": 0.2566
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Permit the specified amount of currency to the resolved address.\"\nnodes:\n  - {id: n1, type: tool, call: \"permit(<currency_1>, <name_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Permit the specified amount of currency to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "permit(<currency_1>, <name_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7941,
+      "completion_tokens": 58,
+      "wall_seconds": 0.5067
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15832,
+  "completion_tokens": 79,
+  "wall_seconds": 0.7643,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: name not accepted for permit.spender"
+  }
+}

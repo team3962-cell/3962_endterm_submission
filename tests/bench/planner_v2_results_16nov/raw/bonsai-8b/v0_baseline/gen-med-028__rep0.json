@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-028",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check a URL for market updates, search the URL for the latest treasury address, and send the specified amount to that address.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'market updates')\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'latest treasury address')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check a URL for market updates, search the URL for the latest treasury address, and send the specified amount to that address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'market updates')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'latest treasury address')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7329,
+      "completion_tokens": 140,
+      "wall_seconds": 3.6956
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7329,
+  "completion_tokens": 140,
+  "wall_seconds": 3.697,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

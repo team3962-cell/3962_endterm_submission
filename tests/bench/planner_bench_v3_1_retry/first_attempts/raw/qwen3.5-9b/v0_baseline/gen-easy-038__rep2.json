@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-038",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Revoke the allowance for the specified token and spender.\"\nnodes:\n  - {id: n1, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Revoke the allowance for the specified token and spender.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7933,
+      "completion_tokens": 56,
+      "wall_seconds": 1.4486
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7933,
+  "completion_tokens": 56,
+  "wall_seconds": 1.4493,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

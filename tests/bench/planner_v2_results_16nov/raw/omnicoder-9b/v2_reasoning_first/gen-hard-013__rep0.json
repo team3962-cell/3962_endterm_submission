@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-013",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: conditional transfer or swap | Have: <currency_1>, <currency_2>, <crypto_address_1>, 'uniswap', 'me' | Steps: expiry check n1 -> cond <=0 / >0 -> transferfrom n2 or swap n3 | Sign: n2, n3\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: [n3]}\n  - {id: n6, type: math, call: \"math(<output_5> / 2)\", parents: [n5]}\n  - {id: n7, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)\", parents: [n4, n2]}\n  - {id: n8, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_6>)\", parents: [n6, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: conditional transfer or swap | Have: <currency_1>, <currency_2>, <crypto_address_1>, 'uniswap', 'me' | Steps: expiry check n1 -> cond <=0 / >0 -> transferfrom n2 or swap n3 | Sign: n2, n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_5> / 2)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <output_4>)",
+            "parents": [
+              "n4",
+              "n2"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_6>)",
+            "parents": [
+              "n6",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8503,
+      "completion_tokens": 371,
+      "wall_seconds": 9.4651
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8503,
+  "completion_tokens": 371,
+  "wall_seconds": 9.4682,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (8 nodes) did not match reference (8 nodes)."
+  }
+}

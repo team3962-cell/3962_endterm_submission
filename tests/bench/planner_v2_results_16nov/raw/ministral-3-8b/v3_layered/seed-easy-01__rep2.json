@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Single send to ENS name requires resolution; no balance/approval checks needed.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Single send to ENS name requires resolution; no balance/approval checks needed.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 2971,
+      "completion_tokens": 93,
+      "wall_seconds": 0.8306
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 2971,
+  "completion_tokens": 93,
+  "wall_seconds": 0.8316,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

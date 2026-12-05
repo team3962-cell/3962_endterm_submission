@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-026",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8303,
+      "completion_tokens": 20,
+      "wall_seconds": 1.2282
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check the allowance of <crypto_address_1> for <currency_1> to 'me'. Based on the result, either perform a transferFrom and approve for Uniswap, or transferFrom the full allowance to <crypto_address_2>.\"\nnodes:\n  - {id: n1, type: tool, call: \"allowance(<currency_1>, 'me', <crypto_address_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> >= <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> < <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)\", parents: [n2, n1]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_2>, <output_1>)\", parents: [n3, n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance of <crypto_address_1> for <currency_1> to 'me'. Based on the result, either perform a transferFrom and approve for Uniswap, or transferFrom the full allowance to <crypto_address_2>.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', <crypto_address_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> >= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> < <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, 'me', <amount_1>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_1>, <crypto_address_2>, <output_1>)",
+            "parents": [
+              "n3",
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8352,
+      "completion_tokens": 309,
+      "wall_seconds": 11.3709
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16655,
+  "completion_tokens": 329,
+  "wall_seconds": 12.602,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) does not behave like the reference (6 nodes): actions differ (missing ['transferfrom(<currency_1>, <crypto_address_1>, me, <amount_1>)', 'approve(<currency_1>, uniswap, <amount_1>)'], extra ['transferfrom(<currency_1>, <crypto_address_1>, me, <amount_1>)', 'approve(<currency_1>, uniswap, <amount_1>)'])",
+    "acceptable": true
+  }
+}

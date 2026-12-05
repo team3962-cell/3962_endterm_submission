@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-004",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7887,
+      "completion_tokens": 34,
+      "wall_seconds": 0.522
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"resolved addresses for the names in the request\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "resolved addresses for the names in the request"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7952,
+      "completion_tokens": 23,
+      "wall_seconds": 0.347
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15839,
+  "completion_tokens": 57,
+  "wall_seconds": 0.8698,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

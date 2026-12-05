@@ -1,0 +1,148 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-001",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Get exchange rate for <currency_1>\u2192<currency_2>, then swap amount <amount_1> from <currency_1> to <currency_2>, then send result to ENS <ens_1>. Need lookups for <ens_1>? Actually <ens_1> is an ENS name, need ens_resolve. Also need balances and maybe allowances? The request: swap amount 1 currency1 to currency2, then send it to ens1. Steps: get_exchange_Rate(<currency_1>, <currency_2>) -> output rate; swap(from=<currency_1>, to=<currency_2>, from\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: math, call: \"math(get_output_n1 / ????)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>, <rate>)\", parents: [n2, n1]}\n  - {id: n4, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_of_n3>, <output_of_n4>, <currency_2>)\", parents: [n3, n4, n5]}\n  - {id: n6, type: math, call: \"math(<output_of_n3> / ????)\", parents: []}\n  - {id: n7, type: tool, call: \"send(<crypto_address_from_swap>, <amount_2>, <currency_2>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"get_bal(<currency_2>)\", parents: []}\n  - {id: n9, type: tool, call: \"allowance(<currency_2>, 'me', ????)\", parents: [n7]}\n  - {id: n10, type: tool, call: \"send(<output_of_n3>, <crypto_address_from_swap>, <currency_2>)\", parents: [n5]}\n  - {id: n11, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n12, type: math, call: \"math(get_output_n11 / ????)\", parents: [n11]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_from_swap>, <output_of_n12>, <currency_2>)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"get_exchange_Rate...\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Get exchange rate for <currency_1>\u2192<currency_2>, then swap amount <amount_1> from <currency_1> to <currency_2>, then send result to ENS <ens_1>. Need lookups for <ens_1>? Actually <ens_1> is an ENS name, need ens_resolve. Also need balances and maybe allowances? The request: swap amount 1 currency1 to currency2, then send it to ens1. Steps: get_exchange_Rate(<currency_1>, <currency_2>) -> output rate; swap(from=<currency_1>, to=<currency_2>, from",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(get_output_n1 / ????)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>, <rate>)",
+            "parents": [
+              "n2",
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_of_n3>, <output_of_n4>, <currency_2>)",
+            "parents": [
+              "n3",
+              "n4",
+              "n5"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_of_n3> / ????)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_from_swap>, <amount_2>, <currency_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "get_bal(<currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "allowance(<currency_2>, 'me', ????)",
+            "parents": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_of_n3>, <crypto_address_from_swap>, <currency_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n12",
+            "type": "math",
+            "call": "math(get_output_n11 / ????)",
+            "parents": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "send(<crypto_address_from_swap>, <output_of_n12>, <currency_2>)",
+            "parents": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "get_exchange_Rate...",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8060,
+      "completion_tokens": 660,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 12.4567
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8060,
+  "completion_tokens": 660,
+  "wall_seconds": 12.462,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_parent",
+    "failure_detail": "[dag.static_checks] bad_parent: parent 'n5' is not a lower id",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

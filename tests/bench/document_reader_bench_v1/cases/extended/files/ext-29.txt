@@ -1,0 +1,41 @@
+VERITAS OPEN SOURCE CRYPTOGRAPHY FOUNDATION
+Austurstraeti 14, 101 Reykjavik, Iceland | Org ID: 590218-0920
+Ecosystem Research Grant Payout & Milestone Verification Memo
+Memo Identifier: VCF-GRANT-2026-04
+Date of Approval: December 16, 2026
+Grant Program: Post-Quantum Cryptography & Threshold Signatures Guild
+
+Section 1: Grant Purpose & Milestone Criteria:
+The Veritas Foundation Grants Council previously approved Research Grant #89 to support open-source Rust implementations of threshold lattice cryptography for next-generation distributed validator key shares. This milestone assessment marks the completion of Phase 2 development, focusing on provably secure post-quantum primitives, distributed key generation protocols, and formal verification of arithmetic invariants.
+
+Section 2: Milestone Verification Assessment:
+- Pure Rust Lattice-Based KEM Implementation:
+  Engineered and audited a zero-dependency Rust crate implementing Kyber-768 key encapsulation with constant-time modular arithmetic, verified against timing attack leakage using dudect test harnesses.
+- Threshold Signing Protocol Prototype:
+  Implemented a 3-of-5 distributed key generation (DKG) and threshold signature generation protocol utilizing verifiable secret sharing. Benchmarked signature aggregation latency under 45 milliseconds on standard cloud instances.
+- Formal Invariant Verification:
+  Applied automated SMT solvers (Z3) to verify that polynomial ring multiplication routines cannot overflow 64-bit integer registers across any valid ciphertext representation.
+- Cross-Platform Assembly Optimizations:
+  Implemented portable AVX2 and ARM NEON vectorized matrix multiplication routines, speeding up key generation by a factor of 3.2x on modern hardware.
+
+Section 3: Lattice Mathematical Foundations & Polynomial Ring Security:
+The implementation models module lattices over the polynomial ring R_q = Z_q[X]/(X^256 + 1) with modulus q = 3329. The number theoretic transform (NTT) implementation was mathematically verified to compute canonical cyclic convolutions without transient arithmetic overflows. Secret coefficients are sampled using centered binomial distributions (CBD) seeded by cryptographic SHAKE-256 sponge functions, ensuring full conformance with NIST post-quantum standardization parameters.
+
+Section 4: Constant-Time Cryptographic Primitives & Side-Channel Analysis:
+The pure Rust implementation was analyzed using valgrind and dudect to ensure that all conditional branch operations and memory lookups execute in constant time independent of secret key bits. Statistical evaluation across 20,000,000 execution traces confirmed the absence of detectable timing or cache side-channel vulnerabilities, satisfying stringent high-assurance cryptographic deployment standards.
+
+Section 5: Disbursement Directive & Veto Guard:
+The Grants Council authorizes disbursement of 15,000 DAI to be split equally between the lead cryptographic researcher and the core repository engineering guild, subject to strict verification standards.
+
+Milestone Grant Release Directives:
+Payee Guild: Lattice Cryptography Research Group
+Disburse 15,000 DAI split equally between 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E and lattice-core.eth (0xdD2FD4581271e230360230F9337D5c0430Bf44C0) on or before January 30, 2027, but do not execute the disbursement if the formal verification audit report shows unverified loop invariants.
+
+Icelandic Bank Transfer Information (Fiat Grants Only):
+Landsbankinn hf. | IBAN: IS42010126001234567890 | SWIFT: LAISIE22
+
+Section 6: Open Source Governance & Licensing:
+Foundation Grant Governance Policy: Research grant funds must be used exclusively for open-source software development under Apache 2.0 or MIT licensing terms. Redistribution of internal notes without foundation consent is prohibited.
+Grants Committee Attestation:
+/s/ Jon Thorvaldsson, Grants Director
+/s/ Freja Eiriksdottir, Research Reviewer

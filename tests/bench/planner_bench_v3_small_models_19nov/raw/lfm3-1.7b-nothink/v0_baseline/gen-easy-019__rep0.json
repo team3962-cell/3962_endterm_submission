@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-019",
+  "tier": "easy",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"User wants to send two amounts (<amount_1> and <amount_2>) of currency <currency_1> to address <crypto_address_1>. No name lookup needed because the address is already given as placeholder. Need get_bal for <currency_1>? Actually sending requires amount values directly; but we need to know balance? Not necessarily, send tool takes amount directly. However rule: \"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(?, ?)\", parents: []}\n  - {id: n4, type: tool, call: \"send(..., ...)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n7, type: math, call: \"math(...)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<output_2>, <amount_2>, <currency_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n8]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_1>, <output_3>, <currency_1>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_1>, <output_4>, <currency_1>)\", parents: [n10]}\n  - {id: n12, type: tool, call: \"send(<crypto_address_1>, <output_5>, <currency_1>)\", parents: [n11]}\n  - {id: n13, type: math, call: \"math(...)\", parents: [n12]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_1>, <output_6>, <currency_1>)\", parents: [n13]}\n  - {id: n15, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n16, type: math, call: \"math(...)\", parents: [n15]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <output_7>, <currency_1>)\", parents: [n14]}\n  - {id: n18, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n19, type: math, call: \"math(...)\", parents: [n18]}\n  - {id: n20, type: tool, call: \"send(<crypto_address_1>, <output_8>, <currency_1>)\", parents: [n17]}\n  - {id: n21, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n22, type: math, call: \"math(...)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_1>, <output_9>, <currency_1>)\", parents: [n20]}\n  - {id: n24, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n25, type: math, call: \"math(...)\", parents: [n24]}\n  - {id: n26, type: tool, call: \"send(<crypto_address_1>, <output_10>, <currency_1>)\", parents: [n23]}\n  - {id: n27, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n28, type: math, call",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 31, column 5:\n      - {id: n28, type: math, call\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 31, column 31:\n      - {id: n28, type: math, call\n                                  ^",
+      "prompt_tokens": 8044,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.7019
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8044,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.7106,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 31, column 5:\n      - {id: n28, type: math, call\n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 31, column 31:\n      - {id: n28, type: math, call\n                                  ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

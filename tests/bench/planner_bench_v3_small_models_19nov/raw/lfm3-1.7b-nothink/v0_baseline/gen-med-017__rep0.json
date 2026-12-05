@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-017",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Need to check doc1 for payout approval status (yes/no). If approved, send amount to crypto_address_1; else revoke allowance of 'me' for currency_1 to Uniswap. First look up doc1 fields: does it contain yes_no? The user says contains 1 yes_no but not which field. We need to find out what the document has regarding payout approval. Since attachment is doc1, we must use doc_search on doc1 with type 'yes_no' and maybe 'text'? The line says \"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"payout approved\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"payout\\\" )\", parents: []}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"check_registry('Uniswap')\", parents: []}\n  - {id: n5, type: tool, call: \"check_registry('<name>')?\", parents: []}\n  - {id: n6, type: tool, call: \"allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n7, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap_universal_router', 'no')\", parents: []}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'aave', <amount_1>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3, n8]}\n  - {id: n10, type: tool, call: \"transferfrom(<currency_1>, <crypto_address_1>, <to>...])\", parents: [n6, n9]}\n  - {id: n11, type: tool, call: \"send(<output_?>, ...\", parents: []}\n  - {id: n12, type: tool, call: \"revoke_allowance(<currency_1>, 'me', 'uniswap')\", parents: [n6]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_?>, <amount_?>, <currency_1>)\", parents: [n4]}\n  - {id: n14, type: tool, call: \"swap_and_send(from=..., to=..., amount=...)\", parents: []}\n  - {id: n15, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n16, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n17, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n18, type: tool, call: \"send(<output_?>, <output_2>, <currency_1>)\", parents: [n3]}\n  - {id: n19, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n4]}\n  - {id: n20, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n21, type: tool, call: \"math(<output_?> / 2)\", parents: [n3]}\n  - {id: n22, type: tool, call: \"send(<output_?, <output_4>, <currency_1>)\", parents: [n21, n2]}\n  - {id: n23, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: [n15]}\n  - {id: n24, type: tool, call: \"check_registry(<name>)\", parents: [n24]}\n  - {id: n25, type: tool, call: \"get_exchange_Rate(",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 28, column 33:\n      - {id: n25, type: tool, call: \"get_exchange_Rate(\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 28, column 52:\n     ...  tool, call: \"get_exchange_Rate(\n                                         ^",
+      "prompt_tokens": 8086,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 19.088
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8086,
+  "completion_tokens": 1024,
+  "wall_seconds": 19.0962,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 28, column 33:\n      - {id: n25, type: tool, call: \"get_exchange_Rate(\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 28, column 52:\n     ...  tool, call: \"get_exchange_Rate(\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

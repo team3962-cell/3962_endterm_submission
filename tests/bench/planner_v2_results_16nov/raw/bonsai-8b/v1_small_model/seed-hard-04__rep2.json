@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check URL for payout approval, extract amount and currency from document, and send or split based on condition.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', 'is payout approved?')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n6, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n7, type: math, call: \"math(<output_1> / 2)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <currency_1>, <output_2>)\", parents: [n4, n2, n3]}\n  - {id: n9, type: tool, call: \"swap_and_send(<currency_1>, <output_1>, <output_2>, <name_1>, <currency_1>)\", parents: [n5, n6, n7, n2, n3]}\n  - {id: n10, type: tool, call: \"swap_and_send(<currency_1>, <output_1>, <output_2>, <ens_1>, <currency_1>)\", parents: [n5, n6, n7, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check URL for payout approval, extract amount and currency from document, and send or split based on condition.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', 'is payout approved?')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <currency_1>, <output_2>)",
+            "parents": [
+              "n4",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_1>, <output_2>, <name_1>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n6",
+              "n7",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <output_1>, <output_2>, <ens_1>, <currency_1>)",
+            "parents": [
+              "n5",
+              "n6",
+              "n7",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4445,
+      "completion_tokens": 429,
+      "wall_seconds": 10.5448
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4445,
+  "completion_tokens": 429,
+  "wall_seconds": 10.5487,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

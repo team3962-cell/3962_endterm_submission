@@ -1,0 +1,88 @@
+{
+  "case_id": "pipe_gen_099",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "bhai please 800 USDC ka DAI me swap kar de Curve par, kal sham ka hosting bill pay karna hai",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "800"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "DAI"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>bhai please <amount_1> <currency_1> ka <currency_2> me swap kar de Curve par, kal sham ka hosting bill pay karna hai</user>",
+    "MODEL": "<user>bhai please <amount_1> <currency_1> ka <currency_2> me swap kar de Curve par, kal sham ka hosting bill</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3325,
+    "MODEL": 57.948
+  },
+  "final_output": "<user>bhai please <amount_1> <currency_1> ka <currency_2> me swap kar de Curve par, kal sham ka hosting bill</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>bhai please <amount_1> <currency_1> ka <currency_2> me swap kar de Curve par, kal sham ka hosting bill pay karna hai</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] bhai please <amount_1> <currency_1> ka <currency_2> me swap kar de Curve par\n[1] , kal sham ka hosting bill\n[2] pay karna hai\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794955694,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":258,\"total_tokens\":265,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-bb77lD8lRPxIonM0ckwMDA7VYDznJLZb\",\"timings\":{\"cache_n\":203,\"prompt_n\":55,\"prompt_ms\":32.851,\"prompt_per_token_ms\":0.5972909090909091,\"prompt_per_second\":1674.226050957353,\"predicted_n\":7,\"predicted_ms\":21.305,\"predicted_per_token_ms\":3.5508333333333333,\"predicted_per_second\":281.6240319173903}}",
+      "response_sha256": "396b609caf2f0cd13915f743e17abd5e1906aa201e07361ac042fdac84457e19",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 55,
+        "prompt_ms": 32.851,
+        "prompt_per_token_ms": 0.5972909090909091,
+        "prompt_per_second": 1674.226050957353,
+        "predicted_n": 7,
+        "predicted_ms": 21.305,
+        "predicted_per_token_ms": 3.5508333333333333,
+        "predicted_per_second": 281.6240319173903
+      },
+      "prompt_tokens": 55,
+      "completion_tokens": 7,
+      "wall_ms": 57.948,
+      "timestamp_utc": "2026-11-17T22:48:13.949754+00:00"
+    }
+  ],
+  "total_wall_ms": 58.2805,
+  "total_prompt_tokens": 55,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

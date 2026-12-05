@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_007",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_invoice",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:27:22.959764+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "CHRONOS INDEXING TECHNOLOGIES LTD\n100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\nVAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\nCommercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\nClient Account: Mirra DEX Foundation, Road Town, BVI\n\nEnclosed is our monthly billing statement for dedicated Subgraph deployment and custom WebSocket indexer cluster maintenance for your perpetual swap contracts.\n\nPayment Clause: Send 4200 DAI to chronos-indexing.eth by December 8, 2026, subject to a 700 DAI holdback unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\n\nItemized Services Rendered:\n- Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n- Archival RPC query endpoint caching proxy setup: 1,400 DAI\n- High-load stress simulation harness implementation: 700 DAI\n\nFiat Banking Wire Specifications:\nBank: Barclays Bank PLC, London Branch\n\nDisclaimer: Information contained in this billing invoice is legally privileged. If you are not the intended recipient, please inform accounting@chronos-indexing.example immediately.\n\nKind regards,\nClara Molyneux, Accounts Director",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] CHRONOS INDEXING TECHNOLOGIES LTD\n[2] 100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\n[3] VAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\n[4] Commercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\n[5] Client Account: Mirra DEX Foundation, Road Town, BVI\n[6] Enclosed is our monthly billing statement\n[7] for dedicated Subgraph deployment\n[8] and custom WebSocket indexer cluster maintenance\n[9] for your perpetual swap contracts.\n[10] Payment Clause\n[11] : Send 4200 DAI to chronos-indexing.eth by December 8\n[12] , 2026\n[13] , subject to a 700 DAI holdback\n[14] unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\n[15] Itemized Services Rendered:\n[16] - Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n[17] - Archival RPC query endpoint caching proxy setup: 1,400 DAI\n[18] - High-load stress simulation harness implementation: 700 DAI\n[19] Fiat Banking Wire Specifications:\n[20] Bank: Barclays Bank PLC, London Branch\n[21] Disclaimer\n[22] : Information contained in this billing invoice is legally privileged.\n[23] If you are not the intended recipient\n[24] , please inform accounting@chronos-indexing.example immediately.\n[25] Kind regards,\n[26] Clara Molyneux, Accounts Director"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]}\"}}],\"created\":1794954442,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":99,\"prompt_tokens\":601,\"total_tokens\":700,\"prompt_tokens_details\":{\"cached_tokens\":315}},\"id\":\"chatcmpl-w3NwPs7L77PxHoGhSCvSicJIR4LWSoLa\",\"timings\":{\"cache_n\":315,\"prompt_n\":286,\"prompt_ms\":37.602,\"prompt_per_token_ms\":0.13147552447552446,\"prompt_per_second\":7605.978405403968,\"predicted_n\":99,\"predicted_ms\":299.979,\"predicted_per_token_ms\":3.0610102040816325,\"predicted_per_second\":326.68953493411203}}",
+      "response_sha256": "1ec1840e868d7e696739a392f756f2079ed4985969c102c8a3a788518f8f00b6",
+      "timings": {
+        "cache_n": 315,
+        "prompt_n": 286,
+        "prompt_ms": 37.602,
+        "prompt_per_token_ms": 0.13147552447552446,
+        "prompt_per_second": 7605.978405403968,
+        "predicted_n": 99,
+        "predicted_ms": 299.979,
+        "predicted_per_token_ms": 3.0610102040816325,
+        "predicted_per_second": 326.68953493411203
+      },
+      "prompt_tokens": 286,
+      "completion_tokens": 99,
+      "wall_ms": 347.8647,
+      "timestamp_utc": "2026-11-17T22:27:22.610945+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "CHRONOS INDEXING TECHNOLOGIES LTD\n100 Liverpool Street, 5th Floor, London EC2M 2AT, United Kingdom\nVAT Registration: GB 928 4110 52 | invoices@chronos-indexing.example\nCommercial Invoice #: CIT-INV-2026-402 | Issue Date: November 12, 2026\nClient Account: Mirra DEX Foundation, Road Town, BVI\n\nDear Mirra Financial Team,\nEnclosed is our monthly billing statement for dedicated Subgraph deployment and custom WebSocket indexer cluster maintenance for your perpetual swap contracts.\n\nPayment Clause: Send 4200 DAI to chronos-indexing.eth by December 8, 2026, subject to a 700 DAI holdback unless GraphQL query indexing lag stays below 3 blocks during mainnet stress testing.\n\nItemized Services Rendered:\n- Subgraph schema overhaul for concentrated liquidity position tracking: 2,100 DAI\n- Archival RPC query endpoint caching proxy setup: 1,400 DAI\n- High-load stress simulation harness implementation: 700 DAI\n\nFiat Banking Wire Specifications:\nBank: Barclays Bank PLC, London Branch\nSort Code: 20-00-00 | Account No: 91823746 | IBAN: GB33BARC20000091823746 | SWIFT: BARCGB22\n\nDisclaimer: Information contained in this billing invoice is legally privileged. If you are not the intended recipient, please inform accounting@chronos-indexing.example immediately.\n\nKind regards,\nClara Molyneux, Accounts Director",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 347.94,
+  "total_prompt_tokens": 286,
+  "total_completion_tokens": 99,
+  "total_server_prompt_ms": 37.602,
+  "total_server_predicted_ms": 299.979
+}

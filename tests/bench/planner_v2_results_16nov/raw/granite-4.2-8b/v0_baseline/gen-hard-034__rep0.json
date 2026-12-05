@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-034",
+  "tier": "hard",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7893,
+      "completion_tokens": 60,
+      "wall_seconds": 0.6348
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"the document mentions spenders but no names were provided for lookup; need to resolve crypto_addresses from the document\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "the document mentions spenders but no names were provided for lookup; need to resolve crypto_addresses from the document"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7998,
+      "completion_tokens": 37,
+      "wall_seconds": 0.3746
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15891,
+  "completion_tokens": 97,
+  "wall_seconds": 1.0104,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_error_code",
+    "failure_detail": "Got error 'unknown_contact', expected ['needs_explicit_steps']."
+  }
+}

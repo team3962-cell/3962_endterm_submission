@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_025",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "medium",
+  "category": "doc_contractor_settlement",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:21:50.228738+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "KRYPTON CRYPTOGRAPHIC HARDWARE GUILD\nSection 5, Xinyi Road, Xinyi District, Taipei 110, Taiwan\nHardware Security Module Integration & Validator Enclave Settlement\nSettlement Reference: KCH-2026-TW-42\nDate of Final Assessment: December 8, 2026\nClient Principal: ChronoChain Validator Working Group\n\n1. Executive Technical Summary:\nThe Krypton Cryptographic Hardware Guild was commissioned to design, provision, and deploy air-gapped cryptographic signing infrastructure and Nitro enclave validator environments for ChronoChain consensus key security. This engagement focused on mitigating remote key extraction risks, securing consensus message generation, and enforcing hardware-level multi-party authorization across all validator clusters.\n\n2. Milestones Achieved During Deployment:\n- Milestone 1 (AWS Nitro Enclave Architecture & Remote Attestation):\n  Constructed reproducible cryptographic signing enclaves using musl-libc microkernels. Enabled remote attestation validation wherein the client smart contract validates the cryptographic hash of the running enclave firmware before trusting signed blocks.\n- Milestone 2 (YubiHSM 2 Integration & Threshold Policies):\n  Configured 12 YubiHSM 2 hardware security modules across redundant tier-3 data centers. Configured strict M-of-N quorum authorization rules preventing unilateral key export or signing.\n- Milestone 3 (Failover Drills & Hardware Disaster Recovery Rehearsals):\n  Conducted automated disaster drills. The automated failover protocol successfully resumed validator block proposal capabilities within 34 seconds without double-signing penalties.\n- Milestone 4 (Key Generation Ceremony & Verifiable Logs):\n  Conducted air-gapped ceremony generating BLS12-381 validator withdrawal credentials. Master entropy was derived from triple-redundant hardware true random number generators.\n\n3. Cryptographic Key Hierarchy & Access Control Matrix:\nThe validator architecture separates consensus block-signing duties from withdrawal and fee recipient administrative keys. Signing keys are held exclusively within hardware enclave volatile memory and never touch persistent disk storage. In the event of host instance termination or unauthorized reboot, enclave memory is instantly zeroized by the hypervisor hardware root of trust. Administrative rotations require cryptographic threshold authorization signatures from at least 3 of 5 designated security stewards.\n\n4. Key Ceremony Verification & Security Council Attestation:\nThe BLS12-381 key generation ceremony was executed inside a Faraday cage facility with zero radio-frequency emissions detected by spectrum analyzers. Independent security observers attested that all temporary volatile RAM artifacts were destroyed through cryogenic power cycling before hardware units were installed in production data center racks.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] KRYPTON CRYPTOGRAPHIC HARDWARE GUILD\n[2] Section 5, Xinyi Road, Xinyi District, Taipei 110, Taiwan\n[3] Hardware Security Module Integration & Validator Enclave Settlement\n[4] Settlement Reference: KCH-2026-TW-42\n[5] Date of Final Assessment: December 8, 2026\n[6] Client Principal: ChronoChain Validator Working Group\n[7] 1. Executive Technical Summary:\n[8] The Krypton Cryptographic Hardware Guild was commissioned to design\n[9] , provision\n[10] , and deploy air-gapped cryptographic signing infrastructure\n[11] and Nitro enclave validator environments\n[12] for ChronoChain consensus key security.\n[13] This engagement focused on mitigating remote key extraction risks\n[14] , securing consensus message generation\n[15] , and enforcing hardware-level multi-party authorization across all validator clusters.\n[16] 2. Milestones Achieved During Deployment:\n[17] - Milestone 1 (AWS Nitro Enclave Architecture & Remote Attestation):\n[18] Constructed reproducible cryptographic signing enclaves using musl-libc microkernels.\n[19] Enabled remote attestation validation wherein the client smart contract validates the cryptographic hash of the running enclave firmware before trusting signed blocks.\n[20] - Milestone 2 (YubiHSM 2 Integration & Threshold Policies):\n[21] Configured 12 YubiHSM 2 hardware security modules across redundant tier-3 data centers.\n[22] Configured strict M-of-N quorum authorization rules preventing unilateral key export or signing.\n[23] - Milestone 3 (Failover Drills & Hardware Disaster Recovery Rehearsals):\n[24] Conducted automated disaster drills.\n[25] The automated failover protocol successfully resumed validator block proposal capabilities within 34 seconds without double-signing penalties.\n[26] - Milestone 4 (Key Generation Ceremony & Verifiable Logs):\n[27] Conducted air-gapped ceremony generating BLS12-381 validator withdrawal credentials.\n[28] Master entropy was derived from triple-redundant hardware true random number generators.\n[29] 3. Cryptographic Key Hierarchy & Access Control Matrix:\n[30] The validator architecture separates consensus block-signing duties from withdrawal\n[31] and fee recipient administrative keys.\n[32] Signing keys are held exclusively within hardware enclave volatile memory\n[33] and never touch persistent disk storage.\n[34] In the event of host instance termination or unauthorized reboot\n[35] , enclave memory is instantly zeroized by the hypervisor hardware root of trust.\n[36] Administrative rotations require cryptographic threshold authorization signatures from at least 3 of 5 designated security stewards.\n[37] 4. Key Ceremony Verification & Security Council Attestation:\n[38] The BLS12-381 key generation ceremony was executed inside a Faraday cage facility with zero radio-frequency emissions detected by spectrum analyzers.\n[39] Independent security observers attested that all temporary volatile RAM artifacts were destroyed through cryogenic power cycling before hardware units were installed in production data center racks."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}\"}}],\"created\":1794954109,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":111,\"prompt_tokens\":899,\"total_tokens\":1010,\"prompt_tokens_details\":{\"cached_tokens\":198}},\"id\":\"chatcmpl-fWwawb30Z6J22RICH3eun6td0PTyztBH\",\"timings\":{\"cache_n\":198,\"prompt_n\":701,\"prompt_ms\":50.477,\"prompt_per_token_ms\":0.07200713266761768,\"prompt_per_second\":13887.51312478951,\"predicted_n\":111,\"predicted_ms\":337.809,\"predicted_per_token_ms\":3.0709909090909093,\"predicted_per_second\":325.62779558863144}}",
+      "response_sha256": "a0edcad8cd81d84f28d306422d9b01b9d2f4433eb5c28fdcd5a4f200900ca952",
+      "timings": {
+        "cache_n": 198,
+        "prompt_n": 701,
+        "prompt_ms": 50.477,
+        "prompt_per_token_ms": 0.07200713266761768,
+        "prompt_per_second": 13887.51312478951,
+        "predicted_n": 111,
+        "predicted_ms": 337.809,
+        "predicted_per_token_ms": 3.0709909090909093,
+        "predicted_per_second": 325.62779558863144
+      },
+      "prompt_tokens": 701,
+      "completion_tokens": 111,
+      "wall_ms": 398.4457,
+      "timestamp_utc": "2026-11-17T22:21:49.531372+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "5. Professional Remuneration Schedule:\n- Milestone 1 (Nitro Enclave Architecture & Firmware): 1.25 ETH\n- Milestone 2 (YubiHSM Quorum Configuration): 0.85 ETH\n- Milestone 3 (Remote Attestation Contract Interface): 0.55 ETH\nTotal Fixed Compensation: 2.65 ETH\n\nOn-Chain Remittance Directive:\nPayee: Krypton Cryptographic Hardware Guild\nPay 2.65 ETH to 0x71bE63f3384f5fb98995898A86B02Fb2426c5788 on or before January 18, 2027, only if the hardware enclave remote attestation document is verified by the security council.\n\nTaiwan Commercial Wire Details (USD/TWD Remittance):\nMega International Commercial Bank | Bank Code: 017 | Account: 08821940182 | SWIFT: ICBCTWTPAAA\n\n6. Firmware Hashes & Reproducible Manifest:\nThe enclave image file (EIF) measurements have been recorded on-chain: PCR0 hash db90184e, PCR1 hash 7c12f00a, PCR2 hash e841bc90. Any discrepancy in PCR values invalidates the remote attestation signature.\n\nHardware Security & Export Disclaimer: Enclave configuration firmware binaries and hardware root certificate hashes are controlled dual-use technological assets under international export regulations.\nAttested and signed by:\nChen Wei-Lun, Lead Hardware Cryptographer, Krypton Cryptographic Hardware Guild",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] 5. Professional Remuneration Schedule:\n[2] - Milestone 1 (Nitro Enclave Architecture & Firmware): 1.25 ETH\n[3] - Milestone 2 (YubiHSM Quorum Configuration): 0.85 ETH\n[4] - Milestone 3 (Remote Attestation Contract Interface): 0.55 ETH\n[5] Total Fixed Compensation: 2.65 ETH\n[6] On-Chain Remittance Directive:\n[7] Payee: Krypton Cryptographic Hardware Guild\n[8] Pay 2.65 ETH to 0x71bE63f3384f5fb98995898A86B02Fb2426c5788 on or before January 18\n[9] , 2027\n[10] , only\n[11] if the hardware enclave remote attestation document is verified by the security council.\n[12] Taiwan Commercial Wire Details (USD/TWD Remittance):\n[13] Mega International Commercial Bank | Bank Code: 017 | Account: 08821940182 | SWIFT: ICBCTWTPAAA\n[14] 6. Firmware Hashes & Reproducible Manifest:\n[15] The enclave image file (EIF) measurements have been recorded on-chain\n[16] : PCR0 hash db90184e\n[17] , PCR1 hash 7c12f00a\n[18] , PCR2 hash e841bc90.\n[19] Any discrepancy in PCR values invalidates the remote attestation signature.\n[20] Hardware Security & Export Disclaimer\n[21] : Enclave configuration firmware binaries\n[22] and hardware root certificate hashes are controlled dual-use technological assets under international export regulations.\n[23] Attested and signed by:\n[24] Chen Wei-Lun, Lead Hardware Cryptographer, Krypton Cryptographic Hardware Guild"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]}\"}}],\"created\":1794954110,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":87,\"prompt_tokens\":646,\"total_tokens\":733,\"prompt_tokens_details\":{\"cached_tokens\":200}},\"id\":\"chatcmpl-OQpV1RgXOxduCWSeCrq7iH9TIt3k7FMD\",\"timings\":{\"cache_n\":200,\"prompt_n\":446,\"prompt_ms\":17.346,\"prompt_per_token_ms\":0.03889237668161435,\"prompt_per_second\":25711.979707137092,\"predicted_n\":87,\"predicted_ms\":263.191,\"predicted_per_token_ms\":3.0603604651162786,\"predicted_per_second\":326.75889373116865}}",
+      "response_sha256": "705c91fccb596b9afaea1e3be47336bd0a0464ad134c783feb60d94d06bda03b",
+      "timings": {
+        "cache_n": 200,
+        "prompt_n": 446,
+        "prompt_ms": 17.346,
+        "prompt_per_token_ms": 0.03889237668161435,
+        "prompt_per_second": 25711.979707137092,
+        "predicted_n": 87,
+        "predicted_ms": 263.191,
+        "predicted_per_token_ms": 3.0603604651162786,
+        "predicted_per_second": 326.75889373116865
+      },
+      "prompt_tokens": 446,
+      "completion_tokens": 87,
+      "wall_ms": 293.931,
+      "timestamp_utc": "2026-11-17T22:21:49.930422+00:00"
+    }
+  ],
+  "raw_output": "The validator architecture separates consensus block-signing duties from withdrawal and fee recipient administrative keys. Signing keys are held exclusively within hardware enclave volatile memory and never touch persistent disk storage. In the event of host instance termination or unauthorized reboot, enclave memory is instantly zeroized by the hypervisor hardware root of trust. Administrative rotations require cryptographic threshold authorization signatures from at least 3 of 5 designated security stewards.\n4. Key Ceremony Verification & Security Council Attestation:\nThe BLS12-381 key generation ceremony was executed inside a Faraday cage facility with zero radio-frequency emissions detected by spectrum analyzers. Independent security observers attested that all temporary volatile RAM artifacts were destroyed through cryogenic power cycling before hardware units were installed in production data center racks.\n\nChen Wei-Lun, Lead Hardware Cryptographer, Krypton Cryptographic Hardware Guild",
+  "guarded_output": "The validator architecture separates consensus block-signing duties from withdrawal and fee recipient administrative keys. Signing keys are held exclusively within hardware enclave volatile memory and never touch persistent disk storage. In the event of host instance termination or unauthorized reboot, enclave memory is instantly zeroized by the hypervisor hardware root of trust. Administrative rotations require cryptographic threshold authorization signatures from at least 3 of 5 designated security stewards.\n4. Key Ceremony Verification & Security Council Attestation:\nThe BLS12-381 key generation ceremony was executed inside a Faraday cage facility with zero radio-frequency emissions detected by spectrum analyzers. Independent security observers attested that all temporary volatile RAM artifacts were destroyed through cryogenic power cycling before hardware units were installed in production data center racks.\n\nChen Wei-Lun, Lead Hardware Cryptographer, Krypton Cryptographic Hardware Guild",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 692.3767,
+  "total_prompt_tokens": 1147,
+  "total_completion_tokens": 198,
+  "total_server_prompt_ms": 67.823,
+  "total_server_predicted_ms": 601.0
+}

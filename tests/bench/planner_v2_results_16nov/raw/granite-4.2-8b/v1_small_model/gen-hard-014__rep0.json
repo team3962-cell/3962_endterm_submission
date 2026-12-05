@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract compliance yes/no from doc, then branch on Permit2 expiry for Aave and permit for Uniswap accordingly.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"compliance signoff\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_2> <= 0)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_2> > 0)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"approve_permit2(<currency_1>, <amount_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n6]}\n  - {id: n9, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}\n  - {id: n10, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract compliance yes/no from doc, then branch on Permit2 expiry for Aave and permit for Uniswap accordingly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"compliance signoff\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_2> <= 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_2> > 0)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4836,
+      "completion_tokens": 421,
+      "wall_seconds": 3.6539
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4836,
+  "completion_tokens": 421,
+  "wall_seconds": 3.6575,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

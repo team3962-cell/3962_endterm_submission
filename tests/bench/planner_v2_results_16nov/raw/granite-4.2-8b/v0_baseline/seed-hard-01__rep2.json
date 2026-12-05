@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-hard-01",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7943,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2043
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Conditional actions based on balance comparison and permit in every case.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1} > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1} <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1} > <number_2>)\", parents: [n3, n1]}\n  - {id: n5, type: cond, call: \"math(<output_1} <= <number_2>)\", parents: [n3, n1]}\n  - {id: n6, type: tool, call: \"send(<crypto_address_2>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n7, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_2>, <crypto_address_1>, <number_1>)\", parents: [n4]}\n  - {id: n8, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2, n3, n4, n5]}\n  - {id: n9, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n5]}\n  - {id: n10, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n3]}\n  - {id: n11, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n1]}\n  - {id: n12, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2, n3, n4, n5]}\n  - {id: n13, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2]}\n  - {id: n14, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n3]}\n  - {id: n15, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n4]}\n  - {id: n16, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n5]}\n  - {id: n17, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n1]}\n  - {id: n18, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2, n3, n4, n5]}\n  - {id: n19, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2]}\n  - {id: n20, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n3]}\n  - {id: n21, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n4]}\n  - {id: n22, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n5]}\n  - {id: n23, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n1]}\n  - {id: n24, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2, n3, n4, n5]}\n  - {id: n25, type: tool, call: \"permit(<currency_1>, 'aave', <amount_3>)\", parents: [n2]}\n  - {id: n26, type:",
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 29, column 20:\n      - {id: n26, type:\n                       ^",
+      "prompt_tokens": 7994,
+      "completion_tokens": 1024,
+      "wall_seconds": 9.392
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15937,
+  "completion_tokens": 1044,
+  "wall_seconds": 9.6052,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 29, column 20:\n      - {id: n26, type:\n                       ^"
+  }
+}

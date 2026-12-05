@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-025",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"lookup\",\"calls\":[\"check_registry(<name_1>)\"]}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8244,
+      "completion_tokens": 330,
+      "finish_reason": "STOP",
+      "candidates_tokens": 16,
+      "thoughts_tokens": 314,
+      "wall_seconds": 6.036
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\"action\":\"dag\",\"thought\":\"Check the allowance granted to me by the contact, then transfer that full amount to the target address.\",\"nodes\":[{\"id\":\"n1\",\"type\":\"tool\",\"call\":\"allowance(<currency_1>, <crypto_address_2>, 'me')\",\"parents\":[]},{\"id\":\"n2\",\"type\":\"tool\",\"call\":\"transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>, <output_1>)\",\"parents\":[\"n1\"]}]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check the allowance granted to me by the contact, then transfer that full amount to the target address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "allowance(<currency_1>, <crypto_address_2>, 'me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "transferfrom(<currency_1>, <crypto_address_2>, <crypto_address_1>, <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8282,
+      "completion_tokens": 652,
+      "finish_reason": "STOP",
+      "candidates_tokens": 107,
+      "thoughts_tokens": 545,
+      "wall_seconds": 8.1711
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16526,
+  "completion_tokens": 982,
+  "wall_seconds": 14.2078,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

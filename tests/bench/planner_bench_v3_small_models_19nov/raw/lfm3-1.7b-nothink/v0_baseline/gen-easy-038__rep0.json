@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-038",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Revoke the allowance of token <currency_1> for spender 'uniswap' (Uniswap) from the user's own wallet. Need to look up the address for 'me'? The user says 'my', so owner is 'me'. No explicit amount or token needed beyond currency and protocol? Revoke_allowance(token, spender) requires only token=currency, spender, no amount. But need to know which token? <currency_1> placeholder. Spender for Uniswap: likely 'uniswap' or 'uniswap_universal_router'\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry('me')\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry(<currency_1>)\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Revoke the allowance of token <currency_1> for spender 'uniswap' (Uniswap) from the user's own wallet. Need to look up the address for 'me'? The user says 'my', so owner is 'me'. No explicit amount or token needed beyond currency and protocol? Revoke_allowance(token, spender) requires only token=currency, spender, no amount. But need to know which token? <currency_1> placeholder. Spender for Uniswap: likely 'uniswap' or 'uniswap_universal_router'",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry('me')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry(<currency_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8031,
+      "completion_tokens": 192,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.5166
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8031,
+  "completion_tokens": 192,
+  "wall_seconds": 3.5179,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: string not accepted for check_registry.name",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

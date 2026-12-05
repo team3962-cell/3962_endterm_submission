@@ -1,0 +1,134 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4752,
+      "completion_tokens": 20,
+      "wall_seconds": 0.6774
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check approval via websearch, extract payout details from doc, then branch to send payout or split balance.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is the payout approved\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address', \\\"destination address\\\")\", parents: [n1]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n6, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n7, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n8, type: tool, call: \"send(<output_4>, <output_2>, <output_3>)\", parents: [n6, n2, n3, n4]}\n  - {id: n9, type: math, call: \"math(<output_5> / 2)\", parents: [n7, n5]}\n  - {id: n10, type: tool, call: \"send(<crypto_address_1>, <output_9>, <currency_1>)\", parents: [n9]}\n  - {id: n11, type: tool, call: \"send(<ens_1>, <output_9>, <currency_1>)\", parents: [n9]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check approval via websearch, extract payout details from doc, then branch to send payout or split balance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is the payout approved\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"destination address\")",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_4>, <output_2>, <output_3>)",
+            "parents": [
+              "n6",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "math",
+            "call": "math(<output_5> / 2)",
+            "parents": [
+              "n7",
+              "n5"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_9>, <currency_1>)",
+            "parents": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<ens_1>, <output_9>, <currency_1>)",
+            "parents": [
+              "n9"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4801,
+      "completion_tokens": 440,
+      "wall_seconds": 5.9384
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9553,
+  "completion_tokens": 460,
+  "wall_seconds": 6.6201,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: ens not accepted for send.to"
+  }
+}

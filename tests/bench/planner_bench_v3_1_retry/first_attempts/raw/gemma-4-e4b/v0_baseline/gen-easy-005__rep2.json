@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-005",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Swap and send the specified amount from <currency_1> to <currency_2> for the given address.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, null)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Swap and send the specified amount from <currency_1> to <currency_2> for the given address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, null)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8251,
+      "completion_tokens": 83,
+      "wall_seconds": 1.4135
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8251,
+  "completion_tokens": 83,
+  "wall_seconds": 1.4142,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

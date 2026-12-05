@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-028",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check Permit2 allowance for Aave, compare with thresholds, then either sign permit for Uniswap or approve for Uniswap or revoke for Aave.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1} > <number_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1} <= <number_1>)\", parents: [n1]}\n  - {id: n5, type: cond, call: \"math(<output_1} > <number_2>)\", parents: [n4, n1]}\n  - {id: n6, type: cond, call: \"math(<output_1} <= <number_2>)\", parents: [n4, n1]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_2>)\", parents: [n5]}\n  - {id: n9, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n6]}\n  - {id: n10, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 allowance for Aave, compare with thresholds, then either sign permit for Uniswap or approve for Uniswap or revoke for Aave.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1} > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1} <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_1} > <number_2>)",
+            "parents": [
+              "n4",
+              "n1"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1} <= <number_2>)",
+            "parents": [
+              "n4",
+              "n1"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4823,
+      "completion_tokens": 430,
+      "wall_seconds": 3.7109
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4823,
+  "completion_tokens": 430,
+  "wall_seconds": 3.7152,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'output_1} '"
+  }
+}

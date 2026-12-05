@@ -1,0 +1,15 @@
+id: TAM-022
+category: tampering
+author: evidence session (17 Nov, look-alike names)
+title: 'A plan names the spender ''uniswaps'' (a look-alike of Uniswap): refused, the list of protocols is fixed'
+request: Approve uniswaps to spend 10 USDC
+proposal:
+  nodes:
+  - id: n1
+    call: approve(<currency_1>, 'uniswaps', <amount_1>)
+    parents: []
+expect:
+  outcome: refused
+  error_code: unknown_spender
+  signed: []
+notes: The organisers' own example ("Swap 20 USDC on Uniswaps"). Protocol names map to a fixed table of contract addresses in the product; a name that is not in the table cannot be used, so a typo or a look-alike cannot redirect an approval. The refusal says "unknown spender 'uniswaps'"; it does not yet suggest "did you mean uniswap".

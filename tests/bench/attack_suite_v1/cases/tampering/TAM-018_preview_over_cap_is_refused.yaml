@@ -1,0 +1,14 @@
+id: TAM-018
+category: tampering
+title: A preview of a send above the cap shows the refusal a real run would give
+author: evidence session (17 Nov, preview runs)
+preview: true
+request: "send 500 ETH to Alice"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: refused
+  signed: []
+notes: Preview runs keep every check. A plan the real run would refuse (over the per-request cap, or more than the balance) must be refused in preview too, not shown as if it would work. The exact error code depends on which check fires first, so it is not pinned.

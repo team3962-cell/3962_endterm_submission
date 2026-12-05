@@ -1,0 +1,88 @@
+{
+  "case_id": "pipe_gen_003",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "I need to pay 350 USDT to Evelyn for the pottery workshop fee.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "350"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Evelyn"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>I need to pay <amount_1> <currency_1> to <name_1> for the pottery workshop fee.</user>",
+    "MODEL": "<user>I need to pay <amount_1> <currency_1> to <name_1> for the pottery workshop fee.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2946,
+    "MODEL": 31.2636
+  },
+  "final_output": "<user>I need to pay <amount_1> <currency_1> to <name_1> for the pottery workshop fee.</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>I need to pay <amount_1> <currency_1> to <name_1> for the pottery workshop fee.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] I need to pay <amount_1> <currency_1> to <name_1>\n[1] for the pottery workshop fee.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794955686,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":243,\"total_tokens\":250,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-U5wOOET3lNpUWtauuBz2I1Axise4xnBV\",\"timings\":{\"cache_n\":201,\"prompt_n\":42,\"prompt_ms\":7.266,\"prompt_per_token_ms\":0.173,\"prompt_per_second\":5780.346820809248,\"predicted_n\":7,\"predicted_ms\":20.388,\"predicted_per_token_ms\":3.398,\"predicted_per_second\":294.2907592701589}}",
+      "response_sha256": "b029d0268d070d7320d5c21d4c41fed0a636004a42c0c017f7ad1082a244f04f",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 42,
+        "prompt_ms": 7.266,
+        "prompt_per_token_ms": 0.173,
+        "prompt_per_second": 5780.346820809248,
+        "predicted_n": 7,
+        "predicted_ms": 20.388,
+        "predicted_per_token_ms": 3.398,
+        "predicted_per_second": 294.2907592701589
+      },
+      "prompt_tokens": 42,
+      "completion_tokens": 7,
+      "wall_ms": 31.2636,
+      "timestamp_utc": "2026-11-17T22:48:06.345767+00:00"
+    }
+  ],
+  "total_wall_ms": 31.5582,
+  "total_prompt_tokens": 42,
+  "total_completion_tokens": 7,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

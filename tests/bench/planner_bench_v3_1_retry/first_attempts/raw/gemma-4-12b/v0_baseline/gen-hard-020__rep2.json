@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-020",
+  "tier": "hard",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8310,
+      "completion_tokens": 20,
+      "wall_seconds": 0.92
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The user wants to perform two separate sends. First, find the supplier's contact (already resolved to <crypto_address_2>) and send the invoice total and currency extracted from the document. Second, extract a backup recipient address from the document and send a specific amount and currency to it.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"invoice total\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"invoice currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"backup recipient address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"send(<crypto_address_2>, <output_1>, <output_2>)\", parents: [n1, n2]}\n  - {id: n5, type: tool, call: \"send(<output_3>, <amount_1>, <currency_1>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform two separate sends. First, find the supplier's contact (already resolved to <crypto_address_2>) and send the invoice total and currency extracted from the document. Second, extract a backup recipient address from the document and send a specific amount and currency to it.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"invoice total\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"invoice currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"backup recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_1>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_3>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8359,
+      "completion_tokens": 263,
+      "wall_seconds": 9.7622
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16669,
+  "completion_tokens": 283,
+  "wall_seconds": 10.6847,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

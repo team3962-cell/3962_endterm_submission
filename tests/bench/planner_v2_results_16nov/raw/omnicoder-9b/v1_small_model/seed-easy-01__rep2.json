@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v1_small_model",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4520,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5717
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"recipient <ens_1> not found in registry\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "recipient <ens_1> not found in registry"
+      },
+      "parse_error": null,
+      "prompt_tokens": 4562,
+      "completion_tokens": 24,
+      "wall_seconds": 0.7497
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9082,
+  "completion_tokens": 43,
+  "wall_seconds": 1.3221,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

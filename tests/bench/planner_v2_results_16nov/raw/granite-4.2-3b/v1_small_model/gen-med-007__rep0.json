@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n  - \"check_registry(<name_6>)\"\n  - \"check_registry(<name_7>)\"\n  - \"check_registry(<name_8>)\"\n  - \"check_registry(<name_9>)\"\n  - \"check_registry(<name_10>)\"\n  - \"check_registry(<name_11>)\"\n  - \"check_registry(<name_12>)\"\n  - \"check_registry(<name_13>)\"\n  - \"check_registry(<name_14>)\"\n  - \"check_registry(<name_15>)\"\n  - \"check_registry(<name_16>)\"\n  - \"check_registry(<name_17>)\"\n  - \"check_registry(<name_18>)\"\n  - \"check_registry(<name_19>)\"\n  - \"check_registry(<name_20>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)",
+          "check_registry(<name_6>)",
+          "check_registry(<name_7>)",
+          "check_registry(<name_8>)",
+          "check_registry(<name_9>)",
+          "check_registry(<name_10>)",
+          "check_registry(<name_11>)",
+          "check_registry(<name_12>)",
+          "check_registry(<name_13>)",
+          "check_registry(<name_14>)",
+          "check_registry(<name_15>)",
+          "check_registry(<name_16>)",
+          "check_registry(<name_17>)",
+          "check_registry(<name_18>)",
+          "check_registry(<name_19>)",
+          "check_registry(<name_20>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4815,
+      "completion_tokens": 267,
+      "wall_seconds": 3.4306
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"contacts for <name_1> through <name_20> are missing; no registry entries found.\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "contacts for <name_1> through <name_20> are missing; no registry entries found."
+      },
+      "parse_error": null,
+      "prompt_tokens": 5240,
+      "completion_tokens": 35,
+      "wall_seconds": 0.4966
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 10055,
+  "completion_tokens": 302,
+  "wall_seconds": 3.9288,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

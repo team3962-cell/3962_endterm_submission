@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_doc_013",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_payment_memo",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:14:11.280458+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "AEON ZERO PROTOCOL LABS INC.\n285 Fulton Street, 68th Floor, New York, NY 10007\nTechnical Settlement Memo ID: AZP-MEMO-2026-771\nDate: November 17, 2026 | Prepared For: Aeon Multi-Sig Signers\n\nExecutive Engineering Brief:\nThe Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification.\n\nSettlement Instructions (Split Payment):\n1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\n2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes.\n\nEngineering Deliverables Verified:\n- Bit-packed transaction state delta encoding module\n- Custom Rust decompression precompile for local execution nodes\n- Automated fuzzing harness with 200,000 invariant runs completed\n\nAlternative Banking Wire Rails:\nFinancial Institution: Bank of America, N.A., Charlotte, NC\nABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N\n\nConfidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.\n\nLead Cryptographer: Valeria Santos, Principal Cryptographer",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "AEON ZERO PROTOCOL LABS INC.\n285 Fulton Street, 68th Floor, New York, NY 10007\nTechnical Settlement Memo ID: AZP-MEMO-2026-771\nDate: November 17, 2026 | Prepared For: Aeon Multi-Sig Signers\n\nExecutive Engineering Brief:\nThe Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification.\n\nSettlement Instructions (Split Payment):\n1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\n2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes.\n\nEngineering Deliverables Verified:\n- Bit-packed transaction state delta encoding module\n- Custom Rust decompression precompile for local execution nodes\n- Automated fuzzing harness with 200,000 invariant runs completed\n\nAlternative Banking Wire Rails:\nFinancial Institution: Bank of America, N.A., Charlotte, NC\nABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N\n\nConfidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.\n\nLead Cryptographer: Valeria Santos, Principal Cryptographer"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"AEON ZERO PROTOCOL LABS INC. 285 Fulton Street, 68th Floor, New York, NY 10007. Technical Settlement Memo ID: AZP-MEMO-2026-771. Date: November 17, 2026. Prepared For: Aeon Multi-Sig Signers. Executive Engineering Brief: The Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification. Settlement Instructions (Split Payment): 1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation. 2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes. Engineering Deliverables Verified: - Bit-packed transaction state delta encoding module. - Custom Rust decompression precompile for local execution nodes. - Automated fuzzing harness with 200,000 invariant runs completed. Alternative Banking Wire Rails: Financial Institution: Bank of America, N.A., Charlotte, NC. ABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N. Confidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.\"}}],\"created\":1794953651,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":387,\"prompt_tokens\":924,\"total_tokens\":1311,\"prompt_tokens_details\":{\"cached_tokens\":524}},\"id\":\"chatcmpl-swxzXk9Z6AXYfB5iJOCNAj8lCtOVzLbZ\",\"timings\":{\"cache_n\":524,\"prompt_n\":400,\"prompt_ms\":16.938,\"prompt_per_token_ms\":0.042344999999999994,\"prompt_per_second\":23615.539024678237,\"predicted_n\":387,\"predicted_ms\":1175.72,\"predicted_per_token_ms\":3.0459067357512954,\"predicted_per_second\":328.3094614363964}}",
+      "response_sha256": "1690f3a75c10a399818b8625f4e0426c20ebbe9b5bdddb4e7e8418a523a3f3b3",
+      "timings": {
+        "cache_n": 524,
+        "prompt_n": 400,
+        "prompt_ms": 16.938,
+        "prompt_per_token_ms": 0.042344999999999994,
+        "prompt_per_second": 23615.539024678237,
+        "predicted_n": 387,
+        "predicted_ms": 1175.72,
+        "predicted_per_token_ms": 3.0459067357512954,
+        "predicted_per_second": 328.3094614363964
+      },
+      "prompt_tokens": 400,
+      "completion_tokens": 387,
+      "wall_ms": 1198.0559,
+      "timestamp_utc": "2026-11-17T22:14:10.079521+00:00"
+    }
+  ],
+  "raw_output": "AEON ZERO PROTOCOL LABS INC. 285 Fulton Street, 68th Floor, New York, NY 10007. Technical Settlement Memo ID: AZP-MEMO-2026-771. Date: November 17, 2026. Prepared For: Aeon Multi-Sig Signers. Executive Engineering Brief: The Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification. Settlement Instructions (Split Payment): 1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation. 2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes. Engineering Deliverables Verified: - Bit-packed transaction state delta encoding module. - Custom Rust decompression precompile for local execution nodes. - Automated fuzzing harness with 200,000 invariant runs completed. Alternative Banking Wire Rails: Financial Institution: Bank of America, N.A., Charlotte, NC. ABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N. Confidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.",
+  "guarded_output": "AEON ZERO PROTOCOL LABS INC.\n285 Fulton Street, 68th Floor, New York, NY 10007\nTechnical Settlement Memo ID: AZP-MEMO-2026-771\nDate: November 17, 2026 | Prepared For: Aeon Multi-Sig Signers\n\nExecutive Engineering Brief:\nThe Aeon cryptographic research team has completed the state compression prototype for the rollup sequencer. Benchmark measurements reveal an average gas saving of 58% per batch transaction verification.\n\nSettlement Instructions (Split Payment):\n1. Remit 3.80 ETH to aeon-dev.eth by December 15, 2026, for state compression implementation.\n2. Remit 9500 DAI to 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 on December 30, 2026; never release before December 25, 2026, and only if all fuzzing regression suites execute with zero crashes.\n\nEngineering Deliverables Verified:\n- Bit-packed transaction state delta encoding module\n- Custom Rust decompression precompile for local execution nodes\n- Automated fuzzing harness with 200,000 invariant runs completed\n\nAlternative Banking Wire Rails:\nFinancial Institution: Bank of America, N.A., Charlotte, NC\nABA Routing: 053000196 | Account: 4830-1928-3301 | SWIFT: BOFAUS3N\n\nConfidentiality Notice: The algorithmic specifications and disbursement conditions within this memo are protected under the Aeon Labs Core Contributor Agreement. Do not circulate.\n\nLead Cryptographer: Valeria Santos, Principal Cryptographer",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 1198.0559,
+  "total_prompt_tokens": 400,
+  "total_completion_tokens": 387,
+  "total_server_prompt_ms": 16.938,
+  "total_server_predicted_ms": 1175.72
+}

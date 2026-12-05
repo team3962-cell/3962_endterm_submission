@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3038,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5303
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve expiry time (display=no for math), then branch on user yes/no. On yes: get_bal -> math -> sign_permit2_permit. On no: revoke_allowance. Duplicate 'in every case' step (ens_resolve? none needed) onto both leaves. Actually no ens needed. Just duplicate the 'ask' step? No, ask is root. Duplicate the 'revoke' on no, 'sign' on yes. Need to get_bal for math in yes branch. Revoke needs no math. So: n1=get_bal, n2=ask. n3=cond(>0?), n4=cond(<=0?)\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"ask_user(\\\"Do you want to sign the permit?\\\")\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> == 'yes')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> == 'no')\", parents: [n2]}\n  - {id: n5, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n6, type: math, call: \"math(<output_5>)\", parents: [n5, n3]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n6, n3]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve expiry time (display=no for math), then branch on user yes/no. On yes: get_bal -> math -> sign_permit2_permit. On no: revoke_allowance. Duplicate 'in every case' step (ens_resolve? none needed) onto both leaves. Actually no ens needed. Just duplicate the 'ask' step? No, ask is root. Duplicate the 'revoke' on no, 'sign' on yes. Need to get_bal for math in yes branch. Revoke needs no math. So: n1=get_bal, n2=ask. n3=cond(>0?), n4=cond(<=0?)",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ask_user(\"Do you want to sign the permit?\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> == 'yes')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> == 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_5>)",
+            "parents": [
+              "n5",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n6",
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3085,
+      "completion_tokens": 429,
+      "wall_seconds": 10.8032
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6123,
+  "completion_tokens": 448,
+  "wall_seconds": 11.3373,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (8 nodes) did not match reference (6 nodes)."
+  }
+}

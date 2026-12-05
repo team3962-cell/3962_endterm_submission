@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v1_small_model",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4715,
+      "completion_tokens": 20,
+      "wall_seconds": 0.4113
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry, ask user, and conditionally sign or revoke allowance.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"ask_user(\\\"Permit2 allowance expires at <output_1>. Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\\\")\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> == 'no')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n6]}\n  - {id: n9, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry, ask user, and conditionally sign or revoke allowance.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "ask_user(\"Permit2 allowance expires at <output_1>. Do you want to sign a Permit2 permit of <amount_1> <currency_1> for <crypto_address_1>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> == 'no')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4764,
+      "completion_tokens": 378,
+      "wall_seconds": 6.6578
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 9479,
+  "completion_tokens": 398,
+  "wall_seconds": 7.0729,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_1> is not from a parent"
+  }
+}

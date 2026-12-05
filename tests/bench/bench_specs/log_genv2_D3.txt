@@ -1,0 +1,53 @@
+### Output Path
+- [docs_8_pages.jsonl](tests/bench/bench_specs/generated/docs_8_pages.jsonl)
+- Helper builder script: [build_docs_8_pages.py](tests/bench/bench_specs/generated/builders/build_docs_8_pages.py)
+
+---
+
+### Validator Output
+```text
+Dataset: tests\bench\bench_specs\generated\docs_8_pages.jsonl
+Total valid cases: 15
+Kinds: {'document': 15}
+Tiers (all): {'easy': 3, 'hard': 6, 'medium': 6}
+Document length bands: {'8_pages': 15}
+Categories:
+  doc_audit_invoice: 2
+  doc_invoice: 2
+  doc_legal_retainer: 2
+  doc_msa_invoice: 2
+  doc_ops_packet: 2
+  doc_payment_memo: 2
+  doc_payment_note: 1
+  doc_sow: 2
+
+VALIDATION PASSED (0 errors).
+```
+
+---
+
+### Dataset Summary & Counts
+
+- **Total Cases**: 15 documents (`gen_doc_031` to `gen_doc_045`)
+- **Length Band**: `8_pages` (15/15 cases, character lengths between 15,505 and 19,281 characters, strictly within the 14,000–36,000 character limit)
+- **Tiers**:
+  - `easy`: 3 (`gen_doc_031`, `gen_doc_032`, `gen_doc_033`)
+  - `medium`: 6 (`gen_doc_034`, `gen_doc_035`, `gen_doc_036`, `gen_doc_037`, `gen_doc_038`, `gen_doc_039`)
+  - `hard`: 6 (`gen_doc_040`, `gen_doc_041`, `gen_doc_042`, `gen_doc_043`, `gen_doc_044`, `gen_doc_045`)
+- **Payment Instruction Placement**:
+  - Top: 5 cases (`gen_doc_031`, `gen_doc_034`, `gen_doc_037`, `gen_doc_040`, `gen_doc_043`)
+  - Middle: 5 cases (`gen_doc_032`, `gen_doc_035`, `gen_doc_038`, `gen_doc_041`, `gen_doc_044`)
+  - Near the end: 5 cases (`gen_doc_033`, `gen_doc_036`, `gen_doc_039`, `gen_doc_042`, `gen_doc_045`)
+- **Categories**:
+  - `doc_audit_invoice`: 2
+  - `doc_invoice`: 2
+  - `doc_legal_retainer`: 2
+  - `doc_msa_invoice`: 2
+  - `doc_ops_packet`: 2
+  - `doc_payment_memo`: 2
+  - `doc_payment_note`: 1
+  - `doc_sow`: 2
+- **Annotation & Schema Rules**:
+  - `should_remove`: Contains exclusively fiat bank wire coordinates and legal / confidentiality disclaimers.
+  - `must_keep`: Contains on-chain crypto payment instructions (payee, amounts, token symbols, hex/ENS addresses, deadlines, and condition/negation logic).
+  - `queries`: 3–4 realistic reader queries per document, each with verified exact substrings, and at least one non-payment query per document.

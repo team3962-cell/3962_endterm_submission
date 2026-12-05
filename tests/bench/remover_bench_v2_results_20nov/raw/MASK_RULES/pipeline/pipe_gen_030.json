@@ -1,0 +1,52 @@
+{
+  "case_id": "pipe_gen_030",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Swap 500 DAI to USDC on Curve, then send 250 USDC to 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 for rent share, then send the rest to Xander.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "500"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<amount_2>",
+      "value": "250"
+    },
+    {
+      "placeholder": "<crypto_address_1>",
+      "value": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "Xander"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve, then send <amount_2> <currency_2> to <crypto_address_1> for rent share, then send the rest to <name_1>.</user>",
+    "RULES": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve, then send <amount_2> <currency_2> to <crypto_address_1> for rent share, then send the rest to <name_1>.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3017,
+    "RULES": 0.0264
+  },
+  "final_output": "<user>Swap <amount_1> <currency_1> to <currency_2> on Curve, then send <amount_2> <currency_2> to <crypto_address_1> for rent share, then send the rest to <name_1>.</user>",
+  "calls": [],
+  "total_wall_ms": 0.3281,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

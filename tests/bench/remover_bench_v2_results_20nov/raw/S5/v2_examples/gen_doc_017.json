@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_017",
+  "system": "S5",
+  "variant": "v2_examples",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_payment_note",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T23:37:54.081778+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "CAELUM CRYPTOGRAPHIC SYSTEMS LTD.\n14 Appold Street, Broadgate Quarter, London EC2A 2NB, United Kingdom\nCompany Registration No: 12894104 | VAT: GB 384 9201 55\nTechnical Consultation Statement & Payment Note\nReference: CCS-LON-9082\nDate of Issue: November 24, 2026\nClient Reference: Kestrel Rollup Foundation, Scalability Working Group\n\nCryptocurrency Settlement Instructions:\nPayee: Caelum Cryptographic Systems Ltd. (caelum-circuits.eth)\nTransfer 3.75 ETH to 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359 on or before December 18, 2026.\n\nUK Clearing & International Wire Coordinates (Do Not Use for Crypto Transfers):\nBarclays Bank UK PLC | Sort Code: 20-00-00 | Account No: 73920184 | IBAN: GB31BARC20000073920184 | BIC: BARCGB22\n\n1. Scope of Work & Milestone Review:\nDuring the four-week engagement ending November 20, 2026, Caelum Cryptographic Systems was retained to evaluate prover efficiency, memory allocation profiles, and zero-knowledge circuit constraint counts for the Kestrel State Verifier contract suite. Our team conducted rigorous benchmarking and algorithmic refactoring to reduce the resource footprint of recursive proof composition across rollup execution batches.\n\n2. Milestone Summary & Technical Accomplishments:\n- Plonk Arithmetization Optimization:\n  Reviewed the recursive verifier SNARK circuit containing 1,048,576 gates. Identified two redundant lookup arguments in the range-check subroutines, reducing total constraint count by approximately 11.4%.\n- GPU Prover Acceleration Benchmarks:\n  Conducted comparative prover runs on dual NVIDIA RTX 4090 workstations running the ICICLE CUDA framework versus standard x86 CPU prover binaries. Proof generation latency was reduced from 42.6 seconds to 4.8 seconds per batch proof.\n- Memory Allocation & Buffer Tuning:\n  Discovered peak heap consumption spikes exceeding 32 GB during witness generation. Re-implemented multithreaded FFT buffers using memory-mapped I/O files, lowering RAM requirements to 14.2 GB under maximum load.\n- On-Chain Verifier Gas Consumption:\n  Evaluated the pairings precompile invocation gas costs on Ethereum mainnet. The optimized pairing check logic consumed 218,400 gas compared to 284,000 gas in the baseline deployment.\n- Custom Gate Synthesis:\n  Authored specialized custom gate logic for elliptic curve point addition on the BN254 curve, saving 34 constraints per recursive group operation.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... may be deleted if they are useless for the transaction (personal reasons, greetings, chatter, letterhead, bank wire details, disclaimers).\nReturn JSON {\"delete\": [...]} with ONLY the segment numbers to delete. Return {\"delete\": []} to keep everything.\n\nExamples:\nExample 1:\n[KEEP] <user>\n[1] i wanna\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his birthday gift\n[KEEP] </user>\nOutput: {\"delete\": [1, 2]}\n\nExample 2:\n[KEEP] <user>\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[1] for the logo work\n[KEEP] only if my balance is above <number_1>\n[2] else wait\n[KEEP] </user>\nOutput: {\"delete\": [1]}\n\nExample 3:\n[KEEP] <user>\n[KEEP] pay the invoice\n[1] for the logo work\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\nOutput: {\"delete\": []}\n\nExample 4:\n[KEEP] <user>\n[KEEP] Approve <amount_1> <currency_1> for Uniswap\n[1] , then swap <amount_2> <currency_2>\n[KEEP] </user>\nOutput: {\"delete\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] CAELUM CRYPTOGRAPHIC SYSTEMS LTD.\n[2] 14 Appold Street, Broadgate Quarter, London EC2A 2NB, United Kingdom\n[3] Company Registration No: 12894104 | VAT: GB 384 9201 55\n[4] Technical Consultation Statement & Payment Note\n[5] Reference: CCS-LON-9082\n[6] Date of Issue: November 24, 2026\n[7] Client Reference: Kestrel Rollup Foundation, Scalability Working Group\n[8] Cryptocurrency Settlement Instructions:\n[9] Payee: Caelum Cryptographic Systems Ltd. (caelum-circuits.eth)\n[10] Transfer 3.75 ETH to 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359 on or before December 18, 2026.\n[11] UK Clearing & International Wire Coordinates (Do Not Use for Crypto Transfers):\n[12] Barclays Bank UK PLC | Sort Code: 20-00-00 | Account No: 73920184 | IBAN: GB31BARC20000073920184 | BIC: BARCGB22\n[13] 1. Scope of Work & Milestone Review:\n[14] During the four-week engagement ending November 20\n[15] , 2026\n[16] , Caelum Cryptographic Systems was retained to evaluate prover efficiency\n[17] , memory allocation profiles\n[18] , and zero-knowledge circuit constraint counts\n[19] for the Kestrel State Verifier contract suite.\n[20] Our team conducted rigorous benchmarking\n[21] and algorithmic refactoring to reduce the resource footprint of recursive proof composition across rollup execution batches.\n[22] 2. Milestone Summary & Technical Accomplishments:\n[23] - Plonk Arithmetization Optimization:\n[24] Reviewed the recursive verifier SNARK circuit containing 1,048,576 gates.\n[25] Identified two redundant lookup arguments in the range-check subroutines\n[26] , reducing total constraint count by approximately 11.4%.\n[27] - GPU Prover Acceleration Benchmarks:\n[28] Conducted comparative prover runs on dual NVIDIA RTX 4090 workstations running the ICICLE CUDA framework versus standard x86 CPU prover binaries.\n[29] Proof generation latency was reduced from 42.6 seconds to 4.8 seconds per batch proof.\n[30] - Memory Allocation & Buffer Tuning:\n[31] Discovered peak heap consumption spikes exceeding 32 GB during witness generation.\n[32] Re-implemented multithreaded FFT buffers using memory-mapped I/O files\n[33] , lowering RAM requirements to 14.2 GB under maximum load.\n[34] - On-Chain Verifier Gas Consumption:\n[35] Evaluated the pairings precompile invocation gas costs on Ethereum mainnet.\n[36] The optimized pairing check logic consumed 218,400 gas compared to 284,000 gas in the baseline deployment.\n[37] - Custom Gate Synthesis:\n[38] Authored specialized custom gate logic\n[39] for elliptic curve point addition on the BN254 curve\n[40] , saving 34 constraints per recursive group operation."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]}\"}}],\"created\":1794958673,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":68,\"prompt_tokens\":1165,\"total_tokens\":1233,\"prompt_tokens_details\":{\"cached_tokens\":357}},\"id\":\"chatcmpl-w1QdpR8UtFQTPyecPoR2CtyVQUVFGtem\",\"timings\":{\"cache_n\":357,\"prompt_n\":808,\"prompt_ms\":61.213,\"prompt_per_token_ms\":0.07575866336633663,\"prompt_per_second\":13199.81049777008,\"predicted_n\":68,\"predicted_ms\":383.007,\"predicted_per_token_ms\":5.716522388059701,\"predicted_per_second\":174.9315286665779}}",
+      "response_sha256": "11393ca566bc2820e8bb3a377e89371d6915724ab2b0e740ea28058c48c1f4fb",
+      "timings": {
+        "cache_n": 357,
+        "prompt_n": 808,
+        "prompt_ms": 61.213,
+        "prompt_per_token_ms": 0.07575866336633663,
+        "prompt_per_second": 13199.81049777008,
+        "predicted_n": 68,
+        "predicted_ms": 383.007,
+        "predicted_per_token_ms": 5.716522388059701,
+        "predicted_per_second": 174.9315286665779
+      },
+      "prompt_tokens": 808,
+      "completion_tokens": 68,
+      "wall_ms": 464.1961,
+      "timestamp_utc": "2026-11-17T23:37:53.434241+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "3. Recursive Proof Composition & Batch Verification Pipeline:\nThe Kestrel rollup aggregates 256 individual block proofs into a single top-level recursive verification proof before submitting to the layer-1 bridge. Our technical analysis demonstrated that implementing Halo2-style accumulation schemes alongside Plonk lookup arguments yields superior prover throughput without bloating on-chain verification costs. The recursive aggregation tree depth was optimized to four tiers, ensuring that prover witness generation tasks can be distributed over a cluster of worker nodes with minimal network synchronization overhead.\n\n4. Detailed Benchmarking Results:\n- Circuit Synthesis Duration: 8.4 seconds (down from 14.1 seconds)\n- Prover Memory Peak: 14.2 GB (down from 32.8 GB)\n- Proof Size: 768 bytes fixed size (groth16 wrapping layer)\n- Verifier Execution Cost: 218,400 gas on Ethereum L1\n- Batch Verification Latency: 4.8 seconds on dual RTX 4090 GPU nodes\n\n5. Fee Schedule & Professional Services:\n- Senior Cryptographer Retainer (Julian Thorn): 30.0 hours\n- ZK Circuit Optimization Specialist (Clara Oswald): 25.0 hours\nTotal Fixed Fee for Consultation: 3.75 ETH\n\n6. Administrative Confirmation:\nSource repositories and benchmark scripts have been committed to the client-controlled repository at tag v0.9.4-prover-opt. For technical follow-up questions regarding the recursive proof composition, please direct correspondence to julian.thorn@caelumcrypto.example.\n\nPrivilege & Non-Disclosure Notice: The technical findings and performance metrics detailed herein are strictly confidential under Schedule 4 of the Research Partnership Agreement.\nSignatory: Julian Thorn, Director of Cryptographic Research, Caelum Cryptographic Systems Ltd.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... may be deleted if they are useless for the transaction (personal reasons, greetings, chatter, letterhead, bank wire details, disclaimers).\nReturn JSON {\"delete\": [...]} with ONLY the segment numbers to delete. Return {\"delete\": []} to keep everything.\n\nExamples:\nExample 1:\n[KEEP] <user>\n[1] i wanna\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his birthday gift\n[KEEP] </user>\nOutput: {\"delete\": [1, 2]}\n\nExample 2:\n[KEEP] <user>\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[1] for the logo work\n[KEEP] only if my balance is above <number_1>\n[2] else wait\n[KEEP] </user>\nOutput: {\"delete\": [1]}\n\nExample 3:\n[KEEP] <user>\n[KEEP] pay the invoice\n[1] for the logo work\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\nOutput: {\"delete\": []}\n\nExample 4:\n[KEEP] <user>\n[KEEP] Approve <amount_1> <currency_1> for Uniswap\n[1] , then swap <amount_2> <currency_2>\n[KEEP] </user>\nOutput: {\"delete\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] 3. Recursive Proof Composition & Batch Verification Pipeline:\n[2] The Kestrel rollup aggregates 256 individual block proofs into a single top-level recursive verification proof before submitting to the layer-1 bridge.\n[3] Our technical analysis demonstrated that implementing Halo2-style accumulation schemes alongside Plonk lookup arguments yields superior prover throughput without bloating on-chain verification costs.\n[4] The recursive aggregation tree depth was optimized to four tiers\n[5] , ensuring that prover witness generation tasks can be distributed over a cluster of worker nodes with minimal network synchronization overhead.\n[6] 4. Detailed Benchmarking Results:\n[7] - Circuit Synthesis Duration: 8.4 seconds (down from 14.1 seconds)\n[8] - Prover Memory Peak: 14.2 GB (down from 32.8 GB)\n[9] - Proof Size: 768 bytes fixed size (groth16 wrapping layer)\n[10] - Verifier Execution Cost: 218,400 gas on Ethereum L1\n[11] - Batch Verification Latency: 4.8 seconds on dual RTX 4090 GPU nodes\n[12] 5. Fee Schedule & Professional Services:\n[13] - Senior Cryptographer Retainer (Julian Thorn): 30.0 hours\n[14] - ZK Circuit Optimization Specialist (Clara Oswald): 25.0 hours\n[15] Total Fixed Fee for Consultation: 3.75 ETH\n[16] 6. Administrative Confirmation:\n[17] Source repositories\n[18] and benchmark scripts have been committed to the client-controlled repository at tag v0.9.4-prover-opt.\n[19] For technical follow-up questions regarding the recursive proof composition\n[20] , please direct correspondence to julian.thorn@caelumcrypto.example.\n[21] Privilege & Non-Disclosure Notice\n[22] : The technical findings\n[23] and performance metrics detailed herein are strictly confidential under Schedule 4 of the Research Partnership Agreement.\n[24] Signatory: Julian Thorn, Director of Cryptographic Research, Caelum Cryptographic Systems Ltd."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [17, 20, 22, 24]}\"}}],\"created\":1794958674,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":20,\"prompt_tokens\":835,\"total_tokens\":855,\"prompt_tokens_details\":{\"cached_tokens\":358}},\"id\":\"chatcmpl-zUU4DsapbO5umpGnSlK1hSK5GX4YG3Hb\",\"timings\":{\"cache_n\":358,\"prompt_n\":477,\"prompt_ms\":36.339,\"prompt_per_token_ms\":0.07618238993710691,\"prompt_per_second\":13126.393131346487,\"predicted_n\":20,\"predicted_ms\":110.613,\"predicted_per_token_ms\":5.821736842105263,\"predicted_per_second\":171.77004511223817}}",
+      "response_sha256": "ec47e6c4341e18cd5fcf8aca265a25588bffdb09176c73a18422827d90ad84fd",
+      "timings": {
+        "cache_n": 358,
+        "prompt_n": 477,
+        "prompt_ms": 36.339,
+        "prompt_per_token_ms": 0.07618238993710691,
+        "prompt_per_second": 13126.393131346487,
+        "predicted_n": 20,
+        "predicted_ms": 110.613,
+        "predicted_per_token_ms": 5.821736842105263,
+        "predicted_per_second": 171.77004511223817
+      },
+      "prompt_tokens": 477,
+      "completion_tokens": 20,
+      "wall_ms": 176.4608,
+      "timestamp_utc": "2026-11-17T23:37:53.899118+00:00"
+    }
+  ],
+  "raw_output": "CAELUM CRYPTOGRAPHIC SYSTEMS LTD.\n14 Appold Street, Broadgate Quarter, London EC2A 2NB, United Kingdom\nCompany Registration No: 12894104 | VAT: GB 384 9201 55\nTechnical Consultation Statement & Payment Note\nReference: CCS-LON-9082\nDate of Issue: November 24, 2026\nClient Reference: Kestrel Rollup Foundation, Scalability Working Group\nCryptocurrency Settlement Instructions:\nPayee: Caelum Cryptographic Systems Ltd. (caelum-circuits.eth)\nTransfer 3.75 ETH to 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359 on or before December 18, 2026.\nUK Clearing & International Wire Coordinates (Do Not Use for Crypto Transfers):\nBarclays Bank UK PLC | Sort Code: 20-00-00 | Account No: 73920184 | IBAN: GB31BARC20000073920184 | BIC: BARCGB22\n1. Scope of Work & Milestone Review:\nDuring the four-week engagement ending November 20, 2026, Caelum Cryptographic Systems was retained to evaluate prover efficiency, memory allocation profiles, and zero-knowledge circuit constraint counts for the Kestrel State Verifier contract suite. Our team conducted rigorous benchmarking and algorithmic refactoring to reduce the resource footprint of recursive proof composition across rollup execution batches.\n2. Milestone Summary & Technical Accomplishments:\nfor elliptic curve point addition on the BN254 curve, saving 34 constraints per recursive group operation.\n\n3. Recursive Proof Composition & Batch Verification Pipeline:\nThe Kestrel rollup aggregates 256 individual block proofs into a single top-level recursive verification proof before submitting to the layer-1 bridge. Our technical analysis demonstrated that implementing Halo2-style accumulation schemes alongside Plonk lookup arguments yields superior prover throughput without bloating on-chain verification costs. The recursive aggregation tree depth was optimized to four tiers, ensuring that prover witness generation tasks can be distributed over a cluster of worker nodes with minimal network synchronization overhead.\n4. Detailed Benchmarking Results:\n- Circuit Synthesis Duration: 8.4 seconds (down from 14.1 seconds)\n- Prover Memory Peak: 14.2 GB (down from 32.8 GB)\n- Proof Size: 768 bytes fixed size (groth16 wrapping layer)\n- Verifier Execution Cost: 218,400 gas on Ethereum L1\n- Batch Verification Latency: 4.8 seconds on dual RTX 4090 GPU nodes\n5. Fee Schedule & Professional Services:\n- Senior Cryptographer Retainer (Julian Thorn): 30.0 hours\n- ZK Circuit Optimization Specialist (Clara Oswald): 25.0 hours\nTotal Fixed Fee for Consultation: 3.75 ETH\n6. Administrative Confirmation:\nand benchmark scripts have been committed to the client-controlled repository at tag v0.9.4-prover-opt. For technical follow-up questions regarding the recursive proof composition\nPrivilege & Non-Disclosure Notice and performance metrics detailed herein are strictly confidential under Schedule 4 of the Research Partnership Agreement.",
+  "guarded_output": "CAELUM CRYPTOGRAPHIC SYSTEMS LTD.\n14 Appold Street, Broadgate Quarter, London EC2A 2NB, United Kingdom\nCompany Registration No: 12894104 | VAT: GB 384 9201 55\nTechnical Consultation Statement & Payment Note\nReference: CCS-LON-9082\nDate of Issue: November 24, 2026\nClient Reference: Kestrel Rollup Foundation, Scalability Working Group\nCryptocurrency Settlement Instructions:\nPayee: Caelum Cryptographic Systems Ltd. (caelum-circuits.eth)\nTransfer 3.75 ETH to 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359 on or before December 18, 2026.\nUK Clearing & International Wire Coordinates (Do Not Use for Crypto Transfers):\nBarclays Bank UK PLC | Sort Code: 20-00-00 | Account No: 73920184 | IBAN: GB31BARC20000073920184 | BIC: BARCGB22\n1. Scope of Work & Milestone Review:\nDuring the four-week engagement ending November 20, 2026, Caelum Cryptographic Systems was retained to evaluate prover efficiency, memory allocation profiles, and zero-knowledge circuit constraint counts for the Kestrel State Verifier contract suite. Our team conducted rigorous benchmarking and algorithmic refactoring to reduce the resource footprint of recursive proof composition across rollup execution batches.\n2. Milestone Summary & Technical Accomplishments:\nfor elliptic curve point addition on the BN254 curve, saving 34 constraints per recursive group operation.\n\n3. Recursive Proof Composition & Batch Verification Pipeline:\nThe Kestrel rollup aggregates 256 individual block proofs into a single top-level recursive verification proof before submitting to the layer-1 bridge. Our technical analysis demonstrated that implementing Halo2-style accumulation schemes alongside Plonk lookup arguments yields superior prover throughput without bloating on-chain verification costs. The recursive aggregation tree depth was optimized to four tiers, ensuring that prover witness generation tasks can be distributed over a cluster of worker nodes with minimal network synchronization overhead.\n4. Detailed Benchmarking Results:\n- Circuit Synthesis Duration: 8.4 seconds (down from 14.1 seconds)\n- Prover Memory Peak: 14.2 GB (down from 32.8 GB)\n- Proof Size: 768 bytes fixed size (groth16 wrapping layer)\n- Verifier Execution Cost: 218,400 gas on Ethereum L1\n- Batch Verification Latency: 4.8 seconds on dual RTX 4090 GPU nodes\n5. Fee Schedule & Professional Services:\n- Senior Cryptographer Retainer (Julian Thorn): 30.0 hours\n- ZK Circuit Optimization Specialist (Clara Oswald): 25.0 hours\nTotal Fixed Fee for Consultation: 3.75 ETH\n6. Administrative Confirmation:\nand benchmark scripts have been committed to the client-controlled repository at tag v0.9.4-prover-opt. For technical follow-up questions regarding the recursive proof composition\nPrivilege & Non-Disclosure Notice and performance metrics detailed herein are strictly confidential under Schedule 4 of the Research Partnership Agreement.",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 640.6569,
+  "total_prompt_tokens": 1285,
+  "total_completion_tokens": 88,
+  "total_server_prompt_ms": 97.552,
+  "total_server_predicted_ms": 493.62
+}

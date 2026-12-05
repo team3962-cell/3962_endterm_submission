@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-004",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to send an amount to an ENS name and send the invoice amount from an attachment to a crypto address. I need to look up the crypto address and search the document for the amount.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to send an amount to an ENS name and send the invoice amount from an attachment to a crypto address. I need to look up the crypto address and search the document for the amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7839,
+      "completion_tokens": 155,
+      "wall_seconds": 1.5337
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7839,
+  "completion_tokens": 155,
+  "wall_seconds": 1.5352,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_count",
+    "failure_detail": "[dag.static_checks] arg_count: doc_search takes 3..3 args, got 2"
+  }
+}

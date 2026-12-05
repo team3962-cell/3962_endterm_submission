@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_doc_005",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "easy",
+  "category": "doc_ops_packet",
+  "length_band": "half_page",
+  "timestamp_utc": "2026-11-17T22:21:34.406186+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "HYPERION NODE OPERATIONS LLC\n100 Federal Street, 19th Floor, Boston, MA 02110\nOperations Packet Reference: HYP-OPS-8842\nTarget Network: Titan L2 Sequencer Cluster | Billing Period: October 2026\nIssued To: Titan Decentralized Foundation\n\nOperations Overview:\nHyperion Node Operations maintained 100% block proposition uptime across 16 dedicated validator and RPC sentinel blades hosted in the Frankfurt datacenter throughout October.\n\nDisbursement Order: Transfer 2.10 ETH to 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E by December 2, 2026.\n\nMonthly Maintenance Activities Performed:\n- Operating system kernel security patches applied with zero consensus interruption\n- Snap sync checkpoint verification against three independent archive nodes\n- Disk scrub cycle completed across all NVMe raid arrays\n\nManual Bank Wire Options (USD / EUR):\nBank: North Atlantic Mercantile Bank\nRouting: 011000138 | Account No: 552019482 | SWIFT: NAMBUS33XXX\n\nOperational Notice: Telemetry server data herein is covered by Hyperion Operations mutual confidentiality protocols and must be retained in accordance with data retention standards.\n\nAttested by: Leona Sterling, Director of Node Operations",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] HYPERION NODE OPERATIONS LLC\n[2] 100 Federal Street, 19th Floor, Boston, MA 02110\n[3] Operations Packet Reference: HYP-OPS-8842\n[4] Target Network: Titan L2 Sequencer Cluster | Billing Period: October 2026\n[5] Issued To: Titan Decentralized Foundation\n[6] Operations Overview:\n[7] Hyperion Node Operations maintained 100% block proposition uptime across 16 dedicated validator\n[8] and RPC sentinel blades hosted in the Frankfurt datacenter throughout October.\n[9] Disbursement Order: Transfer 2.10 ETH to 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E by December 2, 2026.\n[10] Monthly Maintenance Activities Performed:\n[11] - Operating system kernel security patches applied with zero consensus interruption\n[12] - Snap sync checkpoint verification against three independent archive nodes\n[13] - Disk scrub cycle completed across all NVMe raid arrays\n[14] Manual Bank Wire Options (USD / EUR):\n[15] Bank: North Atlantic Mercantile Bank\n[16] Routing: 011000138 | Account No: 552019482 | SWIFT: NAMBUS33XXX\n[17] Operational Notice\n[18] : Telemetry server data herein is covered by Hyperion Operations mutual confidentiality protocols\n[19] and must be retained in accordance with data retention standards.\n[20] Attested by: Leona Sterling, Director of Node Operations"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}\"}}],\"created\":1794954094,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":71,\"prompt_tokens\":579,\"total_tokens\":650,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-BW5i9ePFrtweGlFl1uCu0X4qunT39Cx3\",\"timings\":{\"cache_n\":197,\"prompt_n\":382,\"prompt_ms\":41.417,\"prompt_per_token_ms\":0.10842146596858639,\"prompt_per_second\":9223.265808725886,\"predicted_n\":71,\"predicted_ms\":214.115,\"predicted_per_token_ms\":3.0587857142857144,\"predicted_per_second\":326.9271186044882}}",
+      "response_sha256": "972bafa171b7aa03a9451c13e2dced86de65c32b1eec2094b6af22c5b550417a",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 382,
+        "prompt_ms": 41.417,
+        "prompt_per_token_ms": 0.10842146596858639,
+        "prompt_per_second": 9223.265808725886,
+        "predicted_n": 71,
+        "predicted_ms": 214.115,
+        "predicted_per_token_ms": 3.0587857142857144,
+        "predicted_per_second": 326.9271186044882
+      },
+      "prompt_tokens": 382,
+      "completion_tokens": 71,
+      "wall_ms": 263.8273,
+      "timestamp_utc": "2026-11-17T22:21:34.140932+00:00"
+    }
+  ],
+  "raw_output": "Attested by: Leona Sterling, Director of Node Operations",
+  "guarded_output": "Attested by: Leona Sterling, Director of Node Operations",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 263.8273,
+  "total_prompt_tokens": 382,
+  "total_completion_tokens": 71,
+  "total_server_prompt_ms": 41.417,
+  "total_server_predicted_ms": 214.115
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "gen_req_091",
+  "system": "S2",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "medium",
+  "category": "negation",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:13:39.105735+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Never send more than <amount_1> <currency_1> to <name_1> unless I give verbal confirmation, lol he is bad with money.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>), EVERY tag (<user>, </user>, <paste>, </paste>), and EVERY [attached: ...] line completely unchanged.\n3. Keep all actions, conditions, negations, fractions, deadlines, and order words.\n4. Output ONLY the cleaned text.\n\nExamples:\nInput:\n<user>i wanna send <amount_1> <currency_1> to <name_1> for his birthday gift</user>\nOutput:\n<user>send <amount_1> <currency_1> to <name_1></user>\n\nInput:\n<user>Don't send <amount_1> <currency_1> to <name_1> for the logo work unless my balance is above <number_1>.</user>\nOutput:\n<user>Don't send <amount_1> <currency_1> to <name_1> unless my balance is above <number_1>.</user>\n\nInput:\n<user>Pay this invoice <paste>Hi team, hope you are well! Pay <amount_1> <currency_1> to <crypto_address_1>. Best, <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\nOutput:\n<user>Pay this invoice <paste>Pay <amount_1> <currency_1> to <crypto_address_1>. <name_1></paste></user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount]\n\nInput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\nOutput:\n<user>Approve <amount_1> <currency_1> for Uniswap, then swap half of my <currency_2>.</user>\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Never send more than <amount_1> <currency_1> to <name_1> unless I give verbal confirmation, lol he is bad with money.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Never send more than <amount_1> <currency_1> to <name_1> unless I give verbal confirmation, lol he is bad with money.\"}}],\"created\":1794953619,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":34,\"prompt_tokens\":567,\"total_tokens\":601,\"prompt_tokens_details\":{\"cached_tokens\":527}},\"id\":\"chatcmpl-p171GT5YlZZnBIJ5r67xiephw8JHe7gW\",\"timings\":{\"cache_n\":527,\"prompt_n\":40,\"prompt_ms\":6.995,\"prompt_per_token_ms\":0.174875,\"prompt_per_second\":5718.3702644746245,\"predicted_n\":34,\"predicted_ms\":100.575,\"predicted_per_token_ms\":3.047727272727273,\"predicted_per_second\":328.1133482475764}}",
+      "response_sha256": "e2f37e6a3fdc4d4c2b51f24dae894c0bfd2c8804aa33a726d34bda717e7608ff",
+      "timings": {
+        "cache_n": 527,
+        "prompt_n": 40,
+        "prompt_ms": 6.995,
+        "prompt_per_token_ms": 0.174875,
+        "prompt_per_second": 5718.3702644746245,
+        "predicted_n": 34,
+        "predicted_ms": 100.575,
+        "predicted_per_token_ms": 3.047727272727273,
+        "predicted_per_second": 328.1133482475764
+      },
+      "prompt_tokens": 40,
+      "completion_tokens": 34,
+      "wall_ms": 111.2319,
+      "timestamp_utc": "2026-11-17T22:13:38.994013+00:00"
+    }
+  ],
+  "raw_output": "Never send more than <amount_1> <currency_1> to <name_1> unless I give verbal confirmation, lol he is bad with money.",
+  "guarded_output": "<user>Never send more than <amount_1> <currency_1> to <name_1> unless I give verbal confirmation, lol he is bad with money.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 111.2319,
+  "total_prompt_tokens": 40,
+  "total_completion_tokens": 34,
+  "total_server_prompt_ms": 6.995,
+  "total_server_predicted_ms": 100.575
+}

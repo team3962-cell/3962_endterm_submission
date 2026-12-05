@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-030",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, resolve the invoice details using doc_search for amount and currency, then send the total due to the given crypto address.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice total')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<crypto_address_1>, <output_1>, <output_2>)\", parents: [n1, n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, resolve the invoice details using doc_search for amount and currency, then send the total due to the given crypto address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice total')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_1>, <output_2>)",
+            "parents": [
+              "n1",
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7904,
+      "completion_tokens": 153,
+      "wall_seconds": 2.1382
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7904,
+  "completion_tokens": 153,
+  "wall_seconds": 2.1397,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (3 nodes) did not match reference (3 nodes)."
+  }
+}

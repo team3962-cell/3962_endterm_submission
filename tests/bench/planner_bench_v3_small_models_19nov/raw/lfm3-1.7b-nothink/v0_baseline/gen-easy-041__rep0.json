@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-041",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"\n  - \"check_registry(<name_4>)\"\n  - \"check_registry(<name_5>)\"\n  - \"check_registry(<name_6>)\"\n  - \"check_registry(<name_7>)\"\n  - \"check_registry(<name_8>)\"\n  - \"check_registry(<name_9>)\"\n  - \"check_registry(<name_10>)\"\n  - \"check_registry(<name_11>)\"\n  - \"check_registry(<name_12>)\"\n  - \"check_registry(<name_13>)\"",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)",
+          "check_registry(<name_4>)",
+          "check_registry(<name_5>)",
+          "check_registry(<name_6>)",
+          "check_registry(<name_7>)",
+          "check_registry(<name_8>)",
+          "check_registry(<name_9>)",
+          "check_registry(<name_10>)",
+          "check_registry(<name_11>)",
+          "check_registry(<name_12>)",
+          "check_registry(<name_13>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8038,
+      "completion_tokens": 214,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.8491
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"which name/contacts are involved in the Permit2 allowance for Aave from my wallet? The request mentions 'my wallet' and 'Permit2', but no specific names or tokens were provided.\"",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "which name/contacts are involved in the Permit2 allowance for Aave from my wallet? The request mentions 'my wallet' and 'Permit2', but no specific names or tokens were provided."
+      },
+      "parse_error": null,
+      "prompt_tokens": 8363,
+      "completion_tokens": 55,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 1.0829
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16401,
+  "completion_tokens": 269,
+  "wall_seconds": 5.9335,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected.",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

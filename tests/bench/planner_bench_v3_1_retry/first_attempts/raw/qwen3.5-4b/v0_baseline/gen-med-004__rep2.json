@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-004",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Send two independent payments: one to an ENS name (requires resolution) and one using an amount from an attached document.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice amount')\", parents: []}\n  - {id: n3, type: tool, call: \"send(<output_1>, <amount_1>, <currency_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<output_2>, <crypto_address_1>, <currency_1>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send two independent payments: one to an ENS name (requires resolution) and one using an amount from an attached document.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_2>, <crypto_address_1>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7971,
+      "completion_tokens": 177,
+      "wall_seconds": 2.7751
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7971,
+  "completion_tokens": 177,
+  "wall_seconds": 2.7768,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:doc_search:amount not accepted for send.to",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

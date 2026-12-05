@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_176",
+  "system": "S3",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "hinglish",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:21:07.551444+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>arre bhai <name_1> ko aadha <currency_1> bhej de aur baaki <currency_2> mein swap kar de, chai nashte ka hisaab tha</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] arre bhai <name_1> ko aadha <currency_1> bhej de aur baaki <currency_2> mein swap kar de\n[1] , chai nashte ka hisaab tha\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794954067,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":261,\"total_tokens\":268,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-ZyYt88N6t9Sr07W6sj8StrLnpv57BoxP\",\"timings\":{\"cache_n\":203,\"prompt_n\":58,\"prompt_ms\":29.743,\"prompt_per_token_ms\":0.5128103448275861,\"prompt_per_second\":1950.0386645597287,\"predicted_n\":7,\"predicted_ms\":20.293,\"predicted_per_token_ms\":3.3821666666666665,\"predicted_per_second\":295.66845710343466}}",
+      "response_sha256": "9bf7f7e9f09dd75d4cdfd50fe2c6b8219f773c2eb16313ba3139e9b606ed20d2",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 58,
+        "prompt_ms": 29.743,
+        "prompt_per_token_ms": 0.5128103448275861,
+        "prompt_per_second": 1950.0386645597287,
+        "predicted_n": 7,
+        "predicted_ms": 20.293,
+        "predicted_per_token_ms": 3.3821666666666665,
+        "predicted_per_second": 295.66845710343466
+      },
+      "prompt_tokens": 58,
+      "completion_tokens": 7,
+      "wall_ms": 53.518,
+      "timestamp_utc": "2026-11-17T22:21:07.497328+00:00"
+    }
+  ],
+  "raw_output": "<user>arre bhai <name_1> ko aadha <currency_1> bhej de aur baaki <currency_2> mein swap kar de, chai nashte ka hisaab tha</user>",
+  "guarded_output": "<user>arre bhai <name_1> ko aadha <currency_1> bhej de aur baaki <currency_2> mein swap kar de, chai nashte ka hisaab tha</user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 53.518,
+  "total_prompt_tokens": 58,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 29.743,
+  "total_server_predicted_ms": 20.293
+}

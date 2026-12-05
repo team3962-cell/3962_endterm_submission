@@ -1,0 +1,33 @@
+{
+  "case_id": "pipe_gen_060",
+  "system": "MASK_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_ONLY",
+  "active_stages": [
+    "MASK"
+  ],
+  "raw_input": "Please pay the invoice at https://invoicing.example.org/bill/982 in USDC before Friday 5pm, because our bookkeeper is closing monthly accounts, then notify me.",
+  "entries": [
+    {
+      "placeholder": "<url_1>",
+      "value": "https://invoicing.example.org/bill/982"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Please pay the invoice at <url_1> in <currency_1> before Friday 5pm, because our bookkeeper is closing monthly accounts, then notify me.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2731
+  },
+  "final_output": "<user>Please pay the invoice at <url_1> in <currency_1> before Friday 5pm, because our bookkeeper is closing monthly accounts, then notify me.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2731,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

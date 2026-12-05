@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check doc1 for transfer approval (yes/no). If yes, search url_1 for payout info; if payout ready, send amount to address found at url_1; else send to ENS resolve. If no, do nothing.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n3, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"invoice total due\\\")\", parents: [n1]}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_3>, <currency_1>)\", parents: [n2, n3, n4, n5]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n7]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_2>, <output_4>, <currency_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n10, type: math, call: \"math(<output_5> > <number_?> )\", parents: [n2]}\n  - {id: n11, type: cond, call: \"math(<output_6> == 'yes')\", parents: [n9, n10]}\n  - {id: n12, type: cond, call: \"math(<output_6> == 'no')\", parents: [n9, n10]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n11]}\n  - {id: n14, type: tool, call: \"send(<crypto_address_2>, <output_4>, <currency_1>)\", parents: [n12]}\n  - {id: n15, type: tool, call: \"get_bal(<currency_1>)\", parents: [n9]}\n  - {id: n16, type: math, call: \"math(<output_7> / 2)\", parents: [n3]}\n  - {id: n17, type: tool, call: \"send(<crypto_address_1>, <output_8>, <currency_1>)\", parents: [n13]}\n  - {id: n18, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: [n14]}\n  - {id: n19, type: tool, call: \"send(<crypto_address_?, ?>, <output_9>, <currency_1>)\", parents: [n17]}\n  - {id: n20, type: tool, call: \"get_bal(<currency_1>)\", parents: [n15]}\n  - {id: n21, type: math, call: \"math(<output_8> / 2)\", parents: [n17]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_?, ?>, <output_10>, <currency_1>)\", parents: [n21]}\n  - {id: n23, type: tool, call: \"get_bal(<currency_2>)\", parents: [n20]}\n  - {id: n24, type: math, call: \"math(<output_9> / 2), parents: []\", parents: []}\n  - {id: n25, type: tool, call: \"send(<crypto_address_?, ?>, <output_11>, <currency_1>)\", parents: [n24]}\n  - {id: n26, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 29, column 5:\n      - {id: n26, type: tool, call: \"get ... \n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 29, column 89:\n     ... ency_1>, <currency_2>)\", parents\n                                         ^",
+      "prompt_tokens": 8118,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.1824
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8118,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.1909,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow mapping\n  in \"<unicode string>\", line 29, column 5:\n      - {id: n26, type: tool, call: \"get ... \n        ^\nexpected ',' or '}', but got '<stream end>'\n  in \"<unicode string>\", line 29, column 89:\n     ... ency_1>, <currency_2>)\", parents\n                                         ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

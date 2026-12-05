@@ -1,0 +1,72 @@
+{
+  "case_id": "pipe_gen_085",
+  "system": "MODEL_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MODEL_ONLY",
+  "active_stages": [
+    "MODEL"
+  ],
+  "raw_input": "First swap 2.0 ETH to USDC on Uniswap, then approve 1500 USDC for Aave pool at 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2, because I want to earn lending yield.",
+  "entries": [],
+  "stage_outputs": {
+    "MODEL": ", because I want to earn lending yield."
+  },
+  "stage_latencies_ms": {
+    "MODEL": 69.0398
+  },
+  "final_output": ", because I want to earn lending yield.",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "First swap 2.0 ETH to USDC on Uniswap, then approve 1500 USDC for Aave pool at 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2, because I want to earn lending yield.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] First\n[2] swap 2.0 ETH to USDC on Uniswap\n[3] , then\n[4] approve 1500 USDC\n[5] for Aave pool at 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\n[6] , because I want to earn lending yield."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5]}\"}}],\"created\":1794955699,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":301,\"total_tokens\":320,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-8MA1NBrdOgGH501hTuQKQYfw9paf1VVq\",\"timings\":{\"cache_n\":197,\"prompt_n\":104,\"prompt_ms\":9.183,\"prompt_per_token_ms\":0.08829807692307692,\"prompt_per_second\":11325.274964608516,\"predicted_n\":19,\"predicted_ms\":56.455,\"predicted_per_token_ms\":3.136388888888889,\"predicted_per_second\":318.8380125763883}}",
+      "response_sha256": "250b1456ed16fbee50ae32d4e40146be09dc70c7c07290851985e9a9bbb5de16",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 104,
+        "prompt_ms": 9.183,
+        "prompt_per_token_ms": 0.08829807692307692,
+        "prompt_per_second": 11325.274964608516,
+        "predicted_n": 19,
+        "predicted_ms": 56.455,
+        "predicted_per_token_ms": 3.136388888888889,
+        "predicted_per_second": 318.8380125763883
+      },
+      "prompt_tokens": 104,
+      "completion_tokens": 19,
+      "wall_ms": 69.0398,
+      "timestamp_utc": "2026-11-17T22:48:19.340176+00:00"
+    }
+  ],
+  "total_wall_ms": 69.0398,
+  "total_prompt_tokens": 104,
+  "total_completion_tokens": 19,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

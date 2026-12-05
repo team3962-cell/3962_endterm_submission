@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-3b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-014",
+  "tier": "hard",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract compliance signoff from doc, then check Permit2 expiry and permit accordingly.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'text', 'compliance signoff')\", parents: []}\n  - {id: n2, type: cond, call: \"math(n1 == 'yes')\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_1> <= 0)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_1) > 0)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"permit(<currency_1>, 'uniswap', <amount_1>)\", parents: [n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract compliance signoff from doc, then check Permit2 expiry and permit accordingly.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', 'compliance signoff')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(n1 == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'aave', 'no')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_1) > 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "permit(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4836,
+      "completion_tokens": 291,
+      "wall_seconds": 3.7207
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4836,
+  "completion_tokens": 291,
+  "wall_seconds": 3.7234,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at \"n1 == 'yes\""
+  }
+}

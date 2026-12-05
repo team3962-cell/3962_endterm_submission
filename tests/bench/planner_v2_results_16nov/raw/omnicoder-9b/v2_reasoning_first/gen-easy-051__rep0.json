@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-051",
+  "tier": "easy",
+  "category": "refusal",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8464,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6046
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<name_1> is not a known contact\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<name_1> is not a known contact"
+      },
+      "parse_error": null,
+      "prompt_tokens": 8506,
+      "completion_tokens": 23,
+      "wall_seconds": 0.7454
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16970,
+  "completion_tokens": 42,
+  "wall_seconds": 1.3508,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

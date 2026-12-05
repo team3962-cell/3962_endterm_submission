@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7815,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2248
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"The recipient address is resolved, but the request requires a swap to a different currency, so I need to plan the send and the subsequent swap.\"\nnodes:\n  - {id: n1, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_2>, <number_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The recipient address is resolved, but the request requires a swap to a different currency, so I need to plan the send and the subsequent swap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_2>, <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7864,
+      "completion_tokens": 123,
+      "wall_seconds": 1.2273
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15679,
+  "completion_tokens": 143,
+  "wall_seconds": 1.4536,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

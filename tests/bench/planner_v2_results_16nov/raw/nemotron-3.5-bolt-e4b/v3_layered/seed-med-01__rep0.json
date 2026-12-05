@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "model_id": "nemotron-3.5-bolt-e4b",
+  "variant": "v3_layered",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3128,
+      "completion_tokens": 20,
+      "wall_seconds": 0.441
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Send amount_1 first, then check remaining balance and swap half.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_1> - <amount_1>)\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_3> > 0)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= 0)\", parents: [n3]}\n  - {id: n6, type: math, call: \"math(<output_3> / 2)\", parents: [n4, n3]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_6>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send amount_1 first, then check remaining balance and swap half.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1> - <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= 0)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "math",
+            "call": "math(<output_3> / 2)",
+            "parents": [
+              "n4",
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_6>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3177,
+      "completion_tokens": 307,
+      "wall_seconds": 5.3499
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6305,
+  "completion_tokens": 327,
+  "wall_seconds": 5.7944,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (8 nodes) did not match reference (4 nodes)."
+  }
+}

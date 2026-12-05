@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-med-07",
+  "tier": "medium",
+  "category": "refusal",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: look up market strategies if balance is above threshold | Have: <currency_1>, <number_1>, <url_1> | Steps: get_bal n1 -> > n2 / <= n3; n4: doc_search n1, n2, n3 -> websearch n5; n5: websearch n1, n2, n3; n6: ask_user question: 'Which <url_1> do you mean?' options: ['<option_1>', '<option_2>'] | Sign: n5, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> > <number_1>)\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> <= <number_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'text', \\\"market strategies\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'text', \\\"market strategies\\\")\", parents: [n4]}\n  - {id: n6, type: tool, call: \"ask_user(question: 'Which <url_1> do you mean?', options: ['<option_1>', '<option_2>'])\", parents: [n5]}\n  - {id: n7, type: tool, call: \"websearch(<url_1>, 'text', \\\"market strategies\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n6, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: look up market strategies if balance is above threshold | Have: <currency_1>, <number_1>, <url_1> | Steps: get_bal n1 -> > n2 / <= n3; n4: doc_search n1, n2, n3 -> websearch n5; n5: websearch n1, n2, n3; n6: ask_user question: 'Which <url_1> do you mean?' options: ['<option_1>', '<option_2>'] | Sign: n5, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> > <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> <= <number_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'text', \"market strategies\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market strategies\")",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ask_user(question: 'Which <url_1> do you mean?', options: ['<option_1>', '<option_2>'])",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"market strategies\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n6",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4683,
+      "completion_tokens": 422,
+      "wall_seconds": 10.4375
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4683,
+  "completion_tokens": 422,
+  "wall_seconds": 10.441,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'question: '"
+  }
+}

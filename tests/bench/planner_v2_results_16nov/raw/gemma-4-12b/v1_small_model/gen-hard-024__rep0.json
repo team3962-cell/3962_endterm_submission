@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v1_small_model",
+  "case_id": "gen-hard-024",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract payment details from doc, get exchange rate, and branch based on rate to either send to a web-searched bonus address or the doc recipient.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payment amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payment currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> <= <number_1>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"websearch(<url_1>, 'address', \\\"bonus address\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_7>, <output_1>, <output_2>)\", parents: [n5, n1, n2, n7]}\n  - {id: n9, type: tool, call: \"send(<output_3>, <output_1>, <output_2>)\", parents: [n6, n1, n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Extract payment details from doc, get exchange rate, and branch based on rate to either send to a web-searched bonus address or the doc recipient.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payment amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payment currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> <= <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"bonus address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <output_1>, <output_2>)",
+            "parents": [
+              "n5",
+              "n1",
+              "n2",
+              "n7"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_3>, <output_1>, <output_2>)",
+            "parents": [
+              "n6",
+              "n1",
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4751,
+      "completion_tokens": 389,
+      "wall_seconds": 5.1501
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4751,
+  "completion_tokens": 389,
+  "wall_seconds": 5.1536,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (9 nodes) did not match reference (9 nodes)."
+  }
+}

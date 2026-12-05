@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-007",
+  "tier": "hard",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: search risk, extract token, check rate, conditional swap | Have: <url_1>, <doc_1>, <currency_1>, <number_1>, <amount_1>, <currency_2>, <ens_1>, <number_2> | Steps: websearch risk n1, doc_search token n2, get_exchange_Rate n3, cond > n4 / <= n5, swap n6, swap n7, ens_resolve n8, send n9 | Sign: n6, n7, n9\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', 'token risk ratings')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', 'target token')\", parents: []}\n  - {id: n3, type: tool, call: \"get_exchange_Rate(<currency_1>, <output_2>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> > <number_1>)\", parents: [n3]}\n  - {id: n5, type: cond, call: \"math(<output_3> <= <number_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <output_2>, <amount_1>, <number_2>)\", parents: [n4]}\n  - {id: n7, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_2>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n9, type: tool, call: \"send(<output_2>, <output_7>, <currency_1>)\", parents: [n8, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: search risk, extract token, check rate, conditional swap | Have: <url_1>, <doc_1>, <currency_1>, <number_1>, <amount_1>, <currency_2>, <ens_1>, <number_2> | Steps: websearch risk n1, doc_search token n2, get_exchange_Rate n3, cond > n4 / <= n5, swap n6, swap n7, ens_resolve n8, send n9 | Sign: n6, n7, n9",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', 'token risk ratings')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'target token')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <output_2>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> > <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_3> <= <number_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <output_2>, <amount_1>, <number_2>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_2>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "send(<output_2>, <output_7>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8550,
+      "completion_tokens": 457,
+      "wall_seconds": 11.6394
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8550,
+  "completion_tokens": 457,
+  "wall_seconds": 11.6428,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:output_not_parent",
+    "failure_detail": "[dag.static_checks] output_not_parent: <output_2> is not from a parent"
+  }
+}

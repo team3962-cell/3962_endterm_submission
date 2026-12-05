@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-035",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: fetch latest governance update from URL | Have: <url_1> | Steps: websearch text n1 | Sign: none\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"latest protocol governance update\\\")\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: fetch latest governance update from URL | Have: <url_1> | Steps: websearch text n1 | Sign: none",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"latest protocol governance update\")",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8454,
+      "completion_tokens": 77,
+      "wall_seconds": 0.7837
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8454,
+  "completion_tokens": 77,
+  "wall_seconds": 0.7845,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

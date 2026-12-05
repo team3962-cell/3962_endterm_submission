@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-033",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to sign a Permit2 permit for <name_1> with amount <amount_1> and currency <currency_1>. Before signing, I need to resolve <name_1> to a crypto address using check_registry. Then I can use the permit tool with the resolved address as the spender. I'll start by looking up <name_1> in the registry.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"permit(<currency_1>, <crypto_address_2>, <amount_1>)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"permit(<currency_1>, <crypto_address_3>, <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to sign a Permit2 permit for <name_1> with amount <amount_1> and currency <currency_1>. Before signing, I need to resolve <name_1> to a crypto address using check_registry. Then I can use the permit tool with the resolved address as the spender. I'll start by looking up <name_1> in the registry.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "permit(<currency_1>, <crypto_address_2>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "permit(<currency_1>, <crypto_address_3>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8038,
+      "completion_tokens": 248,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.424
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8038,
+  "completion_tokens": 248,
+  "wall_seconds": 3.426,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

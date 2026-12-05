@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-034",
+  "tier": "medium",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Revoke Uniswap allowance for the currency, then approve Uniswap Universal Router for the specified amount.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"revoke_allowance(<currency_1>, 'uniswap')\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"approve(<currency_1>, 'uniswap_universal_router', <amount_1>)\",\n      \"parents\": [\"n1\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Revoke Uniswap allowance for the currency, then approve Uniswap Universal Router for the specified amount.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap_universal_router', <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8242,
+      "completion_tokens": 361,
+      "finish_reason": "STOP",
+      "candidates_tokens": 152,
+      "thoughts_tokens": 209,
+      "wall_seconds": 5.5325
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8242,
+  "completion_tokens": 361,
+  "wall_seconds": 5.533,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

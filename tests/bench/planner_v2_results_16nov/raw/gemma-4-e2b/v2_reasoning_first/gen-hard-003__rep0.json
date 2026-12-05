@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-hard-003",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: search URL and conditional swap/send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <ens_1>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1> | Steps: websearch addr n1, rate n2 -> cond > n3 -> swap_and_send n4 (then) / else resolve n6 (then) send n7 -> send n8 (in every case) | Sign: n8\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text', \\\"gas commentary\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> > <number_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ens_resolve(<ens_2>)\", parents: [n3]}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <amount_2>, <currency_1>)\", parents: [n3]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_1>, <amount_3>, <currency_1>)\", parents: [n4, n6, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: search URL and conditional swap/send | Have: <url_1>, <currency_1>, <currency_2>, <number_1>, <ens_1>, <amount_1>, <amount_2>, <amount_3>, <crypto_address_1> | Steps: websearch addr n1, rate n2 -> cond > n3 -> swap_and_send n4 (then) / else resolve n6 (then) send n7 -> send n8 (in every case) | Sign: n8",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text', \"gas commentary\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> > <number_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap_and_send(<amount_1>, <currency_1>, <currency_2>, <ens_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ens_resolve(<ens_2>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_2>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n4",
+              "n6",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8881,
+      "completion_tokens": 397,
+      "wall_seconds": 3.9467
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8881,
+  "completion_tokens": 397,
+  "wall_seconds": 3.9496,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:bad_id",
+    "failure_detail": "[dag.static_checks] bad_id: expected id n5, got 'n6'"
+  }
+}

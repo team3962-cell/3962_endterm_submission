@@ -1,0 +1,214 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-023",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to check doc_1 for staking authorization, then either find a staking amount at url_1 and permit it for Uniswap, or revoke the allowance. I need to first read doc_1 to see what it contains about staking authorization. The document is attached as doc_1 and contains 1 text, 1 yes_no. I'll search for it to get the actual content.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'staking', 'yes_no')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'uniswap')\", parents: []}\n  - {id: n3, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}\n  - {id: n4, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: []}\n  - {id: n5, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: []}\n  - {id: n6, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>)\", parents: []}\n  - {id: n7, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n8, type: tool, call: \"websearch(<url_1>, 'staking amount')\", parents: []}\n  - {id: n9, type: tool, call: \"check_registry('uniswap')\", parents: []}\n  - {id: n10, type: tool, call: \"check_registry('uniswap_v2_router')\", parents: []}\n  - {id: n11, type: tool, call: \"check_registry('aave')\", parents: []}\n  - {id: n12, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n13, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')\", parents: []}\n  - {id: n14, type: tool, call: \"approve_permit2(<currency_1>, 'uniswap', <amount_1>)\", parents: []}\n  - {id: n15, type: tool, call: \"revoke_allowance(<currency_1>, 'uniswap')\", parents: []}\n  - {id: n16, type: tool, call: \"permit(<currency_1>, <output_1>, <amount_1>)\", parents: [n12]}\n  - {id: n17, type: tool, call: \"send(<output_1>, <output_2>, <currency_1>)\", parents: [n8, n9]}\n  - {id: n18, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_3>, <number_1>)\", parents: [n17]}\n  - {id: n19, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n20, type: tool, call: \"math(<output_19> / 3)\", parents: [n19]}\n  - {id: n21, type: tool, call: \"send(<crypto_address_1>, <output_20>, <currency_1>)\", parents: [n20]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_2>, <output_20>, <currency_1>)\", parents: [n20]}\n  - {id: n23, type: tool, call: \"send(<crypto_address_3>, <output_20>, <currency_1>)\", parents: [n20]}\n  - {id: n24, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n25, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n26, type: tool, call: \"websearch(<url_1>, 'yes_no')\", parents: []}\n ",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to check doc_1 for staking authorization, then either find a staking amount at url_1 and permit it for Uniswap, or revoke the allowance. I need to first read doc_1 to see what it contains about staking authorization. The document is attached as doc_1 and contains 1 text, 1 yes_no. I'll search for it to get the actual content.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'staking', 'yes_no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'staking amount')",
+            "parents": []
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "check_registry('uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "check_registry('uniswap_v2_router')",
+            "parents": []
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "check_registry('aave')",
+            "parents": []
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n13",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n14",
+            "type": "tool",
+            "call": "approve_permit2(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": []
+          },
+          {
+            "id": "n15",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n16",
+            "type": "tool",
+            "call": "permit(<currency_1>, <output_1>, <amount_1>)",
+            "parents": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n17",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n8",
+              "n9"
+            ]
+          },
+          {
+            "id": "n18",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_3>, <number_1>)",
+            "parents": [
+              "n17"
+            ]
+          },
+          {
+            "id": "n19",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n20",
+            "type": "tool",
+            "call": "math(<output_19> / 3)",
+            "parents": [
+              "n19"
+            ]
+          },
+          {
+            "id": "n21",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_20>, <currency_1>)",
+            "parents": [
+              "n20"
+            ]
+          },
+          {
+            "id": "n22",
+            "type": "tool",
+            "call": "send(<crypto_address_2>, <output_20>, <currency_1>)",
+            "parents": [
+              "n20"
+            ]
+          },
+          {
+            "id": "n23",
+            "type": "tool",
+            "call": "send(<crypto_address_3>, <output_20>, <currency_1>)",
+            "parents": [
+              "n20"
+            ]
+          },
+          {
+            "id": "n24",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n25",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n26",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no')",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8095,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 13.8641
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8095,
+  "completion_tokens": 1024,
+  "wall_seconds": 13.8727,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:type_mismatch",
+    "failure_detail": "[dag.static_checks] type_mismatch: math call must be type math or cond",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

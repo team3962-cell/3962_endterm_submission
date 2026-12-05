@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-010",
+  "tier": "hard",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to perform several actions: check balance, divide it by 3, send one-third to <crypto_address_1>, swap_and_send one-third of the balance to <ens_1> in <currency_2>, and approve one-third for Permit2. I need to resolve <ens_1> first, then calculate the amount, and then execute the three actions in parallel or sequentially as appropriate.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n3, type: math, call: \"math(<output_1> / 3)\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <output_3>, <currency_1>)\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap_and_send(<currency_1>, <currency_2>, <output_3>, <output_2>, null)\", parents: [n3, n2]}\n  - {id: n6, type: tool, call: \"approve(<currency_1>, 'permit2', <output_3>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to perform several actions: check balance, divide it by 3, send one-third to <crypto_address_1>, swap_and_send one-third of the balance to <ens_1> in <currency_2>, and approve one-third for Permit2. I need to resolve <ens_1> first, then calculate the amount, and then execute the three actions in parallel or sequentially as appropriate.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_1> / 3)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <output_3>, <currency_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap_and_send(<currency_1>, <currency_2>, <output_3>, <output_2>, null)",
+            "parents": [
+              "n3",
+              "n2"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7848,
+      "completion_tokens": 322,
+      "wall_seconds": 5.4894
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7848,
+  "completion_tokens": 322,
+  "wall_seconds": 5.492,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'null'"
+  }
+}

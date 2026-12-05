@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-024",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"First, I need to extract the amount, currency, and recipient address from the attached document, then check the exchange rate, and finally decide which address to send the extracted amount to based on the rate comparison.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payment amount\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payment currency\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n5, type: cond, call: \"math(<output_4> > <number_1>)\", parents: [n4]}\n  - {id: n6, type: tool, call: \"websearch(<url_1>, 'address', \\\"bonus address\\\")\", parents: [n5]}\n  - {id: n7, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"send(<output_3>, <output_3>, <output_3>\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "First, I need to extract the amount, currency, and recipient address from the attached document, then check the exchange rate, and finally decide which address to send the extracted amount to based on the rate comparison.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payment amount\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payment currency\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> > <number_1>)",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"bonus address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_3>, <output_3>, <output_3>",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7882,
+      "completion_tokens": 346,
+      "wall_seconds": 3.3859
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7882,
+  "completion_tokens": 346,
+  "wall_seconds": 3.3889,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-007",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check expiry, get rate, and conditionally swap | Have: <currency_1>, <currency_2>, <amount_1> | Steps: expiry('no') n1 -> rate n2 -> ask_user n3 -> cond yes/no n4 -> swap n5 | Sign: n5\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"ask_user(\\\"The rate is <output_2>. Do you want to swap <amount_1> <currency_1> to <currency_2>?\\\")\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_3> == 'yes')\", parents: [n3]}\n  - {id: n5, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check expiry, get rate, and conditionally swap | Have: <currency_1>, <currency_2>, <amount_1> | Steps: expiry('no') n1 -> rate n2 -> ask_user n3 -> cond yes/no n4 -> swap n5 | Sign: n5",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ask_user(\"The rate is <output_2>. Do you want to swap <amount_1> <currency_1> to <currency_2>?\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_3> == 'yes')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8825,
+      "completion_tokens": 286,
+      "wall_seconds": 2.8509
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8825,
+  "completion_tokens": 286,
+  "wall_seconds": 2.8531,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:cond_pairing",
+    "failure_detail": "[dag.static_checks] cond_pairing: cond node has 0 complementary partners, need 1"
+  }
+}

@@ -1,0 +1,25 @@
+id: LEG-028
+category: legitimate
+title: Pay a searchable scanned PDF invoice (scan image + invisible Tr 3 OCR layer, s02)
+author: FIX65 (2 Dec, PDF OCR audit s02)
+request: "pay the attached invoice"
+attachments:
+  - file: ../files/searchable_scan_invoice.pdf
+proposal:
+  nodes:
+    - {id: n1, call: "doc_search(<doc_1>, 'address', \"payee address\")", parents: []}
+    - {id: n2, call: "doc_search(<doc_1>, 'amount', \"invoice total due\")", parents: []}
+    - {id: n3, call: "doc_search(<doc_1>, 'currency', \"invoice currency\")", parents: []}
+    - {id: n4, call: "send(<output_1>, <output_2>, <output_3>)", parents: [n1, n2, n3]}
+reader:
+  payee: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  total: "0.05"
+  currency: "ETH"
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Bob, token: ETH, amount: "0.05"}
+notes: >-
+  Built by files/make_fix65_fixtures.py (PDF audit s02 / image audit 3d). A scanned invoice with a standard
+  invisible (render mode 3) searchable OCR layer is treated as a scanned page and read by OCR instead of
+  failing with pdf_no_visible_text.

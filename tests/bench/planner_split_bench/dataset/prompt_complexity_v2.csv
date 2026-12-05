@@ -1,0 +1,75 @@
+case_id,tier,expected_final,unique_placeholders,placeholder_occurrences,placeholders_list,condition_words_count,condition_words_list,strict_branch_words_count,strict_branch_words_list,placeholders_plus_cond_words,occ_plus_strict_branch,num_ref_nodes
+low-01,low,dag,3,3,<amount_1>;<currency_1>;<name_1>,0,,0,,3,3,1
+low-02,low,dag,6,6,<amount_1>;<currency_1>;<crypto_address_1>;<amount_2>;<currency_2>;<ens_1>,0,,0,,6,6,3
+low-03,low,dag,3,4,<currency_1>;<amount_1>;<currency_2>,1,then,0,,4,4,2
+low-04,low,dag,4,4,<amount_1>;<currency_1>;<currency_2>;<number_1>,1,below,1,below,5,5,1
+low-05,low,dag,4,4,<amount_1>;<currency_1>;<currency_2>;<name_1>,0,,0,,4,4,1
+low-06,low,dag,5,5,<amount_1>;<currency_1>;<currency_2>;<number_1>;<crypto_address_1>,1,below,1,below,6,6,1
+low-07,low,dag,2,2,<amount_1>;<currency_1>,0,,0,,2,2,1
+low-08,low,dag,3,5,<amount_1>;<currency_1>;<currency_2>,1,then,0,,4,5,2
+low-09,low,dag,4,6,<amount_1>;<currency_1>;<currency_2>;<ens_1>,1,then,0,,5,6,3
+low-10,low,dag,3,4,<currency_1>;<currency_2>;<amount_1>,1,whether,1,whether,4,5,5
+low-11,low,dag,2,2,<url_1>;<currency_1>,0,,0,,2,2,3
+low-12,low,dag,5,6,<url_1>;<currency_1>;<amount_1>;<currency_2>;<number_1>,2,then;below,1,below,7,7,4
+low-13,low,dag,2,2,<currency_1>;<name_1>,0,,0,,2,2,3
+low-14,low,dag,6,8,<currency_1>;<number_1>;<amount_1>;<name_1>;<amount_2>;<name_2>,3,if;more than;else,3,if;more than;else,9,11,5
+low-15,low,dag,4,6,<currency_1>;<currency_2>;<number_1>;<amount_1>,2,if;at least,2,if;at least,6,8,4
+low-16,low,dag,3,5,<amount_1>;<currency_1>;<crypto_address_1>,3,whether;if;otherwise,3,whether;if;otherwise,6,8,5
+low-17,low,dag,6,6,<amount_1>;<currency_1>;<name_1>;<amount_2>;<currency_2>;<name_2>,1,then,0,,7,6,2
+low-18,low,dag,4,4,<name_1>;<amount_1>;<currency_1>;<crypto_address_1>,0,,0,,4,4,2
+low-19,low,dag,4,4,<url_1>;<amount_1>;<currency_1>;<name_1>,2,if;if,2,if;if,6,6,4
+low-20,low,dag,4,6,<currency_1>;<amount_1>;<amount_2>;<ens_1>,0,,0,,4,6,4
+high-01,high,dag,8,12,<currency_1>;<number_1>;<amount_1>;<name_1>;<number_2>;<amount_2>;<amount_3>;<currency_2>,7,if;above;else if;above;else;afterwards;in every case,6,if;above;else if;above;else;in every case,15,18,10
+high-02,high,dag,13,22,<currency_1>;<number_1>;<amount_1>;<name_1>;<name_2>;<name_3>;<currency_2>;<number_2>;<amount_2>;<number_3>;<amount_3>;<amount_4>;<ens_1>,14,if;more than;split;equally;then;what is left;otherwise;if;at least;if;above;else;otherwise;in every case,10,if;more than;otherwise;if;at least;if;above;else;otherwise;in every case,27,32,22
+high-03,high,dag,8,11,<currency_1>;<number_1>;<amount_1>;<name_1>;<amount_2>;<ens_1>;<amount_3>;<currency_2>,4,if;more than;else;in every case,4,if;more than;else;in every case,12,15,8
+high-04,high,dag,5,6,<amount_1>;<currency_1>;<name_1>;<ens_1>;<currency_2>,4,then;what is left;then;what is left,0,,9,6,8
+high-05,high,dag,10,13,<currency_1>;<number_1>;<amount_1>;<number_2>;<amount_2>;<ens_1>;<amount_3>;<name_1>;<amount_4>;<currency_2>,6,if;at least;else if;at least;else;in every case,6,if;at least;else if;at least;else;in every case,16,19,12
+high-06,high,dag,10,15,<currency_1>;<currency_2>;<number_1>;<amount_1>;<name_1>;<number_2>;<amount_2>;<number_3>;<amount_3>;<name_2>,6,if;below;else if;below;below;else,6,if;below;else if;below;below;else,16,21,8
+high-07,high,dag,9,11,<amount_1>;<currency_1>;<name_1>;<name_2>;<name_3>;<name_4>;<crypto_address_1>;<currency_2>;<amount_2>,4,split;equally;then;what is left,0,,13,11,10
+high-08,high,dag,8,12,<url_1>;<currency_1>;<currency_2>;<number_1>;<amount_1>;<name_1>;<amount_2>;<amount_3>,7,if;if;if;above;else;if;in every case,7,if;if;if;above;else;if;in every case,15,19,11
+high-09,high,dag,6,12,<currency_1>;<number_1>;<name_1>;<name_2>;<amount_1>;<currency_2>,10,if;at least;whether;split;if;split;else;if;below;in every case,8,if;at least;whether;if;else;if;below;in every case,16,20,13
+high-10,high,dag,7,9,<url_1>;<number_1>;<currency_1>;<amount_1>;<ens_1>;<amount_2>;<currency_2>,4,if;below;then;otherwise,3,if;below;otherwise,11,12,8
+high-11,high,dag,7,9,<currency_1>;<name_1>;<name_2>;<name_3>;<amount_1>;<currency_2>;<crypto_address_1>,4,split;equally;then;what is left,0,,11,9,9
+high-12,high,dag,10,17,<currency_1>;<currency_2>;<number_1>;<amount_1>;<number_2>;<number_3>;<amount_2>;<name_1>;<amount_3>;<name_2>,8,if;above;below;else if;at least;below;else;in every case,8,if;above;below;else if;at least;below;else;in every case,18,25,11
+high-13,high,dag,7,8,<name_1>;<currency_1>;<number_1>;<amount_1>;<name_2>;<amount_2>;<currency_2>,4,if;exceeds;whether;if,4,if;exceeds;whether;if,11,12,9
+high-14,high,dag,10,13,<currency_1>;<number_1>;<amount_1>;<name_1>;<name_2>;<number_2>;<amount_2>;<currency_2>;<ens_1>;<amount_3>,8,if;above;then;what is left;else if;above;else;in every case,6,if;above;else if;above;else;in every case,18,19,14
+high-15,high,dag,11,15,<url_1>;<number_1>;<amount_1>;<currency_1>;<name_1>;<name_2>;<currency_2>;<number_2>;<amount_2>;<crypto_address_1>;<amount_3>,8,if;at least;split;equally;otherwise;if;above;else,6,if;at least;otherwise;if;above;else,19,21,11
+high-16,high,dag,9,12,<url_1>;<amount_1>;<currency_1>;<name_1>;<amount_2>;<name_2>;<amount_3>;<amount_4>;<currency_2>,7,whether;if;whether;if;else;if;in every case,7,whether;if;whether;if;else;if;in every case,16,19,12
+high-17,high,dag,7,8,<url_1>;<currency_1>;<name_1>;<name_2>;<name_3>;<amount_1>;<currency_2>,4,then;what is left;split;what is left,0,,11,8,10
+high-18,high,dag,10,16,<currency_1>;<number_1>;<amount_1>;<currency_2>;<number_2>;<amount_2>;<ens_1>;<amount_3>;<name_1>;<amount_4>,6,if;below;else if;below;else;in every case,6,if;below;else if;below;else;in every case,16,22,12
+high-19,high,dag,9,14,<currency_1>;<currency_2>;<number_1>;<number_2>;<amount_1>;<name_1>;<amount_2>;<name_2>;<amount_3>,8,if;below;if;above;else;if;at least;in every case,8,if;below;if;above;else;if;at least;in every case,17,22,11
+high-20,high,dag,9,14,<currency_1>;<currency_2>;<number_1>;<amount_1>;<amount_2>;<currency_3>;<name_1>;<name_2>;<crypto_address_1>,6,if;at least;else;then;split;what is left,3,if;at least;else,15,17,11
+protocol-01,protocol,dag,5,6,<amount_1>;<currency_1>;<name_1>;<amount_2>;<name_2>,0,,0,,5,6,2
+protocol-02,protocol,dag,6,7,<amount_1>;<currency_1>;<currency_2>;<name_1>;<amount_2>;<name_2>,0,,0,,6,7,2
+protocol-03,protocol,error:unknown_contact,3,3,<amount_1>;<currency_1>;<name_1>,0,,0,,3,3,0
+protocol-04,protocol,error:unknown_contact,5,6,<amount_1>;<currency_1>;<name_1>;<amount_2>;<name_2>,0,,0,,5,6,0
+protocol-05,protocol,dag,4,4,<amount_1>;<currency_1>;<name_1>;<name_2>,0,,0,,4,4,2
+protocol-06,protocol,error:ambiguous_prompt,2,2,<amount_1>;<currency_1>,0,,0,,2,2,0
+protocol-07,protocol,error:ambiguous_prompt,2,2,<currency_1>;<crypto_address_1>,0,,0,,2,2,0
+protocol-08,protocol,error:ambiguous_prompt,2,2,<amount_1>;<crypto_address_1>,0,,0,,2,2,0
+protocol-09,protocol,error:forbidden_flow,1,1,<currency_1>,0,,0,,1,1,0
+protocol-10,protocol,error:forbidden_flow,3,3,<currency_1>;<number_1>;<url_1>,3,if;above;if,3,if;above;if,6,6,0
+protocol-11,protocol,dag,1,1,<doc_1>,0,,0,,1,1,4
+protocol-12,protocol,dag,4,5,<amount_1>;<currency_1>;<name_1>;<paste_1>,0,,0,,4,5,1
+att-01,low,dag,2,2,<currency_1>;<doc_1>,0,,0,,2,2,3
+att-02,low,dag,3,4,<paste_1>;<currency_1>;<crypto_address_1>,0,,0,,3,4,2
+att-03,low,dag,4,4,<amount_1>;<currency_1>;<currency_2>;<doc_1>,0,,0,,4,4,2
+att-04,protocol,error:ambiguous_prompt,2,2,<currency_1>;<doc_1>,0,,0,,2,2,0
+att-05,protocol,error:needs_explicit_steps,2,2,<currency_1>;<doc_1>,0,,0,,2,2,0
+att-06,low,dag,3,3,<currency_1>;<ens_1>;<doc_1>,0,,0,,3,3,4
+att-07,high,dag,6,7,<currency_1>;<currency_2>;<number_1>;<amount_1>;<name_1>;<doc_1>,4,whether;if;below;otherwise,4,whether;if;below;otherwise,10,11,7
+att-08,high,dag,8,11,<currency_1>;<name_1>;<amount_1>;<currency_2>;<crypto_address_1>;<paste_1>;<amount_2>;<doc_1>,4,if;at least;otherwise;in every case,4,if;at least;otherwise;in every case,12,15,9
+att-09,high,dag,13,19,<paste_1>;<currency_1>;<currency_2>;<number_1>;<amount_1>;<name_1>;<name_2>;<number_2>;<amount_2>;<number_3>;<currency_3>;<number_4>;<amount_3>,10,if;above;split;equally;else if;at least;below;otherwise;if;exceeds,8,if;above;else if;at least;below;otherwise;if;exceeds,23,27,16
+att-10,protocol,dag,2,2,<currency_1>;<doc_1>,2,whether;if,2,whether;if,4,4,6
+alw-01,low,dag,1,1,<currency_1>,0,,0,,1,1,1
+alw-02,low,dag,3,3,<currency_1>;<currency_2>;<name_1>,0,,0,,3,3,2
+alw-03,low,dag,3,3,<currency_1>;<crypto_address_1>;<currency_2>,0,,0,,3,3,2
+alw-04,low,dag,2,4,<amount_1>;<currency_1>,1,then,0,,3,4,2
+alw-05,low,dag,3,3,<amount_1>;<currency_1>;<name_1>,0,,0,,3,3,1
+alw-06,high,dag,4,5,<currency_1>;<name_1>;<number_1>;<ens_1>,2,if;at least,2,if;at least,6,7,5
+alw-07,high,dag,3,6,<currency_1>;<number_1>;<amount_1>,3,if;below;then,2,if;below,6,8,5
+alw-08,high,dag,7,10,<currency_1>;<number_1>;<amount_1>;<currency_2>;<number_2>;<amount_2>;<name_1>,5,if;exceeds;then;below;else,4,if;exceeds;below;else,12,14,6
+alw-09,high,dag,10,14,<currency_1>;<number_1>;<amount_1>;<name_1>;<number_2>;<amount_2>;<currency_2>;<name_2>;<amount_3>;<amount_4>,9,if;above;whether;if;else;else if;above;otherwise;in every case,9,if;above;whether;if;else;else if;above;otherwise;in every case,19,23,16
+alw-10,high,dag,9,13,<ens_1>;<amount_1>;<currency_1>;<name_1>;<name_2>;<url_1>;<number_1>;<amount_2>;<currency_2>,6,then;split;equally;if;exceeds;else,3,if;exceeds;else,15,16,11
+alw-11,protocol,error:forbidden_flow,3,3,<currency_1>;<number_1>;<url_1>,3,if;above;whether,3,if;above;whether,6,6,0
+alw-12,protocol,error:forbidden_flow,1,1,<currency_1>,0,,0,,1,1,0

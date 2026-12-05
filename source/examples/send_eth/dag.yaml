@@ -1,0 +1,5 @@
+# Example DAG: "send 0.1 ETH to Alice"
+thought: "Resolve Alice from the address book and send 0.1 ETH to her."
+nodes:
+  - {id: n1, type: tool, call: "check_registry(<name_1>)", parents: []}
+  - {id: n2, type: tool, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}

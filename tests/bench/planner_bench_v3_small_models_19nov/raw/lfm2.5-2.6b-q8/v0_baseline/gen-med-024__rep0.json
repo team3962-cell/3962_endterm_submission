@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-024",
+  "tier": "medium",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to check an exchange rate, swap currency, and send to a contact. First I need to resolve the contact <name_1> to an address, and get the exchange rate between <currency_1> and <currency_2>. These are independent lookups, so I can do them in parallel.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_2>)\", parents: [n2, n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to check an exchange rate, swap currency, and send to a contact. First I need to resolve the contact <name_1> to an address, and get the exchange rate between <currency_1> and <currency_2>. These are independent lookups, so I can do them in parallel.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "ens_resolve(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_2>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8058,
+      "completion_tokens": 214,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.0155
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8058,
+  "completion_tokens": 214,
+  "wall_seconds": 3.0173,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

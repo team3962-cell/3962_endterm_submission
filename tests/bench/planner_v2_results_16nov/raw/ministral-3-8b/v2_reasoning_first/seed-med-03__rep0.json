@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-med-03",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"\n  - \"check_registry(<name_3>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)",
+          "check_registry(<name_3>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8504,
+      "completion_tokens": 44,
+      "wall_seconds": 0.5341
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: pay invoice from doc, check/revoke Aave allowance | Have: <doc_1> (addr/amt/currency), 'aave', <currency_1> | Steps: doc_search n1..n3 -> send n4; allowance n5 -> revoke_allowance n6 | Sign: n4, n6\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'address', 'invoice payee address')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'amount', 'invoice amount')\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', 'invoice currency')\", parents: []}\n  - {id: n4, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n2, n3]}\n  - {id: n5, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n6, type: tool, call: \"revoke_allowance(<currency_1>, 'aave')\", parents: [n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: pay invoice from doc, check/revoke Aave allowance | Have: <doc_1> (addr/amt/currency), 'aave', <currency_1> | Steps: doc_search n1..n3 -> send n4; allowance n5 -> revoke_allowance n6 | Sign: n4, n6",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'invoice payee address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'invoice amount')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', 'invoice currency')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'aave')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'aave')",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8580,
+      "completion_tokens": 301,
+      "wall_seconds": 2.8851
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 17084,
+  "completion_tokens": 345,
+  "wall_seconds": 3.4221,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) did not match reference (6 nodes)."
+  }
+}

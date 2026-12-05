@@ -1,0 +1,1 @@
+No model attempts have been recorded yet. The harness creates one JSON trace per real attempt under DR-ID/1.json, DR-ID/2.json, and DR-ID/3.json when the required local reader, matching model file, environment metadata, and build confirmation are available.

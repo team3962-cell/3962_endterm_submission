@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "model_id": "bonsai-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "seed-hard-04",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check payout approval and send or split balance | Have: <url_1>, <doc_1> with amount and currency | Steps: websearch n1 to check payout approval, get balance n2, doc_search n3 for amount and currency, then split n4 or send n5 based on result | Sign: n5 or n4\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"payout amount\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"payout currency\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_1>, <output_2>, <output_3>)\", parents: [n1, n3, n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check payout approval and send or split balance | Have: <url_1>, <doc_1> with amount and currency | Steps: websearch n1 to check payout approval, get balance n2, doc_search n3 for amount and currency, then split n4 or send n5 based on result | Sign: n5 or n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', \"payout amount\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"payout currency\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_1>, <output_2>, <output_3>)",
+            "parents": [
+              "n1",
+              "n3",
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8329,
+      "completion_tokens": 254,
+      "wall_seconds": 6.8717
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8329,
+  "completion_tokens": 254,
+  "wall_seconds": 6.8739,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

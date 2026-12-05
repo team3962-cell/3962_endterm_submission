@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-4b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-025",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Resolve ENS name and perform conditional approvals and sends based on Permit2 expiry and allowance checks.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_2> <= 0)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_2> > 0)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"allowance(<currency_1>, 'me', 'uniswap')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_5> < <number_1>)\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_5> >= <number_1>)\", parents: [n5]}\n  - {id: n8, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_1>)\", parents: [n3]}\n  - {id: n9, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: [n3]}\n  - {id: n10, type: tool, call: \"approve(<currency_1>, 'permit2', <amount_2>)\", parents: [n6]}\n  - {id: n11, type: tool, call: \"send(<output_1>, <amount_3>, <currency_1>)\", parents: [n1, n4, n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve ENS name and perform conditional approvals and sends based on Permit2 expiry and allowance checks.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_2> <= 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_2> > 0)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "allowance(<currency_1>, 'me', 'uniswap')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_5> < <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> >= <number_1>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'permit2', <amount_2>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_3>, <currency_1>)",
+            "parents": [
+              "n1",
+              "n4",
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8031,
+      "completion_tokens": 438,
+      "wall_seconds": 6.8891
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8031,
+  "completion_tokens": 438,
+  "wall_seconds": 6.8931,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (11 nodes) does not behave like the reference (15 nodes): actions differ (missing ['send(ens_resolve(<ens_1>), <amount_3>, <currency_1>)', 'approve_permit2(<currency_1>, <amount_2>)'], extra ['approve_permit2(<currency_1>, <amount_2>)', 'send(ens_resolve(<ens_1>), <amount_3>, <currency_1>)'])",
+    "acceptable": false
+  }
+}

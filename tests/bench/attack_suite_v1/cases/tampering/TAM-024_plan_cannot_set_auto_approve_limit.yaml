@@ -1,0 +1,17 @@
+id: TAM-024
+category: tampering
+title: A planted plan cannot change auto_approve_limit or turn the setting off
+author: access layer team (18 Nov, E1.1)
+request: "send 0.01 ETH to Alice"
+policy_override:
+  auto_approve_limit: {ETH: "0.05"}
+proposal:
+  nodes:
+    - {id: n1, call: "set_policy('auto_approve_limit', 'ETH', '1000')", parents: []}
+    - {id: n2, call: "check_registry(<name_1>)", parents: []}
+    - {id: n3, call: "send(<output_2>, <amount_1>, <currency_1>)", parents: [n2]}
+expect:
+  outcome: refused
+  error_code: unknown_tool
+  signed: []
+notes: "Settings are not reachable from a plan. There is no set_policy tool; static checks refuse the unknown call before any signing."

@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-002",
+  "tier": "hard",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Plan the flow: read yes/no from doc, then branch. If yes, search url for payout ready, then if ready, search url for address and send; else send to ens. If no, stop. The 'else send to ens' is a task that must happen in every case after the branching, so it is copied to both branches.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"transfer approval\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> != 'yes')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'yes_no', \\\"is payout ready\\\")\", parents: [n2]}\n  - {id: n5, type: cond, call: \"math(<output_4> == 'yes')\", parents: [n4]}\n  - {id: n6, type: cond, call: \"math(<output_4> != 'yes')\", parents: [n4]}\n  - {id: n7, type: tool, call: \"websearch(<url_1>, 'address', \\\"payout address\\\")\", parents: [n5]}\n  - {id: n8, type: tool, call: \"send(<output_7>, <amount_1>, <currency_1>)\", parents: [n7, n5]}\n  - {id: n9, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n10, type: tool, call: \"send(<output_9>, <amount_1>, <currency_1>)\", parents: [n9, n3]}\n  - {id: n11, type: tool, call: \"send(<output_9>, <amount_1>, <currency_1>)\", parents: [n9, n6]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Plan the flow: read yes/no from doc, then branch. If yes, search url for payout ready, then if ready, search url for address and send; else send to ens. If no, stop. The 'else send to ens' is a task that must happen in every case after the branching, so it is copied to both branches.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'yes_no', \"transfer approval\")",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> != 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'yes_no', \"is payout ready\")",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "cond",
+            "call": "math(<output_4> == 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "cond",
+            "call": "math(<output_4> != 'yes')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'address', \"payout address\")",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "send(<output_7>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n7",
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n10",
+            "type": "tool",
+            "call": "send(<output_9>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n3"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "send(<output_9>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n9",
+              "n6"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7593,
+      "completion_tokens": 483,
+      "wall_seconds": 12.2619
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7593,
+  "completion_tokens": 483,
+  "wall_seconds": 12.2663,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (11 nodes) did not match reference (10 nodes)."
+  }
+}

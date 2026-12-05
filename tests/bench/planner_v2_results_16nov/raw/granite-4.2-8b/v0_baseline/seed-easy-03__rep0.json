@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-03",
+  "tier": "easy",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"\n  - \"check_registry(<name_2>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)",
+          "check_registry(<name_2>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7881,
+      "completion_tokens": 35,
+      "wall_seconds": 1.052
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"which contact names to resolve for Aave and Permit2\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "which contact names to resolve for Aave and Permit2"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7946,
+      "completion_tokens": 26,
+      "wall_seconds": 0.7815
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15827,
+  "completion_tokens": 61,
+  "wall_seconds": 1.8344,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-021",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to display market commentary, extract an address and currency from document1, extract an amount from document2, send the extracted amount to the extracted address, check the remaining balance of the currency, and conditionally swap half of the remaining balance to another currency.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'text')\", parents: []}\n  - {id: n2, type: tool, call: \"doc_search(<doc_1>, 'address', \\\"recipient address\\\")\", parents: []}\n  - {id: n3, type: tool, call: \"doc_search(<doc_1>, 'currency', \\\"currency\\\")\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_2>, 'amount', \\\"payment amount\\\")\", parents: []}\n  - {id: n5, type: tool, call: \"send(<output_2>, <output_4>, <output_3>)\", parents: [n2, n3, n4]}\n  - {id: n6, type: tool, call: \"get_bal(<output_3>)\", parents: [n5]}\n  - {id: n7, type: cond, call: \"math(<output_6> > <number_1>)\", parents: [n6]}\n  - {id: n8, type: tool, call: \"swap(<output_3>, <currency_2>, <output_6> / 2)\", parents: [n7]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to display market commentary, extract an address and currency from document1, extract an amount from document2, send the extracted amount to the extracted address, check the remaining balance of the currency, and conditionally swap half of the remaining balance to another currency.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'text')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', \"recipient address\")",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'currency', \"currency\")",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_2>, 'amount', \"payment amount\")",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "send(<output_2>, <output_4>, <output_3>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_bal(<output_3>)",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_6> > <number_1>)",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "tool",
+            "call": "swap(<output_3>, <currency_2>, <output_6> / 2)",
+            "parents": [
+              "n7"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7890,
+      "completion_tokens": 354,
+      "wall_seconds": 3.4455
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7890,
+  "completion_tokens": 354,
+  "wall_seconds": 3.4486,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: expected a comma between arguments"
+  }
+}

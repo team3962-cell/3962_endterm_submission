@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-033",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"lookup\",\n  \"calls\": [\n    \"check_registry(<name_1>)\"\n  ]\n}",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8233,
+      "completion_tokens": 262,
+      "finish_reason": "STOP",
+      "candidates_tokens": 32,
+      "thoughts_tokens": 230,
+      "wall_seconds": 4.3779
+    },
+    {
+      "turn": 2,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Sign a Permit2 permit of the requested token amount for the resolved contact address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\",\n      \"parents\": []\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Sign a Permit2 permit of the requested token amount for the resolved contact address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8287,
+      "completion_tokens": 287,
+      "finish_reason": "STOP",
+      "candidates_tokens": 102,
+      "thoughts_tokens": 185,
+      "wall_seconds": 4.5054
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16520,
+  "completion_tokens": 549,
+  "wall_seconds": 8.8843,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

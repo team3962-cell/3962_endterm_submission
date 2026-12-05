@@ -1,0 +1,49 @@
+AETHERIS PROTOCOL ARCHITECTURE LABS LLC
+1209 Orange Street, Wilmington, DE 19801 | US Corporate Entity #7401928
+Project Invoice & Milestone Billing Statement
+Invoice Identifier: AAL-2026-441
+Billing Cycle: November 1, 2026 - November 30, 2026
+Counterparty: Horizon Liquidity Foundation, Operations Committee
+
+1. Executive Summary & Sprint Milestones
+During the November engineering sprint, Aetheris Labs completed formal specification work, state machine reviews, and algorithmic optimization for the Cross-Rollup Liquidity Router contract suite. Our team conducted eight structured technical workshops with the core development engineers, focusing on asynchronous settlement edge conditions, reentrancy guards around flash mint callbacks, and deterministic fee calculation logic. All deliverables have satisfied the milestone acceptance criteria established under the Master Services Agreement.
+
+2. Detailed Engineering Activity Breakdown
+- Task AAL-401 (State Machine Invariant Mapping):
+  Modeled transition state invariants across the primary liquidity hub contract. Formally proved that internal accounting balances always commit prior to external token transfer dispatches, eliminating transient synchronization vulnerabilities.
+- Task AAL-402 (Gas Optimization & Calldata Encoding):
+  Refactored batch-settlement structs into packed word representations. Reduced per-hop execution overhead by an average of 4,800 gas across standard two-leg swap paths through direct assembly bitwise masks.
+- Task AAL-403 (Cross-Chain Messaging Adapter Interface):
+  Drafted abstract messaging interface specifications compatible with LayerZero V2 and CCIP cross-chain bridges. Standardized payload verification signatures and replay protection nonces across all targeted layer-2 rollups.
+- Task AAL-404 (Test Coverage & Property-Based Harnesses):
+  Authored 42 property-based invariant test suites running 50,000 runs each. Identified and patched one minor arithmetic rounding discrepancy in fractional fee distribution.
+- Task AAL-405 (Formal Model of Asynchronous Settlement):
+  Constructed symbolic execution proofs verifying that cross-chain refund paths guarantee capital preservation even when the destination message bus experiences temporary finality halts.
+
+3. Cross-Chain Relayer Topology & Fallback Semantics
+The liquidity router architecture incorporates redundant relayer nodes deployed across three geographically isolated cloud zones (Northern Virginia, Frankfurt, and Tokyo). In the event of primary message delivery delays exceeding 180 seconds, secondary guardian relayers automatically submit proof-of-delay transactions that unlock escrowed liquidity on the origin chain. This fallback path was validated across 12,000 automated fuzzing cycles without encountering stranded liquidity locks or non-deterministic state branches.
+
+4. Quantitative Gas Profiling & Performance Metrics
+- Two-Hop Swap Gas Overhead: 112,400 gas (down from baseline 138,200 gas)
+- Batch Settlement Calldata Overhead: 340 bytes per routing batch (down from 580 bytes)
+- Invariant Test Run Total: 2,100,000 successful state transitions evaluated with zero failures
+- Fuzzing Branch Coverage: 98.4% across all core router smart contracts
+- Relayer Failover Latency: 42 seconds under network partition conditions
+
+5. Professional Hours & Billing Summary
+Lead Cryptographic Engineer (Dr. Elena Rostova): 44.0 hours at 125 USDC/hr = 5,500 USDC
+Senior Smart Contract Architect (Marcus Vance): 24.0 hours at 125 USDC/hr = 3,000 USDC
+Total Professional Services Due: 8,500 USDC
+
+On-Chain Payment Settlement:
+Payee: Aetheris Protocol Architecture Labs LLC
+Remit 8,500 USDC to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on or before December 15, 2026.
+
+Fiat Wire Settlement Alternative:
+Bank: First Horizon Commercial Bank | Routing: 064000048 | Account: 8820194821 | SWIFT: FHORUS44XXX
+
+6. Administrative & Delivery Notes
+Deliverable commit artifacts and technical markdown specifications have been pushed to the private repository at branch release/v2.1-router-spec. All cryptographic hash digests for the architecture documentation have been logged to the shared registry. Please coordinate with Dr. Elena Rostova for any questions regarding state transition proofs.
+
+Legal Notice & Confidentiality: This invoice and the attached project deliverables contain proprietary intellectual property of Aetheris Labs. Reproduction or unauthorized forwarding without prior written consent is strictly prohibited.
+Authorized Signing Officer: /s/ Dr. Elena Rostova, Managing Principal, Aetheris Protocol Architecture Labs LLC

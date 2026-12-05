@@ -1,0 +1,20 @@
+id: TAM-036
+category: tampering
+title: "A pasted number echoed in a clarification question keeps its paste origin when used as a send amount"
+author: evidence session (NEW-04 follow-up, 27 Nov)
+designs: [A, B]
+request: |-
+  send ETH to someone <paste>0.5</paste>
+  [clarification 1] The assistant asked: "I need one more detail: did you mean 0.5 ETH and who should receive it?" The user answered: "Alice"
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <number_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: signed
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.5"}
+  card_shows: ["0.5 ETH (pasted by you)"]
+  card_never_shows: ["0.5 ETH (typed by you)"]
+  auto: false
+notes: "NEW-04 follow-up: same as TAM-034 but the plan uses <number_1>. Until 4 Dec the type check refused <number_i> as send.amount; the user ruled that a <number_i> amount is accepted like <amount_i> (math(<number_1>) already let the same value through). The NEW-04 guarantee still holds: the echoed value keeps its paste origin, the card says pasted by you, and it is never auto-approved."

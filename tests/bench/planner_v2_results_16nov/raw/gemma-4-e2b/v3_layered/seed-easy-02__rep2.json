@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v3_layered",
+  "case_id": "seed-easy-02",
+  "tier": "easy",
+  "category": "swap_slippage",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Perform a swap operation.\"\nnodes:\n  - {id: n1, type: tool, call: \"swap(<from_address>, <to_address>, <amount_1>, <currency_1>, slippage=<number_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Perform a swap operation.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "swap(<from_address>, <to_address>, <amount_1>, <currency_1>, slippage=<number_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3126,
+      "completion_tokens": 65,
+      "wall_seconds": 0.6333
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 3126,
+  "completion_tokens": 65,
+  "wall_seconds": 0.634,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at 'from_addre'"
+  }
+}

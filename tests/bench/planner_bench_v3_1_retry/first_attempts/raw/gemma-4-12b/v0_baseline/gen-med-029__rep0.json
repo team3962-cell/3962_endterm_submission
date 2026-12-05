@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-12b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-029",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to find a collateral amount from a URL and then approve that amount of a specific currency for Aave. I need to perform a websearch to find the amount and then call the approve tool.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"approve(<currency_1>, 'aave', <output_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to find a collateral amount from a URL and then approve that amount of a specific currency for Aave. I need to perform a websearch to find the amount and then call the approve tool.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(<url_1>, 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'aave', <output_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8253,
+      "completion_tokens": 121,
+      "wall_seconds": 4.7405
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8253,
+  "completion_tokens": 121,
+  "wall_seconds": 4.7417,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "exact_correct": true,
+    "match": "exact",
+    "failure_type": "ok",
+    "failure_detail": "",
+    "acceptable": true
+  }
+}

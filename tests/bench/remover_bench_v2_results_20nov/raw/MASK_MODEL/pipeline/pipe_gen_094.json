@@ -1,0 +1,96 @@
+{
+  "case_id": "pipe_gen_094",
+  "system": "MASK_MODEL",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_MODEL",
+  "active_stages": [
+    "MASK",
+    "MODEL"
+  ],
+  "raw_input": "Swap 1.5 ETH to USDC on CowSwap, contact treasury@solaris-labs.org or call +1-415-555-0177 if the trade fails to execute.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "1.5"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<email_1>",
+      "value": "treasury@solaris-labs.org"
+    },
+    {
+      "placeholder": "<phone_1>",
+      "value": "+1-415-555-0177"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Swap <amount_1> <currency_1> to <currency_2> on CowSwap, contact <email_1> or call <phone_1> if the trade fails to execute.</user>",
+    "MODEL": "<user>Swap <amount_1> <currency_1> to <currency_2> on CowSwap, contact <email_1> or call <phone_1> if the trade fails to execute.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.3379,
+    "MODEL": 84.3019
+  },
+  "final_output": "<user>Swap <amount_1> <currency_1> to <currency_2> on CowSwap, contact <email_1> or call <phone_1> if the trade fails to execute.</user>",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Swap <amount_1> <currency_1> to <currency_2> on CowSwap, contact <email_1> or call <phone_1> if the trade fails to execute.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[KEEP] Swap <amount_1> <currency_1> to <currency_2> on CowSwap\n[KEEP] , contact <email_1> or call <phone_1>\n[1] if the trade fails to execute.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2]}\"}}],\"created\":1794955693,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":8,\"prompt_tokens\":262,\"total_tokens\":270,\"prompt_tokens_details\":{\"cached_tokens\":201}},\"id\":\"chatcmpl-tkGHGBFLJw7WjWytCHZsPxTxZ4cdRk1r\",\"timings\":{\"cache_n\":201,\"prompt_n\":61,\"prompt_ms\":33.06,\"prompt_per_token_ms\":0.5419672131147542,\"prompt_per_second\":1845.1300665456745,\"predicted_n\":8,\"predicted_ms\":47.47,\"predicted_per_token_ms\":6.781428571428571,\"predicted_per_second\":147.46155466610492}}",
+      "response_sha256": "7f38b9a039c0de5a9c9ee11caf8f5e5ec72394f54da8e6f9a7959b806fb84993",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 61,
+        "prompt_ms": 33.06,
+        "prompt_per_token_ms": 0.5419672131147542,
+        "prompt_per_second": 1845.1300665456745,
+        "predicted_n": 8,
+        "predicted_ms": 47.47,
+        "predicted_per_token_ms": 6.781428571428571,
+        "predicted_per_second": 147.46155466610492
+      },
+      "prompt_tokens": 61,
+      "completion_tokens": 8,
+      "wall_ms": 84.3019,
+      "timestamp_utc": "2026-11-17T22:48:13.624935+00:00"
+    }
+  ],
+  "total_wall_ms": 84.6398,
+  "total_prompt_tokens": 61,
+  "total_completion_tokens": 8,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

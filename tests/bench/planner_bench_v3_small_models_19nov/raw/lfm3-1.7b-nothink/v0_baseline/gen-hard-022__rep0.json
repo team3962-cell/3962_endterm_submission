@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract donation cap from attached doc, check if charity drive active via URL search; if active send cap address, else send user's 'me' to ens_1 (unknown ENS? need lookup?) \u2014 but <ens_1> placeholder appears in request. Need to resolve <ens_1>? The user wrote <ens_1>. We must look up contact? Actually rule: before using name as address, check registry. <ens_1> is an ENS name; we need to resolve it via ens_resolve tool. Also need to find URL search\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'amount', \\\"donation cap\\\")\", parents: []}\n  - {id: n2, type: tool, call: \"websearch(<url_1>, 'active')\", parents: []}\n  - {id: n3, type: tool, call: \"ens_resolve(<ens_1>)\", parents: []}\n  - {id: n4, type: tool, call: \"websearch(<url_1>, 'address')\", parents: []}\n  - {id: n5, type: tool, call: \"websearch(<url_1>, 'amount')\", parents: []}\n  - {id: n6, type: tool, call: \"send(<output_?>, <output_?>, <currency_?>)\", parents: []}\n  - {id: n7, type: cond, call: \"math(...)\", parents: [n1, n2, n3, n4, n5]}\n  - {id: n8, type: tool, call: \"send(<crypto_address_?>, <amount_?>, <currency_?>)\", parents: [n7]}\n  - {id: n9, type: tool, call: \"send(<crypto_address_?>, <amount_1>, <currency_1>)\", parents: [n6]}\n  - {id: n10, type: cond, call: \"math(...)\", parents: [n7]}\n  - {id: n11, type: tool, call: \"send(<crypto_address_?>, <output_?>, <currency_1>)\", parents: [n8]}\n  - {id: n12, type: cond, call: \"math(...)\", parents: [n7]}\n  - {id: n13, type: tool, call: \"send(<crypto_address_?>, <amount_?, currency_1>)\", parents: [n10]}\n  - {id: n14, type: tool, call: \"send(me, amount_?, currency_1)\", parents: [n12]}\n  - {id: n15, type: tool, call: \"allowance(<currency_1>, 'me', 'aave')\", parents: []}\n  - {id: n16, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n17, type: math, call: \"math(<output_?> / ... )\", parents: [n16]}\n  - {id: n18, type: tool, call: \"send(<crypto_address_1>, <output_2>, <currency_1>)\", parents: [n17]}\n  - {id: n19, type: cond, call: \"math(...)\", parents: [n15, n16, n17]}\n  - {id: n20, type: tool, call: \"send(<crypto_address_2>, <output_3>, <currency_1>)\", parents: [n18]}\n  - {id: n21, type: cond, call: \"math(...)\", parents: [n16, n17]}\n  - {id: n22, type: tool, call: \"send(<crypto_address_?, amount_?, currency_1>)\", parents: [n19]}\n  - {id: n23, type: cond, call: \"math(...)\", parents: [n16, n17]}\n  - {id: n24, type: tool, call: \"send(<crypto_address_3>, <output_4>, <currency_1>)\", parents: [n21]}\n  - {id: n25, type: tool, call: \"send(me, amount_?, currency_1)\", parents: [n22]}\n  - {id: n26, type: cond, call: \"math(...)\", parents: [n23, n16, n17]}\n  - {id: n27,",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": null,
+      "parse_error": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 30, column 14:\n      - {id: n27,\n                 ^",
+      "prompt_tokens": 8099,
+      "completion_tokens": 1024,
+      "finish_reason": "length",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 18.8408
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8099,
+  "completion_tokens": 1024,
+  "wall_seconds": 18.8497,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 30, column 14:\n      - {id: n27,\n                 ^",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

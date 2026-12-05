@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-034",
+  "tier": "easy",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants me to read and display the agreement terms summary from document1.txt (doc_1). I need to search for this document first to get its contents. The document is attached and contains 1 text according to the manifest.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'agreement', 'summary')\", parents: []}\n  - {id: n2, type: tool, call: \"display the summary from doc_search output\", parents: [n1]}\n  - {id: n3, type: tool, call: \"get_bal(<currency_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants me to read and display the agreement terms summary from document1.txt (doc_1). I need to search for this document first to get its contents. The document is attached and contains 1 text according to the manifest.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'agreement', 'summary')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "display the summary from doc_search output",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8046,
+      "completion_tokens": 155,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 2.2723
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8046,
+  "completion_tokens": 155,
+  "wall_seconds": 2.2738,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

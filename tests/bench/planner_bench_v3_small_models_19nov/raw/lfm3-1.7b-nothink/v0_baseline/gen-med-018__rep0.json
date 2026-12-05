@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "model_id": "lfm3-1.7b-nothink",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-018",
+  "tier": "medium",
+  "category": "conditional_branching",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Check allowance of 'me' for currency <currency_1> on Uniswap. If less than <number_1>, approve <amount_1> <currency_1> to Uniswap; else swap <amount_2> <currency_1> to <currency_2>. Need lookups: check_registry('Uniswap')? Actually spender is 'uniswap' quoted protocol name. For allowance we need token=<currency_1>, owner='me', spender='uniswap'. Also need get_permit2_expiry_time maybe not needed. Steps: 1) get_bal? Not needed for allowance. First\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry('Uniswap')\", parents: []}\n  - {id: n2, type: tool, call: \"check_registry('<currency_1>')?\", parents: []}",
+      "think_text": "",
+      "think_chars": 0,
+      "parsed": {
+        "action": "dag",
+        "thought": "Check allowance of 'me' for currency <currency_1> on Uniswap. If less than <number_1>, approve <amount_1> <currency_1> to Uniswap; else swap <amount_2> <currency_1> to <currency_2>. Need lookups: check_registry('Uniswap')? Actually spender is 'uniswap' quoted protocol name. For allowance we need token=<currency_1>, owner='me', spender='uniswap'. Also need get_permit2_expiry_time maybe not needed. Steps: 1) get_bal? Not needed for allowance. First",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry('Uniswap')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "check_registry('<currency_1>')?",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8075,
+      "completion_tokens": 206,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.7996
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8075,
+  "completion_tokens": 206,
+  "wall_seconds": 3.8009,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: call is not of the form name(args)",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

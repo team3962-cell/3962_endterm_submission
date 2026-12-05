@@ -1,0 +1,70 @@
+{
+  "case_id": "seed_req_04",
+  "system": "S2",
+  "variant": "v1_plain",
+  "kind": "request",
+  "tier": "medium",
+  "category": "negation",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:12:41.810852+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nYour job is to DELETE only text that is useless for executing the transaction (personal reasons, greetings, social chatter, letterhead, bank wire details, disclaimers, and signatures).\n\nRules:\n1. Deletion only: output the input with useless phrases deleted. NEVER add, reword, summarize, or reorder any words.\n2. Keep EVERY placeholder (<name_1>, <amount_1>, <currency_1>, <crypto_address_1>, <ens_1>, <url_1>, <number_1>, <email_1>, <phone_1>, <doc_1>) and EVERY tag (<user>, </user>, <paste>, </paste>) and EVERY [attached: ...] line completely unchanged.\n3. Keep all transaction actions, recipients, amounts, tokens, conditions (\"if\", \"only if\", \"unless\", \"else\"), negations (\"not\", \"don't\", \"never\"), fractions (\"half\", \"split\"), deadlines (\"by Friday\"), and order words (\"then\", \"first\", \"after\").\n4. Output ONLY the cleaned text with no explanation or markdown fences.\n"
+          },
+          {
+            "role": "user",
+            "content": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.</user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 1024,
+        "cache_prompt": true,
+        "stream": false
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.\"}}],\"created\":1794953561,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":38,\"prompt_tokens\":292,\"total_tokens\":330,\"prompt_tokens_details\":{\"cached_tokens\":248}},\"id\":\"chatcmpl-R92jTSQrw0L7AVmKbf4Pciz2Ckg6O2gO\",\"timings\":{\"cache_n\":248,\"prompt_n\":44,\"prompt_ms\":7.582,\"prompt_per_token_ms\":0.17231818181818181,\"prompt_per_second\":5803.218148245846,\"predicted_n\":38,\"predicted_ms\":113.256,\"predicted_per_token_ms\":3.060972972972973,\"predicted_per_second\":326.69350851169037}}",
+      "response_sha256": "34840c1982b7a086d3b8ee45c7866b03397768e7a4e662a5c49629a597a7c244",
+      "timings": {
+        "cache_n": 248,
+        "prompt_n": 44,
+        "prompt_ms": 7.582,
+        "prompt_per_token_ms": 0.17231818181818181,
+        "prompt_per_second": 5803.218148245846,
+        "predicted_n": 38,
+        "predicted_ms": 113.256,
+        "predicted_per_token_ms": 3.060972972972973,
+        "predicted_per_second": 326.69350851169037
+      },
+      "prompt_tokens": 44,
+      "completion_tokens": 38,
+      "wall_ms": 124.8793,
+      "timestamp_utc": "2026-11-17T22:12:41.685456+00:00"
+    }
+  ],
+  "raw_output": "Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.",
+  "guarded_output": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage is above <number_1>, because I am worried about fees.</user>",
+  "guard_triggered": true,
+  "rule1_violated": false,
+  "rule2_violated": true,
+  "total_wall_ms": 124.8793,
+  "total_prompt_tokens": 44,
+  "total_completion_tokens": 38,
+  "total_server_prompt_ms": 7.582,
+  "total_server_predicted_ms": 113.256
+}

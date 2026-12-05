@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-013",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\"action\":\"dag\",\"thought\":\"Send the specified amount, get the remaining balance, compute one-third to swap and the other two-thirds to approve for Uniswap.\",\"nodes\":[{\"id\":\"n1\",\"type\":\"tool\",\"call\":\"send(<crypto_address_1>, <amount_1>, <currency_1>)\",\"parents\":[]},{\"id\":\"n2\",\"type\":\"tool\",\"call\":\"get_bal(<currency_1>)\",\"parents\":[\"n1\"]},{\"id\":\"n3\",\"type\":\"math\",\"call\":\"math(<output_2> / 3)\",\"parents\":[\"n2\"]},{\"id\":\"n4\",\"type\":\"tool\",\"call\":\"swap(<currency_1>, <currency_2>, <output_3>)\",\"parents\":[\"n3\"]},{\"id\":\"n5\",\"type\":\"math\",\"call\":\"math(<output_2> - <output_3>)\",\"parents\":[\"n2\",\"n3\"]},{\"id\":\"n6\",\"type\":\"tool\",\"call\":\"approve(<currency_1>, 'uniswap', <output_5>)\",\"parents\":[\"n5\"]}]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Send the specified amount, get the remaining balance, compute one-third to swap and the other two-thirds to approve for Uniswap.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "math",
+            "call": "math(<output_2> / 3)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "math",
+            "call": "math(<output_2> - <output_3>)",
+            "parents": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <output_5>)",
+            "parents": [
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8258,
+      "completion_tokens": 10094,
+      "finish_reason": "STOP",
+      "candidates_tokens": 222,
+      "thoughts_tokens": 9872,
+      "wall_seconds": 83.2461
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8258,
+  "completion_tokens": 10094,
+  "wall_seconds": 83.2473,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (6 nodes) does not behave like the reference (6 nodes): actions differ (missing ['approve(<currency_1>, uniswap, ((get_bal(<currency_1>) / 3) * 2))'], extra ['approve(<currency_1>, uniswap, (get_bal(<currency_1>) - (get_bal(<currency_1>) / 3)))'])",
+    "acceptable": true
+  }
+}

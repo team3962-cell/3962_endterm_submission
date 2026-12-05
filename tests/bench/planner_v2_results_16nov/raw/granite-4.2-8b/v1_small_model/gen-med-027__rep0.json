@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-027",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Extract yes/no from document and branch accordingly.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'yes_no', \\\"manager approval\\\")\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2]}\n  - {id: n5, type: tool, call: \"math(<output_2>)\", parents: []}\n  - {id: n6, type: tool, call: \"math(<output_3>)\", parents: []}\n  - {id: n7, type: tool, call: \"math(<output_4>)\", parents: []}\n  - {id: n8, type: tool, call: \"math(<output_5>)\", parents: []}\n  - {id: n9, type: tool, call: \"math(<output_6>)\", parents: []}\n  - {id: n10, type: tool, call: \"math(<output_7>)\", parents: []}\n  - {id: n11, type: tool, call: \"math(<output_8>)\", parents: []}\n  - {id: n12, type: tool, call: \"math(<output_9>)\", parents: []}\n  - {id: n13, type: tool, call: \"math(<output_10>)\", parents: []}\n  - {id: n14, type: tool, call: \"math(<output_11>)\", parents: []}\n  - {id: n15, type: tool, call: \"math(<output_12>)\", parents: []}\n  - {id: n16, type: tool, call: \"math(<output_13>)\", parents: []}\n  - {id: n17, type: tool, call: \"math(<output_14>)\", parents: []}\n  - {id: n18, type: tool, call: \"math(<output_15>)\", parents: []}\n  - {id: n19, type: tool, call: \"math(<output_16>)\", parents: []}\n  - {id: n20, type: tool, call: \"math(<output_17>)\", parents: []}\n  - {id: n21, type: tool, call: \"math(<output_18>)\", parents: []}\n  - {id: n22, type: tool, call: \"math(<output_19>)\", parents: []}\n  - {id: n23, type: tool, call: \"math(<output_20>)\", parents: []}\n  - {id: n24, type: tool, call: \"math(<output_21>)\", parents: []}\n  - {id: n25, type: tool, call: \"math(<output_22>)\", parents: []}\n  - {id: n26, type: tool, call: \"math(<output_23>)\", parents: []}\n  - {id: n27, type: tool, call: \"math(<output_24>)\", parents: []}\n  - {id: n28, type: tool, call: \"math(<output_25>)\", parents: []}\n  - {id: n29, type: tool, call: \"math(<output_26>)\", parents: []}\n  - {id: n30, type: tool, call: \"math(<output_27>)\", parents: []}\n  - {id: n31, type: tool, call: \"math(<output_28>)\", parents: []}\n  - {id: n32, type: tool, call: \"math(<output_29>)\", parents: []}\n  - {id: n33, type: tool, call: \"math(<output_30>)\", parents: []}\n  - {id: n34, type: tool, call: \"math(<output_31>)\", parents: []}\n  - {id: n35, type: tool, call: \"math(<output_32>)\", parents: []}\n  - {id: n36, type: tool, call: \"math(<output_33>)",
+      "parsed": null,
+      "parse_error": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 39, column 33:\n      - {id: n36, type: tool, call: \"math(<output_33>)\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 39, column 51:\n     ... : tool, call: \"math(<output_33>)\n                                         ^",
+      "prompt_tokens": 4808,
+      "completion_tokens": 1024,
+      "wall_seconds": 8.873
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4808,
+  "completion_tokens": 1024,
+  "wall_seconds": 8.8871,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "parse_error",
+    "failure_detail": "parse_error:while scanning a quoted scalar\n  in \"<unicode string>\", line 39, column 33:\n      - {id: n36, type: tool, call: \"math(<output_33>)\n                                    ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 39, column 51:\n     ... : tool, call: \"math(<output_33>)\n                                         ^"
+  }
+}

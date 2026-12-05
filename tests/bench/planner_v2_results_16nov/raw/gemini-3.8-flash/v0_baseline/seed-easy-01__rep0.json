@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "gemini-3.8-flash",
+  "variant": "v0_baseline",
+  "case_id": "seed-easy-01",
+  "tier": "easy",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "{\n  \"action\": \"dag\",\n  \"thought\": \"Resolve the ENS domain and send the specified amount of currency to the resolved address.\",\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"type\": \"tool\",\n      \"call\": \"ens_resolve(<ens_1>)\",\n      \"parents\": []\n    },\n    {\n      \"id\": \"n2\",\n      \"type\": \"tool\",\n      \"call\": \"send(<output_1>, <amount_1>, <currency_1>)\",\n      \"parents\": [\"n1\"]\n    }\n  ]\n}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the ENS domain and send the specified amount of currency to the resolved address.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<ens_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "send(<output_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7790,
+      "completion_tokens": 141,
+      "wall_seconds": 728.3837
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 7790,
+  "completion_tokens": 141,
+  "wall_seconds": 728.3851,
+  "score": {
+    "valid": true,
+    "correct": true,
+    "failure_type": "ok",
+    "failure_detail": ""
+  }
+}

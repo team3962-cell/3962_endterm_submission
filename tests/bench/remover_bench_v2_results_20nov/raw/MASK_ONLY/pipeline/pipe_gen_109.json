@@ -1,0 +1,45 @@
+{
+  "case_id": "pipe_gen_109",
+  "system": "MASK_ONLY",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_ONLY",
+  "active_stages": [
+    "MASK"
+  ],
+  "raw_input": "Swap 500 USDC to DAI only if price rose above 1.001 on Curve, otherwise do not trade.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "500"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "USDC"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "DAI"
+    },
+    {
+      "placeholder": "<name_1>",
+      "value": "rose"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "1.001"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Swap <amount_1> <currency_1> to <currency_2> only if price <name_1> above <number_1> on Curve, otherwise do not trade.</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2426
+  },
+  "final_output": "<user>Swap <amount_1> <currency_1> to <currency_2> only if price <name_1> above <number_1> on Curve, otherwise do not trade.</user>",
+  "calls": [],
+  "total_wall_ms": 0.2426,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

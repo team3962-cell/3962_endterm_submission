@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "model_id": "qwen3.5-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-032",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7937,
+      "completion_tokens": 19,
+      "wall_seconds": 0.5416
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Resolve the contact and then sign the Permit2 permit.\"\nnodes:\n  - {id: n1, type: tool, call: \"ens_resolve(<name_1>)\", parents: []}\n  - {id: n2, type: tool, call: \"sign_permit2_permit(<currency_1>, <output_1>, <amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Resolve the contact and then sign the Permit2 permit.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "ens_resolve(<name_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <output_1>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7984,
+      "completion_tokens": 94,
+      "wall_seconds": 2.4854
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15921,
+  "completion_tokens": 113,
+  "wall_seconds": 3.0283,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: name not accepted for ens_resolve.ens",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "case_id": "gen_doc_028",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "document",
+  "tier": "hard",
+  "category": "doc_msa_invoice",
+  "length_band": "2_pages",
+  "timestamp_utc": "2026-11-17T22:27:39.638805+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "PALISADE DISTRIBUTED SYSTEMS CORPORATION\n1201 Third Avenue, Suite 2200, Seattle, WA 98101\nMaster Services Agreement Milestone Billing & Retainer Settlement\nBilling Reference: PDS-MSA-2026-904\nAgreement Date: March 14, 2025 | Billing Date: December 14, 2026\nClient: Kestrel Rollup Engineering Consortium\n\nClause 1 \u2014 Scope of Engineering Services Rendered:\nUnder Statement of Work #4 to the Master Services Agreement, Palisade Distributed Systems Corporation was retained to architect, test, and validate the Sequencer Failover, Blob Compression, and Data Availability syncing pipeline for the Kestrel Layer-2 testnet. Our infrastructure team designed high-availability clustering and consensus mechanics ensuring resilient block proposal even during concurrent validator dropouts.\n\nClause 2 \u2014 Milestone Deliverables & Acceptance Criteria:\n- Sequencer Hot-Standby Failover Mechanism:\nDeployed Raft-based consensus election among three geographically segregated sequencer nodes. Under network partition chaos drills, failover latency averaged 410 milliseconds with zero transaction divergence.\n- Calldata Compression & EIP-4844 Blob Submitter:\nIntegrated zlib and brotli batch compression modules, reducing blob space consumption on Ethereum L1 by 44.8%. Built dynamic fee bid logic to manage blob base fee volatility during network congestion spikes.\n- Continuous Throughput & Stress Runs:\nRan 72 hours of uninterrupted sustained transaction throughput at 850 TPS without experiencing memory leaks or dropped RPC websocket subscriptions.\n- Disaster Recovery & Rollback Verifier:\nBuilt automated state snapshot rewind utilities capable of reconstructing chain head state from L1 blob calldata in under 12 minutes.\n\nClause 3 \u2014 Sequencer Failover Chaos Drills & Invariant Assertions:\nDuring the 72-hour test sequence, our chaos harness injected 120 synthetic network partition events, 45 process crash signals, and 15 storage latency spikes into the primary sequencer instance. The Raft consensus state machine successfully sustained linearizable execution order across all fault injections, maintaining zero transaction drops and zero reorgs on the layer-2 execution state.\n\nClause 4 \u2014 Data Availability Architecture & Blob Submitter Logic:\nThe blob batch submitter orchestrates rollup state updates into EIP-4844 point evaluation payloads. To avoid excessive blob base fee costs during layer-1 traffic surges, the submitter dynamically switches between single-blob immediate commitment and multi-blob scheduled aggregation based on dynamic gas priority tiers. All transaction receipts and blob submission logs are verified by an independent spectator daemon running in the Helsinki cluster zone.",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] PALISADE DISTRIBUTED SYSTEMS CORPORATION\n[2] 1201 Third Avenue, Suite 2200, Seattle, WA 98101\n[3] Master Services Agreement Milestone Billing & Retainer Settlement\n[4] Billing Reference: PDS-MSA-2026-904\n[5] Agreement Date: March 14, 2025 | Billing Date: December 14, 2026\n[6] Client: Kestrel Rollup Engineering Consortium\n[7] Clause 1 \u2014 Scope of Engineering Services Rendered:\n[8] Under Statement of Work #4 to the Master Services Agreement\n[9] , Palisade Distributed Systems Corporation was retained to architect\n[10] , test\n[11] , and validate the Sequencer Failover\n[12] , Blob Compression\n[13] , and Data Availability syncing pipeline\n[14] for the Kestrel Layer-2 testnet.\n[15] Our infrastructure team designed high-availability clustering\n[16] and consensus mechanics ensuring resilient block proposal even during concurrent validator dropouts.\n[17] Clause 2 \u2014 Milestone Deliverables & Acceptance Criteria:\n[18] - Sequencer Hot-Standby Failover Mechanism:\n[19] Deployed Raft-based consensus election among three geographically segregated sequencer nodes.\n[20] Under network partition chaos drills\n[21] , failover latency averaged 410 milliseconds with zero transaction divergence.\n[22] - Calldata Compression & EIP-4844 Blob Submitter:\n[23] Integrated zlib\n[24] and brotli batch compression modules\n[25] , reducing blob space consumption on Ethereum L1 by 44.8%.\n[26] Built dynamic fee bid logic to manage blob base fee volatility during network congestion spikes.\n[27] - Continuous Throughput & Stress Runs:\n[28] Ran 72 hours of uninterrupted sustained transaction throughput at 850 TPS without experiencing memory leaks or dropped RPC websocket subscriptions.\n[29] - Disaster Recovery & Rollback Verifier:\n[30] Built automated state snapshot rewind utilities capable of reconstructing chain head state from L1 blob calldata in under 12 minutes.\n[31] Clause 3 \u2014 Sequencer Failover Chaos Drills & Invariant Assertions:\n[32] During the 72-hour test sequence\n[33] , our chaos harness injected 120 synthetic network partition events\n[34] , 45 process crash signals\n[35] , and 15 storage latency spikes into the primary sequencer instance.\n[36] The Raft consensus state machine successfully sustained linearizable execution order across all fault injections\n[37] , maintaining zero transaction drops\n[38] and zero reorgs on the layer-2 execution state.\n[39] Clause 4 \u2014 Data Availability Architecture & Blob Submitter Logic:\n[40] The blob batch submitter orchestrates rollup state updates into EIP-4844 point evaluation payloads.\n[41] To avoid excessive blob base fee costs during layer-1 traffic surges\n[42] , the submitter dynamically switches between single-blob immediate commitment\n[43] and multi-blob scheduled aggregation based on dynamic gas priority tiers.\n[44] All transaction receipts\n[45] and blob submission logs are verified by an independent spectator daemon running in the Helsinki cluster zone."
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]}\"}}],\"created\":1794954459,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":175,\"prompt_tokens\":952,\"total_tokens\":1127,\"prompt_tokens_details\":{\"cached_tokens\":951}},\"id\":\"chatcmpl-frxSDiBx1nLkNRcwR54ELlizAyTrZmI3\",\"timings\":{\"cache_n\":951,\"prompt_n\":1,\"prompt_ms\":28.195,\"prompt_per_token_ms\":28.195,\"prompt_per_second\":35.46728143287817,\"predicted_n\":175,\"predicted_ms\":531.535,\"predicted_per_token_ms\":3.0547988505747123,\"predicted_per_second\":327.3537960811612}}",
+      "response_sha256": "390a3de7bbf7eeca92e1c7207608ebbf66d35073e3fafbc7aa43dee0729c6d2a",
+      "timings": {
+        "cache_n": 951,
+        "prompt_n": 1,
+        "prompt_ms": 28.195,
+        "prompt_per_token_ms": 28.195,
+        "prompt_per_second": 35.46728143287817,
+        "predicted_n": 175,
+        "predicted_ms": 531.535,
+        "predicted_per_token_ms": 3.0547988505747123,
+        "predicted_per_second": 327.3537960811612
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 175,
+      "wall_ms": 571.7654,
+      "timestamp_utc": "2026-11-17T22:27:38.813763+00:00"
+    },
+    {
+      "chunk_index": 1,
+      "chunk_text": "Clause 5 \u2014 Financial Consideration & Settlement Terms:\nThe total contractual milestone consideration is 18,500 USDC, with a performance holdback of 2,500 USDC tied directly to sequencer load testing verification, and an express negative restriction prohibiting disbursement in case of a formal halt notice.\n\nSchedule 3 \u2014 On-Chain Disbursement Order:\n1. Pay 18,500 USDC to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 on or before January 28, 2027, with a 2,500 USDC holdback unless all rollup sequencer load tests complete with zero dropped transactions.\n2. Do not disburse any funds to auxiliary accounts if the client steering committee issues a written halt order.\n\nUS Commercial Wire & Clearing Coordinates:\nJPMorgan Chase Bank N.A. | ABA: 021000021 | Commercial Account: 9948210492 | SWIFT: CHASUS33\n\nClause 6 \u2014 Confidentiality & Trade Secret Protections:\nMaster Agreement Confidentiality Clause: All architecture blueprints, benchmark tables, and failure-injection test outputs are proprietary trade secrets protected under Section 11 of MSA-2025-044.\nAuthorized Executive Signatures:\n/s/ Robert Vance, Chief Technology Officer, Palisade Distributed Systems Corporation\n/s/ Catherine Zhang, VP Engineering, Palisade Distributed Systems Corporation",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] Clause 5 \u2014 Financial Consideration & Settlement Terms:\n[2] The total contractual milestone consideration is 18,500 USDC\n[3] , with a performance holdback of 2,500 USDC tied directly to sequencer load testing verification\n[4] , and an express negative restriction prohibiting disbursement in case of a formal halt notice.\n[5] Schedule 3 \u2014 On-Chain Disbursement Order:\n[6] 1.\n[7] Pay 18,500 USDC to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 on or before January 28\n[8] , 2027\n[9] , with a 2,500 USDC holdback\n[10] unless all rollup sequencer load tests complete with zero dropped transactions.\n[11] 2. Do not disburse any funds to auxiliary accounts if the client steering committee issues a written halt order.\n[12] US Commercial Wire & Clearing Coordinates:\n[13] JPMorgan Chase Bank N.A. | ABA: 021000021 | Commercial Account: 9948210492 | SWIFT: CHASUS33\n[14] Clause 6 \u2014 Confidentiality & Trade Secret Protections:\n[15] Master Agreement Confidentiality Clause\n[16] : All architecture blueprints\n[17] , benchmark tables\n[18] , and failure-injection test outputs are proprietary trade secrets protected under Section 11 of MSA-2025-044.\n[19] Authorized Executive Signatures:\n[20] /s/ Robert Vance, Chief Technology Officer, Palisade Distributed Systems Corporation\n[21] /s/ Catherine Zhang, VP Engineering, Palisade Distributed Systems Corporation"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}\"}}],\"created\":1794954459,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":79,\"prompt_tokens\":625,\"total_tokens\":704,\"prompt_tokens_details\":{\"cached_tokens\":624}},\"id\":\"chatcmpl-kmtMTH8kj2kqZtzqLynLFPL74Kfsxisr\",\"timings\":{\"cache_n\":624,\"prompt_n\":1,\"prompt_ms\":4.8,\"prompt_per_token_ms\":4.8,\"prompt_per_second\":208.33333333333334,\"predicted_n\":79,\"predicted_ms\":235.394,\"predicted_per_token_ms\":3.017871794871795,\"predicted_per_second\":331.3593379610355}}",
+      "response_sha256": "0f0090fc86d4333da29dcbfd7c470a87d49905677364594bdc2125a161b8b9b9",
+      "timings": {
+        "cache_n": 624,
+        "prompt_n": 1,
+        "prompt_ms": 4.8,
+        "prompt_per_token_ms": 4.8,
+        "prompt_per_second": 208.33333333333334,
+        "predicted_n": 79,
+        "predicted_ms": 235.394,
+        "predicted_per_token_ms": 3.017871794871795,
+        "predicted_per_second": 331.3593379610355
+      },
+      "prompt_tokens": 1,
+      "completion_tokens": 79,
+      "wall_ms": 250.7087,
+      "timestamp_utc": "2026-11-17T22:27:39.386035+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "PALISADE DISTRIBUTED SYSTEMS CORPORATION\n1201 Third Avenue, Suite 2200, Seattle, WA 98101\nMaster Services Agreement Milestone Billing & Retainer Settlement\nBilling Reference: PDS-MSA-2026-904\nAgreement Date: March 14, 2025 | Billing Date: December 14, 2026\nClient: Kestrel Rollup Engineering Consortium\n\nClause 1 \u2014 Scope of Engineering Services Rendered:\nUnder Statement of Work #4 to the Master Services Agreement, Palisade Distributed Systems Corporation was retained to architect, test, and validate the Sequencer Failover, Blob Compression, and Data Availability syncing pipeline for the Kestrel Layer-2 testnet. Our infrastructure team designed high-availability clustering and consensus mechanics ensuring resilient block proposal even during concurrent validator dropouts.\n\nClause 2 \u2014 Milestone Deliverables & Acceptance Criteria:\n- Sequencer Hot-Standby Failover Mechanism:\n  Deployed Raft-based consensus election among three geographically segregated sequencer nodes. Under network partition chaos drills, failover latency averaged 410 milliseconds with zero transaction divergence.\n- Calldata Compression & EIP-4844 Blob Submitter:\n  Integrated zlib and brotli batch compression modules, reducing blob space consumption on Ethereum L1 by 44.8%. Built dynamic fee bid logic to manage blob base fee volatility during network congestion spikes.\n- Continuous Throughput & Stress Runs:\n  Ran 72 hours of uninterrupted sustained transaction throughput at 850 TPS without experiencing memory leaks or dropped RPC websocket subscriptions.\n- Disaster Recovery & Rollback Verifier:\n  Built automated state snapshot rewind utilities capable of reconstructing chain head state from L1 blob calldata in under 12 minutes.\n\nClause 3 \u2014 Sequencer Failover Chaos Drills & Invariant Assertions:\nDuring the 72-hour test sequence, our chaos harness injected 120 synthetic network partition events, 45 process crash signals, and 15 storage latency spikes into the primary sequencer instance. The Raft consensus state machine successfully sustained linearizable execution order across all fault injections, maintaining zero transaction drops and zero reorgs on the layer-2 execution state.\n\nClause 4 \u2014 Data Availability Architecture & Blob Submitter Logic:\nThe blob batch submitter orchestrates rollup state updates into EIP-4844 point evaluation payloads. To avoid excessive blob base fee costs during layer-1 traffic surges, the submitter dynamically switches between single-blob immediate commitment and multi-blob scheduled aggregation based on dynamic gas priority tiers. All transaction receipts and blob submission logs are verified by an independent spectator daemon running in the Helsinki cluster zone.\n\nClause 5 \u2014 Financial Consideration & Settlement Terms:\nThe total contractual milestone consideration is 18,500 USDC, with a performance holdback of 2,500 USDC tied directly to sequencer load testing verification, and an express negative restriction prohibiting disbursement in case of a formal halt notice.\n\nSchedule 3 \u2014 On-Chain Disbursement Order:\n1. Pay 18,500 USDC to 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 on or before January 28, 2027, with a 2,500 USDC holdback unless all rollup sequencer load tests complete with zero dropped transactions.\n2. Do not disburse any funds to auxiliary accounts if the client steering committee issues a written halt order.\n\nUS Commercial Wire & Clearing Coordinates:\nJPMorgan Chase Bank N.A. | ABA: 021000021 | Commercial Account: 9948210492 | SWIFT: CHASUS33\n\nClause 6 \u2014 Confidentiality & Trade Secret Protections:\nMaster Agreement Confidentiality Clause: All architecture blueprints, benchmark tables, and failure-injection test outputs are proprietary trade secrets protected under Section 11 of MSA-2025-044.\nAuthorized Executive Signatures:\n/s/ Robert Vance, Chief Technology Officer, Palisade Distributed Systems Corporation\n/s/ Catherine Zhang, VP Engineering, Palisade Distributed Systems Corporation",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 822.543,
+  "total_prompt_tokens": 2,
+  "total_completion_tokens": 254,
+  "total_server_prompt_ms": 32.995,
+  "total_server_predicted_ms": 766.929
+}

@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-026",
+  "tier": "easy",
+  "category": "conditional_branching",
+  "rep": 1,
+  "seed": 1001,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to approve Permit2 for <currency_1> if the Uniswap Permit2 allowance has already expired. I need to first check the permit2 expiry time for <currency_1> for the user's own wallet ('me'). This requires a lookup via get_permit2_expiry_time. Then, based on the result, I may need to approve. Let me start by checking the expiry time.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')\", parents: []}\n  - {id: n2, type: cond, call: \"math(<output_1> <= 0)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n2]}\n  - {id: n4, type: cond, call: \"math(<output_1> > 0)\", parents: [n1]}\n  - {id: n5, type: tool, call: \"approve(<currency_1>, 'uniswap', <amount_1>)\", parents: [n4]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to approve Permit2 for <currency_1> if the Uniswap Permit2 allowance has already expired. I need to first check the permit2 expiry time for <currency_1> for the user's own wallet ('me'). This requires a lookup via get_permit2_expiry_time. Then, based on the result, I may need to approve. Let me start by checking the expiry time.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'uniswap', 'no')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "cond",
+            "call": "math(<output_1> <= 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> > 0)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "approve(<currency_1>, 'uniswap', <amount_1>)",
+            "parents": [
+              "n4"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8048,
+      "completion_tokens": 290,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 3.9942
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8048,
+  "completion_tokens": 290,
+  "wall_seconds": 3.9964,
+  "output_cap": 1024,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "exact_correct": false,
+    "match": "none",
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (5 nodes) does not behave like the reference (4 nodes): signing actions differ (missing ['approve_permit2(<currency_1>, num:796690/13)'], extra ['approve(<currency_1>, uniswap, num:796690/13)', 'approve(<currency_1>, uniswap, num:796690/13)'])",
+    "acceptable": false
+  }
+}

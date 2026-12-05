@@ -1,0 +1,44 @@
+{
+  "case_id": "pipe_gen_087",
+  "system": "MASK_RULES",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "MASK_RULES",
+  "active_stages": [
+    "MASK",
+    "RULES"
+  ],
+  "raw_input": "Do not swap 5.0 ETH to USDT if slippage exceeds 0.8%, because I had a terrible execution last week.",
+  "entries": [
+    {
+      "placeholder": "<amount_1>",
+      "value": "5.0"
+    },
+    {
+      "placeholder": "<currency_1>",
+      "value": "ETH"
+    },
+    {
+      "placeholder": "<currency_2>",
+      "value": "USDT"
+    },
+    {
+      "placeholder": "<number_1>",
+      "value": "0.8"
+    }
+  ],
+  "stage_outputs": {
+    "MASK": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage exceeds <number_1>%, because I had a terrible execution last week.</user>",
+    "RULES": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage exceeds <number_1>%,</user>"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.2406,
+    "RULES": 0.0417
+  },
+  "final_output": "<user>Do not swap <amount_1> <currency_1> to <currency_2> if slippage exceeds <number_1>%,</user>",
+  "calls": [],
+  "total_wall_ms": 0.2823,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "model_info": {}
+}

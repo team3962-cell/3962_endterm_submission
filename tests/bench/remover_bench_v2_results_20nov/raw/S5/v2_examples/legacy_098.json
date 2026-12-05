@@ -1,0 +1,71 @@
+{
+  "case_id": "legacy_098",
+  "system": "S5",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "medium",
+  "category": "legacy_slang",
+  "length_band": null,
+  "timestamp_utc": "2026-11-18T00:08:34.183940+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "can you send 25 DAI to sarah she lost her credit card today lol",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... may be deleted if they are useless for the transaction (personal reasons, greetings, chatter, letterhead, bank wire details, disclaimers).\nReturn JSON {\"delete\": [...]} with ONLY the segment numbers to delete. Return {\"delete\": []} to keep everything.\n\nExamples:\nExample 1:\n[KEEP] <user>\n[1] i wanna\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his birthday gift\n[KEEP] </user>\nOutput: {\"delete\": [1, 2]}\n\nExample 2:\n[KEEP] <user>\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[1] for the logo work\n[KEEP] only if my balance is above <number_1>\n[2] else wait\n[KEEP] </user>\nOutput: {\"delete\": [1]}\n\nExample 3:\n[KEEP] <user>\n[KEEP] pay the invoice\n[1] for the logo work\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\nOutput: {\"delete\": []}\n\nExample 4:\n[KEEP] <user>\n[KEEP] Approve <amount_1> <currency_1> for Uniswap\n[1] , then swap <amount_2> <currency_2>\n[KEEP] </user>\nOutput: {\"delete\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] can you\n[2] send 25 DAI to sarah she lost her credit card today lol"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2]}\"}}],\"created\":1794960514,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":384,\"total_tokens\":394,\"prompt_tokens_details\":{\"cached_tokens\":357}},\"id\":\"chatcmpl-Ew91Dy949RO2FHElvd0aaJGXQkX6hFP4\",\"timings\":{\"cache_n\":357,\"prompt_n\":27,\"prompt_ms\":10.738,\"prompt_per_token_ms\":0.39770370370370367,\"prompt_per_second\":2514.4347178245484,\"predicted_n\":10,\"predicted_ms\":52.095,\"predicted_per_token_ms\":5.788333333333333,\"predicted_per_second\":172.76130146847106}}",
+      "response_sha256": "bf16a21f9771814d3ed35f92480f4ef33f71cb8f184d415058303fff92495613",
+      "timings": {
+        "cache_n": 357,
+        "prompt_n": 27,
+        "prompt_ms": 10.738,
+        "prompt_per_token_ms": 0.39770370370370367,
+        "prompt_per_second": 2514.4347178245484,
+        "predicted_n": 10,
+        "predicted_ms": 52.095,
+        "predicted_per_token_ms": 5.788333333333333,
+        "predicted_per_second": 172.76130146847106
+      },
+      "prompt_tokens": 27,
+      "completion_tokens": 10,
+      "wall_ms": 66.5865,
+      "timestamp_utc": "2026-11-18T00:08:34.117000+00:00"
+    }
+  ],
+  "raw_output": "",
+  "guarded_output": "can you send 25 DAI to sarah she lost her credit card today lol",
+  "guard_triggered": true,
+  "rule1_violated": true,
+  "rule2_violated": false,
+  "total_wall_ms": 66.5865,
+  "total_prompt_tokens": 27,
+  "total_completion_tokens": 10,
+  "total_server_prompt_ms": 10.738,
+  "total_server_predicted_ms": 52.095
+}

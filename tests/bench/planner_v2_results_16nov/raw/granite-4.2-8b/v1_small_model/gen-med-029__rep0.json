@@ -1,0 +1,50 @@
+{
+  "status": "ok",
+  "model_id": "granite-4.2-8b",
+  "variant": "v1_small_model",
+  "case_id": "gen-med-029",
+  "tier": "medium",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Retrieve collateral deposit amount from URL and approve it for Aave.\"\nnodes:\n  - {id: n1, type: tool, call: \"websearch(source='<url_1>', type='amount', description: 'collateral deposit amount for Aave')\", parents: []}\n  - {id: n2, type: tool, call: \"approve(token='<currency_1>', spender='aave', amount=<amount_1>)\", parents: [n1]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Retrieve collateral deposit amount from URL and approve it for Aave.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "websearch(source='<url_1>', type='amount', description: 'collateral deposit amount for Aave')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "approve(token='<currency_1>', spender='aave', amount=<amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 4777,
+      "completion_tokens": 111,
+      "wall_seconds": 0.9981
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 4777,
+  "completion_tokens": 111,
+  "wall_seconds": 0.9992,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:grammar",
+    "failure_detail": "[dag.static_checks] grammar: unexpected text at \"source='<u\""
+  }
+}

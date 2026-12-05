@@ -1,0 +1,81 @@
+{
+  "case_id": "pipe_gen_090",
+  "system": "NO_SCREEN",
+  "variant": "pipeline",
+  "mode": "pipeline",
+  "config": "NO_SCREEN",
+  "active_stages": [
+    "MASK",
+    "RULES",
+    "MODEL",
+    "GUARD"
+  ],
+  "raw_input": "Kindly settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.",
+  "entries": [],
+  "stage_outputs": {
+    "MASK": "<user>Kindly settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+    "RULES": "<user>settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+    "MODEL": "<user>settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+    "GUARD": "<user>settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]"
+  },
+  "stage_latencies_ms": {
+    "MASK": 0.333,
+    "RULES": 0.0327,
+    "MODEL": 1590.0425,
+    "GUARD": 0.138
+  },
+  "final_output": "<user>settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>settle the vendor invoice in the attached document, their backend engineering was completed ahead of schedule.</user>\n[attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] settle the vendor invoice in the attached document\n[2] , their backend engineering was completed ahead of schedule.\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 1\"}}],\"created\":1794955683,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":512,\"prompt_tokens\":264,\"total_tokens\":776,\"prompt_tokens_details\":{\"cached_tokens\":203}},\"id\":\"chatcmpl-IBXoADaNlCP2EyLVrjduJXNTKpPp1rlT\",\"timings\":{\"cache_n\":203,\"prompt_n\":61,\"prompt_ms\":31.192,\"prompt_per_token_ms\":0.511344262295082,\"prompt_per_second\":1955.6296486278534,\"predicted_n\":512,\"predicted_ms\":1554.95,\"predicted_per_token_ms\":3.0429549902152644,\"predicted_per_second\":328.627930158526}}",
+      "response_sha256": "8f00c7e35614d9cf632540dc987642bd2b8c4c6a68e908cdbcbb54358c3d0981",
+      "timings": {
+        "cache_n": 203,
+        "prompt_n": 61,
+        "prompt_ms": 31.192,
+        "prompt_per_token_ms": 0.511344262295082,
+        "prompt_per_second": 1955.6296486278534,
+        "predicted_n": 512,
+        "predicted_ms": 1554.95,
+        "predicted_per_token_ms": 3.0429549902152644,
+        "predicted_per_second": 328.627930158526
+      },
+      "prompt_tokens": 61,
+      "completion_tokens": 512,
+      "wall_ms": 1590.0425,
+      "timestamp_utc": "2026-11-17T22:48:01.976081+00:00"
+    }
+  ],
+  "total_wall_ms": 1590.5462,
+  "total_prompt_tokens": 61,
+  "total_completion_tokens": 512,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  }
+}

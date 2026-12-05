@@ -1,0 +1,44 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+source/web/dist/
+tests/bench/planner_split_bench/models/
+*.gguf
+.env
+*.pyc
+# Bench: packages, results and raw traces are tracked (5 Dec: raw kept so every bench can be rebuilt); scratch binaries are not.
+tests/bench/planner_split_bench/scratch/
+tests/bench/attack_suite_v1/results/scratch/
+# Zips duplicate tracked folders.
+docs/handoffs.zip
+# Agent run markers and throwaway outputs (the .log files and progress files are kept).
+docs/agent_logs/*_DONE
+docs/agent_logs/*_COMMITTED
+docs/agent_logs/*_watchdog.txt
+docs/agent_logs/*_build_1.txt
+docs/agent_logs/*_failures_1.txt
+docs/agent_logs/*_err.txt
+docs/agent_logs/*_out.txt
+docs/WORK_SPLIT.md
+
+# Open Anonymity tickets are bearer secrets
+.zkapi_tickets.json
+*.zkapi_tickets.json
+*tickets.json.pending.json
+.zkapi_tickets.json.pending.json
+.oa_tickets.json
+*.oa_tickets.json
+.oa_tickets.json.pending.json
+
+# Local record of approvals and permits given through the app (docs/approvals_record.md)
+approvals_record.json
+pin_attempts.json
+pin_attempts.json.*
+# Settings, policy and address books encrypted with the PIN (app/settings_vault.py)
+*.vault
+*.vault.*.tmp
+.approvals_record.*
+# Pincode PBKDF2 hash
+.pin.key
+*.pin.key

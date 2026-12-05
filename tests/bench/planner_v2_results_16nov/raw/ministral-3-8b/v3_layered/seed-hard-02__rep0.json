@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v3_layered",
+  "case_id": "seed-hard-02",
+  "tier": "hard",
+  "category": "allowance_and_permit2",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3022,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2539
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Check Permit2 expiry time, branch on expiry status, ask user for permit sign or revoke.\"\nnodes:\n  - {id: n1, type: tool, call: \"get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'yes')\", parents: []}\n  - {id: n2, type: tool, call: \"get_permit2_allowance(<currency_1>, 'me', 'permit2')\", parents: []}\n  - {id: n3, type: cond, call: \"math(<output_1> == 'no')\", parents: [n1]}\n  - {id: n4, type: cond, call: \"math(<output_1> == 'yes')\", parents: [n1]}\n  - {id: n5, type: tool, call: \"ask_user('Permit2 allowance is already expired. Sign new permit?')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"ask_user('Permit2 allowance exists. Sign permit for <amount_1>?')\", parents: [n4]}\n  - {id: n7, type: cond, call: \"math(<output_5> == 'yes')\", parents: [n5]}\n  - {id: n8, type: cond, call: \"math(<output_5> == 'no')\", parents: [n5]}\n  - {id: n9, type: cond, call: \"math(<output_6> == 'yes')\", parents: [n6]}\n  - {id: n10, type: cond, call: \"math(<output_6> == 'no')\", parents: [n6]}\n  - {id: n11, type: tool, call: \"sign_permit2_permit(<currency_1>, 'permit2', <amount_1>)\", parents: [n7, n9]}\n  - {id: n12, type: tool, call: \"revoke_allowance(<currency_1>, 'permit2')\", parents: [n8, n10]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Check Permit2 expiry time, branch on expiry status, ask user for permit sign or revoke.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_permit2_expiry_time(<currency_1>, 'me', 'permit2', 'yes')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_permit2_allowance(<currency_1>, 'me', 'permit2')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "cond",
+            "call": "math(<output_1> == 'no')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "cond",
+            "call": "math(<output_1> == 'yes')",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "ask_user('Permit2 allowance is already expired. Sign new permit?')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "ask_user('Permit2 allowance exists. Sign permit for <amount_1>?')",
+            "parents": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "cond",
+            "call": "math(<output_5> == 'yes')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "cond",
+            "call": "math(<output_5> == 'no')",
+            "parents": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "cond",
+            "call": "math(<output_6> == 'yes')",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n10",
+            "type": "cond",
+            "call": "math(<output_6> == 'no')",
+            "parents": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, 'permit2', <amount_1>)",
+            "parents": [
+              "n7",
+              "n9"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "tool",
+            "call": "revoke_allowance(<currency_1>, 'permit2')",
+            "parents": [
+              "n8",
+              "n10"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 3061,
+      "completion_tokens": 476,
+      "wall_seconds": 4.1982
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 6083,
+  "completion_tokens": 496,
+  "wall_seconds": 4.4568,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:arg_type",
+    "failure_detail": "[dag.static_checks] arg_type: output:get_permit2_expiry_time:display not accepted for cond operand"
+  }
+}

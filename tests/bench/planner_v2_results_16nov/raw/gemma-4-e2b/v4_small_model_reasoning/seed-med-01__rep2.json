@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v4_small_model_reasoning",
+  "case_id": "seed-med-01",
+  "tier": "medium",
+  "category": "balance_math",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: send funds and swap remaining balance | Have: <amount_1>, <currency_1>, <name_1>, <currency_2> | Steps: get_bal n1 -> math n2 (half) -> send n3 -> swap n4 | Sign: n4\"\nnodes:\n  - {id: n1, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n2, type: math, call: \"math(<output_1> / 2)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<name_1>, <output_2>, <currency_1>)\", parents: [n2]}\n  - {id: n4, type: tool, call: \"swap(<currency_1>, <currency_2>, <output_3>)\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: send funds and swap remaining balance | Have: <amount_1>, <currency_1>, <name_1>, <currency_2> | Steps: get_bal n1 -> math n2 (half) -> send n3 -> swap n4 | Sign: n4",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "math",
+            "call": "math(<output_1> / 2)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<name_1>, <output_2>, <currency_1>)",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <output_3>)",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 5000,
+      "completion_tokens": 210,
+      "wall_seconds": 2.0019
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 5000,
+  "completion_tokens": 210,
+  "wall_seconds": 2.0036,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-hard-022",
+  "tier": "hard",
+  "category": "web_and_doc_search",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to extract a donation cap from doc_1 and potentially send a donation. The document contains 1 amount. I need to first resolve the contacts and understand the amounts. Let me start by looking up the contacts and getting the balance/amounts from the document. The document has an amount but I need to see what it is. I'll search the document first to get the donation cap and address information.\"\nnodes:\n  - {id: n1, type: tool, call: \"doc_search(<doc_1>, 'donation cap', 'amount')\", parents: []}\n  - {id: n2, type: tool, call: \"get_bal(<currency_1>)\", parents: []}\n  - {id: n3, type: tool, call: \"websearch('<url_1>', 'charity drive active', 'donation address')\", parents: []}\n  - {id: n4, type: tool, call: \"doc_search(<doc_1>, 'address', 'donation address')\", parents: []}\n  - {id: n5, type: tool, call: \"doc_search(<doc_1>, 'amount', 'donation cap')\", parents: []}\n  - {id: n6, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n7, type: tool, call: \"send(<crypto_address_1>, <amount_1>, <currency_1>)\", parents: [n2, n3, n4, n5]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to extract a donation cap from doc_1 and potentially send a donation. The document contains 1 amount. I need to first resolve the contacts and understand the amounts. Let me start by looking up the contacts and getting the balance/amounts from the document. The document has an amount but I need to see what it is. I'll search the document first to get the donation cap and address information.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'donation cap', 'amount')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_bal(<currency_1>)",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "websearch('<url_1>', 'charity drive active', 'donation address')",
+            "parents": []
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'address', 'donation address')",
+            "parents": []
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "doc_search(<doc_1>, 'amount', 'donation cap')",
+            "parents": []
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n7",
+            "type": "tool",
+            "call": "send(<crypto_address_1>, <amount_1>, <currency_1>)",
+            "parents": [
+              "n2",
+              "n3",
+              "n4",
+              "n5"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8097,
+      "completion_tokens": 354,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.8778
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8097,
+  "completion_tokens": 354,
+  "wall_seconds": 4.8807,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <currency_2> not in Dict",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

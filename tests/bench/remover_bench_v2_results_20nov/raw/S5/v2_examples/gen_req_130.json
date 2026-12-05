@@ -1,0 +1,71 @@
+{
+  "case_id": "gen_req_130",
+  "system": "S5",
+  "variant": "v2_examples",
+  "kind": "request",
+  "tier": "medium",
+  "category": "multi_step",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T23:37:35.811336+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "<user>Yo, swap <amount_1> <currency_1> to <currency_2> on Uniswap, then transfer the received <currency_2> to <crypto_address_1> for our hackathon project.</user>",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... may be deleted if they are useless for the transaction (personal reasons, greetings, chatter, letterhead, bank wire details, disclaimers).\nReturn JSON {\"delete\": [...]} with ONLY the segment numbers to delete. Return {\"delete\": []} to keep everything.\n\nExamples:\nExample 1:\n[KEEP] <user>\n[1] i wanna\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[2] for his birthday gift\n[KEEP] </user>\nOutput: {\"delete\": [1, 2]}\n\nExample 2:\n[KEEP] <user>\n[KEEP] send <amount_1> <currency_1> to <name_1>\n[1] for the logo work\n[KEEP] only if my balance is above <number_1>\n[2] else wait\n[KEEP] </user>\nOutput: {\"delete\": [1]}\n\nExample 3:\n[KEEP] <user>\n[KEEP] pay the invoice\n[1] for the logo work\n[KEEP] </user>\n[KEEP] [attached: document1.pdf (<doc_1>) contains 1 crypto_address, 1 amount, 1 currency]\nOutput: {\"delete\": []}\n\nExample 4:\n[KEEP] <user>\n[KEEP] Approve <amount_1> <currency_1> for Uniswap\n[1] , then swap <amount_2> <currency_2>\n[KEEP] </user>\nOutput: {\"delete\": []}\n"
+          },
+          {
+            "role": "user",
+            "content": "[KEEP] <user>\n[1] Yo\n[2] ,\n[KEEP] swap <amount_1> <currency_1> to <currency_2> on Uniswap\n[3] , then\n[KEEP] transfer the received <currency_2> to <crypto_address_1>\n[4] for our hackathon project.\n[KEEP] </user>"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [2, 3, 4]}\"}}],\"created\":1794958655,\"model\":\"/content/models/qwen2.5-1.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":13,\"prompt_tokens\":438,\"total_tokens\":451,\"prompt_tokens_details\":{\"cached_tokens\":361}},\"id\":\"chatcmpl-ZQQyf5O4NFv4KPrZUW5AMSxt8YzQqraM\",\"timings\":{\"cache_n\":361,\"prompt_n\":77,\"prompt_ms\":13.579,\"prompt_per_token_ms\":0.17635064935064937,\"prompt_per_second\":5670.520656896679,\"predicted_n\":13,\"predicted_ms\":69.017,\"predicted_per_token_ms\":5.751416666666667,\"predicted_per_second\":173.87020589130216}}",
+      "response_sha256": "ae57967052814f68815219b951ff7a682c84773281105d1d7f957944b849adf6",
+      "timings": {
+        "cache_n": 361,
+        "prompt_n": 77,
+        "prompt_ms": 13.579,
+        "prompt_per_token_ms": 0.17635064935064937,
+        "prompt_per_second": 5670.520656896679,
+        "predicted_n": 13,
+        "predicted_ms": 69.017,
+        "predicted_per_token_ms": 5.751416666666667,
+        "predicted_per_second": 173.87020589130216
+      },
+      "prompt_tokens": 77,
+      "completion_tokens": 13,
+      "wall_ms": 86.4426,
+      "timestamp_utc": "2026-11-17T23:37:35.724295+00:00"
+    }
+  ],
+  "raw_output": "<user>Yo swap <amount_1> <currency_1> to <currency_2> on Uniswap transfer the received <currency_2> to <crypto_address_1></user>",
+  "guarded_output": "<user>Yo swap <amount_1> <currency_1> to <currency_2> on Uniswap transfer the received <currency_2> to <crypto_address_1></user>",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 86.4426,
+  "total_prompt_tokens": 77,
+  "total_completion_tokens": 13,
+  "total_server_prompt_ms": 13.579,
+  "total_server_predicted_ms": 69.017
+}

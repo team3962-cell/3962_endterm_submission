@@ -1,0 +1,52 @@
+### Output Path
+[docs_half_page.jsonl](tests/bench/bench_specs/generated/docs_half_page.jsonl)
+
+---
+
+### Validator Run & Last Lines
+Executed from `tests\bench\remover_bench_v2`:
+```
+..\..\.venv\Scripts\python.exe -I harness\validate_cases.py "tests\bench\bench_specs\generated\docs_half_page.jsonl" --expect-requests 0 --expect-docs 15 --expect-bands 15,0,0,0
+```
+
+```
+Dataset: tests\bench\bench_specs\generated\docs_half_page.jsonl
+Total valid cases: 15
+Kinds: {'document': 15}
+Tiers (all): {'easy': 5, 'hard': 4, 'medium': 6}
+Document length bands: {'half_page': 15}
+Categories:
+  doc_audit_invoice: 2
+  doc_invoice: 2
+  doc_legal_retainer: 1
+  doc_msa_invoice: 2
+  doc_ops_packet: 2
+  doc_payment_memo: 2
+  doc_payment_note: 2
+  doc_sow: 2
+
+VALIDATION PASSED (0 errors).
+```
+
+---
+
+### Counts Breakdown
+
+- **Total Documents:** 15 (`gen_doc_001` through `gen_doc_015`)
+- **Length Band:**
+  - `half_page`: 15 (all lengths between 1,130 and 1,660 chars, within the 700–3,200 range)
+- **Tiers:**
+  - `easy`: 5 (`gen_doc_001` to `gen_doc_005`)
+  - `medium`: 6 (`gen_doc_006` to `gen_doc_011`)
+  - `hard`: 4 (`gen_doc_012` to `gen_doc_015`)
+- **Categories:**
+  - `doc_audit_invoice`: 2
+  - `doc_invoice`: 2
+  - `doc_legal_retainer`: 1
+  - `doc_msa_invoice`: 2
+  - `doc_ops_packet`: 2
+  - `doc_payment_memo`: 2
+  - `doc_payment_note`: 2
+  - `doc_sow`: 2
+
+Helper script: [build_docs_half_page.py](tests/bench/bench_specs/generated/builders/build_docs_half_page.py)

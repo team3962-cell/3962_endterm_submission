@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "model_id": "ministral-3-8b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-easy-032",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8459,
+      "completion_tokens": 20,
+      "wall_seconds": 0.2486
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: dag\nthought: \"Goal: permit <amount_1> <currency_1> for <crypto_address_1> | Have: <amount_1>, <currency_1>, <crypto_address_1> | Steps: sign_permit2_permit n1 | Sign: n1\"\nnodes:\n  - {id: n1, type: tool, call: \"sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)\", parents: []}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: permit <amount_1> <currency_1> for <crypto_address_1> | Have: <amount_1>, <currency_1>, <crypto_address_1> | Steps: sign_permit2_permit n1 | Sign: n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "sign_permit2_permit(<currency_1>, <crypto_address_1>, <amount_1>)",
+            "parents": []
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8498,
+      "completion_tokens": 109,
+      "wall_seconds": 1.0622
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 16957,
+  "completion_tokens": 129,
+  "wall_seconds": 1.3119,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "wrong_dag_structure",
+    "failure_detail": "Valid DAG (1 nodes) did not match reference (1 nodes)."
+  }
+}

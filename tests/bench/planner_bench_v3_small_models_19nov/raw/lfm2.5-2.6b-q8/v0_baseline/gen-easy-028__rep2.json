@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "model_id": "lfm2.5-2.6b-q8",
+  "variant": "v0_baseline",
+  "case_id": "gen-easy-028",
+  "tier": "easy",
+  "category": "contact_lookup_disambiguation",
+  "rep": 2,
+  "seed": 1002,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"The user wants to swap <amount_1> of <currency_1> to <currency_2> for <name_1>. This involves a swap and then a send. First, I need to resolve <name_1> to a wallet address using check_registry. Then I can proceed with the swap and send. The plan requires looking up the contact first before any action can be taken.\"\nnodes:\n  - {id: n1, type: tool, call: \"check_registry('<name_1>')\", parents: []}\n  - {id: n2, type: tool, call: \"get_exchange_Rate('<currency_1>', '<currency_2>')\", parents: []}\n  - {id: n3, type: tool, call: \"swap('<currency_1>', '<currency_2>', '<amount_1>', '<number_1>')\", parents: [n2]}\n  - {id: n4, type: tool, call: \"send('<crypto_address_1>', '<amount_1>', '<currency_2>')\", parents: [n3]}\n  - {id: n5, type: tool, call: \"get_bal('<currency_2>')\", parents: [n3]}\n  - {id: n6, type: tool, call: \"send('<crypto_address_1>', '<amount_1>', '<currency_2>')\", parents: [n3]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "The user wants to swap <amount_1> of <currency_1> to <currency_2> for <name_1>. This involves a swap and then a send. First, I need to resolve <name_1> to a wallet address using check_registry. Then I can proceed with the swap and send. The plan requires looking up the contact first before any action can be taken.",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "check_registry('<name_1>')",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "get_exchange_Rate('<currency_1>', '<currency_2>')",
+            "parents": []
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "swap('<currency_1>', '<currency_2>', '<amount_1>', '<number_1>')",
+            "parents": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "tool",
+            "call": "send('<crypto_address_1>', '<amount_1>', '<currency_2>')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "tool",
+            "call": "get_bal('<currency_2>')",
+            "parents": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "tool",
+            "call": "send('<crypto_address_1>', '<amount_1>', '<currency_2>')",
+            "parents": [
+              "n3"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8042,
+      "completion_tokens": 310,
+      "finish_reason": "stop",
+      "candidates_tokens": null,
+      "thoughts_tokens": null,
+      "wall_seconds": 4.2558
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8042,
+  "completion_tokens": 310,
+  "wall_seconds": 4.2584,
+  "output_cap": 1024,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "protocol_skipped_lookup",
+    "failure_detail": "Did not look up required contacts: ['<name_1>']",
+    "exact_correct": false,
+    "match": "none",
+    "acceptable": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "model_id": "gemma-4-e2b",
+  "variant": "v2_reasoning_first",
+  "case_id": "gen-med-001",
+  "tier": "medium",
+  "category": "simple_transfer",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: dag\nthought: \"Goal: check rate, swap, and send result | Have: <currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <ens_1> | Steps: get_exchange_Rate n1 -> swap n2 -> send n3 | Sign: n2, n3\"\nnodes:\n  - {id: n1, type: tool, call: \"get_exchange_Rate(<currency_1>, <currency_2>)\", parents: []}\n  - {id: n2, type: tool, call: \"swap(<currency_1>, <currency_2>, <amount_1>)\", parents: [n1]}\n  - {id: n3, type: tool, call: \"send(<output_2>, <amount_2>, <currency_2>)\", parents: [n2]}",
+      "parsed": {
+        "action": "dag",
+        "thought": "Goal: check rate, swap, and send result | Have: <currency_1>, <currency_2>, <amount_1>, <crypto_address_1>, <ens_1> | Steps: get_exchange_Rate n1 -> swap n2 -> send n3 | Sign: n2, n3",
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "tool",
+            "call": "get_exchange_Rate(<currency_1>, <currency_2>)",
+            "parents": []
+          },
+          {
+            "id": "n2",
+            "type": "tool",
+            "call": "swap(<currency_1>, <currency_2>, <amount_1>)",
+            "parents": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "tool",
+            "call": "send(<output_2>, <amount_2>, <currency_2>)",
+            "parents": [
+              "n2"
+            ]
+          }
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 8805,
+      "completion_tokens": 192,
+      "wall_seconds": 1.9375
+    }
+  ],
+  "turn_count": 1,
+  "prompt_tokens": 8805,
+  "completion_tokens": 192,
+  "wall_seconds": 1.9389,
+  "score": {
+    "valid": false,
+    "correct": false,
+    "failure_type": "static_check:unknown_placeholder",
+    "failure_detail": "[dag.static_checks] unknown_placeholder: <amount_2> not in Dict"
+  }
+}

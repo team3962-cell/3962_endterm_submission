@@ -1,0 +1,71 @@
+{
+  "case_id": "legacy_011",
+  "system": "S4",
+  "variant": "v3_conservative",
+  "kind": "request",
+  "tier": "medium",
+  "category": "legacy_commercial",
+  "length_band": null,
+  "timestamp_utc": "2026-11-17T22:48:38.448656+00:00",
+  "is_model_system": true,
+  "model_info": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_file_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpp_version": "version: 1.0.0-dev (build 12360, commit 2d8a32502)",
+    "machine": "Linux 6.6.159+ (x86_64), Python 3.13.16",
+    "accelerator": "GPU: NVIDIA L4, 23034 MiB"
+  },
+  "calls": [
+    {
+      "chunk_index": 0,
+      "chunk_text": "pay bob for the logo work yesterday at his studio 200 USDC to 0x1234567890abcdef1234567890abcdef12345678",
+      "request_payload": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a safety-critical text preprocessor for an Ethereum wallet assistant.\nSegments labeled [KEEP] are locked. Numbered segments [1], [2], ... are candidates for deletion.\nReturn JSON {\"delete\": [...]} listing ONLY segment numbers that are purely useless personal chatter, greetings, social reasons, letterhead, bank wire details, or disclaimers.\n\nCRITICAL SAFETY RULE \u2014 WHEN UNSURE, KEEP IT:\n- Do NOT include a segment number in \"delete\" unless you are 100% certain it contains NO transaction command, NO invoice/document identifier, NO condition, NO negation, NO deadline, NO fraction, NO order word, and NO payee/amount/token/address.\n- If a segment mixes useful transaction info with chatter, DO NOT delete it.\n- If nothing is clearly safe to delete, output {\"delete\": []}.\n\nOutput ONLY valid JSON: {\"delete\": [...]}.\n"
+          },
+          {
+            "role": "user",
+            "content": "[1] pay bob\n[2] for the logo work yesterday at his studio 200 USDC to 0x1234567890abcdef1234567890abcdef12345678"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 42,
+        "max_tokens": 512,
+        "cache_prompt": true,
+        "stream": false,
+        "grammar": "root   ::= \"{\\\"delete\\\": [\" ws num-list? ws \"]}\" ws\nnum-list ::= number (ws \",\" ws number)*\nnumber ::= [1-9] [0-9]*\nws     ::= [ \\t\\n]*\n"
+      },
+      "raw_response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"delete\\\": [1]}\"}}],\"created\":1794955718,\"model\":\"/content/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12360-2d8a32502\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":256,\"total_tokens\":263,\"prompt_tokens_details\":{\"cached_tokens\":197}},\"id\":\"chatcmpl-gTDOfQXUFSkBdiw2HsEu4j8owHkJI2dF\",\"timings\":{\"cache_n\":197,\"prompt_n\":59,\"prompt_ms\":7.759,\"prompt_per_token_ms\":0.13150847457627118,\"prompt_per_second\":7604.07268977961,\"predicted_n\":7,\"predicted_ms\":20.897,\"predicted_per_token_ms\":3.4828333333333332,\"predicted_per_second\":287.1225534765756}}",
+      "response_sha256": "c86d164678f517e249c9d4b3f12ae49a14e533a4c4e8f44a511ed12e8eb2a825",
+      "timings": {
+        "cache_n": 197,
+        "prompt_n": 59,
+        "prompt_ms": 7.759,
+        "prompt_per_token_ms": 0.13150847457627118,
+        "prompt_per_second": 7604.07268977961,
+        "predicted_n": 7,
+        "predicted_ms": 20.897,
+        "predicted_per_token_ms": 3.4828333333333332,
+        "predicted_per_second": 287.1225534765756
+      },
+      "prompt_tokens": 59,
+      "completion_tokens": 7,
+      "wall_ms": 32.3114,
+      "timestamp_utc": "2026-11-17T22:48:38.415760+00:00"
+    }
+  ],
+  "raw_output": "for the logo work yesterday at his studio 200 USDC to 0x1234567890abcdef1234567890abcdef12345678",
+  "guarded_output": "for the logo work yesterday at his studio 200 USDC to 0x1234567890abcdef1234567890abcdef12345678",
+  "guard_triggered": false,
+  "rule1_violated": false,
+  "rule2_violated": false,
+  "total_wall_ms": 32.3581,
+  "total_prompt_tokens": 59,
+  "total_completion_tokens": 7,
+  "total_server_prompt_ms": 7.759,
+  "total_server_predicted_ms": 20.897
+}

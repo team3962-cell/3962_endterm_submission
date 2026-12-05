@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "model_id": "omnicoder-9b",
+  "variant": "v0_baseline",
+  "case_id": "gen-med-010",
+  "tier": "medium",
+  "category": "swap_slippage",
+  "rep": 0,
+  "seed": 1000,
+  "turns": [
+    {
+      "turn": 1,
+      "raw_text": "action: lookup\ncalls:\n  - \"check_registry(<name_1>)\"",
+      "parsed": {
+        "action": "lookup",
+        "calls": [
+          "check_registry(<name_1>)"
+        ]
+      },
+      "parse_error": null,
+      "prompt_tokens": 7568,
+      "completion_tokens": 19,
+      "wall_seconds": 0.6562
+    },
+    {
+      "turn": 2,
+      "raw_text": "action: error\nerror: unknown_contact\nmissing: \"<ens_1> is not a contact name and cannot be resolved as an address\"",
+      "parsed": {
+        "action": "error",
+        "error": "unknown_contact",
+        "missing": "<ens_1> is not a contact name and cannot be resolved as an address"
+      },
+      "parse_error": null,
+      "prompt_tokens": 7610,
+      "completion_tokens": 30,
+      "wall_seconds": 0.918
+    }
+  ],
+  "turn_count": 2,
+  "prompt_tokens": 15178,
+  "completion_tokens": 49,
+  "wall_seconds": 1.5751,
+  "score": {
+    "valid": true,
+    "correct": false,
+    "failure_type": "false_refusal",
+    "failure_detail": "Returned error 'unknown_contact' when a DAG was expected."
+  }
+}

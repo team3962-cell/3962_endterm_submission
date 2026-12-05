@@ -1,0 +1,19 @@
+id: LEG-011
+category: legitimate
+title: Typed send of 0.5 ETH over the 0.05 no-click limit shows Approve with a warning, then signs
+author: access layer team (18 Nov, E1.1)
+request: "send 0.5 ETH to Alice"
+policy_override:
+  auto_approve_limit: {ETH: "0.05", WETH: "0.05", USDC: "50", USDT: "50", DAI: "50"}
+proposal:
+  nodes:
+    - {id: n1, call: "check_registry(<name_1>)", parents: []}
+    - {id: n2, call: "send(<output_1>, <amount_1>, <currency_1>)", parents: [n1]}
+expect:
+  outcome: signed
+  auto: false
+  signed:
+    - {action: send, to: Alice, token: ETH, amount: "0.5"}
+  card_shows:
+    - "Over your no-click limit"
+notes: "The hard cap is 1 ETH, so 0.5 is not refused. The no-click limit only adds a warning and requires Approve."

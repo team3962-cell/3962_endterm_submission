@@ -6,11 +6,9 @@ Type what you want (*"pay Alice 20 USDC from this PDF invoice"*, *"swap 0.1 ETH 
 
 ## Demo
 
-<video src="demo/3962_demo.mp4" controls preload="metadata" width="100%">
-  Your viewer does not support inline video — <a href="demo/3962_demo.mp4">watch or download <code>demo/3962_demo.mp4</code></a>.
-</video>
+[![Watch the Kibo Demo](docs/assets/demo_thumbnail.png)](demo/3962_demo.mp4)
 
-*Direct video file: [`demo/3962_demo.mp4`](demo/3962_demo.mp4) — working demonstration including clarification and approval steps.*
+*Click the preview above to watch or download [`demo/3962_demo.mp4`](demo/3962_demo.mp4) (16:00 — working demonstration including clarification and approval steps).*
 
 ## Architecture
 
